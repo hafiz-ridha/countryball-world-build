@@ -1,0 +1,9 @@
+# kunci konsol pribadi: jangan pernah diunggah
+*.keys
+kerja/
+prod.keys
+title.keys
+# dibuat ulang otomatis
+.import/
+tests/output/
+__pycache__/

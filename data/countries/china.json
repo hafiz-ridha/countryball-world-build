@@ -1,0 +1,322 @@
+{
+	"id": "CN",
+	"world_id": "china_world",
+	"name": "Tiongkok",
+	"flag": "res://assets/countryballs/flag_cn.svg",
+	"flag_icon": "res://assets/countryballs/flag_cn_icon.svg",
+	"catalog": "res://data/architecture/china.json",
+	"starter": "res://data/countries/china_starter.json",
+	"landmark_id": "great_wall",
+	"landmark": "res://data/landmarks/great_wall.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/china_npcs.json",
+	"transportation": "res://data/transportation/china.json",
+	"animals": "res://data/characters/china_animals.json",
+	"living": "res://data/living/china.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 75,
+		"colors": {
+			"grass": "#8bae60",
+			"high": "#7f9455",
+			"rock": "#a89a80",
+			"sand": "#dccb9c",
+			"bank": "#dccb9c"
+		},
+		"rolling": 2.6,
+		"city": {
+			"x": 101,
+			"z": -76,
+			"w": 31,
+			"d": 78,
+			"columns": 4,
+			"rows": 9,
+			"style": "towers",
+			"paints": [
+				"#dfe0dc",
+				"#c9b8a0",
+				"#b9c6cc",
+				"#e6d6bc"
+			],
+			"roofs": [
+				"#5f6468"
+			],
+			"low": 9,
+			"high": 20
+		},
+		"ramp": {
+			"x": -110,
+			"half": 5,
+			"from": 4,
+			"to": -128,
+			"low": 0.2,
+			"high": 21
+		},
+		"river": [
+			[
+				96,
+				-122
+			],
+			[
+				90,
+				-92
+			],
+			[
+				93,
+				-60
+			],
+			[
+				89,
+				-28
+			],
+			[
+				92,
+				4
+			],
+			[
+				90,
+				34
+			],
+			[
+				94,
+				60
+			]
+		],
+		"hills": [
+			{
+				"kind": "karst",
+				"x": 20,
+				"z": -132,
+				"r": 18,
+				"h": 30
+			},
+			{
+				"kind": "karst",
+				"x": 56,
+				"z": -126,
+				"r": 15,
+				"h": 24
+			},
+			{
+				"kind": "karst",
+				"x": -30,
+				"z": -134,
+				"r": 16,
+				"h": 26
+			},
+			{
+				"kind": "dome",
+				"x": 126,
+				"z": -70,
+				"r": 30,
+				"h": 12
+			}
+		],
+		"flats": [
+			[
+				116.5,
+				-37,
+				17,
+				41,
+				0.4,
+				12
+			],
+			[
+				-96,
+				8,
+				14,
+				3,
+				0.2,
+				8,
+				"#cfc4ad"
+			],
+			[
+				-110,
+				10,
+				9,
+				6,
+				0.2,
+				8,
+				"#cfc4ad"
+			],
+			[
+				-30,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-6,
+				-98,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				20,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			]
+		],
+		"homes": [
+			[
+				"siheyuan",
+				"#5f6468",
+				-30,
+				-97,
+				0
+			],
+			[
+				"tulou",
+				"#6a5a4a",
+				-6,
+				-98,
+				0
+			],
+			[
+				"rumah_jiangnan",
+				"#4a5056",
+				20,
+				-97,
+				0
+			]
+		],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"pine",
+				"#2f6b46",
+				-134,
+				-138,
+				268,
+				50,
+				67,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"pine",
+				"#2f6b46",
+				84,
+				-88,
+				50,
+				118,
+				31,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"pine",
+				"#3f7f5a",
+				-134,
+				-88,
+				50,
+				118,
+				40,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"pine",
+				"#2f6b46",
+				-132,
+				30,
+				264,
+				12,
+				22,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"bamboo",
+				"#9ab84a",
+				-134,
+				-138,
+				268,
+				50,
+				67,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"bamboo",
+				"#9ab84a",
+				84,
+				-88,
+				50,
+				118,
+				31,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"bamboo",
+				"#4f8f5a",
+				-134,
+				-88,
+				50,
+				118,
+				40,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"bamboo",
+				"#9ab84a",
+				-132,
+				30,
+				264,
+				12,
+				22,
+				0.25,
+				21.0,
+				1.15
+			]
+		]
+	},
+	"drives_on": "right",
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "cn_ferry_terminal",
+		"ship": "#3a3f6e"
+	}
+}

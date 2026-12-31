@@ -1,0 +1,462 @@
+{
+ "npcs": [
+  {
+   "id": "joao",
+   "name": "João",
+   "spawn": [
+    -6,
+    0,
+    7
+   ],
+   "speed": 0.55,
+   "accessories": [
+    {
+     "type": "cap",
+     "color": "#3f9f5a"
+    },
+    {
+     "type": "shirt",
+     "color": "#f2c230"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3.0,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Oi! Aku João.",
+    "Pantai, matahari, dan air kelapa.",
+    "Tudo bem? Semua baik!"
+   ],
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none"
+  },
+  {
+   "id": "beatriz",
+   "name": "Beatriz",
+   "spawn": [
+    4,
+    0,
+    6.2
+   ],
+   "speed": 0.6,
+   "accessories": [
+    {
+     "type": "curls",
+     "color": "#2a1f1a"
+    },
+    {
+     "type": "garland",
+     "color": "#f2c230"
+    },
+    {
+     "type": "dress",
+     "color": "#e36a8a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 4.0,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Aku Beatriz, penari samba.",
+    "Kostumku penuh bulu warna-warni.",
+    "Dengar surdonya, tum tum!"
+   ],
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush"
+  },
+  {
+   "id": "vovo_lia",
+   "name": "Vovó Lia",
+   "spawn": [
+    -14,
+    0,
+    -0.6
+   ],
+   "speed": 0.5,
+   "accessories": [
+    {
+     "type": "bun",
+     "color": "#c9c5be"
+    },
+    {
+     "type": "apron",
+     "color": "#f4f1ea"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 2.0,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 3.0,
+    "sport": 1
+   },
+   "lines": [
+    "Pão de queijo hangat, ambil dua.",
+    "Kapibara itu tamu tetap kami.",
+    "Kopi dulu, baru cerita."
+   ],
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none"
+  },
+  {
+   "id": "tainara",
+   "name": "Tainara",
+   "spawn": [
+    14.5,
+    0,
+    -0.6
+   ],
+   "speed": 0.75,
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#c8322a"
+    },
+    {
+     "type": "leaves",
+     "color": "#3f8f5b"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 3.0,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Aku Tainara dari tepi Amazon.",
+    "Teratai raksasa bisa menahan anak kecil.",
+    "Hutan itu rumah, bukan gudang."
+   ],
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles"
+  },
+  {
+   "id": "rafa",
+   "name": "Rafa",
+   "spawn": [
+    6,
+    0,
+    18
+   ],
+   "speed": 0.55,
+   "accessories": [
+    {
+     "type": "chef",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "apron",
+     "color": "#3f9f5a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 4.0,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Feijoada setiap hari Sabtu!",
+    "Brigadeiro bulat dan manis.",
+    "Açaí dingin, siapa mau?"
+   ],
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none"
+  },
+  {
+   "id": "pedro",
+   "name": "Pedro",
+   "spawn": [
+    -60,
+    0,
+    -0.9
+   ],
+   "speed": 0.6,
+   "accessories": [
+    {
+     "type": "sunglasses",
+     "color": "#26282e"
+    },
+    {
+     "type": "surfboard",
+     "color": "#f2c230"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 4.0,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Aku Pedro! Ombaknya bagus!",
+    "Layanganku paling tinggi.",
+    "Balapan sampai dermaga!"
+   ],
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush"
+  },
+  {
+   "id": "marta_s",
+   "name": "Júlia",
+   "spawn": [
+    60,
+    0,
+    -0.9
+   ],
+   "speed": 0.75,
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#2f5fa8"
+    },
+    {
+     "type": "jersey",
+     "color": "#f2c230"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 5.0
+   },
+   "lines": [
+    "Aku Júlia. Bola itu temanku.",
+    "Dribel, tipu, gol!",
+    "Bola pantai atau futsal?"
+   ],
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none"
+  },
+  {
+   "id": "prof_ana",
+   "name": "Bu Helena",
+   "spawn": [
+    14,
+    0,
+    -36.6
+   ],
+   "speed": 0.5,
+   "accessories": [
+    {
+     "type": "glasses",
+     "color": "#22242a"
+    },
+    {
+     "type": "dress",
+     "color": "#3f7f6a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 3.0,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Selamat pagi, saya Bu Helena.",
+    "Kami berbahasa Portugis di sini.",
+    "Ayo hitung bintang di bendera."
+   ],
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none"
+  }
+ ],
+ "chat": [
+  [
+   "Oi!",
+   "Oi! Apa kabar?"
+  ],
+  [
+   "Sudah makan?",
+   "Sudah, feijoada tadi."
+  ],
+  [
+   "Cerah sekali hari ini.",
+   "Ayo jalan-jalan!",
+   "sunny"
+  ],
+  [
+   "Ada bangunan baru, lho!",
+   "Wah, aku mau lihat!"
+  ],
+  [
+   "Sampai nanti, ya.",
+   "Sampai nanti!"
+  ],
+  [
+   "Hujannya deras!",
+   "Enaknya minum guaraná.",
+   "rain"
+  ],
+  [
+   "Bintangnya banyak malam ini.",
+   "Tenang, ya.",
+   "night"
+  ],
+  [
+   "Selamat pagi!",
+   "Pagi! Ayo ke pasar.",
+   "morning"
+  ],
+  [
+   "Kabutnya tebal.",
+   "Hati-hati di jalan, ya.",
+   "fog"
+  ],
+  [
+   "Kamu mau naik kereta?",
+   "Mau! Kita lihat kota."
+  ]
+ ],
+ "comfort": [
+  "Jangan sedih, aku ada.",
+  "Semangat, ya!",
+  "Ayo, aku temani."
+ ],
+ "hush": [
+  "Ssst... jangan berisik."
+ ],
+ "moments": {
+  "rain": [
+   "Untung bawa payung!",
+   "Tanaman pasti senang kena hujan."
+  ],
+  "night": [
+   "Belum tidur? Lampu kotanya cantik, ya.",
+   "Dengar, jangkrik bernyanyi."
+  ],
+  "morning": [
+   "Selamat pagi! Udaranya segar.",
+   "Feira Pagi sudah buka, lho."
+  ],
+  "fog": [
+   "Aku hampir tidak melihat rumahku."
+  ],
+  "cloudy": [
+   "Mendung. Mungkin nanti hujan."
+  ],
+  "festival": [
+   "Malam Samba sudah mulai!",
+   "Musiknya merdu, ayo menari!"
+  ],
+  "parade": [
+   "Karnaval lewat! Ayo ikut!"
+  ],
+  "market": [
+   "Semuanya segar pagi ini!",
+   "Aku mau pão de queijo."
+  ],
+  "night_market": [
+   "Feira Malam! Wangi coxinha sampai sini."
+  ],
+  "snow": [
+   "Salju turun! Ayo buat orang-orangan salju.",
+   "Pakai syal, dingin!"
+  ]
+ },
+ "cheers": [
+  "Hore!",
+  "Ayo menari!",
+  "Meriah sekali!",
+  "Oi!"
+ ],
+ "shelter": [
+  "Berteduh dulu.",
+  "Deras sekali!",
+  "Tunggu reda, ya."
+ ],
+ "market": [
+  "Aku ambil pão de queijo satu.",
+  "Buahnya manis tidak?",
+  "Yang ini segar!",
+  "Brigadeiro, tolong!"
+ ],
+ "shop": [
+  "Guaraná satu!",
+  "Aku mau feijoada.",
+  "Ada coxinha?"
+ ],
+ "knock": "Halo, ada orang?",
+ "wait_train": [
+  "Sebentar lagi sampai.",
+  "Mau ke mana, ya?",
+  "Dengar, palangnya berbunyi!"
+ ],
+ "wait_bus": [
+  "Busnya mana, ya?",
+  "Naik kombi saja, ah."
+ ],
+ "pennant": "#3f9f5a"
+}

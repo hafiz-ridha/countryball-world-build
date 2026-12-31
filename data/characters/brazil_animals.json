@@ -1,0 +1,119 @@
+{
+ "animals": [
+  {
+   "id": "capybara",
+   "name": "Kapibara",
+   "model": "capybara",
+   "scale": 1.1,
+   "home": [
+    -28.5,
+    0,
+    -20
+   ],
+   "roam": 6,
+   "speed": 0.9,
+   "radius": 0.6,
+   "height": 1.1,
+   "legs": 0.28,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 11.6,
+   "call": "Pruuut.",
+   "solid": [
+    0.7,
+    0.9,
+    1.3
+   ],
+   "naps": true
+  },
+  {
+   "id": "toucan",
+   "name": "Tukan",
+   "model": "toucan",
+   "scale": 1.35,
+   "home": [
+    30,
+    0,
+    -20
+   ],
+   "roam": 9,
+   "speed": 1.5,
+   "radius": 0.3,
+   "height": 0.8,
+   "legs": 0.1,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "Krok krok!",
+   "sound": "bird",
+   "curious": true
+  },
+  {
+   "id": "monkey",
+   "name": "Monyet Kapusin",
+   "model": "monkey",
+   "scale": 1.15,
+   "home": [
+    -7.5,
+    0,
+    11
+   ],
+   "roam": 8,
+   "speed": 1.8,
+   "radius": 0.4,
+   "height": 1.05,
+   "legs": 0.37,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 9.3,
+   "call": "Uu-aa!",
+   "sound": "monkey",
+   "shy": 3,
+   "naps": true
+  },
+  {
+   "id": "chicken",
+   "name": "Ayam Jago",
+   "model": "chicken",
+   "scale": 1.0,
+   "home": [
+    -62,
+    0,
+    10
+   ],
+   "roam": 8,
+   "speed": 1.3,
+   "radius": 0.3,
+   "height": 0.8,
+   "legs": 0.2,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "Kukuruyuk!",
+   "sound": "chicken",
+   "naps": true
+  },
+  {
+   "id": "flamingo",
+   "name": "Guará",
+   "model": "flamingo",
+   "scale": 1.0,
+   "home": [
+    62,
+    0,
+    10
+   ],
+   "roam": 7,
+   "speed": 0.9,
+   "radius": 0.4,
+   "height": 1.7,
+   "legs": 0.66,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 5.9,
+   "call": "Grak!",
+   "sound": "bird",
+   "shy": 2.5
+  }
+ ]
+}

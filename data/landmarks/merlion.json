@@ -1,0 +1,24 @@
+{
+  "id": "merlion",
+  "country_id": "SG",
+  "name": "Merlion",
+  "title": "Patung Merlion",
+  "place": "Marina Bay",
+  "about": "Patung berkepala singa dan bertubuh ikan yang memancarkan air, setinggi 8,6 m.",
+  "item": {
+    "model": "merlion",
+    "footprint": [
+      16,
+      16
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      7.0,
+      8
+    ]
+  }
+}

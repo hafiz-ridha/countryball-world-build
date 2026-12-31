@@ -1,0 +1,312 @@
+{
+	"road": [
+		{
+			"id": "angkot",
+			"name": "Angkot",
+			"model": "angkot",
+			"color": "#2f8f5b",
+			"length": 3.1,
+			"width": 1.4,
+			"height": 1.7,
+			"speed": 4.6,
+			"parks": true,
+			"stops": true,
+			"horn": "Tin tin!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "becak",
+			"name": "Becak",
+			"model": "becak",
+			"color": "#c23b3b",
+			"length": 2.8,
+			"width": 1.2,
+			"height": 1.7,
+			"speed": 2.6,
+			"parks": true,
+			"stops": false,
+			"horn": "Kring kring!",
+			"riders": [
+				[
+					0,
+					1,
+					-0.5,
+					0.36
+				],
+				[
+					0,
+					1.2,
+					0.72,
+					0.38
+				]
+			],
+			"national": true
+		},
+		{
+			"id": "bus",
+			"name": "Bus",
+			"model": "bus",
+			"color": "#2b6cb0",
+			"length": 5.4,
+			"width": 1.66,
+			"height": 2.3,
+			"speed": 4.2,
+			"parks": false,
+			"stops": true,
+			"horn": "Tooot!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "bajaj",
+			"name": "Bajaj",
+			"model": "bajaj",
+			"color": "#2a7fc0",
+			"length": 2.3,
+			"width": 1.2,
+			"height": 1.75,
+			"speed": 3.8,
+			"parks": true,
+			"stops": false,
+			"horn": "Tet tet!",
+			"riders": [
+				[
+					0,
+					0.95,
+					-0.15,
+					0.36
+				]
+			],
+			"national": true
+		},
+		{
+			"id": "motorcycle",
+			"name": "Motor",
+			"model": "motorcycle",
+			"color": "#d23c2e",
+			"length": 1.9,
+			"width": 0.7,
+			"height": 1.5,
+			"speed": 5.2,
+			"parks": true,
+			"stops": false,
+			"horn": "Tin!",
+			"riders": [
+				[
+					0,
+					1.08,
+					0.15,
+					0.38
+				]
+			]
+		},
+		{
+			"id": "car",
+			"name": "Mobil",
+			"model": "car",
+			"color": "#e9e5da",
+			"length": 3,
+			"width": 1.4,
+			"height": 1.3,
+			"speed": 5,
+			"parks": true,
+			"stops": false,
+			"horn": "Tin tin!",
+			"riders": []
+		},
+		{
+			"id": "taxi",
+			"name": "Taksi",
+			"model": "taxi",
+			"color": "#4aa3df",
+			"length": 3,
+			"width": 1.4,
+			"height": 1.5,
+			"speed": 4.8,
+			"parks": true,
+			"stops": false,
+			"horn": "Tin tin!",
+			"riders": []
+		},
+		{
+			"id": "truck",
+			"name": "Truk",
+			"model": "truck",
+			"color": "#3f7fbf",
+			"length": 3.1,
+			"width": 1.56,
+			"height": 1.9,
+			"speed": 3.8,
+			"parks": false,
+			"stops": false,
+			"horn": "Tooot!",
+			"riders": []
+		}
+	],
+	"rail": [
+		{
+			"id": "krl",
+			"name": "KRL",
+			"model": "krl_cab",
+			"car_model": "krl_car",
+			"both_ends": true,
+			"color": "#eceff1",
+			"speed": 8,
+			"riders": []
+		},
+		{
+			"id": "train",
+			"name": "Kereta Penumpang",
+			"model": "locomotive",
+			"car_model": "coach",
+			"both_ends": false,
+			"color": "#f1efe8",
+			"speed": 7,
+			"riders": []
+		}
+	],
+	"water": [
+		{
+			"id": "ferry",
+			"name": "Feri",
+			"model": "ferry",
+			"color": "#f4f1e8",
+			"speed": 3.2,
+			"dwell": 14,
+			"size": [
+				2.9,
+				2.2,
+				9
+			],
+			"riders": [],
+			"points": [
+				[
+					-16,
+					58.6
+				],
+				[
+					12,
+					72
+				],
+				[
+					62,
+					86
+				],
+				[
+					118,
+					90
+				],
+				[
+					100,
+					104
+				],
+				[
+					0,
+					104
+				],
+				[
+					-96,
+					94
+				],
+				[
+					-70,
+					84
+				],
+				[
+					-36,
+					70
+				]
+			],
+			"stops": [
+				0
+			],
+			"board": [
+				-16,
+				0.1,
+				55.2
+			]
+		},
+		{
+			"id": "jukung",
+			"name": "Jukung",
+			"model": "jukung",
+			"color": "#3f8fa8",
+			"speed": 1.8,
+			"dwell": 18,
+			"size": [
+				3.2,
+				1.4,
+				4.8
+			],
+			"riders": [
+				[
+					0,
+					0.55,
+					0.6,
+					0.38
+				]
+			],
+			"points": [
+				[
+					-48,
+					51.8
+				],
+				[
+					-62,
+					53.5
+				],
+				[
+					-75,
+					59
+				],
+				[
+					-70,
+					67
+				],
+				[
+					-54,
+					68
+				],
+				[
+					-38,
+					62
+				],
+				[
+					-36,
+					54.5
+				]
+			],
+			"stops": [
+				0
+			],
+			"board": [
+				-48,
+				0.1,
+				48.8
+			]
+		}
+	],
+	"air": [
+		{
+			"id": "plane",
+			"name": "Pesawat",
+			"model": "plane",
+			"color": "#f7f7f4",
+			"speed": 22,
+			"first": 35,
+			"every": 75,
+			"riders": [],
+			"from": [
+				-250,
+				44,
+				-197
+			],
+			"to": [
+				250,
+				52,
+				-152
+			]
+		}
+	]
+}

@@ -1,0 +1,342 @@
+{
+	"id": "ZA",
+	"world_id": "south_africa_world",
+	"name": "Afrika Selatan",
+	"flag": "res://assets/countryballs/flag_za.svg",
+	"flag_icon": "res://assets/countryballs/flag_za_icon.svg",
+	"catalog": "res://data/architecture/south_africa.json",
+	"starter": "res://data/countries/south_africa_starter.json",
+	"landmark_id": "table_mountain",
+	"landmark": "res://data/landmarks/table_mountain.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/south_africa_npcs.json",
+	"transportation": "res://data/transportation/south_africa.json",
+	"animals": "res://data/characters/south_africa_animals.json",
+	"living": "res://data/living/south_africa.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 110,
+		"colors": {
+			"grass": "#a3b35a",
+			"high": "#8f9a55",
+			"rock": "#8f8478",
+			"sand": "#eadcb4",
+			"bank": "#eadcb4"
+		},
+		"rolling": 2.0,
+		"city": {
+			"x": 101,
+			"z": -76,
+			"w": 31,
+			"d": 78,
+			"columns": 4,
+			"rows": 9,
+			"style": "slabs",
+			"paints": [
+				"#f4f1ea",
+				"#e8d8b8",
+				"#cfd8d8",
+				"#e6b89a"
+			],
+			"roofs": [
+				"#6a5a4a"
+			],
+			"low": 5,
+			"high": 14
+		},
+		"river": [
+			[
+				96,
+				-122
+			],
+			[
+				90,
+				-92
+			],
+			[
+				93,
+				-60
+			],
+			[
+				89,
+				-28
+			],
+			[
+				92,
+				4
+			],
+			[
+				90,
+				34
+			],
+			[
+				94,
+				60
+			]
+		],
+		"hills": [
+			{
+				"kind": "mesa",
+				"x": -10,
+				"z": -136,
+				"r": 58,
+				"h": 32,
+				"rz": 34.8
+			},
+			{
+				"kind": "peak",
+				"x": 66,
+				"z": -128,
+				"r": 28,
+				"h": 22
+			},
+			{
+				"kind": "dome",
+				"x": 124,
+				"z": -80,
+				"r": 30,
+				"h": 11
+			},
+			{
+				"kind": "mesa",
+				"x": -124,
+				"z": -90,
+				"r": 26,
+				"h": 14,
+				"rz": 15.6
+			}
+		],
+		"flats": [
+			[
+				116.5,
+				-37,
+				17,
+				41,
+				0.4,
+				12
+			],
+			[
+				-30,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-6,
+				-98,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				20,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				-22,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-100,
+				0,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				20,
+				7,
+				7,
+				0.5,
+				9
+			]
+		],
+		"homes": [
+			[
+				"cape_dutch",
+				"#6a5a4a",
+				-30,
+				-97,
+				0
+			],
+			[
+				"rondavel",
+				"#b8935a",
+				-6,
+				-98,
+				0
+			],
+			[
+				"rumah_ndebele",
+				"#c8a060",
+				20,
+				-97,
+				0
+			],
+			[
+				"rumah_bokaap",
+				"#e36a8a",
+				-98,
+				-22,
+				90
+			],
+			[
+				"cape_dutch",
+				"#6a5a4a",
+				-100,
+				0,
+				90
+			],
+			[
+				"rondavel",
+				"#b8935a",
+				-98,
+				20,
+				90
+			]
+		],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"acacia_tree",
+				"#7f9a42",
+				-134,
+				-138,
+				268,
+				50,
+				67,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"acacia_tree",
+				"#7f9a42",
+				84,
+				-88,
+				50,
+				118,
+				31,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"acacia_tree",
+				"#8fa84a",
+				-134,
+				-88,
+				50,
+				118,
+				40,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"acacia_tree",
+				"#7f9a42",
+				-132,
+				30,
+				264,
+				12,
+				22,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"jacaranda",
+				"#b08fe0",
+				-134,
+				-138,
+				268,
+				50,
+				67,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"jacaranda",
+				"#b08fe0",
+				84,
+				-88,
+				50,
+				118,
+				31,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"jacaranda",
+				"#9a7fd0",
+				-134,
+				-88,
+				50,
+				118,
+				40,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"jacaranda",
+				"#b08fe0",
+				-132,
+				30,
+				264,
+				12,
+				22,
+				0.25,
+				21.0,
+				1.15
+			]
+		]
+	},
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "za_ferry_terminal",
+		"ship": "#3a3f6e"
+	}
+}

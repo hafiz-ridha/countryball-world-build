@@ -1,0 +1,24 @@
+{
+  "id": "chichen_itza",
+  "country_id": "MX",
+  "name": "Chichén Itzá",
+  "title": "El Castillo di Chichén Itzá",
+  "place": "Yucatán",
+  "about": "Piramida bangsa Maya setinggi sekitar 30 m. Jumlah anak tangganya 365, seperti hari dalam setahun.",
+  "item": {
+    "model": "chichen_itza",
+    "footprint": [
+      18,
+      18
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      7,
+      8
+    ]
+  }
+}

@@ -1,0 +1,319 @@
+{
+	"id": "AE",
+	"world_id": "uae_world",
+	"name": "Uni Emirat Arab",
+	"flag": "res://assets/countryballs/flag_ae.svg",
+	"flag_icon": "res://assets/countryballs/flag_ae_icon.svg",
+	"catalog": "res://data/architecture/uae.json",
+	"starter": "res://data/countries/uae_starter.json",
+	"landmark_id": "burj_khalifa",
+	"landmark": "res://data/landmarks/burj_khalifa.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/uae_npcs.json",
+	"transportation": "res://data/transportation/uae.json",
+	"animals": "res://data/characters/uae_animals.json",
+	"living": "res://data/living/uae.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 89,
+		"colors": {
+			"grass": "#d9bd84",
+			"high": "#d8a768",
+			"rock": "#c08a5a",
+			"sand": "#f0dcae",
+			"bank": "#f0dcae"
+		},
+		"rolling": 2.6,
+		"city": {
+			"x": 101,
+			"z": -76,
+			"w": 31,
+			"d": 78,
+			"columns": 4,
+			"rows": 9,
+			"style": "towers",
+			"paints": [
+				"#cfe0e6",
+				"#9fc0cc",
+				"#e6dcc4",
+				"#7fa3b5"
+			],
+			"roofs": [
+				"#8a9aa3"
+			],
+			"low": 13,
+			"high": 30
+		},
+		"hills": [
+			{
+				"kind": "dune",
+				"x": -60,
+				"z": -122,
+				"r": 46,
+				"h": 9
+			},
+			{
+				"kind": "dune",
+				"x": 30,
+				"z": -128,
+				"r": 56,
+				"h": 11
+			},
+			{
+				"kind": "dune",
+				"x": -118,
+				"z": -60,
+				"r": 32,
+				"h": 8
+			},
+			{
+				"kind": "dune",
+				"x": 120,
+				"z": -96,
+				"r": 36,
+				"h": 10
+			},
+			{
+				"kind": "ridge",
+				"x": 100,
+				"z": -136,
+				"r": 48.400000000000006,
+				"h": 20,
+				"rz": 24.200000000000003
+			}
+		],
+		"flats": [
+			[
+				116.5,
+				-37,
+				17,
+				41,
+				0.4,
+				12
+			],
+			[
+				-30,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-6,
+				-98,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				20,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				-22,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-100,
+				0,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				20,
+				7,
+				7,
+				0.5,
+				9
+			]
+		],
+		"homes": [
+			[
+				"barjeel",
+				"#dcc49a",
+				-30,
+				-97,
+				0
+			],
+			[
+				"areesh",
+				"#c9a860",
+				-6,
+				-98,
+				0
+			],
+			[
+				"vila_pantai_ae",
+				"#f0e6d0",
+				20,
+				-97,
+				0
+			],
+			[
+				"barjeel",
+				"#dcc49a",
+				-98,
+				-22,
+				90
+			],
+			[
+				"areesh",
+				"#c9a860",
+				-100,
+				0,
+				90
+			],
+			[
+				"vila_pantai_ae",
+				"#f0e6d0",
+				-98,
+				20,
+				90
+			]
+		],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"date_palm",
+				"#4f9a45",
+				-134,
+				-138,
+				268,
+				50,
+				67,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"date_palm",
+				"#4f9a45",
+				84,
+				-88,
+				50,
+				118,
+				31,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"date_palm",
+				"#6b9a45",
+				-134,
+				-88,
+				50,
+				118,
+				40,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"date_palm",
+				"#4f9a45",
+				-132,
+				30,
+				264,
+				12,
+				22,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"acacia",
+				"#6b8a45",
+				-134,
+				-138,
+				268,
+				50,
+				67,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"acacia",
+				"#6b8a45",
+				84,
+				-88,
+				50,
+				118,
+				31,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"acacia",
+				"#7f9a52",
+				-134,
+				-88,
+				50,
+				118,
+				40,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"acacia",
+				"#6b8a45",
+				-132,
+				30,
+				264,
+				12,
+				22,
+				0.25,
+				21.0,
+				1.15
+			]
+		]
+	},
+	"drives_on": "right",
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "ae_ferry_terminal",
+		"ship": "#2f6fae"
+	}
+}

@@ -1,0 +1,256 @@
+class_name RoadNetwork
+extends Reference
+## Lane graph derived from the placed avenue and parking tiles.
+##
+## Directions are 0 north, 1 east, 2 south, 3 west. Traffic keeps left
+## or right, as the country does.
+## A tile where vehicles could cross each other is "exclusive": one at a time.
+
+const SIZE = 4.0
+const DIRS = [Vector2(0, -1), Vector2(1, 0), Vector2(0, 1), Vector2(-1, 0)]
+const GREEN_SECONDS = 4.0
+const AMBER_SECONDS = 0.8
+## A green nobody uses gives way to waiting traffic after this long.
+const SHORTEST_GREEN = 1.2
+
+## Set by the country before anything is built.
+# In the St singleton: road_network_keeps_right.
+
+## Vector2i -> {"kind", "links": directions, "uid"}. Pieces longer than a tile
+## (bridge, tunnel, roundabout) add "open", the sides that may join other roads;
+## a bridge also its "rise".
+var tiles = {}
+## Vector2i -> travel directions that have a bus stop at their kerb.
+var stops = {}
+## Tiles with traffic lights -> {"approaches": travel directions, "current",
+## "amber", "elapsed", "asked": approach -> seconds since a vehicle waited there}.
+var signals = {}
+
+
+static func to_tile(at: Vector3):
+	return Vector2(U.roundi(at.x / SIZE), U.roundi((at.z - 2.0) / SIZE))
+
+
+static func center(tile: Vector2):
+	return Vector3(tile.x * SIZE, 0.0, tile.y * SIZE + 2.0)
+
+
+static func dir3(direction: int):
+	return Vector3(DIRS[direction].x, 0.0, DIRS[direction].y)
+
+
+## Direction of the nearest kerb, seen from the lane.
+static func kerb_side(direction: int):
+	return dir3((direction + (1 if St.road_network_keeps_right else 3)) % 4)
+
+
+static func opposite(direction: int):
+	return (direction + 2) % 4
+
+
+func rebuild(objects):
+	tiles.clear()
+	stops.clear()
+	signals.clear()
+	for object in objects.objects.values():
+		var item: Dictionary = objects.catalog.items[object.state["item"]]
+		var kind: String = item.get("tile", "")
+		if kind != "" and not item.has("tiles"):
+			tiles[to_tile(object.translation)] = {"kind": kind, "links": [] , "uid": object.uid}
+		elif kind != "":
+			_add_long(object, item, kind)
+	for tile in tiles:
+		var links: Array = tiles[tile]["links"]
+		for d in 4:
+			var other: Vector2 = tile + DIRS[d]
+			# Parking lots open onto roads, never onto each other.
+			if tiles.has(other) and not (is_parking(tile) and is_parking(other)) and _is_open(tile, d) and _is_open(other, opposite(d)):
+				links.append(d)
+		if tiles[tile].has("open"):
+			continue
+		var mask: int = 0
+		for d in links:
+			mask |= 1 << d
+		(objects.objects[tiles[tile]["uid"]]).set_variant(str(mask), objects.catalog)
+	_join_canals(objects)
+	for tile in tiles:
+		if is_parking(tile) or tiles[tile]["kind"] == "ring":
+			continue
+		var approaches: Array = []
+		for d in links_of(tile):
+			if not is_parking(tile + DIRS[d]):
+				approaches.append(opposite(d))
+		if approaches.size() >= 3:
+			signals[tile] = {"approaches": approaches, "current": 0, "amber": false, "elapsed": 0.0, "asked": {}}
+	for object in objects.objects.values():
+		if objects.catalog.items[object.state["item"]].get("stop", false):
+			var front = object.global_transform.basis.z
+			var tile = to_tile(object.translation + front * 2.5)
+			if tiles.has(tile) and not is_parking(tile):
+				for d in 4:
+					if kerb_side(d).dot(-front) > 0.9:
+						if not stops.has(tile):
+							stops[tile] = [] 
+						(stops[tile] ).append(d)
+
+
+## A bridge, tunnel or roundabout: "tiles" lists [x, z] of its tiles from the
+## middle, before it is turned.
+func _add_long(object, item: Dictionary, kind: String):
+	var basis: Basis = object.transform.basis
+	var along = int(abs(basis.z.x) > 0.5)
+	for part in item["tiles"]:
+		var step: Vector3 = basis.xform(Vector3(float(part[0]) * SIZE, 0, float(part[1]) * SIZE))
+		var at = to_tile(object.translation + step)
+		var entry = {"kind": kind, "links": [], "uid": object.uid, "open": [1, 3] if along else [0, 2]}
+		if kind == "ring":
+			var off = Vector2(U.roundi(step.x / SIZE), U.roundi(step.z / SIZE))
+			entry["ring"] = off
+			entry["open"] = []
+			for d in 4:
+				var to: Vector2 = off + DIRS[d]
+				# Round the island, and outwards from the middle of each side.
+				if to != Vector2.ZERO and (max(abs(to.x), abs(to.y)) <= 1.0 or off.x == 0.0 or off.y == 0.0):
+					entry["open"].append(d)
+		if item.has("rise"):
+			entry["rise"] = item["rise"]
+			entry["middle"] = object.translation
+			entry["axis"] = along
+		tiles[at] = entry
+
+
+func _is_open(tile: Vector2, d: int):
+	return not tiles[tile].has("open") or d in tiles[tile]["open"]
+
+
+## Height of the road surface above the ground: only bridges have any.
+func lift(tile: Vector2, x: float, z: float):
+	var entry = tiles.get(tile)
+	if entry == null or not entry.has("rise"):
+		return 0.0
+	var away = abs(x - entry["middle"].x) if entry["axis"] == 1 else abs(z - entry["middle"].z)
+	return bridge_height(entry["rise"], away)
+
+
+## `rise` is [height, half length of the level part, half length in all].
+static func bridge_height(rise: Array, away: float):
+	return float(rise[0]) * clamp((float(rise[2]) - away) / (float(rise[2]) - float(rise[1])), 0.0, 1.0)
+
+
+## Where a vehicle that enters `tile` in direction `from` may go on to.
+func ways(tile: Vector2, from: int):
+	var result: Array = []
+	var back = opposite(from)
+	if tiles[tile]["kind"] != "ring":
+		for d in links_of(tile):
+			if d != back:
+				result.append(d)
+		return result
+	# One way round the island, with the kerb always on the outside.
+	var off: Vector2 = tiles[tile]["ring"]
+	var turn = 3 if St.road_network_keeps_right else 1
+	for d in links_of(tile):
+		if d == back:
+			continue
+		var to: Vector2 = off + DIRS[d]
+		if max(abs(to.x), abs(to.y)) > 1.0 or off.cross(DIRS[d]) * (1.0 if turn == 1 else -1.0) > 0.0:
+			result.append(d)
+	return result
+
+
+## Canals take their shape from their neighbours, like roads.
+func _join_canals(objects):
+	var water = {}
+	for object in objects.objects.values():
+		if objects.catalog.items[object.state["item"]].get("canal", false):
+			water[to_tile(object.translation)] = object
+	for tile in water:
+		var mask: int = 0
+		for d in 4:
+			if water.has(tile + DIRS[d]):
+				mask |= 1 << d
+		water[tile].set_variant(str(mask), objects.catalog)
+
+
+func links_of(tile: Vector2):
+	return tiles[tile]["links"]
+
+
+func is_parking(tile: Vector2):
+	return tiles[tile]["kind"] == "parking"
+
+
+func is_exclusive(tile: Vector2):
+	if is_parking(tile) or links_of(tile).size() != 2 or tiles[tile]["kind"] == "ring":
+		return true
+	for d in links_of(tile):
+		if is_parking(tile + DIRS[d]):
+			return true
+	return false
+
+
+## Asks for a green light. True when the approach may go now.
+func ask_green(tile: Vector2, travel: int):
+	if not signals.has(tile):
+		return true
+	signals[tile]["asked"][travel] = 0.0
+	return light(tile, travel) == "green"
+
+
+func light(tile: Vector2, travel: int):
+	var signal_state: Dictionary = signals[tile]
+	if signal_state["approaches"][signal_state["current"]] != travel:
+		return "red"
+	return "amber" if signal_state["amber"] else "green"
+
+
+## One approach is green at a time; waiting traffic is served in turn.
+func step_signals(delta: float):
+	for state in signals.values():
+		var approaches: Array = state["approaches"]
+		var asked: Dictionary = state["asked"]
+		for travel in asked.keys():
+			travel = int(travel)
+			asked[travel] += delta
+			if asked[travel] > 0.3:
+				asked.erase(travel)
+		state["elapsed"] += delta
+		if state["amber"]:
+			if state["elapsed"] < AMBER_SECONDS:
+				continue
+			for i in range(1, approaches.size() + 1):
+				var next: int = (state["current"] + i) % approaches.size()
+				if asked.empty() or asked.has(approaches[next]):
+					state["current"] = next
+					break
+			state["amber"] = false
+			state["elapsed"] = 0.0
+		else:
+			var unused: bool = not asked.empty() and not asked.has(approaches[state["current"]])
+			if state["elapsed"] >= GREEN_SECONDS or (unused and state["elapsed"] >= SHORTEST_GREEN):
+				state["amber"] = true
+				state["elapsed"] = 0.0
+
+
+## Lane through a tile, relative to its centre.
+func curve(from: int, to: int):
+	var key = from * 4 + to
+	if St.road_network__curves.has(key):
+		return St.road_network__curves[key]
+	var a = dir3(from) * -SIZE * 0.5 + kerb_side(from)
+	var b = dir3(to) * SIZE * 0.5 + kerb_side(to)
+	var result = Curve3D.new()
+	result.bake_interval = 0.1
+	if from == to:
+		result.add_point(a)
+		result.add_point(b)
+	elif to == opposite(from):
+		result.add_point(a, Vector3.ZERO, dir3(from) * 3.4)
+		result.add_point(b, dir3(from) * 3.4, Vector3.ZERO)
+	else:
+		# Both lanes meet at this corner; 0.55 approximates a circular arc.
+		var corner = kerb_side(from) + kerb_side(to)
+		result.add_point(a, Vector3.ZERO, (corner - a) * 0.55)
+		result.add_point(b, (corner - b) * 0.55, Vector3.ZERO)
+	St.road_network__curves[key] = result
+	return result

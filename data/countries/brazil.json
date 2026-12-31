@@ -1,0 +1,424 @@
+{
+	"id": "BR",
+	"world_id": "brazil_world",
+	"name": "Brasil",
+	"flag": "res://assets/countryballs/flag_br.svg",
+	"flag_icon": "res://assets/countryballs/flag_br_icon.svg",
+	"catalog": "res://data/architecture/brazil.json",
+	"starter": "res://data/countries/brazil_starter.json",
+	"landmark_id": "christ_the_redeemer",
+	"landmark": "res://data/landmarks/christ_the_redeemer.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/brazil_npcs.json",
+	"transportation": "res://data/transportation/brazil.json",
+	"animals": "res://data/characters/brazil_animals.json",
+	"living": "res://data/living/brazil.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 166,
+		"colors": {
+			"grass": "#74b04a",
+			"high": "#4f8f42",
+			"rock": "#8f8a86",
+			"sand": "#f2e0b0",
+			"bank": "#f2e0b0"
+		},
+		"rolling": 2.0,
+		"city": {
+			"x": 101,
+			"z": -76,
+			"w": 31,
+			"d": 78,
+			"columns": 4,
+			"rows": 9,
+			"style": "slabs",
+			"paints": [
+				"#f6efd8",
+				"#cfe0e2",
+				"#f2cf7a",
+				"#e8b08a"
+			],
+			"roofs": [
+				"#c9683f"
+			],
+			"low": 6,
+			"high": 15
+		},
+		"ramp": {
+			"x": -93,
+			"half": 3,
+			"from": 24,
+			"to": -38,
+			"low": 0.2,
+			"high": 14
+		},
+		"river": [
+			[
+				96,
+				-122
+			],
+			[
+				90,
+				-92
+			],
+			[
+				93,
+				-60
+			],
+			[
+				89,
+				-28
+			],
+			[
+				92,
+				4
+			],
+			[
+				90,
+				34
+			],
+			[
+				94,
+				60
+			]
+		],
+		"hills": [
+			{
+				"kind": "karst",
+				"x": 36,
+				"z": -132,
+				"r": 22,
+				"h": 32
+			},
+			{
+				"kind": "karst",
+				"x": 66,
+				"z": -126,
+				"r": 16,
+				"h": 21
+			},
+			{
+				"kind": "dome",
+				"x": -20,
+				"z": -132,
+				"r": 46,
+				"h": 17
+			},
+			{
+				"kind": "karst",
+				"x": 124,
+				"z": -78,
+				"r": 15,
+				"h": 20
+			},
+			{
+				"kind": "dome",
+				"x": -118,
+				"z": -112,
+				"r": 34,
+				"h": 13
+			}
+		],
+		"flats": [
+			[
+				116.5,
+				-37,
+				17,
+				41,
+				0.4,
+				12
+			],
+			[
+				-112,
+				-46,
+				17,
+				16,
+				14,
+				14
+			],
+			[
+				-88,
+				24,
+				6,
+				3,
+				0.2,
+				6,
+				"#cfc4ad"
+			],
+			[
+				-30,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-6,
+				-98,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				20,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			]
+		],
+		"homes": [
+			[
+				"casa_colonial",
+				"#c9683f",
+				-30,
+				-97,
+				0
+			],
+			[
+				"sobrado",
+				"#e8889a",
+				-6,
+				-98,
+				0
+			],
+			[
+				"palafita",
+				"#8a5a36",
+				20,
+				-97,
+				0
+			]
+		],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"jungle_tree",
+				"#2f7d42",
+				-134,
+				-138,
+				268,
+				50,
+				34,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"jungle_tree",
+				"#2f7d42",
+				84,
+				-88,
+				50,
+				118,
+				16,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"jungle_tree",
+				"#4f9a45",
+				-134,
+				-88,
+				50,
+				118,
+				20,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"jungle_tree",
+				"#2f7d42",
+				-132,
+				30,
+				264,
+				12,
+				11,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"coconut_palm",
+				"#6dac3f",
+				-134,
+				-138,
+				268,
+				50,
+				34,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"coconut_palm",
+				"#6dac3f",
+				84,
+				-88,
+				50,
+				118,
+				16,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"coconut_palm",
+				"#3b7f4a",
+				-134,
+				-88,
+				50,
+				118,
+				20,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"coconut_palm",
+				"#6dac3f",
+				-132,
+				30,
+				264,
+				12,
+				11,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"rain_tree",
+				"#3b7f4a",
+				-134,
+				-138,
+				268,
+				50,
+				34,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"rain_tree",
+				"#3b7f4a",
+				84,
+				-88,
+				50,
+				118,
+				16,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"rain_tree",
+				"#4f9a45",
+				-134,
+				-88,
+				50,
+				118,
+				20,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"rain_tree",
+				"#3b7f4a",
+				-132,
+				30,
+				264,
+				12,
+				11,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"banana",
+				"#5fa044",
+				-134,
+				-138,
+				268,
+				50,
+				34,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"banana",
+				"#5fa044",
+				84,
+				-88,
+				50,
+				118,
+				16,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"banana",
+				"#7dbb48",
+				-134,
+				-88,
+				50,
+				118,
+				20,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"banana",
+				"#5fa044",
+				-132,
+				30,
+				264,
+				12,
+				11,
+				0.25,
+				21.0,
+				1.15
+			]
+		]
+	},
+	"drives_on": "right",
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "br_ferry_terminal",
+		"ship": "#c8402f"
+	}
+}

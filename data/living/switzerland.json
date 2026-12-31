@@ -1,0 +1,154 @@
+{
+	"weather": {
+		"sunny": 5,
+		"cloudy": 3,
+		"rain": 1.6,
+		"fog": 0.8,
+		"snow": 3
+	},
+	"schedule": {
+		"morning": {
+			"shop": 1.5,
+			"nap": 0,
+			"play": 0.7,
+			"wait": 1.5,
+			"feed": 1.5,
+			"sport": 1.4
+		},
+		"day": {
+			"nap": 1.5
+		},
+		"afternoon": {
+			"play": 2,
+			"rest": 1.5,
+			"nap": 0.3,
+			"sport": 1.8
+		},
+		"night": {
+			"sleep": {
+				"add": 14
+			},
+			"wander": 0.3,
+			"play": 0,
+			"nap": 0,
+			"shop": 0.3,
+			"wait": 0.2,
+			"visit": 0.1,
+			"admire": 0.3,
+			"feed": 0,
+			"rest": 0.6,
+			"chat": 0.6,
+			"sport": 0
+		}
+	},
+	"events": [
+		{
+			"id": "market",
+			"name": "Pasar Pagi",
+			"from": 6,
+			"to": 9.5,
+			"every": 1,
+			"venue": "market",
+			"activity": "market"
+		},
+		{
+			"id": "parade",
+			"name": "Alpabzug",
+			"from": 15.5,
+			"to": 17.2,
+			"every": 2,
+			"venue": "square",
+			"activity": "parade",
+			"music": "alphorn",
+			"festive": true
+		},
+		{
+			"id": "festival",
+			"name": "Malam Yodel",
+			"from": 18.8,
+			"to": 21,
+			"every": 2,
+			"venue": "stage",
+			"activity": "festival",
+			"music": "alphorn",
+			"festive": true,
+			"fireworks": 19.8
+		},
+		{
+			"id": "night_market",
+			"name": "Pasar Musim Dingin",
+			"from": 18.8,
+			"to": 22,
+			"every": 2,
+			"offset": 1,
+			"venue": "market",
+			"activity": "market",
+			"festive": true
+		}
+	],
+	"seasons": [
+		{
+			"name": "Hari Nasional Swiss",
+			"from": [
+				7,
+				31
+			],
+			"to": [
+				8,
+				2
+			],
+			"daily": [
+				"parade",
+				"festival"
+			]
+		},
+		{
+			"name": "Pulang dari Padang Alpen",
+			"from": [
+				9,
+				15
+			],
+			"to": [
+				9,
+				30
+			],
+			"daily": [
+				"parade"
+			]
+		},
+		{
+			"name": "Pasar Natal",
+			"from": [
+				12,
+				10
+			],
+			"to": [
+				12,
+				26
+			],
+			"daily": [
+				"festival"
+			]
+		},
+		{
+			"name": "Tahun Baru",
+			"from": [
+				12,
+				31
+			],
+			"to": [
+				1,
+				1
+			],
+			"daily": [
+				"festival"
+			]
+		}
+	],
+	"pennants": [
+		"#c8322a",
+		"#f4f1ea",
+		"#c8322a",
+		"#f2c230"
+	]
+}

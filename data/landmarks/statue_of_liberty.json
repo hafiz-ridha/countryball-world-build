@@ -1,0 +1,24 @@
+{
+  "id": "statue_of_liberty",
+  "country_id": "US",
+  "name": "Patung Liberty",
+  "title": "Patung Liberty",
+  "place": "New York",
+  "about": "Patung tembaga setinggi 93 m bersama alasnya, hadiah dari rakyat Prancis tahun 1886.",
+  "item": {
+    "model": "statue_of_liberty",
+    "footprint": [
+      16,
+      16
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      7.0,
+      8
+    ]
+  }
+}

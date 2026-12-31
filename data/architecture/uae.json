@@ -1,0 +1,3812 @@
+{
+	"categories": [
+		{
+			"id": "homes",
+			"name": "Rumah"
+		},
+		{
+			"id": "shops",
+			"name": "Toko"
+		},
+		{
+			"id": "hotels",
+			"name": "Hotel"
+		},
+		{
+			"id": "offices",
+			"name": "Kantor"
+		},
+		{
+			"id": "public",
+			"name": "Layanan Umum"
+		},
+		{
+			"id": "schools",
+			"name": "Sekolah"
+		},
+		{
+			"id": "health",
+			"name": "Kesehatan"
+		},
+		{
+			"id": "sports",
+			"name": "Olahraga & Bermain"
+		},
+		{
+			"id": "tourism",
+			"name": "Wisata"
+		},
+		{
+			"id": "industry",
+			"name": "Industri & Tani"
+		},
+		{
+			"id": "transport",
+			"name": "Transportasi"
+		},
+		{
+			"id": "utility",
+			"name": "Utilitas"
+		},
+		{
+			"id": "road",
+			"name": "Jalan"
+		},
+		{
+			"id": "nature",
+			"name": "Alam"
+		},
+		{
+			"id": "decor",
+			"name": "Dekorasi"
+		}
+	],
+	"items": [
+		{
+			"id": "barjeel",
+			"name": "Rumah Barjeel",
+			"category": "homes",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "barjeel",
+			"footprint": [
+				10,
+				10
+			],
+			"colors": [
+				"#dcc49a",
+				"#cdb185"
+			],
+			"style": "tradisional",
+			"activity": "visit",
+			"shelter": true,
+			"size": "besar"
+		},
+		{
+			"id": "areesh",
+			"name": "Rumah Areesh",
+			"category": "homes",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "areesh",
+			"footprint": [
+				8,
+				6
+			],
+			"colors": [
+				"#c9a860",
+				"#b8935a"
+			],
+			"style": "tradisional",
+			"activity": "visit",
+			"shelter": true,
+			"size": "sedang"
+		},
+		{
+			"id": "vila_pantai_ae",
+			"name": "Vila Pantai",
+			"category": "homes",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "vila_pantai_ae",
+			"footprint": [
+				12,
+				10
+			],
+			"colors": [
+				"#f0e6d0",
+				"#dfe8e6"
+			],
+			"style": "tradisional",
+			"activity": "visit",
+			"size": "besar"
+		},
+		{
+			"id": "small_house",
+			"name": "Rumah Kecil",
+			"category": "homes",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_small_house",
+			"footprint": [
+				6,
+				6
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"shelter": true,
+			"light": [
+				-1.2,
+				2.2,
+				1.6
+			],
+			"size": "sedang"
+		},
+		{
+			"id": "family_house",
+			"name": "Rumah Keluarga",
+			"category": "homes",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_family_house",
+			"footprint": [
+				8,
+				8
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"shelter": true,
+			"light": [
+				-2.6,
+				2.4,
+				2.4
+			],
+			"size": "sedang"
+		},
+		{
+			"id": "terrace_row",
+			"name": "Rumah Deret",
+			"category": "homes",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_terrace_row",
+			"footprint": [
+				12,
+				8
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"shelter": true,
+			"light": [
+				0,
+				2.6,
+				3.0
+			],
+			"size": "besar"
+		},
+		{
+			"id": "modern_villa",
+			"name": "Vila Modern",
+			"category": "homes",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_modern_villa",
+			"footprint": [
+				10,
+				10
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"size": "besar"
+		},
+		{
+			"id": "walkup",
+			"name": "Rumah Susun",
+			"category": "homes",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_walkup",
+			"footprint": [
+				10,
+				8
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"size": "sedang"
+		},
+		{
+			"id": "tower_flats",
+			"name": "Menara Apartemen",
+			"category": "homes",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_tower_flats",
+			"footprint": [
+				10,
+				12
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"size": "besar"
+		},
+		{
+			"id": "farmhouse",
+			"name": "Rumah Petani",
+			"category": "homes",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_farmhouse",
+			"footprint": [
+				10,
+				8
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"shelter": true,
+			"size": "sedang"
+		},
+		{
+			"id": "mixed_use",
+			"name": "Rumah Toko Bertingkat",
+			"category": "homes",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_mixed_use",
+			"footprint": [
+				12,
+				10
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"light": [
+				0,
+				2.8,
+				4.4
+			],
+			"size": "besar"
+		},
+		{
+			"id": "courtyard_flats",
+			"name": "Apartemen Taman",
+			"category": "homes",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_courtyard_flats",
+			"footprint": [
+				14,
+				12
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"size": "besar"
+		},
+		{
+			"id": "market_stall",
+			"name": "Lapak Pasar",
+			"category": "shops",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "market_stall",
+			"footprint": [
+				4,
+				2
+			],
+			"colors": [
+				"#2f7d6b",
+				"#d08a2a",
+				"#3f6fb0",
+				"#c8402f"
+			],
+			"activity": "market",
+			"venue": "market",
+			"light": [
+				0,
+				1,
+				2
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "souk_emas",
+			"name": "Souk Emas",
+			"category": "shops",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "souk_emas",
+			"footprint": [
+				14,
+				8
+			],
+			"colors": [
+				"#d9a441",
+				"#8a5a36"
+			],
+			"style": "tradisional",
+			"activity": "market",
+			"shelter": true,
+			"light": [
+				0,
+				3,
+				2
+			],
+			"size": "besar"
+		},
+		{
+			"id": "minimarket",
+			"name": "Minimarket",
+			"category": "shops",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_minimarket",
+			"footprint": [
+				8,
+				6
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"activity": "shop",
+			"light": [
+				0,
+				2.6,
+				2.8
+			],
+			"size": "sedang"
+		},
+		{
+			"id": "restaurant",
+			"name": "Restoran",
+			"category": "shops",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_restaurant",
+			"footprint": [
+				8,
+				8
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "shop",
+			"shelter": true,
+			"light": [
+				0,
+				2.8,
+				2.4
+			],
+			"size": "sedang"
+		},
+		{
+			"id": "cafe",
+			"name": "Kafe",
+			"category": "shops",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_cafe",
+			"footprint": [
+				6,
+				6
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "shop",
+			"light": [
+				0,
+				2.6,
+				2.6
+			],
+			"size": "sedang"
+		},
+		{
+			"id": "bakery",
+			"name": "Toko Roti",
+			"category": "shops",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_bakery",
+			"footprint": [
+				6,
+				6
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "shop",
+			"light": [
+				0,
+				2.4,
+				2.6
+			],
+			"size": "sedang"
+		},
+		{
+			"id": "bookshop",
+			"name": "Toko Buku",
+			"category": "shops",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_bookshop",
+			"footprint": [
+				6,
+				6
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"activity": "shop",
+			"size": "sedang"
+		},
+		{
+			"id": "toyshop",
+			"name": "Toko Mainan",
+			"category": "shops",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_toyshop",
+			"footprint": [
+				6,
+				6
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"activity": "shop",
+			"light": [
+				0,
+				2.6,
+				2.4
+			],
+			"size": "sedang"
+		},
+		{
+			"id": "ice_cream",
+			"name": "Kedai Es Krim",
+			"category": "shops",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_ice_cream",
+			"footprint": [
+				4,
+				4
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"activity": "shop",
+			"fun": "treat",
+			"size": "kecil"
+		},
+		{
+			"id": "market_hall",
+			"name": "Pasar",
+			"category": "shops",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_market_hall",
+			"footprint": [
+				14,
+				10
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "market",
+			"shelter": true,
+			"light": [
+				0,
+				3.2,
+				3.6
+			],
+			"size": "besar"
+		},
+		{
+			"id": "mall",
+			"name": "Mal",
+			"category": "shops",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_mall",
+			"footprint": [
+				18,
+				14
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "shop",
+			"light": [
+				0,
+				3.0,
+				6.0
+			],
+			"size": "besar"
+		},
+		{
+			"id": "supermarket",
+			"name": "Supermarket",
+			"category": "shops",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_supermarket",
+			"footprint": [
+				16,
+				12
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"activity": "shop",
+			"light": [
+				0,
+				3.0,
+				4.4
+			],
+			"size": "besar"
+		},
+		{
+			"id": "pharmacy",
+			"name": "Apotek",
+			"category": "shops",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_pharmacy",
+			"footprint": [
+				6,
+				6
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "shop",
+			"light": [
+				0,
+				2.6,
+				2.4
+			],
+			"size": "sedang"
+		},
+		{
+			"id": "florist",
+			"name": "Toko Bunga",
+			"category": "shops",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_florist",
+			"footprint": [
+				6,
+				6
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "shop",
+			"size": "sedang"
+		},
+		{
+			"id": "food_cart",
+			"name": "Gerobak Jajanan",
+			"category": "shops",
+			"placement": "free",
+			"layer": "prop",
+			"model": "food_cart",
+			"footprint": [
+				2.2,
+				1.6
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "umum",
+			"activity": "shop",
+			"fun": "treat",
+			"size": "kecil"
+		},
+		{
+			"id": "hotel",
+			"name": "Hotel",
+			"category": "hotels",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_hotel",
+			"footprint": [
+				12,
+				10
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"light": [
+				0,
+				3.0,
+				4.8
+			],
+			"size": "besar"
+		},
+		{
+			"id": "inn",
+			"name": "Penginapan",
+			"category": "hotels",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_inn",
+			"footprint": [
+				10,
+				10
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"shelter": true,
+			"size": "besar"
+		},
+		{
+			"id": "hostel",
+			"name": "Hostel",
+			"category": "hotels",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_hostel",
+			"footprint": [
+				10,
+				8
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"size": "sedang"
+		},
+		{
+			"id": "resort",
+			"name": "Resor",
+			"category": "hotels",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_resort",
+			"footprint": [
+				18,
+				14
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "rest",
+			"fun": "swim",
+			"size": "besar"
+		},
+		{
+			"id": "office_mid",
+			"name": "Kantor",
+			"category": "offices",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_office_mid",
+			"footprint": [
+				10,
+				10
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"size": "besar"
+		},
+		{
+			"id": "office_glass",
+			"name": "Menara Kaca",
+			"category": "offices",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_office_glass",
+			"footprint": [
+				10,
+				12
+			],
+			"colors": [
+				"#3f6f8c",
+				"#6d6a66",
+				"#3f7f6b"
+			],
+			"style": "modern",
+			"size": "besar"
+		},
+		{
+			"id": "bank",
+			"name": "Bank",
+			"category": "offices",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_bank",
+			"footprint": [
+				8,
+				8
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"size": "sedang"
+		},
+		{
+			"id": "city_hall",
+			"name": "Balai Kota",
+			"category": "public",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_city_hall",
+			"footprint": [
+				14,
+				10
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"light": [
+				0,
+				3.0,
+				4.6
+			],
+			"size": "besar"
+		},
+		{
+			"id": "community_hall",
+			"name": "Balai Warga",
+			"category": "public",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_community_hall",
+			"footprint": [
+				14,
+				12
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "rest",
+			"shelter": true,
+			"size": "besar"
+		},
+		{
+			"id": "post_office",
+			"name": "Kantor Pos",
+			"category": "public",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_post_office",
+			"footprint": [
+				8,
+				6
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"size": "sedang"
+		},
+		{
+			"id": "fire_station",
+			"name": "Pemadam Kebakaran",
+			"category": "public",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_fire_station",
+			"footprint": [
+				12,
+				8
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"size": "besar"
+		},
+		{
+			"id": "police_post",
+			"name": "Pos Polisi",
+			"category": "public",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_police_post",
+			"footprint": [
+				8,
+				6
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"light": [
+				0,
+				2.8,
+				2.8
+			],
+			"size": "sedang"
+		},
+		{
+			"id": "library",
+			"name": "Perpustakaan",
+			"category": "public",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_library",
+			"footprint": [
+				10,
+				8
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"size": "sedang"
+		},
+		{
+			"id": "school",
+			"name": "Sekolah",
+			"category": "schools",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_school",
+			"footprint": [
+				16,
+				12
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"size": "besar"
+		},
+		{
+			"id": "kindergarten",
+			"name": "Taman Kanak-kanak",
+			"category": "schools",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_kindergarten",
+			"footprint": [
+				10,
+				8
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"size": "sedang"
+		},
+		{
+			"id": "university",
+			"name": "Universitas",
+			"category": "schools",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_university",
+			"footprint": [
+				20,
+				14
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"size": "besar"
+		},
+		{
+			"id": "clinic",
+			"name": "Klinik",
+			"category": "health",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_clinic",
+			"footprint": [
+				8,
+				8
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"light": [
+				0,
+				2.6,
+				3.2
+			],
+			"size": "sedang"
+		},
+		{
+			"id": "hospital",
+			"name": "Rumah Sakit",
+			"category": "health",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_hospital",
+			"footprint": [
+				16,
+				12
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"light": [
+				0,
+				3.0,
+				5.4
+			],
+			"size": "besar"
+		},
+		{
+			"id": "stadium",
+			"name": "Stadion Mini",
+			"category": "sports",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_stadium",
+			"footprint": [
+				20,
+				16
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"size": "besar"
+		},
+		{
+			"id": "sports_hall",
+			"name": "Gelanggang Olahraga",
+			"category": "sports",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_sports_hall",
+			"footprint": [
+				14,
+				10
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"size": "besar"
+		},
+		{
+			"id": "pool",
+			"name": "Kolam Renang",
+			"category": "sports",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_pool",
+			"footprint": [
+				12,
+				10
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"fun": "swim",
+			"size": "besar"
+		},
+		{
+			"id": "football_pitch",
+			"name": "Lapangan Bola",
+			"category": "sports",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_football_pitch",
+			"footprint": [
+				16,
+				10
+			],
+			"colors": [
+				"#4f9a45",
+				"#3f7f3a",
+				"#7fae4a"
+			],
+			"style": "modern",
+			"activity": "sport",
+			"fun": "ball",
+			"size": "besar"
+		},
+		{
+			"id": "basket_court",
+			"name": "Lapangan Basket",
+			"category": "sports",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_basket_court",
+			"footprint": [
+				12,
+				8
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"activity": "sport",
+			"fun": "ball",
+			"size": "besar"
+		},
+		{
+			"id": "badminton_court",
+			"name": "Lapangan Bulu Tangkis",
+			"category": "sports",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_badminton_court",
+			"footprint": [
+				8,
+				6
+			],
+			"colors": [
+				"#3f8f5b",
+				"#2f6fae",
+				"#c8402f"
+			],
+			"style": "modern",
+			"activity": "sport",
+			"fun": "ball",
+			"size": "sedang"
+		},
+		{
+			"id": "playground",
+			"name": "Taman Bermain",
+			"category": "sports",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_playground",
+			"footprint": [
+				8,
+				6
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"activity": "sport",
+			"fun": "slide",
+			"size": "sedang"
+		},
+		{
+			"id": "carousel",
+			"name": "Komidi Putar",
+			"category": "sports",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_carousel",
+			"footprint": [
+				8,
+				8
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"activity": "admire",
+			"light": [
+				0,
+				3.0,
+				3.4
+			],
+			"size": "sedang"
+		},
+		{
+			"id": "coaster",
+			"name": "Kereta Luncur",
+			"category": "sports",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_coaster",
+			"footprint": [
+				18,
+				12
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"activity": "admire",
+			"size": "besar"
+		},
+		{
+			"id": "tennis_court",
+			"name": "Lapangan Tenis",
+			"category": "sports",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_tennis_court",
+			"footprint": [
+				12,
+				8
+			],
+			"colors": [
+				"#c96f45",
+				"#3f7fbf",
+				"#5f9f6a"
+			],
+			"style": "modern",
+			"activity": "sport",
+			"fun": "ball",
+			"size": "besar"
+		},
+		{
+			"id": "skate_park",
+			"name": "Taman Skate",
+			"category": "sports",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_skate_park",
+			"footprint": [
+				12,
+				8
+			],
+			"colors": [
+				"#8fa3ad",
+				"#c98f6a",
+				"#7a8f9a"
+			],
+			"style": "modern",
+			"activity": "sport",
+			"size": "besar"
+		},
+		{
+			"id": "swing",
+			"name": "Ayunan",
+			"category": "sports",
+			"placement": "free",
+			"layer": "prop",
+			"model": "swing",
+			"footprint": [
+				2.4,
+				1.4
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "umum",
+			"fun": "swing",
+			"size": "kecil"
+		},
+		{
+			"id": "slide",
+			"name": "Perosotan",
+			"category": "sports",
+			"placement": "free",
+			"layer": "prop",
+			"model": "slide",
+			"footprint": [
+				1,
+				2.8
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "umum",
+			"fun": "slide",
+			"size": "kecil"
+		},
+		{
+			"id": "see_saw",
+			"name": "Jungkat-jungkit",
+			"category": "sports",
+			"placement": "free",
+			"layer": "prop",
+			"model": "see_saw",
+			"footprint": [
+				2.9,
+				0.8
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "umum",
+			"fun": "seesaw",
+			"size": "kecil"
+		},
+		{
+			"id": "sand_pit",
+			"name": "Bak Pasir",
+			"category": "sports",
+			"placement": "free",
+			"layer": "prop",
+			"model": "sand_pit",
+			"footprint": [
+				2.6,
+				2.6
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "umum",
+			"activity": "admire",
+			"size": "kecil"
+		},
+		{
+			"id": "stage",
+			"name": "Panggung",
+			"category": "tourism",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "stage_ae",
+			"footprint": [
+				6,
+				4
+			],
+			"colors": [
+				"#ffffff"
+			],
+			"venue": "stage",
+			"shelter": true,
+			"light": [
+				0,
+				2.2,
+				4.4
+			],
+			"style": "umum",
+			"fun": "stage",
+			"size": "kecil"
+		},
+		{
+			"id": "menara_benteng",
+			"name": "Menara Benteng",
+			"category": "tourism",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "menara_benteng",
+			"footprint": [
+				6,
+				6
+			],
+			"colors": [
+				"#dcc49a",
+				"#cdb185"
+			],
+			"style": "tradisional",
+			"activity": "admire",
+			"size": "sedang"
+		},
+		{
+			"id": "museum",
+			"name": "Museum",
+			"category": "tourism",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_museum",
+			"footprint": [
+				14,
+				12
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"size": "besar"
+		},
+		{
+			"id": "cinema",
+			"name": "Bioskop",
+			"category": "tourism",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_cinema",
+			"footprint": [
+				10,
+				10
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"light": [
+				0,
+				3.4,
+				4.6
+			],
+			"size": "besar"
+		},
+		{
+			"id": "ferris_wheel",
+			"name": "Bianglala",
+			"category": "tourism",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_ferris_wheel",
+			"footprint": [
+				12,
+				4
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"activity": "admire",
+			"size": "sedang"
+		},
+		{
+			"id": "observatory",
+			"name": "Observatorium",
+			"category": "tourism",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_observatory",
+			"footprint": [
+				6,
+				8
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "admire",
+			"fun": "look",
+			"size": "sedang"
+		},
+		{
+			"id": "lighthouse",
+			"name": "Mercusuar",
+			"category": "tourism",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_lighthouse",
+			"footprint": [
+				4,
+				6
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"activity": "admire",
+			"light": [
+				0,
+				10.5,
+				0
+			],
+			"size": "kecil"
+		},
+		{
+			"id": "fishing_pond",
+			"name": "Kolam Pancing",
+			"category": "tourism",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_fishing_pond",
+			"footprint": [
+				8,
+				8
+			],
+			"colors": [
+				"#6b5a45"
+			],
+			"style": "modern",
+			"activity": "admire",
+			"fun": "fish",
+			"size": "sedang"
+		},
+		{
+			"id": "picnic_garden",
+			"name": "Taman Piknik",
+			"category": "tourism",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_picnic_garden",
+			"footprint": [
+				8,
+				8
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"activity": "rest",
+			"fun": "picnic",
+			"size": "sedang"
+		},
+		{
+			"id": "theatre",
+			"name": "Teater",
+			"category": "tourism",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_theatre",
+			"footprint": [
+				14,
+				12
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"light": [
+				0,
+				3.2,
+				5.0
+			],
+			"size": "besar"
+		},
+		{
+			"id": "aquarium",
+			"name": "Akuarium",
+			"category": "tourism",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_aquarium",
+			"footprint": [
+				14,
+				10
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"light": [
+				0,
+				3.0,
+				3.6
+			],
+			"size": "besar"
+		},
+		{
+			"id": "zoo_gate",
+			"name": "Gerbang Kebun Binatang",
+			"category": "tourism",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_zoo_gate",
+			"footprint": [
+				12,
+				4
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "admire",
+			"size": "sedang"
+		},
+		{
+			"id": "map_board",
+			"name": "Papan Informasi",
+			"category": "tourism",
+			"placement": "free",
+			"layer": "prop",
+			"model": "map_board",
+			"footprint": [
+				2.1,
+				0.8
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "umum",
+			"activity": "admire",
+			"fun": "board",
+			"size": "kecil"
+		},
+		{
+			"id": "factory",
+			"name": "Pabrik",
+			"category": "industry",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_factory",
+			"footprint": [
+				14,
+				10
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"size": "besar"
+		},
+		{
+			"id": "warehouse",
+			"name": "Gudang",
+			"category": "industry",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_warehouse",
+			"footprint": [
+				12,
+				8
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"size": "besar"
+		},
+		{
+			"id": "workshop",
+			"name": "Bengkel",
+			"category": "industry",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_workshop",
+			"footprint": [
+				8,
+				8
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"size": "sedang"
+		},
+		{
+			"id": "recycling",
+			"name": "Daur Ulang",
+			"category": "industry",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_recycling",
+			"footprint": [
+				12,
+				8
+			],
+			"colors": [
+				"#3f8f5b"
+			],
+			"style": "modern",
+			"size": "besar"
+		},
+		{
+			"id": "greenhouse",
+			"name": "Rumah Kaca",
+			"category": "industry",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_greenhouse",
+			"footprint": [
+				10,
+				8
+			],
+			"colors": [
+				"#f4f1ea",
+				"#3f6f5a"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"size": "sedang"
+		},
+		{
+			"id": "farm_field",
+			"name": "Ladang",
+			"category": "industry",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_farm_field",
+			"footprint": [
+				12,
+				10
+			],
+			"colors": [
+				"#d9b84a",
+				"#5fa044",
+				"#c9a45a"
+			],
+			"style": "modern",
+			"activity": "admire",
+			"size": "besar"
+		},
+		{
+			"id": "parking",
+			"name": "Tempat Parkir",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "road",
+			"model": "parking",
+			"footprint": [
+				4,
+				4
+			],
+			"colors": [
+				"#6a6d70",
+				"#7d7468"
+			],
+			"grid": 4,
+			"grid_offset": [
+				0,
+				2
+			],
+			"tile": "parking",
+			"paint": false,
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "bus_stop",
+			"name": "Halte",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "bus_stop",
+			"footprint": [
+				4,
+				2
+			],
+			"colors": [
+				"#2b6cb0",
+				"#c8402f",
+				"#2f7d6b"
+			],
+			"stop": true,
+			"activity": "wait",
+			"spot": [
+				0.5,
+				0.5
+			],
+			"category": "transport",
+			"light": [
+				0,
+				0.6,
+				2.4
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "station",
+			"name": "Stasiun",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "station",
+			"footprint": [
+				8,
+				4
+			],
+			"colors": [
+				"#b5532f",
+				"#4d6a78"
+			],
+			"station": true,
+			"activity": "wait",
+			"spot": [
+				0,
+				-2.8
+			],
+			"category": "transport",
+			"shelter": true,
+			"light": [
+				0,
+				-2,
+				4
+			],
+			"style": "umum",
+			"size": "sedang"
+		},
+		{
+			"id": "rail",
+			"name": "Rel Kereta",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "road",
+			"model": "rail",
+			"footprint": [
+				2,
+				2
+			],
+			"colors": [
+				"#ffffff"
+			],
+			"rail": true,
+			"paint": true,
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "raised_station",
+			"name": "Stasiun Layang",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "raised_station",
+			"footprint": [
+				8,
+				4
+			],
+			"colors": [
+				"#d0355a",
+				"#1f8a55",
+				"#2b6cb0"
+			],
+			"station": true,
+			"elevation": 3.5,
+			"activity": "wait",
+			"spot": [
+				0,
+				-2.8
+			],
+			"shelter": true,
+			"light": [
+				0,
+				-2,
+				4
+			],
+			"style": "umum",
+			"size": "sedang"
+		},
+		{
+			"id": "guideway",
+			"name": "Rel Layang",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "guideway",
+			"footprint": [
+				2,
+				4
+			],
+			"colors": [
+				"#ffffff"
+			],
+			"rail": true,
+			"elevation": 3.5,
+			"paint": true,
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "guideway_span",
+			"name": "Rel Layang di Atas Jalan",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "overhead",
+			"model": "guideway_span",
+			"footprint": [
+				2,
+				4
+			],
+			"colors": [
+				"#ffffff"
+			],
+			"rail": true,
+			"elevation": 3.5,
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "bus_terminal",
+			"name": "Terminal Bus",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_bus_terminal",
+			"footprint": [
+				14,
+				10
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "wait",
+			"shelter": true,
+			"spot": [
+				2,
+				3
+			],
+			"size": "besar"
+		},
+		{
+			"id": "taxi_stand",
+			"name": "Pangkalan Taksi",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_taxi_stand",
+			"footprint": [
+				6,
+				4
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"activity": "wait",
+			"shelter": true,
+			"spot": [
+				0,
+				0.8
+			],
+			"size": "kecil"
+		},
+		{
+			"id": "ferry_terminal",
+			"name": "Terminal Feri",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_ferry_terminal",
+			"footprint": [
+				10,
+				8
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"size": "sedang"
+		},
+		{
+			"id": "charging",
+			"name": "Pengisian Listrik",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_charging",
+			"footprint": [
+				8,
+				6
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"size": "sedang"
+		},
+		{
+			"id": "petrol",
+			"name": "Pom Bensin",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_petrol",
+			"footprint": [
+				12,
+				10
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"light": [
+				0,
+				3.6,
+				1.6
+			],
+			"size": "besar"
+		},
+		{
+			"id": "train_depot",
+			"name": "Depo Kereta",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_train_depot",
+			"footprint": [
+				12,
+				14
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"size": "besar"
+		},
+		{
+			"id": "airport_terminal",
+			"name": "Terminal Bandara",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_airport_terminal",
+			"footprint": [
+				20,
+				12
+			],
+			"colors": [
+				"#dfe6e8",
+				"#3f6f8c",
+				"#c98f6a"
+			],
+			"style": "modern",
+			"airport": true,
+			"activity": "visit",
+			"light": [
+				0,
+				3.4,
+				4.6
+			],
+			"size": "besar"
+		},
+		{
+			"id": "bike_rack",
+			"name": "Parkir Sepeda",
+			"category": "transport",
+			"placement": "free",
+			"layer": "prop",
+			"model": "bike_rack",
+			"footprint": [
+				2,
+				1.6
+			],
+			"colors": [
+				"#8a8f94"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "runway",
+			"name": "Landasan Pacu",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "road",
+			"model": "runway",
+			"footprint": [
+				8,
+				16
+			],
+			"colors": [
+				"#5a5e63"
+			],
+			"style": "umum",
+			"grid": 4,
+			"grid_offset": [
+				0,
+				0
+			],
+			"runway": true,
+			"closed": [
+				[
+					0,
+					0,
+					8,
+					16
+				]
+			],
+			"size": "besar"
+		},
+		{
+			"id": "helipad",
+			"name": "Landasan Helikopter",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "helipad",
+			"footprint": [
+				6,
+				6
+			],
+			"colors": [
+				"#d9a441",
+				"#c8402f"
+			],
+			"style": "umum",
+			"size": "sedang"
+		},
+		{
+			"id": "control_tower",
+			"name": "Menara Pengawas",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "control_tower",
+			"footprint": [
+				4,
+				4
+			],
+			"colors": [
+				"#3f6f8c",
+				"#c8402f",
+				"#3f7f6a"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "hangar",
+			"name": "Hanggar",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "hangar",
+			"footprint": [
+				12,
+				10
+			],
+			"colors": [
+				"#8a9aa3",
+				"#c98f6a",
+				"#5f8f7a"
+			],
+			"style": "umum",
+			"size": "besar"
+		},
+		{
+			"id": "parked_plane",
+			"name": "Pesawat Parkir",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "parked_plane",
+			"footprint": [
+				10,
+				12
+			],
+			"colors": [
+				"#2f6fae",
+				"#c8402f"
+			],
+			"style": "umum",
+			"activity": "admire",
+			"size": "besar"
+		},
+		{
+			"id": "windsock",
+			"name": "Kantong Angin",
+			"category": "transport",
+			"placement": "free",
+			"layer": "prop",
+			"model": "windsock",
+			"footprint": [
+				2,
+				1
+			],
+			"colors": [
+				"#e8742f"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "subway_entrance",
+			"name": "Pintu Kereta Bawah Tanah",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "subway_entrance",
+			"footprint": [
+				4,
+				6
+			],
+			"colors": [
+				"#2f6fae",
+				"#3f8f5b",
+				"#c8402f"
+			],
+			"style": "umum",
+			"activity": "wait",
+			"size": "kecil"
+		},
+		{
+			"id": "jetty",
+			"name": "Dermaga Kayu",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "jetty",
+			"footprint": [
+				3,
+				8
+			],
+			"colors": [
+				"#2f6fae",
+				"#c8402f"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "drive_car",
+			"name": "Mobil",
+			"category": "transport",
+			"placement": "free",
+			"layer": "prop",
+			"model": "drive_car",
+			"footprint": [
+				1.7,
+				3.2
+			],
+			"colors": [
+				"#e9e5da",
+				"#c8402f",
+				"#2f6fae",
+				"#f2c230",
+				"#3f8f5b",
+				"#7a4fa0",
+				"#e36a8a",
+				"#2a2c32"
+			],
+			"style": "umum",
+			"drive": {
+				"speed": 11,
+				"width": 1.5,
+				"length": 3.0,
+				"seat": [
+					-0.02,
+					0.95,
+					0.1
+				],
+				"second": [
+					0,
+					0,
+					0.85
+				]
+			},
+			"size": "kecil"
+		},
+		{
+			"id": "drive_suv",
+			"name": "Mobil Gurun",
+			"category": "transport",
+			"placement": "free",
+			"layer": "prop",
+			"model": "drive_suv",
+			"footprint": [
+				1.7,
+				3.2
+			],
+			"colors": [
+				"#e9e5da",
+				"#c8402f",
+				"#2f6fae",
+				"#f2c230",
+				"#3f8f5b",
+				"#7a4fa0",
+				"#e36a8a",
+				"#2a2c32"
+			],
+			"style": "umum",
+			"drive": {
+				"speed": 12,
+				"width": 1.5,
+				"length": 3.0,
+				"seat": [
+					0,
+					1.35,
+					0.1
+				],
+				"second": [
+					0,
+					0,
+					0.8
+				]
+			},
+			"size": "kecil"
+		},
+		{
+			"id": "drive_bicycle",
+			"name": "Sepeda",
+			"category": "transport",
+			"placement": "free",
+			"layer": "prop",
+			"model": "drive_bicycle",
+			"footprint": [
+				0.7,
+				1.9
+			],
+			"colors": [
+				"#e9e5da",
+				"#c8402f",
+				"#2f6fae",
+				"#f2c230",
+				"#3f8f5b",
+				"#7a4fa0",
+				"#e36a8a",
+				"#2a2c32"
+			],
+			"style": "umum",
+			"drive": {
+				"speed": 8,
+				"width": 0.5,
+				"length": 1.7,
+				"seat": [
+					0,
+					0.88,
+					0.24
+				],
+				"second": [
+					0,
+					0.1,
+					0.55
+				],
+				"bell": true
+			},
+			"size": "kecil"
+		},
+		{
+			"id": "drive_bus",
+			"name": "Bus",
+			"category": "transport",
+			"placement": "free",
+			"layer": "prop",
+			"model": "drive_bus",
+			"footprint": [
+				1.9,
+				5.6
+			],
+			"colors": [
+				"#e9e5da",
+				"#c8402f",
+				"#2f6fae",
+				"#f2c230",
+				"#3f8f5b",
+				"#7a4fa0",
+				"#e36a8a",
+				"#2a2c32"
+			],
+			"style": "umum",
+			"drive": {
+				"speed": 9,
+				"width": 1.7,
+				"length": 5.4,
+				"seat": [
+					0,
+					2.2,
+					-1.5
+				],
+				"second": [
+					0,
+					0,
+					1.3
+				]
+			},
+			"size": "kecil"
+		},
+		{
+			"id": "street_lamp",
+			"name": "Lampu Jalan",
+			"category": "utility",
+			"placement": "free",
+			"layer": "prop",
+			"model": "street_lamp",
+			"footprint": [
+				0.6,
+				0.6
+			],
+			"colors": [
+				"#2f4a43",
+				"#33363b",
+				"#7b2f2a"
+			],
+			"light": [
+				0,
+				0,
+				3.6
+			],
+			"bunting": true,
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "solar_field",
+			"name": "Panel Surya",
+			"category": "utility",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_solar_field",
+			"footprint": [
+				8,
+				6
+			],
+			"colors": [
+				"#2b3f66"
+			],
+			"style": "modern",
+			"size": "sedang"
+		},
+		{
+			"id": "wind_turbine",
+			"name": "Kincir Angin",
+			"category": "utility",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_wind_turbine",
+			"footprint": [
+				4,
+				4
+			],
+			"colors": [
+				"#f4f1ea"
+			],
+			"style": "modern",
+			"activity": "admire",
+			"size": "kecil"
+		},
+		{
+			"id": "water_tower",
+			"name": "Menara Air",
+			"category": "utility",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_water_tower",
+			"footprint": [
+				4,
+				4
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"size": "kecil"
+		},
+		{
+			"id": "power_station",
+			"name": "Gardu Induk",
+			"category": "utility",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "ae_power_station",
+			"footprint": [
+				14,
+				10
+			],
+			"colors": [
+				"#d8c49a",
+				"#c9b48f",
+				"#e6dcc4"
+			],
+			"style": "modern",
+			"size": "besar"
+		},
+		{
+			"id": "twin_lamp",
+			"name": "Lampu Ganda",
+			"category": "utility",
+			"placement": "free",
+			"layer": "prop",
+			"model": "twin_lamp",
+			"footprint": [
+				1.9,
+				0.5
+			],
+			"colors": [
+				"#33363b",
+				"#3f6f6a",
+				"#7a4a2a",
+				"#c8402f"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "solar_lamp",
+			"name": "Lampu Surya",
+			"category": "utility",
+			"placement": "free",
+			"layer": "prop",
+			"model": "solar_lamp",
+			"footprint": [
+				1,
+				1.8
+			],
+			"colors": [
+				"#33363b",
+				"#3f6f6a",
+				"#7a4a2a",
+				"#c8402f"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "power_pole",
+			"name": "Tiang Listrik",
+			"category": "utility",
+			"placement": "free",
+			"layer": "prop",
+			"model": "power_pole",
+			"footprint": [
+				1.8,
+				0.5
+			],
+			"colors": [
+				"#7a5a3a"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "transformer",
+			"name": "Gardu Listrik",
+			"category": "utility",
+			"placement": "free",
+			"layer": "prop",
+			"model": "transformer",
+			"footprint": [
+				1.6,
+				1.2
+			],
+			"colors": [
+				"#5f7f6a",
+				"#6d6a66"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "water_tank",
+			"name": "Tangki Air",
+			"category": "utility",
+			"placement": "free",
+			"layer": "prop",
+			"model": "water_tank",
+			"footprint": [
+				1.2,
+				1.2
+			],
+			"colors": [
+				"#2f6fae",
+				"#d98a2f"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "hydrant",
+			"name": "Hidran",
+			"category": "utility",
+			"placement": "free",
+			"layer": "prop",
+			"model": "hydrant",
+			"footprint": [
+				0.6,
+				0.6
+			],
+			"colors": [
+				"#c8402f",
+				"#d9a441"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "trash_bins",
+			"name": "Tempat Sampah",
+			"category": "utility",
+			"placement": "free",
+			"layer": "prop",
+			"model": "trash_bins",
+			"footprint": [
+				1.6,
+				0.6
+			],
+			"colors": [
+				"#5a9e58"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "avenue",
+			"name": "Jalan Raya",
+			"category": "road",
+			"placement": "grid",
+			"layer": "road",
+			"model": "avenue",
+			"footprint": [
+				4,
+				4
+			],
+			"colors": [
+				"#55585d",
+				"#6b6259"
+			],
+			"grid": 4,
+			"grid_offset": [
+				0,
+				2
+			],
+			"tile": "avenue",
+			"paint": true,
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "avenue_cross",
+			"name": "Penyeberangan",
+			"category": "road",
+			"placement": "grid",
+			"layer": "road",
+			"model": "avenue_cross",
+			"footprint": [
+				4,
+				4
+			],
+			"colors": [
+				"#55585d",
+				"#6b6259"
+			],
+			"grid": 4,
+			"grid_offset": [
+				0,
+				2
+			],
+			"tile": "crossing",
+			"paint": false,
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "road",
+			"name": "Jalan Kecil",
+			"category": "road",
+			"placement": "grid",
+			"layer": "road",
+			"model": "road",
+			"footprint": [
+				2,
+				2
+			],
+			"colors": [
+				"#55585d",
+				"#8a7a64"
+			],
+			"paint": true,
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "road_cross",
+			"name": "Zebra Cross",
+			"category": "road",
+			"placement": "grid",
+			"layer": "road",
+			"model": "road_cross",
+			"footprint": [
+				2,
+				2
+			],
+			"colors": [
+				"#55585d"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "sidewalk",
+			"name": "Trotoar",
+			"category": "road",
+			"placement": "grid",
+			"layer": "pavement",
+			"model": "sidewalk",
+			"footprint": [
+				2,
+				2
+			],
+			"colors": [
+				"#cfc4b0",
+				"#c98a6b",
+				"#b7bcc0"
+			],
+			"paint": true,
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "rail_crossing",
+			"name": "Perlintasan Kereta",
+			"category": "road",
+			"placement": "grid",
+			"layer": "road",
+			"model": "rail_crossing",
+			"footprint": [
+				4,
+				4
+			],
+			"colors": [
+				"#55585d",
+				"#6b6259"
+			],
+			"grid": 4,
+			"grid_offset": [
+				0,
+				2
+			],
+			"tile": "railway",
+			"rail": true,
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "plaza",
+			"name": "Pelataran",
+			"category": "road",
+			"placement": "grid",
+			"layer": "pavement",
+			"model": "plaza",
+			"footprint": [
+				4,
+				4
+			],
+			"colors": [
+				"#cfc4ad",
+				"#b8b2a6",
+				"#c98f6a"
+			],
+			"style": "umum",
+			"paint": true,
+			"size": "kecil"
+		},
+		{
+			"id": "walk_long",
+			"name": "Trotoar Panjang",
+			"category": "road",
+			"placement": "grid",
+			"layer": "pavement",
+			"model": "walk_long",
+			"footprint": [
+				4,
+				2
+			],
+			"colors": [
+				"#cfc4ad",
+				"#b8b2a6",
+				"#c98f6a"
+			],
+			"style": "umum",
+			"paint": true,
+			"size": "kecil"
+		},
+		{
+			"id": "traffic_cone",
+			"name": "Kerucut Jalan",
+			"category": "road",
+			"placement": "free",
+			"layer": "prop",
+			"model": "traffic_cone",
+			"footprint": [
+				0.6,
+				0.6
+			],
+			"colors": [
+				"#e8742f"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "barrier",
+			"name": "Pembatas",
+			"category": "road",
+			"placement": "free",
+			"layer": "prop",
+			"model": "barrier",
+			"footprint": [
+				2.2,
+				0.6
+			],
+			"colors": [
+				"#c8402f",
+				"#d9a441"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "bollards",
+			"name": "Tiang Pembatas",
+			"category": "road",
+			"placement": "free",
+			"layer": "prop",
+			"model": "bollards",
+			"footprint": [
+				1.9,
+				0.3
+			],
+			"colors": [
+				"#33363b",
+				"#3f6f6a",
+				"#7a4a2a",
+				"#c8402f"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "signpost",
+			"name": "Papan Arah",
+			"category": "road",
+			"placement": "free",
+			"layer": "prop",
+			"model": "signpost",
+			"footprint": [
+				2.2,
+				0.3
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "roundabout",
+			"name": "Bundaran",
+			"category": "road",
+			"placement": "grid",
+			"layer": "road",
+			"model": "roundabout",
+			"footprint": [
+				12,
+				12
+			],
+			"colors": [
+				"#55585d",
+				"#6b6259"
+			],
+			"style": "umum",
+			"grid": 4,
+			"grid_offset": [
+				0,
+				2
+			],
+			"tile": "ring",
+			"tiles": [
+				[
+					-1,
+					-1
+				],
+				[
+					-1,
+					0
+				],
+				[
+					-1,
+					1
+				],
+				[
+					0,
+					-1
+				],
+				[
+					0,
+					1
+				],
+				[
+					1,
+					-1
+				],
+				[
+					1,
+					0
+				],
+				[
+					1,
+					1
+				]
+			],
+			"size": "besar"
+		},
+		{
+			"id": "road_bridge",
+			"name": "Jembatan Jalan",
+			"category": "road",
+			"placement": "grid",
+			"layer": "bridge",
+			"model": "road_bridge",
+			"footprint": [
+				4,
+				28
+			],
+			"colors": [
+				"#3f6f8c",
+				"#c8402f",
+				"#8a8f94",
+				"#3f7f6a"
+			],
+			"style": "umum",
+			"grid": 4,
+			"grid_offset": [
+				0,
+				2
+			],
+			"tile": "avenue",
+			"tiles": [
+				[
+					0,
+					-3
+				],
+				[
+					0,
+					-2
+				],
+				[
+					0,
+					-1
+				],
+				[
+					0,
+					0
+				],
+				[
+					0,
+					1
+				],
+				[
+					0,
+					2
+				],
+				[
+					0,
+					3
+				]
+			],
+			"rise": [
+				3.4,
+				4,
+				14
+			],
+			"clear": 8,
+			"closed": [
+				[
+					0,
+					-9,
+					4,
+					10
+				],
+				[
+					0,
+					9,
+					4,
+					10
+				]
+			],
+			"ramps": [
+				[
+					0,
+					1.51,
+					9.0,
+					4,
+					0.4,
+					10.56,
+					18.78
+				],
+				[
+					0,
+					1.51,
+					-9.0,
+					4,
+					0.4,
+					10.56,
+					-18.78
+				]
+			],
+			"size": "besar"
+		},
+		{
+			"id": "road_tunnel",
+			"name": "Terowongan",
+			"category": "road",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "road_tunnel",
+			"footprint": [
+				8,
+				12
+			],
+			"colors": [
+				"#b5afa2",
+				"#c9a07a",
+				"#8f8a80"
+			],
+			"style": "umum",
+			"grid": 4,
+			"grid_offset": [
+				0,
+				2
+			],
+			"tile": "avenue",
+			"tiles": [
+				[
+					0,
+					-1
+				],
+				[
+					0,
+					0
+				],
+				[
+					0,
+					1
+				]
+			],
+			"size": "besar"
+		},
+		{
+			"id": "footbridge",
+			"name": "Jembatan Kecil",
+			"category": "road",
+			"placement": "grid",
+			"layer": "overhead",
+			"model": "footbridge",
+			"footprint": [
+				2,
+				8
+			],
+			"colors": [
+				"#c8402f",
+				"#8a5a36",
+				"#5f7f6a"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "zebra_lights",
+			"name": "Lampu Penyeberangan",
+			"category": "road",
+			"placement": "free",
+			"layer": "prop",
+			"model": "zebra_lights",
+			"footprint": [
+				0.6,
+				0.6
+			],
+			"colors": [
+				"#f4f1ea"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "toll_gate",
+			"name": "Gerbang Tol",
+			"category": "road",
+			"placement": "grid",
+			"layer": "overhead",
+			"model": "toll_gate",
+			"footprint": [
+				8,
+				4
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "umum",
+			"grid": 4,
+			"grid_offset": [
+				0,
+				2
+			],
+			"size": "sedang"
+		},
+		{
+			"id": "rock",
+			"name": "Batu",
+			"category": "nature",
+			"placement": "free",
+			"layer": "prop",
+			"model": "rock",
+			"footprint": [
+				1.6,
+				1.2
+			],
+			"colors": [
+				"#8f9290",
+				"#a08f7a"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "date_palm",
+			"name": "Kurma",
+			"category": "nature",
+			"placement": "free",
+			"layer": "prop",
+			"model": "date_palm",
+			"footprint": [
+				1,
+				1
+			],
+			"colors": [
+				"#4f9a45",
+				"#6b9a45",
+				"#3b7f4a"
+			],
+			"activity": "nap",
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "acacia",
+			"name": "Akasia",
+			"category": "nature",
+			"placement": "free",
+			"layer": "prop",
+			"model": "acacia",
+			"footprint": [
+				1.2,
+				1.2
+			],
+			"colors": [
+				"#7f9a52",
+				"#6b8a45"
+			],
+			"activity": "nap",
+			"shelter": true,
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "desert_shrub",
+			"name": "Semak Gurun",
+			"category": "nature",
+			"placement": "free",
+			"layer": "prop",
+			"model": "desert_shrub",
+			"footprint": [
+				1,
+				1
+			],
+			"colors": [
+				"#9aa560",
+				"#b0a868"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "lavender",
+			"name": "Khuzama (Lavender Gurun)",
+			"category": "nature",
+			"placement": "free",
+			"layer": "prop",
+			"model": "lavender",
+			"footprint": [
+				1.8,
+				1
+			],
+			"colors": [
+				"#8f6fc4",
+				"#b58ad6"
+			],
+			"activity": "admire",
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "planter",
+			"name": "Pot Panjang",
+			"category": "nature",
+			"placement": "free",
+			"layer": "prop",
+			"model": "planter",
+			"footprint": [
+				1.8,
+				0.8
+			],
+			"colors": [
+				"#a9654a",
+				"#8a8f94",
+				"#f4f1ea"
+			],
+			"style": "umum",
+			"activity": "admire",
+			"size": "kecil"
+		},
+		{
+			"id": "hedge",
+			"name": "Pagar Tanaman",
+			"category": "nature",
+			"placement": "free",
+			"layer": "prop",
+			"model": "hedge",
+			"footprint": [
+				2.1,
+				0.7
+			],
+			"colors": [
+				"#4f9a45",
+				"#3f7f3a",
+				"#7fae4a"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "topiary",
+			"name": "Pohon Hias",
+			"category": "nature",
+			"placement": "free",
+			"layer": "prop",
+			"model": "topiary",
+			"footprint": [
+				1.1,
+				1.1
+			],
+			"colors": [
+				"#4f9a45",
+				"#3f7f3a",
+				"#7fae4a"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "flower_pots",
+			"name": "Pot Bunga",
+			"category": "nature",
+			"placement": "free",
+			"layer": "prop",
+			"model": "flower_pots",
+			"footprint": [
+				1.6,
+				0.7
+			],
+			"colors": [
+				"#a9654a",
+				"#2f6fae",
+				"#f4f1ea"
+			],
+			"style": "umum",
+			"activity": "admire",
+			"size": "kecil"
+		},
+		{
+			"id": "flower_arch",
+			"name": "Gerbang Bunga",
+			"category": "nature",
+			"placement": "free",
+			"layer": "prop",
+			"model": "flower_arch",
+			"footprint": [
+				2.6,
+				0.8
+			],
+			"colors": [
+				"#e36a8a",
+				"#f4f1ea",
+				"#d9a441"
+			],
+			"style": "umum",
+			"activity": "admire",
+			"size": "kecil"
+		},
+		{
+			"id": "canal",
+			"name": "Kanal",
+			"category": "nature",
+			"placement": "grid",
+			"layer": "water",
+			"model": "canal",
+			"footprint": [
+				4,
+				4
+			],
+			"colors": [
+				"#b5afa2",
+				"#c9a07a",
+				"#8f8a80"
+			],
+			"style": "umum",
+			"grid": 4,
+			"grid_offset": [
+				0,
+				2
+			],
+			"canal": true,
+			"paint": true,
+			"closed": [
+				[
+					0,
+					0,
+					4,
+					4
+				]
+			],
+			"size": "kecil"
+		},
+		{
+			"id": "bench",
+			"name": "Bangku",
+			"category": "decor",
+			"placement": "free",
+			"layer": "prop",
+			"model": "bench",
+			"footprint": [
+				1.8,
+				0.7
+			],
+			"colors": [
+				"#a8683a",
+				"#d8c7a4",
+				"#4f7f8c"
+			],
+			"activity": "rest",
+			"style": "umum",
+			"fun": "sit",
+			"size": "kecil"
+		},
+		{
+			"id": "flower_bed",
+			"name": "Petak Bunga",
+			"category": "decor",
+			"placement": "free",
+			"layer": "prop",
+			"model": "flower_bed",
+			"footprint": [
+				1.8,
+				0.8
+			],
+			"colors": [
+				"#e8517a",
+				"#f2b632",
+				"#f4f1ea",
+				"#9a66c9"
+			],
+			"activity": "admire",
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "flagpole",
+			"name": "Tiang Bendera",
+			"category": "decor",
+			"placement": "free",
+			"layer": "prop",
+			"model": "flagpole_ae",
+			"footprint": [
+				1.4,
+				1.4
+			],
+			"colors": [
+				"#ffffff"
+			],
+			"activity": "admire",
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "fountain",
+			"name": "Air Mancur",
+			"category": "decor",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "fountain",
+			"footprint": [
+				4,
+				4
+			],
+			"colors": [
+				"#c9c1b0",
+				"#a9a59b",
+				"#d8b48a"
+			],
+			"activity": "admire",
+			"venue": "square",
+			"light": [
+				0,
+				0,
+				3.4
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "water_jar",
+			"name": "Gentong Air",
+			"category": "decor",
+			"placement": "free",
+			"layer": "prop",
+			"model": "water_jar",
+			"footprint": [
+				0.9,
+				0.9
+			],
+			"colors": [
+				"#b0643d",
+				"#6f5546"
+			],
+			"activity": "admire",
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "dhow_hias",
+			"name": "Miniatur Dhow",
+			"category": "decor",
+			"placement": "free",
+			"layer": "prop",
+			"model": "dhow_hias",
+			"footprint": [
+				3.2,
+				1.2
+			],
+			"colors": [
+				"#8a5a36",
+				"#6b4226"
+			],
+			"style": "tradisional",
+			"activity": "admire",
+			"size": "kecil"
+		},
+		{
+			"id": "majlis_tenda",
+			"name": "Majlis Tenda",
+			"category": "decor",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "majlis_tenda",
+			"footprint": [
+				4,
+				4
+			],
+			"colors": [
+				"#a8232f",
+				"#8a5a36"
+			],
+			"style": "tradisional",
+			"activity": "rest",
+			"shelter": true,
+			"size": "kecil"
+		},
+		{
+			"id": "kincir_barjeel",
+			"name": "Miniatur Barjeel",
+			"category": "decor",
+			"placement": "free",
+			"layer": "prop",
+			"model": "kincir_barjeel",
+			"footprint": [
+				1.6,
+				1.6
+			],
+			"colors": [
+				"#dcc49a"
+			],
+			"style": "tradisional",
+			"activity": "admire",
+			"size": "kecil"
+		},
+		{
+			"id": "mailbox",
+			"name": "Kotak Pos",
+			"category": "decor",
+			"placement": "free",
+			"layer": "prop",
+			"model": "mailbox",
+			"footprint": [
+				0.8,
+				0.8
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "billboard",
+			"name": "Papan Iklan",
+			"category": "decor",
+			"placement": "free",
+			"layer": "prop",
+			"model": "billboard",
+			"footprint": [
+				3.6,
+				0.4
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "post_clock",
+			"name": "Jam Taman",
+			"category": "decor",
+			"placement": "free",
+			"layer": "prop",
+			"model": "post_clock",
+			"footprint": [
+				0.9,
+				0.5
+			],
+			"colors": [
+				"#33363b",
+				"#3f6f6a",
+				"#7a4a2a",
+				"#c8402f"
+			],
+			"style": "umum",
+			"activity": "admire",
+			"size": "kecil"
+		},
+		{
+			"id": "phone_booth",
+			"name": "Telepon Umum",
+			"category": "decor",
+			"placement": "free",
+			"layer": "prop",
+			"model": "phone_booth",
+			"footprint": [
+				1.2,
+				1.2
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "vending",
+			"name": "Mesin Minuman",
+			"category": "decor",
+			"placement": "free",
+			"layer": "prop",
+			"model": "vending",
+			"footprint": [
+				1,
+				0.9
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "umum",
+			"fun": "treat",
+			"size": "kecil"
+		},
+		{
+			"id": "picnic_table",
+			"name": "Meja Piknik",
+			"category": "decor",
+			"placement": "free",
+			"layer": "prop",
+			"model": "picnic_table",
+			"footprint": [
+				1.9,
+				1.9
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "umum",
+			"activity": "rest",
+			"fun": "picnic",
+			"size": "kecil"
+		},
+		{
+			"id": "parasol_table",
+			"name": "Meja Payung",
+			"category": "decor",
+			"placement": "free",
+			"layer": "prop",
+			"model": "parasol_table",
+			"footprint": [
+				2.1,
+				2.1
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "umum",
+			"activity": "rest",
+			"fun": "picnic",
+			"size": "kecil"
+		},
+		{
+			"id": "globe_statue",
+			"name": "Patung Globe",
+			"category": "decor",
+			"placement": "free",
+			"layer": "prop",
+			"model": "globe_statue",
+			"footprint": [
+				1.9,
+				1.5
+			],
+			"colors": [
+				"#2f6fae",
+				"#d9a441"
+			],
+			"style": "umum",
+			"activity": "admire",
+			"fun": "look",
+			"size": "kecil"
+		},
+		{
+			"id": "white_fence",
+			"name": "Pagar Kayu",
+			"category": "decor",
+			"placement": "free",
+			"layer": "prop",
+			"model": "white_fence",
+			"footprint": [
+				2,
+				0.24
+			],
+			"colors": [
+				"#f4f1ea",
+				"#8a5a36",
+				"#3f6f6a"
+			],
+			"style": "umum",
+			"size": "kecil"
+		},
+		{
+			"id": "bird_bath",
+			"name": "Tempat Mandi Burung",
+			"category": "decor",
+			"placement": "free",
+			"layer": "prop",
+			"model": "bird_bath",
+			"footprint": [
+				1.2,
+				1.2
+			],
+			"colors": [
+				"#d9a441",
+				"#2f6fae"
+			],
+			"style": "umum",
+			"activity": "admire",
+			"size": "kecil"
+		},
+		{
+			"id": "balloons",
+			"name": "Balon",
+			"category": "decor",
+			"placement": "free",
+			"layer": "prop",
+			"model": "balloons",
+			"footprint": [
+				1.7,
+				1.5
+			],
+			"colors": [
+				"#c8402f"
+			],
+			"style": "umum",
+			"activity": "admire",
+			"size": "kecil"
+		}
+	]
+}

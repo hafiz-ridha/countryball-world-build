@@ -1,0 +1,381 @@
+{
+	"id": "TH",
+	"world_id": "thailand_world",
+	"name": "Thailand",
+	"flag": "res://assets/countryballs/flag_th.svg",
+	"flag_icon": "res://assets/countryballs/flag_th_icon.svg",
+	"catalog": "res://data/architecture/thailand.json",
+	"starter": "res://data/countries/thailand_starter.json",
+	"landmark_id": "wat_arun",
+	"landmark": "res://data/landmarks/wat_arun.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/thailand_npcs.json",
+	"transportation": "res://data/transportation/thailand.json",
+	"animals": "res://data/characters/thailand_animals.json",
+	"living": "res://data/living/thailand.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 68,
+		"colors": {
+			"grass": "#7ab552",
+			"high": "#5a9a4a",
+			"rock": "#b0a896",
+			"sand": "#eedcab",
+			"bank": "#eedcab"
+		},
+		"rolling": 1.6,
+		"city": {
+			"x": 101,
+			"z": -76,
+			"w": 31,
+			"d": 78,
+			"columns": 4,
+			"rows": 9,
+			"style": "flats",
+			"paints": [
+				"#f0dfb4",
+				"#f7f1e0",
+				"#e8c9a0"
+			],
+			"roofs": [
+				"#d9a441"
+			],
+			"low": 5,
+			"high": 12
+		},
+		"river": [
+			[
+				96,
+				-122
+			],
+			[
+				90,
+				-92
+			],
+			[
+				93,
+				-60
+			],
+			[
+				89,
+				-28
+			],
+			[
+				92,
+				4
+			],
+			[
+				90,
+				34
+			],
+			[
+				94,
+				60
+			]
+		],
+		"hills": [
+			{
+				"kind": "karst",
+				"x": -60,
+				"z": -126,
+				"r": 17,
+				"h": 26
+			},
+			{
+				"kind": "karst",
+				"x": -22,
+				"z": -132,
+				"r": 14,
+				"h": 31
+			},
+			{
+				"kind": "karst",
+				"x": 24,
+				"z": -126,
+				"r": 16,
+				"h": 24
+			},
+			{
+				"kind": "karst",
+				"x": 66,
+				"z": -130,
+				"r": 18,
+				"h": 29
+			},
+			{
+				"kind": "karst",
+				"x": 126,
+				"z": -60,
+				"r": 14,
+				"h": 22
+			},
+			{
+				"kind": "karst",
+				"x": 122,
+				"z": 96,
+				"r": 12,
+				"h": 18
+			},
+			{
+				"kind": "karst",
+				"x": -118,
+				"z": -112,
+				"r": 12,
+				"h": 20
+			}
+		],
+		"flats": [
+			[
+				116.5,
+				-37,
+				17,
+				41,
+				0.4,
+				12
+			],
+			[
+				-108,
+				-6,
+				24,
+				25,
+				0.1,
+				12,
+				"#d6cab0"
+			],
+			[
+				-84,
+				-6,
+				5,
+				3,
+				0.1,
+				6,
+				"#cfc4ad"
+			],
+			[
+				-30,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-6,
+				-98,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				20,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			]
+		],
+		"homes": [
+			[
+				"ruean_thai",
+				"#a8522f",
+				-30,
+				-97,
+				0
+			],
+			[
+				"ruean_isan",
+				"#8a5a36",
+				-6,
+				-98,
+				0
+			],
+			[
+				"ruko_thai",
+				"#f2c98a",
+				20,
+				-97,
+				0
+			]
+		],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"jungle_tree",
+				"#2f7d42",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"jungle_tree",
+				"#2f7d42",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"jungle_tree",
+				"#4f9a45",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"jungle_tree",
+				"#2f7d42",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"coconut_palm",
+				"#6dac3f",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"coconut_palm",
+				"#6dac3f",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"coconut_palm",
+				"#3b7f4a",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"coconut_palm",
+				"#6dac3f",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"banana",
+				"#7dbb48",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"banana",
+				"#7dbb48",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"banana",
+				"#5fa044",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"banana",
+				"#7dbb48",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				21.0,
+				1.15
+			]
+		]
+	},
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "th_ferry_terminal",
+		"ship": "#1f7a6d"
+	}
+}

@@ -1,0 +1,345 @@
+{
+	"id": "KR",
+	"world_id": "south_korea_world",
+	"name": "Korea Selatan",
+	"flag": "res://assets/countryballs/flag_kr.svg",
+	"flag_icon": "res://assets/countryballs/flag_kr_icon.svg",
+	"catalog": "res://data/architecture/south_korea.json",
+	"starter": "res://data/countries/south_korea_starter.json",
+	"landmark_id": "n_seoul_tower",
+	"landmark": "res://data/landmarks/n_seoul_tower.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/south_korea_npcs.json",
+	"transportation": "res://data/transportation/south_korea.json",
+	"animals": "res://data/characters/south_korea_animals.json",
+	"living": "res://data/living/south_korea.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 54,
+		"colors": {
+			"grass": "#86ad5f",
+			"high": "#6f9355",
+			"rock": "#a59d90",
+			"sand": "#dccfa8",
+			"bank": "#dccfa8"
+		},
+		"rolling": 3.0,
+		"city": {
+			"x": 101,
+			"z": -76,
+			"w": 31,
+			"d": 78,
+			"columns": 4,
+			"rows": 9,
+			"style": "slabs",
+			"paints": [
+				"#eceae2",
+				"#d9dfe0",
+				"#e6d9c6",
+				"#c9d3d6"
+			],
+			"roofs": [
+				"#4a5056"
+			],
+			"low": 8,
+			"high": 16
+		},
+		"river": [
+			[
+				-96,
+				-122
+			],
+			[
+				-90,
+				-92
+			],
+			[
+				-93,
+				-60
+			],
+			[
+				-89,
+				-28
+			],
+			[
+				-92,
+				4
+			],
+			[
+				-90,
+				34
+			],
+			[
+				-94,
+				60
+			]
+		],
+		"hills": [
+			{
+				"kind": "peak",
+				"x": -70,
+				"z": -128,
+				"r": 40,
+				"h": 28
+			},
+			{
+				"kind": "peak",
+				"x": 40,
+				"z": -134,
+				"r": 46,
+				"h": 31
+			},
+			{
+				"kind": "dome",
+				"x": 120,
+				"z": -110,
+				"r": 36,
+				"h": 16
+			},
+			{
+				"kind": "ridge",
+				"x": -116,
+				"z": -60,
+				"r": 30.800000000000004,
+				"h": 14,
+				"rz": 15.400000000000002
+			}
+		],
+		"flats": [
+			[
+				116.5,
+				-37,
+				17,
+				41,
+				0.4,
+				12
+			],
+			[
+				-30,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-6,
+				-98,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				20,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			]
+		],
+		"homes": [
+			[
+				"hanok_giwa",
+				"#4a5056",
+				-30,
+				-97,
+				0
+			],
+			[
+				"hanok_choga",
+				"#c9a860",
+				-6,
+				-98,
+				0
+			],
+			[
+				"hanok_giwa",
+				"#4a5056",
+				20,
+				-97,
+				0
+			]
+		],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"pine",
+				"#2f6b46",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"pine",
+				"#2f6b46",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"pine",
+				"#3f7f5a",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"pine",
+				"#2f6b46",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"ginkgo",
+				"#d8c83a",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"ginkgo",
+				"#d8c83a",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"ginkgo",
+				"#8fb84a",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"ginkgo",
+				"#d8c83a",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"maple_tree",
+				"#f2b632",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"maple_tree",
+				"#f2b632",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"maple_tree",
+				"#5f9f4a",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"maple_tree",
+				"#f2b632",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				21.0,
+				1.15
+			]
+		]
+	},
+	"drives_on": "right",
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "kr_ferry_terminal",
+		"ship": "#2f6fae"
+	}
+}

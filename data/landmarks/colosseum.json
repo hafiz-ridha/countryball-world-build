@@ -1,0 +1,24 @@
+{
+  "id": "colosseum",
+  "country_id": "IT",
+  "name": "Colosseum",
+  "title": "Colosseum",
+  "place": "Roma",
+  "about": "Amfiteater terbesar yang pernah dibangun bangsa Romawi, dibuka sekitar tahun 80.",
+  "item": {
+    "model": "colosseum",
+    "footprint": [
+      20,
+      16
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      7.0,
+      8
+    ]
+  }
+}

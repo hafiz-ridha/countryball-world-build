@@ -1,0 +1,243 @@
+class_name WorldManager
+extends ScreenPanel
+## All worlds of one country: open, name, copy and delete them.
+
+const LAYOUTS = [["town", "Kota lengkap"], ["village", "Desa kecil"], ["empty", "Lahan kosong"]]
+
+## Gets the chosen slot.
+signal chosen(slot)
+signal country_changed(country)
+
+var _country = {}
+var _slot = 1
+## The slot that is being played, 0 in the main menu.
+var _playing = 0
+var _rows = []
+var _picture
+var _about
+var _actions
+var _asked = false
+
+
+func _init(country: Dictionary, slot: int, playing = 0):
+	_country = country
+	_slot = slot
+	_playing = playing
+	_title = U.t("Dunia %s") % U.t(country["name"])
+
+
+func fill():
+	var both = HBoxContainer.new()
+	both.add_constant_override("separation", 16)
+	column.add_child(both)
+	var list = VBoxContainer.new()
+	list.rect_min_size.x = 520
+	both.add_child(list)
+	for i in SaveManager.SLOT_COUNT:
+		var row = UiTheme.button("", Cb.new(self, "_press", [i + 1]), true)
+		row.align = Button.ALIGN_LEFT
+		row.clip_text = true
+		row.rect_min_size.y = 58
+		row.connect("focus_entered", self, "_select", [i + 1])
+		_rows.append(row)
+		list.add_child(row)
+	var side = VBoxContainer.new()
+	side.rect_min_size.x = 400
+	both.add_child(side)
+	_picture = TextureRect.new()
+	_picture.expand = true
+	_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_picture.rect_min_size = Vector2(400, 200)
+	side.add_child(_picture)
+	_about = UiTheme.label("", 15)
+	_about.autowrap = true
+	_about.rect_min_size = Vector2(400, 62)
+	side.add_child(_about)
+	_actions = GridContainer.new()
+	_actions.columns = 2
+	side.add_child(_actions)
+	var line = GameInput.hint("{Up}{Down} dunia   {A} buka   {Y} ganti nama   {X} hapus" if GameInput.using_gamepad else "Del: hapus   M: ganti nama")
+	if _playing == 0:
+		line += GameInput.hint("   {LB}{RB} negara lain" if GameInput.using_gamepad else "   PgUp/PgDn: negara lain")
+	column.add_child(UiTheme.label(line, 16))
+	_slot = 0
+	_select(U.maxi(_playing, 1))
+
+
+func focus_first():
+	_rows[_slot - 1].grab_focus()
+
+
+func _select(slot: int):
+	if slot == _slot:
+		_mark()
+		return
+	_slot = slot
+	_asked = false
+	_refresh()
+
+
+## A press on a row: the mouse only selects, a controller opens at once.
+func _press(slot: int):
+	_select(slot)
+	if not GameInput.using_gamepad or slot == _playing:
+		return
+	if SaveManager.summary(_country["id"], slot)["state"] == "empty":
+		_actions.get_child(0).grab_focus()
+	elif _actions.get_child_count() > 0:
+		_open()
+
+
+func _input(event):
+	for entry in [["menu_prev", -1], ["menu_next", 1]]:
+		if _playing == 0 and event.is_action_pressed(entry[0]):
+			get_viewport().set_input_as_handled()
+			_other_country(entry[1])
+			return
+	var state = SaveManager.summary(_country["id"], _slot)["state"]
+	if event.is_action_pressed("menu_delete"):
+		get_viewport().set_input_as_handled()
+		if state == "empty" or state == "unreadable" or _slot == _playing:
+			say("Dunia yang sedang dimainkan tidak bisa dihapus." if _slot == _playing else "Tidak ada yang dihapus di slot ini.")
+		else:
+			_remove()
+	elif event.is_action_pressed("menu_more"):
+		get_viewport().set_input_as_handled()
+		if state != "empty" and state != "unreadable":
+			_rename()
+
+
+func _other_country(by: int):
+	var all = Countries.all()
+	_country = all[posmod(all.find(_country) + by, all.size())]
+	head.get_child(0).text = U.t("Dunia %s") % U.t(_country["name"])
+	emit_signal("country_changed", _country)
+	say("")
+	_asked = false
+	_refresh()
+	focus_first()
+
+
+func _mark():
+	for i in _rows.size():
+		_rows[i].set_pressed_no_signal(i + 1 == _slot)
+
+
+func _refresh():
+	var id = _country["id"]
+	for i in _rows.size():
+		var saved = SaveManager.summary(id, i + 1)
+		var here = "  (sedang dimainkan)" if i + 1 == _playing else ""
+		match saved["state"]:
+			"empty":
+				_rows[i].text = U.t("%d.  Kosong%s") % [i + 1, here]
+			"unreadable":
+				_rows[i].text = U.t("%d.  Tidak terbaca") % (i + 1)
+			_:
+				_rows[i].text = "%d.  %s%s" % [i + 1, saved["name"], here]
+	_mark()
+	var saved = SaveManager.summary(id, _slot)
+	var state = saved["state"]
+	var picture = SaveManager.read_picture("user://" + SaveManager.picture_of(id, _slot), 0)
+	_picture.texture = picture if picture != null and state != "empty" else load(_country["preview"])
+	_picture.modulate = Color(1, 1, 1, 0.4 if state == "empty" else 1.0)
+	for old in _actions.get_children():
+		_actions.remove_child(old)
+		old.queue_free()
+	if state == "empty":
+		_about.text = "Slot ini kosong. Pilih awal dunia barumu."
+		if _slot == _playing:
+			_about.text = "Dunia ini sedang dimainkan dan belum disimpan."
+		else:
+			for layout in LAYOUTS:
+				_add(layout[1], "_begin", [layout[0]])
+			if SaveManager.can_bring_back(id):
+				_add("Kembalikan yang dihapus", "_bring_back")
+	elif state == "unreadable":
+		_about.text = "Dunia ini dibuat versi lain atau berkasnya rusak. Isinya tidak akan ditimpa."
+	else:
+		_about.text = U.t("%d objek, dimainkan %d menit\nDisimpan: %s") % [saved["objects"], saved["minutes"], saved["saved_at"]]
+		if _slot != _playing:
+			_add("Buka", "_open")
+		_add("Ganti nama", "_rename")
+		_add("Salin", "_copy")
+		if _slot != _playing:
+			_add("Hapus", "_remove")
+			_add("Mulai ulang", "_again")
+			for kept in SaveManager.backups(id, _slot):
+				_add(U.t("Kembali ke %s") % str(kept["saved_at"]).left(16) if str(kept["saved_at"]) != "Tersimpan" else U.t("Kembali ke cadangan %d") % kept["index"], "_use_backup", [kept["index"]])
+
+
+func _add(text: String, method: String, binds = []):
+	var button = UiTheme.button(text, Cb.new(self, method, binds))
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.rect_min_size.x = 196
+	_actions.add_child(button)
+
+
+func _begin(layout: String):
+	St.new_world_layout = layout
+	emit_signal("chosen", _slot)
+
+
+func _open():
+	emit_signal("chosen", _slot)
+
+
+func _rename():
+	var name_now = SaveManager.next_name(_country["id"], _slot)
+	if SaveManager.rename_world(_country["id"], _slot, name_now):
+		if _slot == _playing:
+			emit_signal("name_changed", name_now)
+		_rows[_slot - 1].text = "%d.  %s" % [_slot, name_now]
+		say(U.t("Nama sekarang: %s. Tekan lagi untuk nama lain.") % name_now)
+	else:
+		say("Nama gagal disimpan")
+
+
+signal name_changed(name_now)
+
+
+func _copy():
+	var to = SaveManager.duplicate_world(_country["id"], _slot)
+	say(U.t("Disalin ke slot %d") % to if to > 0 else "Semua slot terisi. Hapus satu dunia dulu.")
+	_refresh()
+	focus_first()
+
+
+func _remove():
+	if not _asked:
+		_asked = true
+		var saved = SaveManager.summary(_country["id"], _slot)
+		say(U.t("Hapus %s dengan %d objek? Tekan Hapus sekali lagi untuk menghapusnya.") % [U.t(saved["name"]), saved["objects"]])
+		return
+	_asked = false
+	say("Dihapus. Yang terakhir dihapus masih bisa dikembalikan dari slot kosong." if SaveManager.delete_world(_country["id"], _slot) else "Gagal menghapus")
+	_refresh()
+	focus_first()
+
+
+## The town as it was in the beginning. The present one can be brought back.
+func _again():
+	if not _asked:
+		_asked = true
+		say("Mulai ulang dari kota awal? Tekan sekali lagi. Dunia yang sekarang masih bisa dikembalikan dari slot kosong.")
+		return
+	_asked = false
+	if SaveManager.delete_world(_country["id"], _slot):
+		_begin("town")
+	else:
+		say("Gagal memulai ulang")
+
+
+func _use_backup(index: int):
+	say("Dunia dikembalikan ke cadangan itu." if SaveManager.use_backup(_country["id"], _slot, index) else "Tidak bisa dikembalikan")
+	_refresh()
+	focus_first()
+
+
+func _bring_back():
+	var to = SaveManager.bring_back(_country["id"])
+	say(U.t("Dikembalikan ke slot %d") % to if to > 0 else "Tidak bisa dikembalikan")
+	_refresh()
+	focus_first()

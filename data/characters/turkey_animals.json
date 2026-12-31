@@ -1,0 +1,126 @@
+{
+  "animals": [
+    {
+      "id": "kangal",
+      "name": "Kangal",
+      "model": "kangal",
+      "scale": 1.05,
+      "home": [
+        -28.5,
+        0,
+        -20
+      ],
+      "roam": 8,
+      "speed": 1.6,
+      "radius": 0.55,
+      "height": 1.3,
+      "legs": 0.46,
+      "bow": 0.6,
+      "peck": 0.006,
+      "stride": 7.8,
+      "call": "Guk!",
+      "sound": "dog",
+      "naps": true,
+      "curious": true
+    },
+    {
+      "id": "cat",
+      "name": "Kucing",
+      "model": "cat",
+      "scale": 1.15,
+      "home": [
+        30,
+        0,
+        -20
+      ],
+      "roam": 8,
+      "speed": 1.7,
+      "radius": 0.35,
+      "height": 0.75,
+      "legs": 0.2,
+      "bow": 0.6,
+      "peck": 0.006,
+      "stride": 14,
+      "call": "Meong!",
+      "sound": "cat",
+      "naps": true,
+      "curious": true
+    },
+    {
+      "id": "sheep",
+      "name": "Domba",
+      "model": "sheep",
+      "scale": 1.0,
+      "home": [
+        -7.5,
+        0,
+        11
+      ],
+      "roam": 7,
+      "speed": 1.0,
+      "radius": 0.6,
+      "height": 1.2,
+      "legs": 0.36,
+      "bow": 0.6,
+      "peck": 0.006,
+      "stride": 9.5,
+      "call": "Mbeee!",
+      "sound": "sheep",
+      "solid": [
+        0.7,
+        1.0,
+        1.2
+      ],
+      "naps": true
+    },
+    {
+      "id": "seagull",
+      "name": "Camar",
+      "model": "seagull",
+      "scale": 1.4,
+      "home": [
+        -62,
+        0,
+        10
+      ],
+      "roam": 10,
+      "speed": 1.6,
+      "radius": 0.28,
+      "height": 0.7,
+      "legs": 0.12,
+      "bow": 0.6,
+      "peck": 0.006,
+      "stride": 14,
+      "call": "Kiaa!",
+      "sound": "bird",
+      "shy": 2
+    },
+    {
+      "id": "goat",
+      "name": "Kambing",
+      "model": "goat",
+      "scale": 1.0,
+      "home": [
+        56.5,
+        0,
+        -11.5
+      ],
+      "roam": 8,
+      "speed": 1.5,
+      "radius": 0.6,
+      "height": 1.3,
+      "legs": 0.5,
+      "bow": 0.6,
+      "peck": 0.006,
+      "stride": 7.3,
+      "call": "Mbeee!",
+      "sound": "sheep",
+      "solid": [
+        0.5,
+        1.0,
+        1.2
+      ],
+      "naps": true
+    }
+  ]
+}

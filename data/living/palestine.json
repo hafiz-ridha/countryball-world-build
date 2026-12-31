@@ -1,0 +1,139 @@
+{
+	"weather": {
+		"sunny": 6,
+		"cloudy": 3,
+		"rain": 1,
+		"fog": 0.8
+	},
+	"schedule": {
+		"morning": {
+			"shop": 1.5,
+			"nap": 0,
+			"play": 0.7,
+			"wait": 1.5,
+			"feed": 1.5,
+			"sport": 1.4
+		},
+		"day": {
+			"nap": 1.5
+		},
+		"afternoon": {
+			"play": 2,
+			"rest": 1.5,
+			"nap": 0.3,
+			"sport": 1.8
+		},
+		"night": {
+			"sleep": {
+				"add": 14
+			},
+			"wander": 0.3,
+			"play": 0,
+			"nap": 0,
+			"shop": 0.3,
+			"wait": 0.2,
+			"visit": 0.1,
+			"admire": 0.3,
+			"feed": 0,
+			"rest": 0.6,
+			"chat": 0.6,
+			"sport": 0
+		}
+	},
+	"events": [
+		{
+			"id": "market",
+			"name": "Souq Pagi",
+			"from": 6,
+			"to": 9.5,
+			"every": 1,
+			"venue": "market",
+			"activity": "market"
+		},
+		{
+			"id": "parade",
+			"name": "Pawai Dabke",
+			"from": 15.5,
+			"to": 17.2,
+			"every": 2,
+			"venue": "square",
+			"activity": "parade",
+			"music": "ardah",
+			"festive": true
+		},
+		{
+			"id": "festival",
+			"name": "Malam Dabke",
+			"from": 18.8,
+			"to": 21,
+			"every": 2,
+			"venue": "stage",
+			"activity": "festival",
+			"music": "ardah",
+			"festive": true,
+			"fireworks": 19.8
+		},
+		{
+			"id": "night_market",
+			"name": "Souq Malam",
+			"from": 18.8,
+			"to": 22,
+			"every": 2,
+			"offset": 1,
+			"venue": "market",
+			"activity": "market",
+			"festive": true
+		}
+	],
+	"seasons": [
+		{
+			"name": "Panen Zaitun",
+			"from": [
+				10,
+				10
+			],
+			"to": [
+				11,
+				10
+			],
+			"daily": [
+				"market"
+			]
+		},
+		{
+			"name": "Hari Kebudayaan",
+			"from": [
+				3,
+				10
+			],
+			"to": [
+				3,
+				16
+			],
+			"daily": [
+				"parade",
+				"festival"
+			]
+		},
+		{
+			"name": "Tahun Baru",
+			"from": [
+				12,
+				31
+			],
+			"to": [
+				1,
+				1
+			],
+			"daily": [
+				"festival"
+			]
+		}
+	],
+	"pennants": [
+		"#1f1f1f",
+		"#f4f1ea",
+		"#2f7f4a",
+		"#c8322a"
+	]
+}

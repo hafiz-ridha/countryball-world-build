@@ -1,0 +1,458 @@
+{
+ "npcs": [
+  {
+   "id": "oliver",
+   "name": "Oliver",
+   "spawn": [
+    -6,
+    0,
+    7
+   ],
+   "speed": 0.55,
+   "accessories": [
+    {
+     "type": "bowler",
+     "color": "#26282e"
+    },
+    {
+     "type": "suit",
+     "color": "#4a5560"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3.0,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Hello! Aku Oliver.",
+    "Payung selalu siap, siapa tahu hujan.",
+    "Setelah kamu, silakan."
+   ],
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none"
+  },
+  {
+   "id": "poppy",
+   "name": "Poppy",
+   "spawn": [
+    4,
+    0,
+    6.2
+   ],
+   "speed": 0.6,
+   "accessories": [
+    {
+     "type": "bob",
+     "color": "#b5713a"
+    },
+    {
+     "type": "raincoat",
+     "color": "#f2c230"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 4.0,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Aku Poppy! Suka genangan air!",
+    "Bus tingkat, duduk paling depan atas!",
+    "Hompimpa dulu, ya."
+   ],
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush"
+  },
+  {
+   "id": "grandad_alf",
+   "name": "Kakek Alf",
+   "spawn": [
+    -14,
+    0,
+    -0.6
+   ],
+   "speed": 0.5,
+   "accessories": [
+    {
+     "type": "flat_cap",
+     "color": "#6a5a4a"
+    },
+    {
+     "type": "sweater",
+     "color": "#5f7f52"
+    }
+   ],
+   "likes": {
+    "rest": 3.0,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 3.0,
+    "sport": 1
+   },
+   "lines": [
+    "Mawarku menang lomba kebun.",
+    "Corgi itu suka digaruk telinganya.",
+    "Teh sore jam empat tepat."
+   ],
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none"
+  },
+  {
+   "id": "fiona",
+   "name": "Fiona",
+   "spawn": [
+    14.5,
+    0,
+    -0.6
+   ],
+   "speed": 0.75,
+   "accessories": [
+    {
+     "type": "beret",
+     "color": "#2f4f7a"
+    },
+    {
+     "type": "kilt",
+     "color": "#c8322a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 3.0,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Aku Fiona dari Skotlandia.",
+    "Danau kami dalam dan misterius.",
+    "Mau belajar menari ceilidh?"
+   ],
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles"
+  },
+  {
+   "id": "george",
+   "name": "George",
+   "spawn": [
+    6,
+    0,
+    18
+   ],
+   "speed": 0.55,
+   "accessories": [
+    {
+     "type": "chef",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "apron",
+     "color": "#2f4f8a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 4.0,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Fish and chips, hangat dari dapur!",
+    "Scone: krim dulu atau selai dulu?",
+    "Pai gembala untuk hari dingin."
+   ],
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none"
+  },
+  {
+   "id": "rhys",
+   "name": "Rhys",
+   "spawn": [
+    -60,
+    0,
+    -0.9
+   ],
+   "speed": 0.6,
+   "accessories": [
+    {
+     "type": "earflaps",
+     "color": "#c8322a"
+    },
+    {
+     "type": "guitar",
+     "color": "#8a5a36"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 3.0,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Aku Rhys dari Wales, negeri lagu.",
+    "Naga merah ada di bendera kami.",
+    "Ayo bernyanyi bersama."
+   ],
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush"
+  },
+  {
+   "id": "amara",
+   "name": "Amara",
+   "spawn": [
+    60,
+    0,
+    -0.9
+   ],
+   "speed": 0.75,
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "jersey",
+     "color": "#c8322a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 5.0
+   },
+   "lines": [
+    "Aku Amara. Sepak bola, yuk!",
+    "Pertandingan adil itu paling seru.",
+    "Kriket juga boleh."
+   ],
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none"
+  },
+  {
+   "id": "bu_clarke",
+   "name": "Bu Clarke",
+   "spawn": [
+    14,
+    0,
+    -36.6
+   ],
+   "speed": 0.5,
+   "accessories": [
+    {
+     "type": "glasses",
+     "color": "#22242a"
+    },
+    {
+     "type": "suit",
+     "color": "#7a4a5a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 3.0,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Selamat pagi, saya Bu Clarke.",
+    "Perpustakaan buka, cerita detektif ada.",
+    "Jam besar berdentang setiap lima belas menit."
+   ],
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none"
+  }
+ ],
+ "chat": [
+  [
+   "Hello!",
+   "Hello! Apa kabar?"
+  ],
+  [
+   "Sudah makan?",
+   "Sudah, fish and chips tadi."
+  ],
+  [
+   "Cerah sekali hari ini.",
+   "Ayo jalan-jalan!",
+   "sunny"
+  ],
+  [
+   "Ada bangunan baru, lho!",
+   "Wah, aku mau lihat!"
+  ],
+  [
+   "Sampai nanti, ya.",
+   "Sampai nanti!"
+  ],
+  [
+   "Hujannya deras!",
+   "Enaknya minum teh Earl Grey.",
+   "rain"
+  ],
+  [
+   "Bintangnya banyak malam ini.",
+   "Tenang, ya.",
+   "night"
+  ],
+  [
+   "Selamat pagi!",
+   "Pagi! Ayo ke pasar.",
+   "morning"
+  ],
+  [
+   "Kabutnya tebal.",
+   "Hati-hati di jalan, ya.",
+   "fog"
+  ],
+  [
+   "Kamu mau naik kereta?",
+   "Mau! Kita lihat kota."
+  ]
+ ],
+ "comfort": [
+  "Jangan sedih, aku ada.",
+  "Semangat, ya!",
+  "Ayo, aku temani."
+ ],
+ "hush": [
+  "Ssst... jangan berisik."
+ ],
+ "moments": {
+  "rain": [
+   "Untung bawa payung!",
+   "Tanaman pasti senang kena hujan."
+  ],
+  "night": [
+   "Belum tidur? Lampu kotanya cantik, ya.",
+   "Dengar, jangkrik bernyanyi."
+  ],
+  "morning": [
+   "Selamat pagi! Udaranya segar.",
+   "Pasar Pagi sudah buka, lho."
+  ],
+  "fog": [
+   "Aku hampir tidak melihat rumahku."
+  ],
+  "cloudy": [
+   "Mendung. Mungkin nanti hujan."
+  ],
+  "festival": [
+   "Malam Musik sudah mulai!",
+   "Musiknya merdu, ayo menari!"
+  ],
+  "parade": [
+   "Parade Karnaval lewat! Ayo ikut!"
+  ],
+  "market": [
+   "Semuanya segar pagi ini!",
+   "Aku mau scone."
+  ],
+  "night_market": [
+   "Pasar Malam! Wangi pai Cornwall sampai sini."
+  ],
+  "snow": [
+   "Salju turun! Ayo buat orang-orangan salju.",
+   "Pakai syal, dingin!"
+  ]
+ },
+ "cheers": [
+  "Hore!",
+  "Ayo menari!",
+  "Meriah sekali!",
+  "Hello!"
+ ],
+ "shelter": [
+  "Berteduh dulu.",
+  "Deras sekali!",
+  "Tunggu reda, ya."
+ ],
+ "market": [
+  "Aku ambil scone satu.",
+  "Buahnya manis tidak?",
+  "Yang ini segar!",
+  "Victoria sponge, tolong!"
+ ],
+ "shop": [
+  "Teh earl grey satu!",
+  "Aku mau fish and chips.",
+  "Ada pai Cornwall?"
+ ],
+ "knock": "Halo, ada orang?",
+ "wait_train": [
+  "Sebentar lagi sampai.",
+  "Mau ke mana, ya?",
+  "Dengar, palangnya berbunyi!"
+ ],
+ "wait_bus": [
+  "Busnya mana, ya?",
+  "Naik taksi hitam saja, ah."
+ ],
+ "pennant": "#c8322a"
+}

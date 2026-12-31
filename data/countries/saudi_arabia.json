@@ -1,0 +1,47 @@
+{
+	"id": "SA",
+	"world_id": "saudi_arabia_world",
+	"name": "Arab Saudi",
+	"flag": "res://assets/countryballs/flag_sa.png",
+	"flag_icon": "res://assets/countryballs/flag_sa_icon.png",
+	"catalog": "res://data/architecture/saudi_arabia.json",
+	"starter": "res://data/countries/saudi_arabia_starter.json",
+	"landmark_id": "kaaba",
+	"landmark": "res://data/landmarks/kaaba.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"sea": false,
+	"rolls": false,
+	"drives_on": "right",
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/saudi_arabia_npcs.json",
+	"transportation": "res://data/transportation/saudi_arabia.json",
+	"animals": "res://data/characters/saudi_arabia_animals.json",
+	"living": "res://data/living/saudi_arabia.json",
+	"bird_height": 12,
+	"bird_color": "#8a6f55",
+	"harbour": {
+		"at": [
+			-92,
+			52
+		],
+		"yaw": -90,
+		"outer": 1,
+		"jetty": [
+			-94,
+			76
+		],
+		"terminal": "sa_ferry_terminal",
+		"ship": "#1f7a6d"
+	}
+}

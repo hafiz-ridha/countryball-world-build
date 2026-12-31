@@ -1,0 +1,116 @@
+{
+ "animals": [
+  {
+   "id": "magpie",
+   "name": "Magpie",
+   "model": "magpie",
+   "scale": 1.5,
+   "home": [
+    -28.5,
+    0,
+    -20
+   ],
+   "roam": 10,
+   "speed": 1.8,
+   "radius": 0.25,
+   "height": 0.7,
+   "legs": 0.12,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "Kak kak!",
+   "sound": "bird",
+   "shy": 2.5
+  },
+  {
+   "id": "tiger_cub",
+   "name": "Anak Harimau Korea",
+   "model": "tiger_cub",
+   "scale": 1.1,
+   "home": [
+    30,
+    0,
+    -20
+   ],
+   "roam": 8,
+   "speed": 1.7,
+   "radius": 0.4,
+   "height": 0.95,
+   "legs": 0.26,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 12.3,
+   "call": "Raaw!",
+   "sound": "cat",
+   "curious": true,
+   "naps": true
+  },
+  {
+   "id": "jindo",
+   "name": "Jindo",
+   "model": "jindo",
+   "scale": 1.1,
+   "home": [
+    -7.5,
+    0,
+    11
+   ],
+   "roam": 9,
+   "speed": 2.0,
+   "radius": 0.4,
+   "height": 1.0,
+   "legs": 0.34,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 10.0,
+   "call": "Guk!",
+   "sound": "dog",
+   "naps": true,
+   "curious": true
+  },
+  {
+   "id": "rabbit",
+   "name": "Kelinci",
+   "model": "rabbit",
+   "scale": 1.2,
+   "home": [
+    -62,
+    0,
+    10
+   ],
+   "roam": 8,
+   "speed": 1.8,
+   "radius": 0.3,
+   "height": 0.75,
+   "legs": 0.12,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "...",
+   "shy": 2.5,
+   "naps": true
+  },
+  {
+   "id": "duck",
+   "name": "Bebek",
+   "model": "duck",
+   "scale": 1.2,
+   "home": [
+    62,
+    0,
+    10
+   ],
+   "roam": 7,
+   "speed": 1.0,
+   "radius": 0.3,
+   "height": 0.8,
+   "legs": 0.1,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "Kwek!",
+   "sound": "bird",
+   "naps": true
+  }
+ ]
+}

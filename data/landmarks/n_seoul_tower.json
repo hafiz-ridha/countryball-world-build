@@ -1,0 +1,24 @@
+{
+  "id": "n_seoul_tower",
+  "country_id": "KR",
+  "name": "N Seoul Tower",
+  "title": "N Seoul Tower di Namsan",
+  "place": "Seoul",
+  "about": "Menara di puncak Gunung Namsan. Banyak pengunjung memasang gembok persahabatan di pagarnya.",
+  "item": {
+    "model": "n_seoul_tower",
+    "footprint": [
+      18,
+      18
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      7,
+      8
+    ]
+  }
+}

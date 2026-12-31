@@ -1,0 +1,458 @@
+{
+ "npcs": [
+  {
+   "id": "wiremu",
+   "name": "Wiremu",
+   "spawn": [
+    -6,
+    0,
+    7
+   ],
+   "speed": 0.55,
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#c8322a"
+    },
+    {
+     "type": "cape",
+     "color": "#6b4a32"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3.0,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Kia ora! Aku Wiremu.",
+    "Ukiran ini bercerita tentang leluhur.",
+    "Hongi: dahi dan hidung bersentuhan."
+   ],
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none"
+  },
+  {
+   "id": "aroha",
+   "name": "Aroha",
+   "spawn": [
+    4,
+    0,
+    6.2
+   ],
+   "speed": 0.6,
+   "accessories": [
+    {
+     "type": "bob",
+     "color": "#26282e"
+    },
+    {
+     "type": "garland",
+     "color": "#3f8f5b"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 4.0,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Aku Aroha, artinya kasih sayang.",
+    "Pakis perak menunjukkan jalan di malam hari.",
+    "Poi berputar mengikuti lagu."
+   ],
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush"
+  },
+  {
+   "id": "old_bill",
+   "name": "Kakek Bill",
+   "spawn": [
+    -14,
+    0,
+    -0.6
+   ],
+   "speed": 0.5,
+   "accessories": [
+    {
+     "type": "bucket_hat",
+     "color": "#8a7a5a"
+    },
+    {
+     "type": "sweater",
+     "color": "#5f7f52"
+    }
+   ],
+   "likes": {
+    "rest": 2.0,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 4.0,
+    "sport": 1
+   },
+   "lines": [
+    "Dombaku lebih banyak dari tetanggaku.",
+    "Anjingku pintar menggiring.",
+    "Hujan sebentar, lalu pelangi."
+   ],
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none"
+  },
+  {
+   "id": "kahu",
+   "name": "Kahu",
+   "spawn": [
+    14.5,
+    0,
+    -0.6
+   ],
+   "speed": 0.75,
+   "accessories": [
+    {
+     "type": "cap",
+     "color": "#26282e"
+    },
+    {
+     "type": "hoodie",
+     "color": "#46b3a5"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 4.0,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Aku Kahu! Bungee? Berani?",
+    "Kiwi keluar malam-malam.",
+    "Lari turun bukit, wuuush!"
+   ],
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles"
+  },
+  {
+   "id": "olivia",
+   "name": "Olivia",
+   "spawn": [
+    6,
+    0,
+    18
+   ],
+   "speed": 0.55,
+   "accessories": [
+    {
+     "type": "chef",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "apron",
+     "color": "#2f5f4a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 4.0,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Es krim hokey pokey, renyah!",
+    "Pai hangat dari toko dairy.",
+    "Feijoa sedang musim."
+   ],
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none"
+  },
+  {
+   "id": "mei_nz",
+   "name": "Mia",
+   "spawn": [
+    -60,
+    0,
+    -0.9
+   ],
+   "speed": 0.6,
+   "accessories": [
+    {
+     "type": "camera",
+     "color": "#26282e"
+    },
+    {
+     "type": "puffer",
+     "color": "#c8322a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 3.0,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Aku Mia, pembuat film.",
+    "Bukit ini seperti negeri dongeng.",
+    "Danau itu hijau kebiruan."
+   ],
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush"
+  },
+  {
+   "id": "tama",
+   "name": "Tama",
+   "spawn": [
+    60,
+    0,
+    -0.9
+   ],
+   "speed": 0.75,
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "jersey",
+     "color": "#26282e"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 5.0
+   },
+   "lines": [
+    "Aku Tama. Main rugby, yuk!",
+    "Haka dulu, lalu bermain.",
+    "Oper cepat ke sayap!"
+   ],
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none"
+  },
+  {
+   "id": "bu_harper",
+   "name": "Bu Harper",
+   "spawn": [
+    14,
+    0,
+    -36.6
+   ],
+   "speed": 0.5,
+   "accessories": [
+    {
+     "type": "glasses",
+     "color": "#22242a"
+    },
+    {
+     "type": "raincoat",
+     "color": "#2f6fae"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 3.0,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Selamat pagi, saya Bu Harper.",
+    "Aotearoa: negeri awan putih panjang.",
+    "Di sini perempuan memilih sejak 1893."
+   ],
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none"
+  }
+ ],
+ "chat": [
+  [
+   "Kia ora!",
+   "Kia ora! Apa kabar?"
+  ],
+  [
+   "Sudah makan?",
+   "Sudah, hāngī tadi."
+  ],
+  [
+   "Cerah sekali hari ini.",
+   "Ayo jalan-jalan!",
+   "sunny"
+  ],
+  [
+   "Ada bangunan baru, lho!",
+   "Wah, aku mau lihat!"
+  ],
+  [
+   "Sampai nanti, ya.",
+   "Sampai nanti!"
+  ],
+  [
+   "Hujannya deras!",
+   "Enaknya minum cokelat hangat.",
+   "rain"
+  ],
+  [
+   "Bintangnya banyak malam ini.",
+   "Tenang, ya.",
+   "night"
+  ],
+  [
+   "Selamat pagi!",
+   "Pagi! Ayo ke pasar.",
+   "morning"
+  ],
+  [
+   "Kabutnya tebal.",
+   "Hati-hati di jalan, ya.",
+   "fog"
+  ],
+  [
+   "Kamu mau naik kereta?",
+   "Mau! Kita lihat kota."
+  ]
+ ],
+ "comfort": [
+  "Jangan sedih, aku ada.",
+  "Semangat, ya!",
+  "Ayo, aku temani."
+ ],
+ "hush": [
+  "Ssst... jangan berisik."
+ ],
+ "moments": {
+  "rain": [
+   "Untung bawa payung!",
+   "Tanaman pasti senang kena hujan."
+  ],
+  "night": [
+   "Belum tidur? Lampu kotanya cantik, ya.",
+   "Dengar, jangkrik bernyanyi."
+  ],
+  "morning": [
+   "Selamat pagi! Udaranya segar.",
+   "Pasar Pagi sudah buka, lho."
+  ],
+  "fog": [
+   "Aku hampir tidak melihat rumahku."
+  ],
+  "cloudy": [
+   "Mendung. Mungkin nanti hujan."
+  ],
+  "festival": [
+   "Malam Matariki sudah mulai!",
+   "Musiknya merdu, ayo menari!"
+  ],
+  "parade": [
+   "Parade Matariki lewat! Ayo ikut!"
+  ],
+  "market": [
+   "Semuanya segar pagi ini!",
+   "Aku mau es krim hokey pokey."
+  ],
+  "night_market": [
+   "Pasar Malam! Wangi fish and chips sampai sini."
+  ],
+  "snow": [
+   "Salju turun! Ayo buat orang-orangan salju.",
+   "Pakai syal, dingin!"
+  ]
+ },
+ "cheers": [
+  "Hore!",
+  "Ayo menari!",
+  "Meriah sekali!",
+  "Kia ora!"
+ ],
+ "shelter": [
+  "Berteduh dulu.",
+  "Deras sekali!",
+  "Tunggu reda, ya."
+ ],
+ "market": [
+  "Aku ambil es krim hokey pokey satu.",
+  "Buahnya manis tidak?",
+  "Yang ini segar!",
+  "Pavlova, tolong!"
+ ],
+ "shop": [
+  "Cokelat hangat satu!",
+  "Aku mau hāngī.",
+  "Ada fish and chips?"
+ ],
+ "knock": "Halo, ada orang?",
+ "wait_train": [
+  "Sebentar lagi sampai.",
+  "Mau ke mana, ya?",
+  "Dengar, palangnya berbunyi!"
+ ],
+ "wait_bus": [
+  "Busnya mana, ya?",
+  "Naik kereta saja, ah."
+ ],
+ "pennant": "#2f3f7a"
+}

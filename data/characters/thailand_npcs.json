@@ -1,0 +1,458 @@
+{
+ "npcs": [
+  {
+   "id": "somchai",
+   "name": "Somchai",
+   "spawn": [
+    -6,
+    0,
+    7
+   ],
+   "speed": 0.55,
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#f2c230"
+    },
+    {
+     "type": "shirt",
+     "color": "#2f6fae"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3.0,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Sawasdee! Aku Somchai.",
+    "Mau naik tuktuk keliling kota?",
+    "Pasar apung ramai sejak pagi."
+   ],
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none"
+  },
+  {
+   "id": "malee",
+   "name": "Malee",
+   "spawn": [
+    4,
+    0,
+    6.2
+   ],
+   "speed": 0.6,
+   "accessories": [
+    {
+     "type": "thai_silk",
+     "color": "#7a4fa0"
+    },
+    {
+     "type": "flower",
+     "color": "#f4f1ea"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 4.0,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Halo, aku Malee.",
+    "Sutra ini ditenun ibuku.",
+    "Bunga melati wangi, ya?"
+   ],
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush"
+  },
+  {
+   "id": "lung_chai",
+   "name": "Paman Chai",
+   "spawn": [
+    -14,
+    0,
+    -0.6
+   ],
+   "speed": 0.5,
+   "accessories": [
+    {
+     "type": "caping",
+     "color": "#d9b86a"
+    },
+    {
+     "type": "sarong",
+     "color": "#8a3f2a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 2.0,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 4.0,
+    "sport": 1
+   },
+   "lines": [
+    "Gajah ini suka pisang dan tebu.",
+    "Pelan-pelan saja, tidak perlu buru-buru.",
+    "Sawah hijau membuat hati tenang."
+   ],
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none"
+  },
+  {
+   "id": "nok",
+   "name": "Nok",
+   "spawn": [
+    14.5,
+    0,
+    -0.6
+   ],
+   "speed": 0.75,
+   "accessories": [
+    {
+     "type": "pigtails",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "garland",
+     "color": "#f2c230"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 4.0,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Aku Nok, artinya burung!",
+    "Ciprat-cipratan air saat Songkran seru!",
+    "Kejar aku sampai air mancur!"
+   ],
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles"
+  },
+  {
+   "id": "prasert",
+   "name": "Prasert",
+   "spawn": [
+    6,
+    0,
+    18
+   ],
+   "speed": 0.55,
+   "accessories": [
+    {
+     "type": "chef",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "apron",
+     "color": "#c8322a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 4.0,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Tom yum segar, asam, dan hangat!",
+    "Sedikit cabai saja untukmu.",
+    "Aku menumbuk som tam setiap hari."
+   ],
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none"
+  },
+  {
+   "id": "dao",
+   "name": "Dao",
+   "spawn": [
+    -60,
+    0,
+    -0.9
+   ],
+   "speed": 0.6,
+   "accessories": [
+    {
+     "type": "bun",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "lei",
+     "color": "#e36a8a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 3.0,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Aku Dao, artinya bintang.",
+    "Aku belajar menari khon.",
+    "Ukiran kuil itu indah sekali."
+   ],
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush"
+  },
+  {
+   "id": "krit",
+   "name": "Krit",
+   "spawn": [
+    60,
+    0,
+    -0.9
+   ],
+   "speed": 0.75,
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#c8322a"
+    },
+    {
+     "type": "medal",
+     "color": "#d9a441"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 5.0
+   },
+   "lines": [
+    "Aku Krit. Ayo main sepak takraw!",
+    "Bola rotannya jangan sampai jatuh.",
+    "Hormat kepada guru dulu."
+   ],
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none"
+  },
+  {
+   "id": "kru_ploy",
+   "name": "Bu Ploy",
+   "spawn": [
+    14,
+    0,
+    -36.6
+   ],
+   "speed": 0.5,
+   "accessories": [
+    {
+     "type": "glasses",
+     "color": "#22242a"
+    },
+    {
+     "type": "dress",
+     "color": "#3f8f9a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 3.0,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Selamat datang, saya Bu Ploy.",
+    "Kalau menyapa, satukan telapak tangan.",
+    "Nama lengkap Bangkok panjang sekali!"
+   ],
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none"
+  }
+ ],
+ "chat": [
+  [
+   "Sawasdee!",
+   "Sawasdee! Apa kabar?"
+  ],
+  [
+   "Sudah makan?",
+   "Sudah, pad thai tadi."
+  ],
+  [
+   "Cerah sekali hari ini.",
+   "Ayo jalan-jalan!",
+   "sunny"
+  ],
+  [
+   "Ada bangunan baru, lho!",
+   "Wah, aku mau lihat!"
+  ],
+  [
+   "Sampai nanti, ya.",
+   "Sampai nanti!"
+  ],
+  [
+   "Hujannya deras!",
+   "Enaknya minum teh Thailand.",
+   "rain"
+  ],
+  [
+   "Bintangnya banyak malam ini.",
+   "Tenang, ya.",
+   "night"
+  ],
+  [
+   "Selamat pagi!",
+   "Pagi! Ayo ke pasar.",
+   "morning"
+  ],
+  [
+   "Kabutnya tebal.",
+   "Hati-hati di jalan, ya.",
+   "fog"
+  ],
+  [
+   "Kamu mau naik kereta?",
+   "Mau! Kita lihat kota."
+  ]
+ ],
+ "comfort": [
+  "Jangan sedih, aku ada.",
+  "Semangat, ya!",
+  "Ayo, aku temani."
+ ],
+ "hush": [
+  "Ssst... jangan berisik."
+ ],
+ "moments": {
+  "rain": [
+   "Untung bawa payung!",
+   "Tanaman pasti senang kena hujan."
+  ],
+  "night": [
+   "Belum tidur? Lampu kotanya cantik, ya.",
+   "Dengar, jangkrik bernyanyi."
+  ],
+  "morning": [
+   "Selamat pagi! Udaranya segar.",
+   "Pasar Pagi sudah buka, lho."
+  ],
+  "fog": [
+   "Aku hampir tidak melihat rumahku."
+  ],
+  "cloudy": [
+   "Mendung. Mungkin nanti hujan."
+  ],
+  "festival": [
+   "Loy Krathong sudah mulai!",
+   "Musiknya merdu, ayo menari!"
+  ],
+  "parade": [
+   "Parade Songkran lewat! Ayo ikut!"
+  ],
+  "market": [
+   "Semuanya segar pagi ini!",
+   "Aku mau ketan mangga."
+  ],
+  "night_market": [
+   "Pasar Malam! Wangi satay sampai sini."
+  ],
+  "snow": [
+   "Salju turun! Ayo buat orang-orangan salju.",
+   "Pakai syal, dingin!"
+  ]
+ },
+ "cheers": [
+  "Hore!",
+  "Ayo menari!",
+  "Meriah sekali!",
+  "Sawasdee!"
+ ],
+ "shelter": [
+  "Berteduh dulu.",
+  "Deras sekali!",
+  "Tunggu reda, ya."
+ ],
+ "market": [
+  "Aku ambil ketan mangga satu.",
+  "Buahnya manis tidak?",
+  "Yang ini segar!",
+  "Som tam, tolong!"
+ ],
+ "shop": [
+  "Teh thailand satu!",
+  "Aku mau pad thai.",
+  "Ada satay?"
+ ],
+ "knock": "Halo, ada orang?",
+ "wait_train": [
+  "Sebentar lagi sampai.",
+  "Mau ke mana, ya?",
+  "Relnya tinggi sekali!"
+ ],
+ "wait_bus": [
+  "Busnya mana, ya?",
+  "Naik tuktuk saja, ah."
+ ],
+ "pennant": "#c8322a"
+}

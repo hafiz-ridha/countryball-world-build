@@ -1,0 +1,462 @@
+{
+ "npcs": [
+  {
+   "id": "wei",
+   "name": "Wei",
+   "spawn": [
+    -6,
+    0,
+    7
+   ],
+   "speed": 0.55,
+   "accessories": [
+    {
+     "type": "glasses",
+     "color": "#22242a"
+    },
+    {
+     "type": "shirt",
+     "color": "#c8322a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3.0,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Halo, aku Wei!",
+    "MRT datang beberapa menit sekali.",
+    "Jalannya bersih, ayo kita jaga."
+   ],
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none"
+  },
+  {
+   "id": "aisyah",
+   "name": "Aisyah",
+   "spawn": [
+    4,
+    0,
+    6.2
+   ],
+   "speed": 0.6,
+   "accessories": [
+    {
+     "type": "kerudung",
+     "color": "#3f8f9a"
+    },
+    {
+     "type": "baju_melayu",
+     "color": "#cfe6e2"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 3.0,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Hai, aku Aisyah.",
+    "Anggrek ini bunga nasional kami.",
+    "Pohon super menyala saat malam."
+   ],
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush"
+  },
+  {
+   "id": "uncle_lim",
+   "name": "Paman Lim",
+   "spawn": [
+    -14,
+    0,
+    -0.6
+   ],
+   "speed": 0.5,
+   "accessories": [
+    {
+     "type": "flat_cap",
+     "color": "#d8c49a"
+    },
+    {
+     "type": "shirt",
+     "color": "#f4f1ea"
+    }
+   ],
+   "likes": {
+    "rest": 3.0,
+    "chat": 2,
+    "shop": 3.0,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Kopi satu? Duduk, duduk.",
+    "Kaya toast paling cocok dengan kopi.",
+    "Dulu aku mendayung tongkang di sungai ini."
+   ],
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none"
+  },
+  {
+   "id": "ravi",
+   "name": "Ravi",
+   "spawn": [
+    14.5,
+    0,
+    -0.6
+   ],
+   "speed": 0.75,
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#e8742f"
+    },
+    {
+     "type": "jersey",
+     "color": "#f4f1ea"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 3.0,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 4.0
+   },
+   "lines": [
+    "Aku Ravi! Lomba lari ke taman?",
+    "Naga mosaik itu bisa dipanjat.",
+    "Es potong dulu, panas!"
+   ],
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles"
+  },
+  {
+   "id": "priya",
+   "name": "Priya",
+   "spawn": [
+    6,
+    0,
+    18
+   ],
+   "speed": 0.55,
+   "accessories": [
+    {
+     "type": "bun",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "garland",
+     "color": "#f2c230"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 3.0,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Vanakkam, aku Priya.",
+    "Lampu di jalan ini cantik saat Deepavali.",
+    "Aku suka menari Bharatanatyam."
+   ],
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none"
+  },
+  {
+   "id": "marcus",
+   "name": "Marcus",
+   "spawn": [
+    -60,
+    0,
+    -0.9
+   ],
+   "speed": 0.6,
+   "accessories": [
+    {
+     "type": "cap",
+     "color": "#2f6fae"
+    },
+    {
+     "type": "camera",
+     "color": "#1d1d22"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 3.0,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Aku Marcus, suka memotret.",
+    "Kota ini cantik dari tepi laut.",
+    "Senyum! Satu, dua, tiga!"
+   ],
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush"
+  },
+  {
+   "id": "mei",
+   "name": "Mei",
+   "spawn": [
+    60,
+    0,
+    -0.9
+   ],
+   "speed": 0.75,
+   "accessories": [
+    {
+     "type": "pigtails",
+     "color": "#2a1f1a"
+    },
+    {
+     "type": "dress",
+     "color": "#e36a8a"
+    },
+    {
+     "type": "balloon",
+     "color": "#c8322a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 4.0,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Aku Mei, umurku sebentar lagi bertambah!",
+    "Berang-berangnya lucu sekali!",
+    "Ayo main perosotan."
+   ],
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none"
+  },
+  {
+   "id": "cikgu_tan",
+   "name": "Bu Tan",
+   "spawn": [
+    14,
+    0,
+    -36.6
+   ],
+   "speed": 0.5,
+   "accessories": [
+    {
+     "type": "glasses",
+     "color": "#7a1f2b"
+    },
+    {
+     "type": "suit",
+     "color": "#3f6f7a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 3.0,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Selamat pagi, saya Bu Tan.",
+    "Kami belajar dalam empat bahasa resmi.",
+    "Merlion berarti singa laut."
+   ],
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none"
+  }
+ ],
+ "chat": [
+  [
+   "Halo, aku Wei!",
+   "Halo, aku Wei! Apa kabar?"
+  ],
+  [
+   "Sudah makan?",
+   "Sudah, nasi ayam Hainan tadi."
+  ],
+  [
+   "Cerah sekali hari ini.",
+   "Ayo jalan-jalan!",
+   "sunny"
+  ],
+  [
+   "Ada bangunan baru, lho!",
+   "Wah, aku mau lihat!"
+  ],
+  [
+   "Sampai nanti, ya.",
+   "Sampai nanti!"
+  ],
+  [
+   "Hujannya deras!",
+   "Enaknya minum teh tarik.",
+   "rain"
+  ],
+  [
+   "Bintangnya banyak malam ini.",
+   "Tenang, ya.",
+   "night"
+  ],
+  [
+   "Selamat pagi!",
+   "Pagi! Ayo ke pasar.",
+   "morning"
+  ],
+  [
+   "Kabutnya tebal.",
+   "Hati-hati di jalan, ya.",
+   "fog"
+  ],
+  [
+   "Kamu mau naik kereta?",
+   "Mau! Kita lihat kota."
+  ]
+ ],
+ "comfort": [
+  "Jangan sedih, aku ada.",
+  "Semangat, ya!",
+  "Ayo, aku temani."
+ ],
+ "hush": [
+  "Ssst... jangan berisik."
+ ],
+ "moments": {
+  "rain": [
+   "Untung bawa payung!",
+   "Tanaman pasti senang kena hujan."
+  ],
+  "night": [
+   "Belum tidur? Lampu kotanya cantik, ya.",
+   "Dengar, jangkrik bernyanyi."
+  ],
+  "morning": [
+   "Selamat pagi! Udaranya segar.",
+   "Pasar Pagi sudah buka, lho."
+  ],
+  "fog": [
+   "Aku hampir tidak melihat rumahku."
+  ],
+  "cloudy": [
+   "Mendung. Mungkin nanti hujan."
+  ],
+  "festival": [
+   "Malam Budaya sudah mulai!",
+   "Musiknya merdu, ayo menari!"
+  ],
+  "parade": [
+   "Parade Chingay lewat! Ayo ikut!"
+  ],
+  "market": [
+   "Semuanya segar pagi ini!",
+   "Aku mau kaya toast."
+  ],
+  "night_market": [
+   "Pasar Malam! Wangi satay sampai sini."
+  ],
+  "snow": [
+   "Salju turun! Ayo buat orang-orangan salju.",
+   "Pakai syal, dingin!"
+  ]
+ },
+ "cheers": [
+  "Hore!",
+  "Ayo menari!",
+  "Meriah sekali!",
+  "Halo, aku Wei!"
+ ],
+ "shelter": [
+  "Berteduh dulu.",
+  "Deras sekali!",
+  "Tunggu reda, ya."
+ ],
+ "market": [
+  "Aku ambil kaya toast satu.",
+  "Buahnya manis tidak?",
+  "Yang ini segar!",
+  "Ice kachang, tolong!"
+ ],
+ "shop": [
+  "Teh tarik satu!",
+  "Aku mau nasi ayam Hainan.",
+  "Ada satay?"
+ ],
+ "knock": "Halo, ada orang?",
+ "wait_train": [
+  "Sebentar lagi sampai.",
+  "Mau ke mana, ya?",
+  "Relnya tinggi sekali!"
+ ],
+ "wait_bus": [
+  "Busnya mana, ya?",
+  "Naik taksi saja, ah."
+ ],
+ "pennant": "#c8322a"
+}

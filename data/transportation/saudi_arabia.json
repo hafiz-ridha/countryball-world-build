@@ -1,0 +1,203 @@
+{
+	"road": [
+		{
+			"id": "bus",
+			"name": "Bus",
+			"model": "bus",
+			"color": "#2f8f5b",
+			"length": 5.4,
+			"width": 1.66,
+			"height": 2.3,
+			"speed": 4.2,
+			"parks": false,
+			"stops": true,
+			"horn": "Tooot!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "taxi",
+			"name": "Taksi",
+			"model": "taxi",
+			"color": "#3f9a62",
+			"length": 3,
+			"width": 1.4,
+			"height": 1.4,
+			"speed": 4.8,
+			"parks": true,
+			"stops": true,
+			"horn": "Tin tin!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "suv",
+			"name": "Mobil Gurun",
+			"model": "suv",
+			"color": "#f3efe4",
+			"length": 3,
+			"width": 1.46,
+			"height": 1.7,
+			"speed": 5,
+			"parks": true,
+			"stops": false,
+			"horn": "Tin tin!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "car",
+			"name": "Mobil",
+			"model": "car",
+			"color": "#f7f7f4",
+			"length": 3,
+			"width": 1.4,
+			"height": 1.4,
+			"speed": 5,
+			"parks": true,
+			"stops": false,
+			"horn": "Tin tin!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "sedan",
+			"name": "Sedan",
+			"model": "car",
+			"color": "#b9a27c",
+			"length": 3,
+			"width": 1.4,
+			"height": 1.4,
+			"speed": 4.7,
+			"parks": true,
+			"stops": false,
+			"horn": "Tin tin!",
+			"riders": []
+		},
+		{
+			"id": "pickup",
+			"name": "Pikap Kurma",
+			"model": "pickup",
+			"color": "#c9563a",
+			"length": 3,
+			"width": 1.42,
+			"height": 1.7,
+			"speed": 4.2,
+			"parks": true,
+			"stops": false,
+			"horn": "Tin tin!",
+			"riders": []
+		}
+	],
+	"rail": [
+		{
+			"id": "metro_blue",
+			"name": "Metro Biru",
+			"model": "metro_cab",
+			"car_model": "metro_car",
+			"both_ends": true,
+			"color": "#eef1f3",
+			"speed": 8,
+			"riders": []
+		},
+		{
+			"id": "metro_green",
+			"name": "Metro Hijau",
+			"model": "metro_green_cab",
+			"car_model": "metro_green_car",
+			"both_ends": true,
+			"color": "#eef1f3",
+			"speed": 7.5,
+			"riders": []
+		}
+	],
+	"water": [
+		{
+			"id": "dhow",
+			"name": "Perahu Dhow",
+			"model": "dhow",
+			"color": "#8a5a34",
+			"speed": 1.8,
+			"dwell": 18,
+			"size": [
+				2.4,
+				2.4,
+				6.2
+			],
+			"riders": [
+				[
+					0,
+					1.0,
+					0.3,
+					0.38
+				],
+				[
+					0.4,
+					1.0,
+					-1.4,
+					0.38
+				]
+			],
+			"points": [
+				[
+					-114.6,
+					73.2
+				],
+				[
+					-118,
+					71
+				],
+				[
+					-126,
+					72
+				],
+				[
+					-131,
+					80
+				],
+				[
+					-129,
+					92
+				],
+				[
+					-121,
+					95
+				],
+				[
+					-114.6,
+					86
+				]
+			],
+			"stops": [
+				0
+			],
+			"board": [
+				-112.2,
+				0.1,
+				76
+			]
+		}
+	],
+	"air": [
+		{
+			"id": "plane",
+			"name": "Pesawat",
+			"model": "plane",
+			"color": "#f7f7f4",
+			"speed": 22,
+			"first": 35,
+			"every": 75,
+			"riders": [],
+			"from": [
+				-250,
+				46,
+				-197
+			],
+			"to": [
+				250,
+				54,
+				-152
+			]
+		}
+	]
+}

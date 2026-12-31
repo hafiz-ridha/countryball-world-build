@@ -1,0 +1,399 @@
+{
+	"id": "CH",
+	"world_id": "switzerland_world",
+	"name": "Swiss",
+	"flag": "res://assets/countryballs/flag_ch.svg",
+	"flag_icon": "res://assets/countryballs/flag_ch_icon.svg",
+	"catalog": "res://data/architecture/switzerland.json",
+	"starter": "res://data/countries/switzerland_starter.json",
+	"landmark_id": "matterhorn",
+	"landmark": "res://data/landmarks/matterhorn.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/switzerland_npcs.json",
+	"transportation": "res://data/transportation/switzerland.json",
+	"animals": "res://data/characters/switzerland_animals.json",
+	"living": "res://data/living/switzerland.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 138,
+		"colors": {
+			"grass": "#78b556",
+			"high": "#7f9a5a",
+			"rock": "#8d9298",
+			"sand": "#c9c2a8",
+			"bank": "#c9c2a8"
+		},
+		"rolling": 4.0,
+		"deep": 34,
+		"snow": 20,
+		"city": {
+			"x": 101,
+			"z": -76,
+			"w": 31,
+			"d": 78,
+			"columns": 4,
+			"rows": 9,
+			"style": "gables",
+			"paints": [
+				"#f3ead8",
+				"#e6d6b4",
+				"#d8b88a",
+				"#f0e4cc"
+			],
+			"roofs": [
+				"#6a4a38",
+				"#8a4a3a"
+			],
+			"low": 4,
+			"high": 8
+		},
+		"river": [
+			[
+				96,
+				-122
+			],
+			[
+				90,
+				-92
+			],
+			[
+				93,
+				-60
+			],
+			[
+				89,
+				-28
+			],
+			[
+				92,
+				4
+			],
+			[
+				90,
+				34
+			],
+			[
+				94,
+				60
+			]
+		],
+		"hills": [
+			{
+				"kind": "peak",
+				"x": 0,
+				"z": -142,
+				"r": 44,
+				"h": 60
+			},
+			{
+				"kind": "peak",
+				"x": -66,
+				"z": -138,
+				"r": 42,
+				"h": 40
+			},
+			{
+				"kind": "peak",
+				"x": 70,
+				"z": -138,
+				"r": 44,
+				"h": 42
+			},
+			{
+				"kind": "dome",
+				"x": -122,
+				"z": -74,
+				"r": 30,
+				"h": 15
+			},
+			{
+				"kind": "dome",
+				"x": 126,
+				"z": -90,
+				"r": 30,
+				"h": 14
+			}
+		],
+		"flats": [
+			[
+				116.5,
+				-37,
+				17,
+				41,
+				0.4,
+				12
+			],
+			[
+				-30,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-6,
+				-98,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				20,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				-22,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-100,
+				0,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				20,
+				7,
+				7,
+				0.5,
+				9
+			]
+		],
+		"homes": [
+			[
+				"chalet",
+				"#6a4a38",
+				-30,
+				-97,
+				0
+			],
+			[
+				"rumah_engadin",
+				"#8a7a6a",
+				-6,
+				-98,
+				0
+			],
+			[
+				"rumah_emmental",
+				"#8a4a3a",
+				20,
+				-97,
+				0
+			],
+			[
+				"chalet",
+				"#6a4a38",
+				-98,
+				-22,
+				90
+			],
+			[
+				"rumah_engadin",
+				"#8a7a6a",
+				-100,
+				0,
+				90
+			],
+			[
+				"rumah_emmental",
+				"#8a4a3a",
+				-98,
+				20,
+				90
+			]
+		],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"snow_pine",
+				"#2f6b46",
+				-134,
+				-172,
+				268,
+				84,
+				45,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"snow_pine",
+				"#2f6b46",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"snow_pine",
+				"#3f6f6a",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"snow_pine",
+				"#2f6b46",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"pine",
+				"#3f7f5a",
+				-134,
+				-172,
+				268,
+				84,
+				45,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"pine",
+				"#3f7f5a",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"pine",
+				"#4a7a4a",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"pine",
+				"#3f7f5a",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"birch",
+				"#9ab84a",
+				-134,
+				-172,
+				268,
+				84,
+				45,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"birch",
+				"#9ab84a",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"birch",
+				"#e8c24a",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"birch",
+				"#9ab84a",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				17.0,
+				1.15
+			]
+		]
+	},
+	"drives_on": "right",
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "ch_ferry_terminal",
+		"ship": "#1f7a6d"
+	}
+}

@@ -1,0 +1,24 @@
+{
+  "id": "burj_khalifa",
+  "country_id": "AE",
+  "name": "Burj Khalifa",
+  "title": "Burj Khalifa",
+  "place": "Dubai",
+  "about": "Bangunan tertinggi di dunia, 828 m, dengan bentuk yang terinspirasi bunga gurun.",
+  "item": {
+    "model": "burj_khalifa",
+    "footprint": [
+      20,
+      18
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      7,
+      8
+    ]
+  }
+}

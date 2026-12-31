@@ -1,0 +1,66 @@
+{
+  "id": "hassan_ii_mosque",
+  "country_id": "MA",
+  "name": "Masjid Hassan II",
+  "title": "Masjid Hassan II",
+  "place": "Casablanca",
+  "about": "Masjid di tepi Samudra Atlantik dengan menara persegi setinggi sekitar 200 m.",
+  "fixed": true,
+  "position": [
+    -108,
+    0.1,
+    -6
+  ],
+  "rotation": 90,
+  "parts": [
+    {
+      "model": "hassan_ii_mosque",
+      "position": [
+        -108,
+        0.1,
+        -6
+      ],
+      "rotation": 90
+    }
+  ],
+  "quiet_zone": [
+    -132,
+    -30,
+    48,
+    48
+  ],
+  "quiet_text": "Pelataran Masjid Hassan II. Suasana di sini tenang.",
+  "lights": [
+    [
+      -108,
+      -6,
+      9
+    ],
+    [
+      -92,
+      8,
+      9
+    ],
+    [
+      -92,
+      -20,
+      9
+    ]
+  ],
+  "item": {
+    "model": "hassan_ii_mosque",
+    "footprint": [
+      20,
+      20
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      5.0,
+      8
+    ]
+  }
+}

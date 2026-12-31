@@ -1,0 +1,466 @@
+{
+ "npcs": [
+  {
+   "id": "diego",
+   "name": "Diego",
+   "spawn": [
+    -6,
+    0,
+    7
+   ],
+   "speed": 0.55,
+   "accessories": [
+    {
+     "type": "sombrero",
+     "color": "#d9a441"
+    },
+    {
+     "type": "poncho",
+     "color": "#c8322a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3.0,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "¡Hola! Aku Diego.",
+    "Rumahku yang merah muda, di atas bukit.",
+    "Hari ini pesta, setiap hari pesta!"
+   ],
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none"
+  },
+  {
+   "id": "lupita",
+   "name": "Lupita",
+   "spawn": [
+    4,
+    0,
+    6.2
+   ],
+   "speed": 0.6,
+   "accessories": [
+    {
+     "type": "pigtails",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "dress",
+     "color": "#e36a8a"
+    },
+    {
+     "type": "flower",
+     "color": "#f2c230"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 4.0,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Aku Lupita! Ayo pukul piñata!",
+    "Permennya untuk semua.",
+    "Putar, putar, jangan mengintip!"
+   ],
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush"
+  },
+  {
+   "id": "abuela_carmen",
+   "name": "Abuela Carmen",
+   "spawn": [
+    -14,
+    0,
+    -0.6
+   ],
+   "speed": 0.5,
+   "accessories": [
+    {
+     "type": "bun",
+     "color": "#c9c5be"
+    },
+    {
+     "type": "apron",
+     "color": "#2f7f8a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 2.0,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 3.0,
+    "sport": 1
+   },
+   "lines": [
+    "Tamales dibungkus daun jagung.",
+    "Cokelat hangat dikocok dengan molinillo.",
+    "Bunga cempasúchil menunjukkan jalan."
+   ],
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none"
+  },
+  {
+   "id": "mateo",
+   "name": "Mateo",
+   "spawn": [
+    14.5,
+    0,
+    -0.6
+   ],
+   "speed": 0.75,
+   "accessories": [
+    {
+     "type": "sombrero",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "suit",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "guitar",
+     "color": "#c98a4a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 3.0,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Aku Mateo, pemain mariachi.",
+    "Satu lagu untukmu? Ay ay ay!",
+    "Gitar, terompet, biola, bersama!"
+   ],
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles"
+  },
+  {
+   "id": "paco",
+   "name": "Paco",
+   "spawn": [
+    6,
+    0,
+    18
+   ],
+   "speed": 0.55,
+   "accessories": [
+    {
+     "type": "chef",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "apron",
+     "color": "#3f8f5b"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 4.0,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Taco dengan jeruk nipis!",
+    "Pedas sedikit, sedang, atau tidak?",
+    "Guacamole dibuat saat itu juga."
+   ],
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none"
+  },
+  {
+   "id": "itzel",
+   "name": "Itzel",
+   "spawn": [
+    -60,
+    0,
+    -0.9
+   ],
+   "speed": 0.6,
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#2f7f8a"
+    },
+    {
+     "type": "garland",
+     "color": "#3f8f5b"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 4.0,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Aku Itzel, keturunan Maya.",
+    "Bintang adalah kalender kami.",
+    "Bayangan ular turun di tangga piramida."
+   ],
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush"
+  },
+  {
+   "id": "santiago",
+   "name": "Santiago",
+   "spawn": [
+    60,
+    0,
+    -0.9
+   ],
+   "speed": 0.75,
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#3f8f5b"
+    },
+    {
+     "type": "jersey",
+     "color": "#f4f1ea"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 5.0
+   },
+   "lines": [
+    "Aku Santiago. Main bola di plaza!",
+    "Tendangan salto? Lihat ini!",
+    "Wasitnya kucing saja."
+   ],
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none"
+  },
+  {
+   "id": "maestra_ana",
+   "name": "Bu Ana",
+   "spawn": [
+    14,
+    0,
+    -36.6
+   ],
+   "speed": 0.5,
+   "accessories": [
+    {
+     "type": "glasses",
+     "color": "#22242a"
+    },
+    {
+     "type": "dress",
+     "color": "#7a4fa0"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 3.0,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Selamat pagi, saya Bu Ana.",
+    "Frida Kahlo melukis dirinya sendiri.",
+    "Kota ini dibangun di atas danau."
+   ],
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none"
+  }
+ ],
+ "chat": [
+  [
+   "Hola!",
+   "Hola! Apa kabar?"
+  ],
+  [
+   "Sudah makan?",
+   "Sudah, taco tadi."
+  ],
+  [
+   "Cerah sekali hari ini.",
+   "Ayo jalan-jalan!",
+   "sunny"
+  ],
+  [
+   "Ada bangunan baru, lho!",
+   "Wah, aku mau lihat!"
+  ],
+  [
+   "Sampai nanti, ya.",
+   "Sampai nanti!"
+  ],
+  [
+   "Hujannya deras!",
+   "Enaknya minum horchata.",
+   "rain"
+  ],
+  [
+   "Bintangnya banyak malam ini.",
+   "Tenang, ya.",
+   "night"
+  ],
+  [
+   "Selamat pagi!",
+   "Pagi! Ayo ke pasar.",
+   "morning"
+  ],
+  [
+   "Kabutnya tebal.",
+   "Hati-hati di jalan, ya.",
+   "fog"
+  ],
+  [
+   "Kamu mau naik kereta?",
+   "Mau! Kita lihat kota."
+  ]
+ ],
+ "comfort": [
+  "Jangan sedih, aku ada.",
+  "Semangat, ya!",
+  "Ayo, aku temani."
+ ],
+ "hush": [
+  "Ssst... jangan berisik."
+ ],
+ "moments": {
+  "rain": [
+   "Untung bawa payung!",
+   "Tanaman pasti senang kena hujan."
+  ],
+  "night": [
+   "Belum tidur? Lampu kotanya cantik, ya.",
+   "Dengar, jangkrik bernyanyi."
+  ],
+  "morning": [
+   "Selamat pagi! Udaranya segar.",
+   "Tianguis Pagi sudah buka, lho."
+  ],
+  "fog": [
+   "Aku hampir tidak melihat rumahku."
+  ],
+  "cloudy": [
+   "Mendung. Mungkin nanti hujan."
+  ],
+  "festival": [
+   "Fiesta Mariachi sudah mulai!",
+   "Musiknya merdu, ayo menari!"
+  ],
+  "parade": [
+   "Pawai Catrina lewat! Ayo ikut!"
+  ],
+  "market": [
+   "Semuanya segar pagi ini!",
+   "Aku mau churros."
+  ],
+  "night_market": [
+   "Mercado Malam! Wangi elote sampai sini."
+  ],
+  "snow": [
+   "Salju turun! Ayo buat orang-orangan salju.",
+   "Pakai syal, dingin!"
+  ]
+ },
+ "cheers": [
+  "Hore!",
+  "Ayo menari!",
+  "Meriah sekali!",
+  "Hola!"
+ ],
+ "shelter": [
+  "Berteduh dulu.",
+  "Deras sekali!",
+  "Tunggu reda, ya."
+ ],
+ "market": [
+  "Aku ambil churros satu.",
+  "Buahnya manis tidak?",
+  "Yang ini segar!",
+  "Tamales, tolong!"
+ ],
+ "shop": [
+  "Horchata satu!",
+  "Aku mau taco.",
+  "Ada elote?"
+ ],
+ "knock": "Halo, ada orang?",
+ "wait_train": [
+  "Sebentar lagi sampai.",
+  "Mau ke mana, ya?",
+  "Dengar, palangnya berbunyi!"
+ ],
+ "wait_bus": [
+  "Busnya mana, ya?",
+  "Naik pesero saja, ah."
+ ],
+ "pennant": "#3f8f5b"
+}

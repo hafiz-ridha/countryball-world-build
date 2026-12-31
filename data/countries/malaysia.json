@@ -1,0 +1,43 @@
+{
+	"id": "MY",
+	"world_id": "malaysia_world",
+	"name": "Malaysia",
+	"flag": "res://assets/countryballs/flag_my.svg",
+	"catalog": "res://data/architecture/malaysia.json",
+	"starter": "res://data/countries/malaysia_starter.json",
+	"landmark_id": "petronas_twin_towers",
+	"landmark": "res://data/landmarks/petronas_twin_towers.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/malaysia_npcs.json",
+	"transportation": "res://data/transportation/malaysia.json",
+	"animals": "res://data/characters/malaysia_animals.json",
+	"living": "res://data/living/malaysia.json",
+	"flag_icon": "res://assets/countryballs/flag_my_icon.svg",
+	"bird_height": 11,
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "my_ferry_terminal",
+		"ship": "#c8402f"
+	}
+}

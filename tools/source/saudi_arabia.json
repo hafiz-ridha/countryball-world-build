@@ -1,0 +1,821 @@
+{
+  "categories": [
+    {
+      "id": "house",
+      "name": "Rumah"
+    },
+    {
+      "id": "road",
+      "name": "Jalan"
+    },
+    {
+      "id": "transport",
+      "name": "Transportasi"
+    },
+    {
+      "id": "infra",
+      "name": "Infrastruktur"
+    },
+    {
+      "id": "nature",
+      "name": "Alam"
+    },
+    {
+      "id": "furniture",
+      "name": "Taman"
+    },
+    {
+      "id": "decor",
+      "name": "Dekorasi"
+    }
+  ],
+  "items": [
+    {
+      "id": "rumah_najdi",
+      "name": "Rumah Najdi",
+      "category": "house",
+      "placement": "grid",
+      "layer": "structure",
+      "model": "rumah_najdi",
+      "footprint": [
+        10,
+        8
+      ],
+      "colors": [
+        "#c39a6b",
+        "#b5895a",
+        "#d3b083"
+      ],
+      "activity": "visit",
+      "shelter": true,
+      "light": [
+        0.5,
+        1.9,
+        4
+      ]
+    },
+    {
+      "id": "rumah_tani",
+      "name": "Rumah Kebun",
+      "category": "house",
+      "placement": "grid",
+      "layer": "structure",
+      "model": "rumah_tani",
+      "footprint": [
+        6,
+        6
+      ],
+      "colors": [
+        "#c39a6b",
+        "#b5895a",
+        "#d3b083"
+      ],
+      "activity": "visit",
+      "shelter": true,
+      "light": [
+        -0.5,
+        1.8,
+        3
+      ]
+    },
+    {
+      "id": "qasr",
+      "name": "Qasr (Benteng Lumpur)",
+      "category": "house",
+      "placement": "grid",
+      "layer": "structure",
+      "model": "qasr",
+      "footprint": [
+        14,
+        8
+      ],
+      "colors": [
+        "#c39a6b",
+        "#b5895a",
+        "#d3b083"
+      ],
+      "activity": "visit",
+      "light": [
+        0,
+        2.2,
+        4
+      ]
+    },
+    {
+      "id": "mud_tower",
+      "name": "Menara Marqab",
+      "category": "house",
+      "placement": "grid",
+      "layer": "structure",
+      "model": "mud_tower",
+      "footprint": [
+        4,
+        4
+      ],
+      "colors": [
+        "#c39a6b",
+        "#b5895a",
+        "#d3b083"
+      ],
+      "activity": "admire",
+      "light": [
+        0,
+        1.6,
+        2.6
+      ]
+    },
+    {
+      "id": "masjid_najdi",
+      "name": "Masjid Najdi",
+      "category": "house",
+      "placement": "grid",
+      "layer": "structure",
+      "model": "masjid_najdi",
+      "footprint": [
+        10,
+        8
+      ],
+      "colors": [
+        "#d3b083",
+        "#c39a6b"
+      ],
+      "light": [
+        0.9,
+        2.2,
+        1.6
+      ]
+    },
+    {
+      "id": "rumah_hijazi",
+      "name": "Rumah Hijazi",
+      "category": "house",
+      "placement": "grid",
+      "layer": "structure",
+      "model": "rumah_hijazi",
+      "footprint": [
+        6,
+        8
+      ],
+      "colors": [
+        "#7a4a2a",
+        "#4f7a6a",
+        "#5f6f8a",
+        "#9a6a3a"
+      ],
+      "activity": "visit",
+      "shelter": true,
+      "light": [
+        0,
+        2.2,
+        3.6
+      ]
+    },
+    {
+      "id": "villa",
+      "name": "Vila Riyadh",
+      "category": "house",
+      "placement": "grid",
+      "layer": "structure",
+      "model": "villa",
+      "footprint": [
+        8,
+        8
+      ],
+      "colors": [
+        "#d8c7a8",
+        "#c9b8a0",
+        "#b9aa94"
+      ],
+      "activity": "visit",
+      "light": [
+        -1.9,
+        2.3,
+        2.6
+      ]
+    },
+    {
+      "id": "office_sa",
+      "name": "Gedung Kantor",
+      "category": "house",
+      "placement": "grid",
+      "layer": "structure",
+      "model": "office_sa",
+      "footprint": [
+        8,
+        8
+      ],
+      "colors": [
+        "#e4d8bd",
+        "#c9d3d4",
+        "#d0a878"
+      ],
+      "light": [
+        0,
+        2.6,
+        4
+      ]
+    },
+    {
+      "id": "dukkan",
+      "name": "Dukkan (Toko)",
+      "category": "house",
+      "placement": "grid",
+      "layer": "structure",
+      "model": "dukkan",
+      "footprint": [
+        4,
+        6
+      ],
+      "colors": [
+        "#a33327",
+        "#2f6b4a",
+        "#2f5f7f",
+        "#c98a2b"
+      ],
+      "activity": "shop",
+      "shelter": true,
+      "light": [
+        0,
+        1.9,
+        3
+      ]
+    },
+    {
+      "id": "avenue",
+      "name": "Jalan Raya",
+      "category": "road",
+      "placement": "grid",
+      "layer": "road",
+      "model": "avenue",
+      "footprint": [
+        4,
+        4
+      ],
+      "colors": [
+        "#55585d",
+        "#6b6259"
+      ],
+      "grid": 4,
+      "grid_offset": [
+        0,
+        2
+      ],
+      "tile": "avenue",
+      "paint": true
+    },
+    {
+      "id": "avenue_cross",
+      "name": "Penyeberangan",
+      "category": "road",
+      "placement": "grid",
+      "layer": "road",
+      "model": "avenue_cross",
+      "footprint": [
+        4,
+        4
+      ],
+      "colors": [
+        "#55585d",
+        "#6b6259"
+      ],
+      "grid": 4,
+      "grid_offset": [
+        0,
+        2
+      ],
+      "tile": "crossing",
+      "paint": false
+    },
+    {
+      "id": "road",
+      "name": "Jalan Kecil",
+      "category": "road",
+      "placement": "grid",
+      "layer": "road",
+      "model": "road",
+      "footprint": [
+        2,
+        2
+      ],
+      "colors": [
+        "#55585d",
+        "#8a7a64"
+      ],
+      "paint": true
+    },
+    {
+      "id": "road_cross",
+      "name": "Zebra Cross",
+      "category": "road",
+      "placement": "grid",
+      "layer": "road",
+      "model": "road_cross",
+      "footprint": [
+        2,
+        2
+      ],
+      "colors": [
+        "#55585d"
+      ]
+    },
+    {
+      "id": "sidewalk",
+      "name": "Trotoar",
+      "category": "road",
+      "placement": "grid",
+      "layer": "pavement",
+      "model": "sidewalk",
+      "footprint": [
+        2,
+        2
+      ],
+      "colors": [
+        "#cfc4b0",
+        "#c98a6b",
+        "#b7bcc0"
+      ],
+      "paint": true
+    },
+    {
+      "id": "parking",
+      "name": "Tempat Parkir",
+      "category": "transport",
+      "placement": "grid",
+      "layer": "road",
+      "model": "parking",
+      "footprint": [
+        4,
+        4
+      ],
+      "colors": [
+        "#6a6d70",
+        "#7d7468"
+      ],
+      "grid": 4,
+      "grid_offset": [
+        0,
+        2
+      ],
+      "tile": "parking",
+      "paint": false
+    },
+    {
+      "id": "bus_stop",
+      "name": "Halte",
+      "placement": "grid",
+      "layer": "structure",
+      "model": "bus_stop",
+      "footprint": [
+        4,
+        2
+      ],
+      "colors": [
+        "#2b6cb0",
+        "#c8402f",
+        "#2f7d6b"
+      ],
+      "stop": true,
+      "activity": "wait",
+      "spot": [
+        0.5,
+        0.5
+      ],
+      "category": "transport",
+      "light": [
+        0,
+        0.6,
+        2.4
+      ]
+    },
+    {
+      "id": "raised_station",
+      "name": "Stasiun Layang",
+      "category": "transport",
+      "placement": "grid",
+      "layer": "structure",
+      "model": "raised_station",
+      "footprint": [
+        8,
+        4
+      ],
+      "colors": [
+        "#d0355a",
+        "#1f8a55",
+        "#2b6cb0"
+      ],
+      "station": true,
+      "elevation": 3.5,
+      "activity": "wait",
+      "spot": [
+        0,
+        -2.8
+      ],
+      "shelter": true,
+      "light": [
+        0,
+        -2,
+        4
+      ]
+    },
+    {
+      "id": "guideway",
+      "name": "Rel Layang",
+      "category": "transport",
+      "placement": "grid",
+      "layer": "structure",
+      "model": "guideway",
+      "footprint": [
+        2,
+        4
+      ],
+      "colors": [
+        "#ffffff"
+      ],
+      "rail": true,
+      "elevation": 3.5,
+      "paint": true
+    },
+    {
+      "id": "guideway_span",
+      "name": "Rel Layang di Atas Jalan",
+      "category": "transport",
+      "placement": "grid",
+      "layer": "overhead",
+      "model": "guideway_span",
+      "footprint": [
+        2,
+        4
+      ],
+      "colors": [
+        "#ffffff"
+      ],
+      "rail": true,
+      "elevation": 3.5
+    },
+    {
+      "id": "street_lamp",
+      "name": "Lampu Jalan",
+      "category": "infra",
+      "placement": "free",
+      "layer": "prop",
+      "model": "street_lamp",
+      "footprint": [
+        0.6,
+        0.6
+      ],
+      "colors": [
+        "#2f4a43",
+        "#33363b",
+        "#7b2f2a"
+      ],
+      "light": [
+        0,
+        0,
+        3.6
+      ],
+      "bunting": true
+    },
+    {
+      "id": "date_palm",
+      "name": "Kurma",
+      "category": "nature",
+      "placement": "free",
+      "layer": "prop",
+      "model": "date_palm",
+      "footprint": [
+        1,
+        1
+      ],
+      "colors": [
+        "#4f9a45",
+        "#6b9a45",
+        "#3b7f4a"
+      ],
+      "activity": "nap"
+    },
+    {
+      "id": "acacia",
+      "name": "Akasia",
+      "category": "nature",
+      "placement": "free",
+      "layer": "prop",
+      "model": "acacia",
+      "footprint": [
+        1.2,
+        1.2
+      ],
+      "colors": [
+        "#7f9a52",
+        "#6b8a45"
+      ],
+      "activity": "nap",
+      "shelter": true
+    },
+    {
+      "id": "desert_shrub",
+      "name": "Semak Gurun",
+      "category": "nature",
+      "placement": "free",
+      "layer": "prop",
+      "model": "desert_shrub",
+      "footprint": [
+        1,
+        1
+      ],
+      "colors": [
+        "#9aa560",
+        "#b0a868"
+      ]
+    },
+    {
+      "id": "lavender",
+      "name": "Khuzama (Lavender Gurun)",
+      "category": "nature",
+      "placement": "free",
+      "layer": "prop",
+      "model": "lavender",
+      "footprint": [
+        1.8,
+        1
+      ],
+      "colors": [
+        "#8f6fc4",
+        "#b58ad6"
+      ],
+      "activity": "admire"
+    },
+    {
+      "id": "sandstone",
+      "name": "Batu Pasir",
+      "category": "nature",
+      "placement": "free",
+      "layer": "prop",
+      "model": "sandstone",
+      "footprint": [
+        1.6,
+        1.2
+      ],
+      "colors": [
+        "#c07a4c",
+        "#a9633d",
+        "#d9a878"
+      ]
+    },
+    {
+      "id": "rock",
+      "name": "Batu",
+      "category": "nature",
+      "placement": "free",
+      "layer": "prop",
+      "model": "rock",
+      "footprint": [
+        1.6,
+        1.2
+      ],
+      "colors": [
+        "#8f9290",
+        "#a08f7a"
+      ]
+    },
+    {
+      "id": "bait_shaar",
+      "name": "Bait al-Sha'ar (Tenda)",
+      "category": "furniture",
+      "placement": "grid",
+      "layer": "structure",
+      "model": "bait_shaar",
+      "footprint": [
+        6,
+        4
+      ],
+      "colors": [
+        "#2b2523",
+        "#4a3528"
+      ],
+      "activity": "rest",
+      "shelter": true,
+      "light": [
+        0,
+        1.4,
+        1.2
+      ]
+    },
+    {
+      "id": "majlis",
+      "name": "Majlis Terbuka",
+      "category": "furniture",
+      "placement": "grid",
+      "layer": "structure",
+      "model": "majlis",
+      "footprint": [
+        4,
+        4
+      ],
+      "colors": [
+        "#a33327",
+        "#2f5f7f",
+        "#2f6b4a"
+      ],
+      "activity": "rest",
+      "light": [
+        0,
+        0.8,
+        1.6
+      ]
+    },
+    {
+      "id": "arena",
+      "name": "Panggung Ardah",
+      "category": "furniture",
+      "placement": "grid",
+      "layer": "structure",
+      "model": "arena",
+      "footprint": [
+        6,
+        4
+      ],
+      "colors": [
+        "#a33327",
+        "#2f6b4a",
+        "#2f5f7f"
+      ],
+      "venue": "stage",
+      "light": [
+        0,
+        1.8,
+        3.6
+      ]
+    },
+    {
+      "id": "fountain",
+      "name": "Air Mancur",
+      "category": "furniture",
+      "placement": "grid",
+      "layer": "structure",
+      "model": "fountain",
+      "footprint": [
+        4,
+        4
+      ],
+      "colors": [
+        "#c9c1b0",
+        "#a9a59b",
+        "#d8b48a"
+      ],
+      "activity": "admire",
+      "venue": "square",
+      "light": [
+        0,
+        0,
+        3.4
+      ]
+    },
+    {
+      "id": "market_stall",
+      "name": "Kios Souq",
+      "category": "furniture",
+      "placement": "grid",
+      "layer": "structure",
+      "model": "market_stall",
+      "footprint": [
+        4,
+        2
+      ],
+      "colors": [
+        "#a33327",
+        "#2f6b4a",
+        "#c98a2b",
+        "#2f5f7f"
+      ],
+      "activity": "market",
+      "venue": "market",
+      "light": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "bench",
+      "name": "Bangku",
+      "category": "furniture",
+      "placement": "free",
+      "layer": "prop",
+      "model": "bench",
+      "footprint": [
+        1.8,
+        0.7
+      ],
+      "colors": [
+        "#a8683a",
+        "#d8c7a4",
+        "#4f7f8c"
+      ],
+      "activity": "rest"
+    },
+    {
+      "id": "well",
+      "name": "Sumur",
+      "category": "furniture",
+      "placement": "grid",
+      "layer": "structure",
+      "model": "well",
+      "footprint": [
+        4,
+        4
+      ],
+      "colors": [
+        "#b5946a",
+        "#9a8a74"
+      ],
+      "activity": "admire"
+    },
+    {
+      "id": "palm_fence",
+      "name": "Pagar Pelepah",
+      "category": "furniture",
+      "placement": "free",
+      "layer": "prop",
+      "model": "palm_fence",
+      "footprint": [
+        2,
+        0.24
+      ],
+      "colors": [
+        "#b59a62",
+        "#8f7648"
+      ]
+    },
+    {
+      "id": "dallah",
+      "name": "Dallah Raksasa",
+      "category": "decor",
+      "placement": "free",
+      "layer": "prop",
+      "model": "dallah",
+      "footprint": [
+        1.8,
+        1.8
+      ],
+      "colors": [
+        "#d9a441",
+        "#c9ccd0"
+      ],
+      "activity": "admire"
+    },
+    {
+      "id": "mabkhara",
+      "name": "Mabkhara",
+      "category": "decor",
+      "placement": "free",
+      "layer": "prop",
+      "model": "mabkhara",
+      "footprint": [
+        0.9,
+        0.9
+      ],
+      "colors": [
+        "#a33327",
+        "#2f6b4a",
+        "#c98a2b"
+      ],
+      "activity": "admire"
+    },
+    {
+      "id": "flower_bed",
+      "name": "Petak Bunga",
+      "category": "decor",
+      "placement": "free",
+      "layer": "prop",
+      "model": "flower_bed",
+      "footprint": [
+        1.8,
+        0.8
+      ],
+      "colors": [
+        "#e8517a",
+        "#f2b632",
+        "#f4f1ea",
+        "#9a66c9"
+      ],
+      "activity": "admire"
+    },
+    {
+      "id": "water_jar",
+      "name": "Gentong Tanah",
+      "category": "decor",
+      "placement": "free",
+      "layer": "prop",
+      "model": "water_jar",
+      "footprint": [
+        0.9,
+        0.9
+      ],
+      "colors": [
+        "#b0643d",
+        "#6f5546"
+      ],
+      "activity": "admire"
+    }
+  ]
+}

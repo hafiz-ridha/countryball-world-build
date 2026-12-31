@@ -1,0 +1,24 @@
+{
+  "id": "sydney_opera_house",
+  "country_id": "AU",
+  "name": "Gedung Opera Sydney",
+  "title": "Sydney Opera House",
+  "place": "Sydney",
+  "about": "Gedung pertunjukan beratap layar putih di tepi pelabuhan, dibuka tahun 1973.",
+  "item": {
+    "model": "sydney_opera_house",
+    "footprint": [
+      20,
+      14
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      6.0,
+      8
+    ]
+  }
+}

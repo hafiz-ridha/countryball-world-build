@@ -1,0 +1,438 @@
+{
+ "npcs": [
+  {
+   "id": "faisal",
+   "name": "Faisal",
+   "spawn": [
+    6,
+    0,
+    7
+   ],
+   "speed": 0.55,
+   "accessories": [
+    {
+     "type": "ghutra",
+     "color": "#c8372f"
+    }
+   ],
+   "likes": {
+    "rest": 3,
+    "chat": 2,
+    "shop": 2,
+    "visit": 1,
+    "wander": 1,
+    "nap": 1,
+    "play": 0.5,
+    "admire": 1,
+    "wait": 2,
+    "feed": 1,
+    "sport": 0.6
+   },
+   "lines": [
+    "Ahlan! Aku Faisal.",
+    "Kopi Arab diseduh dengan kapulaga, lho.",
+    "Rumah Najdi dari tanah liat ini sejuk di siang hari.",
+    "Kapan-kapan duduk di majlis kami, ya."
+   ],
+   "eyes": "round",
+   "brows": "thick",
+   "cheeks": "none"
+  },
+  {
+   "id": "noura",
+   "name": "Noura",
+   "spawn": [
+    -3,
+    0,
+    6.2
+   ],
+   "speed": 0.6,
+   "accessories": [
+    {
+     "type": "rose_crown",
+     "color": "#e0587a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3,
+    "shop": 3,
+    "visit": 1,
+    "wander": 1,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 3,
+    "wait": 1,
+    "feed": 1,
+    "sport": 0.6
+   },
+   "lines": [
+    "Halo, aku Noura!",
+    "Mahkota bunga ini mawar dari Taif.",
+    "Setelah hujan, gurun jadi ungu oleh khuzama.",
+    "Malam ini ada souq malam, tidak ya?"
+   ],
+   "eyes": "sparkle",
+   "brows": "soft",
+   "cheeks": "blush"
+  },
+  {
+   "id": "abu_salem",
+   "name": "Abu Salem",
+   "spawn": [
+    14,
+    0,
+    -0.6
+   ],
+   "speed": 0.5,
+   "accessories": [
+    {
+     "type": "ghutra",
+     "color": "#f7f4ec"
+    }
+   ],
+   "likes": {
+    "rest": 2,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 4,
+    "play": 0.5,
+    "admire": 1,
+    "wait": 1,
+    "feed": 3,
+    "sport": 0.6
+   },
+   "lines": [
+    "Marhaban! Panggil saja Abu Salem.",
+    "Unta itu sabar, asal kamu juga sabar.",
+    "Kurma paling manis dari kebun oasis di barat.",
+    "Dulu orang bermalam di tenda bulu kambing."
+   ],
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none"
+  },
+  {
+   "id": "layla",
+   "name": "Layla",
+   "spawn": [
+    -14.5,
+    0,
+    5
+   ],
+   "speed": 0.75,
+   "accessories": [
+    {
+     "type": "scarf",
+     "color": "#7a5fb0"
+    }
+   ],
+   "likes": {
+    "rest": 0.5,
+    "chat": 2,
+    "shop": 1,
+    "visit": 2,
+    "wander": 1,
+    "nap": 0.5,
+    "play": 4,
+    "admire": 1,
+    "wait": 2,
+    "feed": 1,
+    "sport": 2
+   },
+   "lines": [
+    "Hai, aku Layla! Lomba lompat, yuk?",
+    "Naik metro, seluruh kota kelihatan!",
+    "Kuda Arab larinya kencang sekali.",
+    "Lompat terus, jangan menggelinding!"
+   ],
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "blush"
+  },
+  {
+   "id": "omar",
+   "name": "Omar",
+   "spawn": [
+    3,
+    0,
+    8
+   ],
+   "speed": 0.6,
+   "accessories": [
+    {
+     "type": "taqiyah",
+     "color": "#f7f4ec"
+    },
+    {
+     "type": "glasses",
+     "color": "#2a2a33"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 2,
+    "visit": 3,
+    "wander": 3,
+    "nap": 1,
+    "play": 1,
+    "admire": 2,
+    "wait": 2,
+    "feed": 1,
+    "sport": 0.6
+   },
+   "lines": [
+    "Halo! Aku Omar, dari Jeddah.",
+    "Jendela kayu berukir itu namanya roshan.",
+    "Segitiga di atas tembok itu namanya shurfat.",
+    "Mau bangun apa lagi hari ini?"
+   ],
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none"
+  },
+  {
+   "id": "sara",
+   "name": "Sara",
+   "spawn": [
+    -60,
+    0,
+    -4.2
+   ],
+   "speed": 0.6,
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "straw_hat",
+     "color": "#e2c27a"
+    },
+    {
+     "type": "garland",
+     "color": "#e36a8a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 3,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Ahlan! Aku Sara.",
+    "Unta di taman itu ramah sekali.",
+    "Mawar Taif wanginya sampai ke sini."
+   ]
+  },
+  {
+   "id": "khalid",
+   "name": "Khalid",
+   "spawn": [
+    60,
+    0,
+    -4.2
+   ],
+   "speed": 0.75,
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "cap",
+     "color": "#3f7f6b"
+    },
+    {
+     "type": "medal",
+     "color": "#d9a441"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 1,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 2,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 5
+   },
+   "lines": [
+    "Aku Khalid. Ayo main bola!",
+    "Lapangan ini baru, rumputnya empuk.",
+    "Kalau capek, ada kedai jus di depan."
+   ]
+  },
+  {
+   "id": "ustadh",
+   "name": "Pak Hamad",
+   "spawn": [
+    16,
+    0,
+    -36.5
+   ],
+   "speed": 0.5,
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "ghutra",
+     "color": "#e8d9b5"
+    },
+    {
+     "type": "satchel",
+     "color": "#6b4226"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 2,
+    "shop": 1,
+    "visit": 3,
+    "wander": 2,
+    "nap": 0.5,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 1
+   },
+   "lines": [
+    "Marhaban. Saya Hamad, dosen di kampus ini.",
+    "Museum menyimpan cerita jalur kafilah.",
+    "Di gurun, bintang terlihat sangat jelas."
+   ]
+  }
+ ],
+ "chat": [
+  [
+   "Apa kabar?",
+   "Alhamdulillah, baik! Kamu?"
+  ],
+  [
+   "Sudah minum kopi?",
+   "Sudah, dengan kurma."
+  ],
+  [
+   "Panas sekali hari ini.",
+   "Ayo berteduh di bawah kurma.",
+   "sunny"
+  ],
+  [
+   "Ada bangunan baru, lho!",
+   "Wah, aku mau lihat!"
+  ],
+  [
+   "Sampai nanti, ya.",
+   "Ma'as salamah!"
+  ],
+  [
+   "Hujan! Akhirnya hujan!",
+   "Sebentar lagi gurun berbunga.",
+   "rain"
+  ],
+  [
+   "Bintangnya terang sekali.",
+   "Di gurun memang begitu.",
+   "night"
+  ],
+  [
+   "Selamat pagi!",
+   "Pagi! Ke souq, yuk?",
+   "morning"
+  ],
+  [
+   "Debunya tebal.",
+   "Pakai ghutra, lebih enak.",
+   "dust"
+  ]
+ ],
+ "comfort": [
+  "Jangan sedih, aku ada.",
+  "Semangat, ya!",
+  "Sini, kutuangkan kopi."
+ ],
+ "hush": [
+  "Ssst... jangan berisik."
+ ],
+ "moments": {
+  "rain": [
+   "Hujan itu berkah di sini!"
+  ],
+  "night": [
+   "Belum tidur? Udaranya sejuk, ya.",
+   "Dengar, gurunnya sunyi."
+  ],
+  "morning": [
+   "Selamat pagi! Masih sejuk.",
+   "Souq pagi sudah buka, lho."
+  ],
+  "dust": [
+   "Anginnya membawa debu dari gurun."
+  ],
+  "cloudy": [
+   "Mendung. Semoga hujan."
+  ],
+  "festival": [
+   "Dengar udnya! Itu samri.",
+   "Ayo ikut menari!"
+  ],
+  "parade": [
+   "Itu genderang ardah! Ayo berbaris."
+  ],
+  "market": [
+   "Kurmanya baru dipetik!"
+  ],
+  "night_market": [
+   "Souq malam! Harum kapulaga di mana-mana.",
+   "Coba kurma yang ini!"
+  ]
+ },
+ "cheers": [
+  "Hore!",
+  "Ayo menari!",
+  "Meriah sekali!",
+  "Indahnya!"
+ ],
+ "shelter": [
+  "Berteduh dulu.",
+  "Jarang-jarang hujan begini!",
+  "Tunggu reda, ya."
+ ],
+ "market": [
+  "Kurma ajwa sekilo, ya.",
+  "Boleh kurang sedikit?",
+  "Kapulaganya harum sekali.",
+  "Rempahnya baru datang?"
+ ],
+ "shop": [
+  "Kopi Arab satu!",
+  "Ada kurma sukkari?",
+  "Kain ini bagus sekali."
+ ],
+ "knock": "Halo, ada orang?",
+ "wait_train": [
+  "Sebentar lagi sampai.",
+  "Mau ke mana, ya?",
+  "Relnya tinggi sekali!"
+ ],
+ "wait_bus": [
+  "Busnya mana, ya?",
+  "Naik taksi saja, ah."
+ ],
+ "pennant": "#2f8f5b"
+}

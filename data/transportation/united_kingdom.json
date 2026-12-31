@@ -1,0 +1,257 @@
+{
+	"road": [
+		{
+			"id": "double_bus",
+			"name": "Bus Tingkat",
+			"model": "double_bus",
+			"color": "#c8322a",
+			"length": 5.4,
+			"width": 1.7,
+			"height": 3.5,
+			"speed": 4.0,
+			"parks": false,
+			"stops": true,
+			"horn": "Tooot!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "taxi",
+			"name": "Taksi Hitam",
+			"model": "black_cab",
+			"color": "#26282e",
+			"length": 3.1,
+			"width": 1.44,
+			"height": 1.5,
+			"speed": 4.8,
+			"parks": true,
+			"stops": true,
+			"horn": "Tin tin!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "mini",
+			"name": "Mobil Mini",
+			"model": "bubble",
+			"color": "#2f6fae",
+			"length": 2.7,
+			"width": 1.3,
+			"height": 1.3,
+			"speed": 4.7,
+			"parks": true,
+			"stops": false,
+			"horn": "Tin tin!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "car",
+			"name": "Mobil",
+			"model": "car",
+			"color": "#f4f1ea",
+			"length": 3,
+			"width": 1.4,
+			"height": 1.3,
+			"speed": 5,
+			"parks": true,
+			"stops": false,
+			"horn": "Tin tin!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "truck",
+			"name": "Truk Pos",
+			"model": "truck",
+			"color": "#c8322a",
+			"length": 3.1,
+			"width": 1.56,
+			"height": 1.9,
+			"speed": 3.8,
+			"parks": false,
+			"stops": false,
+			"horn": "Tooot!",
+			"riders": [],
+			"national": false
+		}
+	],
+	"rail": [
+		{
+			"id": "train",
+			"name": "Kereta Bawah Tanah",
+			"model": "train_cab",
+			"car_model": "train_car",
+			"both_ends": true,
+			"color": "#c8322a",
+			"speed": 8,
+			"riders": []
+		},
+		{
+			"id": "locomotive_train",
+			"name": "Kereta Uap",
+			"model": "locomotive",
+			"car_model": "coach",
+			"both_ends": false,
+			"color": "#2f5f4a",
+			"speed": 7,
+			"riders": []
+		}
+	],
+	"water": [
+		{
+			"id": "sailboat",
+			"name": "Perahu Layar",
+			"model": "sailboat",
+			"color": "#2f5fa8",
+			"speed": 2.8,
+			"dwell": 14,
+			"size": [
+				2,
+				2,
+				5
+			],
+			"riders": [
+				[
+					0,
+					0.95,
+					1.7,
+					0.38
+				]
+			],
+			"points": [
+				[
+					16,
+					58.6
+				],
+				[
+					-12,
+					72
+				],
+				[
+					-56,
+					84
+				],
+				[
+					-78,
+					86
+				],
+				[
+					-70,
+					97
+				],
+				[
+					0,
+					104
+				],
+				[
+					72,
+					94
+				],
+				[
+					70,
+					84
+				],
+				[
+					36,
+					70
+				]
+			],
+			"stops": [
+				0
+			],
+			"board": [
+				16,
+				0.1,
+				55.2
+			]
+		},
+		{
+			"id": "canoe",
+			"name": "Perahu Kanal",
+			"model": "canoe",
+			"color": "#2f6f5a",
+			"speed": 1.8,
+			"dwell": 18,
+			"size": [
+				1.1,
+				1.2,
+				4.5
+			],
+			"riders": [
+				[
+					0,
+					0.65,
+					-0.8,
+					0.36
+				],
+				[
+					0,
+					0.65,
+					0.9,
+					0.36
+				]
+			],
+			"points": [
+				[
+					48,
+					51.8
+				],
+				[
+					62,
+					53.5
+				],
+				[
+					75,
+					59
+				],
+				[
+					70,
+					67
+				],
+				[
+					54,
+					68
+				],
+				[
+					38,
+					62
+				],
+				[
+					36,
+					54.5
+				]
+			],
+			"stops": [
+				0
+			],
+			"board": [
+				48,
+				0.1,
+				48.8
+			]
+		}
+	],
+	"air": [
+		{
+			"id": "plane",
+			"name": "Pesawat",
+			"model": "plane",
+			"color": "#f7f7f4",
+			"speed": 22,
+			"first": 35,
+			"every": 75,
+			"riders": [],
+			"from": [
+				250,
+				46,
+				-197
+			],
+			"to": [
+				-250,
+				54,
+				-152
+			]
+		}
+	]
+}

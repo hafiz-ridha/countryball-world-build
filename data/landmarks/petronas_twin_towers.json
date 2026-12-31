@@ -1,0 +1,15 @@
+{
+  "id": "petronas_twin_towers",
+  "country_id": "MY",
+  "name": "Menara Kembar Petronas",
+  "title": "Petronas Twin Towers",
+  "place": "Kuala Lumpur",
+  "about": "Dua menara 88 lantai, 452 m, dihubungkan jembatan langit di lantai 41-42.",
+  "item": {
+    "model": "petronas_twin_towers",
+    "footprint": [20, 12],
+    "colors": ["#ffffff"],
+    "activity": "admire",
+    "light": [0, 2.5, 8.0]
+  }
+}

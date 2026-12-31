@@ -1,0 +1,24 @@
+{
+  "id": "table_mountain",
+  "country_id": "ZA",
+  "name": "Table Mountain",
+  "title": "Table Mountain",
+  "place": "Cape Town",
+  "about": "Gunung berpuncak datar setinggi 1.085 m yang berdiri di utara. Dari stasiun ini kereta gantung naik ke atasnya.",
+  "item": {
+    "model": "table_view",
+    "footprint": [
+      14,
+      10
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      4.0,
+      8
+    ]
+  }
+}

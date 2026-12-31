@@ -1,0 +1,330 @@
+{
+	"id": "TR",
+	"world_id": "turkey_world",
+	"name": "Turki",
+	"flag": "res://assets/countryballs/flag_tr.svg",
+	"flag_icon": "res://assets/countryballs/flag_tr_icon.svg",
+	"catalog": "res://data/architecture/turkey.json",
+	"starter": "res://data/countries/turkey_starter.json",
+	"landmark_id": "hagia_sophia",
+	"landmark": "res://data/landmarks/hagia_sophia.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/turkey_npcs.json",
+	"transportation": "res://data/transportation/turkey.json",
+	"animals": "res://data/characters/turkey_animals.json",
+	"living": "res://data/living/turkey.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 82,
+		"colors": {
+			"grass": "#9fb066",
+			"high": "#b3a570",
+			"rock": "#dcc4a0",
+			"sand": "#e6d4a8",
+			"bank": "#e6d4a8"
+		},
+		"rolling": 2.6,
+		"city": {
+			"x": 101,
+			"z": -76,
+			"w": 31,
+			"d": 78,
+			"columns": 4,
+			"rows": 9,
+			"style": "hips",
+			"paints": [
+				"#f3ead6",
+				"#e8c9a0",
+				"#dfae8a",
+				"#f0dcc0"
+			],
+			"roofs": [
+				"#c4633f",
+				"#a8503a"
+			],
+			"low": 4,
+			"high": 9
+		},
+		"river": [
+			[
+				96,
+				-122
+			],
+			[
+				90,
+				-92
+			],
+			[
+				93,
+				-60
+			],
+			[
+				89,
+				-28
+			],
+			[
+				92,
+				4
+			],
+			[
+				90,
+				34
+			],
+			[
+				94,
+				60
+			]
+		],
+		"hills": [
+			{
+				"kind": "karst",
+				"x": -50,
+				"z": -126,
+				"r": 9,
+				"h": 17
+			},
+			{
+				"kind": "karst",
+				"x": -34,
+				"z": -130,
+				"r": 8,
+				"h": 20
+			},
+			{
+				"kind": "karst",
+				"x": -18,
+				"z": -124,
+				"r": 8,
+				"h": 15
+			},
+			{
+				"kind": "karst",
+				"x": 2,
+				"z": -130,
+				"r": 9,
+				"h": 19
+			},
+			{
+				"kind": "mesa",
+				"x": 48,
+				"z": -130,
+				"r": 36,
+				"h": 13,
+				"rz": 21.599999999999998
+			},
+			{
+				"kind": "dome",
+				"x": 122,
+				"z": -90,
+				"r": 34,
+				"h": 14
+			}
+		],
+		"flats": [
+			[
+				116.5,
+				-37,
+				17,
+				41,
+				0.4,
+				12
+			],
+			[
+				-108,
+				-6,
+				24,
+				25,
+				0.1,
+				12,
+				"#d6cab0"
+			],
+			[
+				-84,
+				-6,
+				5,
+				3,
+				0.1,
+				6,
+				"#cfc4ad"
+			],
+			[
+				-30,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-6,
+				-98,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				20,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			]
+		],
+		"homes": [
+			[
+				"rumah_safranbolu",
+				"#c4633f",
+				-30,
+				-97,
+				0
+			],
+			[
+				"yali",
+				"#c4633f",
+				-6,
+				-98,
+				0
+			],
+			[
+				"rumah_gua",
+				"#e0c4a0",
+				20,
+				-97,
+				0
+			]
+		],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"cypress",
+				"#3f6b3c",
+				-134,
+				-138,
+				268,
+				50,
+				67,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"cypress",
+				"#3f6b3c",
+				84,
+				-88,
+				50,
+				118,
+				31,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"cypress",
+				"#2f5f3f",
+				-134,
+				-88,
+				50,
+				118,
+				40,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"cypress",
+				"#3f6b3c",
+				-132,
+				30,
+				264,
+				12,
+				22,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"plane_tree",
+				"#7fae5a",
+				-134,
+				-138,
+				268,
+				50,
+				67,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"plane_tree",
+				"#7fae5a",
+				84,
+				-88,
+				50,
+				118,
+				31,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"plane_tree",
+				"#6fa84f",
+				-134,
+				-88,
+				50,
+				118,
+				40,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"plane_tree",
+				"#7fae5a",
+				-132,
+				30,
+				264,
+				12,
+				22,
+				0.25,
+				21.0,
+				1.15
+			]
+		]
+	},
+	"drives_on": "right",
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "tr_ferry_terminal",
+		"ship": "#e98a3a"
+	}
+}

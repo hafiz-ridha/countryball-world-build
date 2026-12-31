@@ -1,0 +1,1744 @@
+{
+  "objects": [
+    {
+      "item": "rumah_kampung",
+      "position": [
+        -29,
+        0,
+        -8
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "rumah_negeri",
+      "position": [
+        -17,
+        0,
+        -8
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "colonial",
+      "position": [
+        -1,
+        0,
+        -12
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "shophouse",
+      "position": [
+        12,
+        0,
+        -6
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "shophouse",
+      "position": [
+        16,
+        0,
+        -6
+      ],
+      "rotation": 0,
+      "color": 1
+    },
+    {
+      "item": "shophouse",
+      "position": [
+        20,
+        0,
+        -6
+      ],
+      "rotation": 0,
+      "color": 2
+    },
+    {
+      "item": "shophouse",
+      "position": [
+        18,
+        0,
+        14
+      ],
+      "rotation": 0,
+      "color": 3
+    },
+    {
+      "item": "shophouse",
+      "position": [
+        22,
+        0,
+        14
+      ],
+      "rotation": 0,
+      "color": 4
+    },
+    {
+      "item": "office_tower",
+      "position": [
+        28,
+        0,
+        -6
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "office_tower",
+      "position": [
+        36,
+        0,
+        -14
+      ],
+      "rotation": 0,
+      "color": 1
+    },
+    {
+      "item": "office_tower",
+      "position": [
+        28,
+        0,
+        -16
+      ],
+      "rotation": 0,
+      "color": 2
+    },
+    {
+      "item": "apartment",
+      "position": [
+        20,
+        0,
+        -17
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "apartment",
+      "position": [
+        28,
+        0,
+        15
+      ],
+      "rotation": 180,
+      "color": 1
+    },
+    {
+      "item": "mamak",
+      "position": [
+        17,
+        0,
+        8
+      ],
+      "rotation": 180,
+      "color": 0
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        -3,
+        0,
+        -7
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        -3,
+        0,
+        -5
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        -3,
+        0,
+        -3
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        -3,
+        0,
+        -1
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        -1,
+        0,
+        -7
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        -1,
+        0,
+        -5
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        -1,
+        0,
+        -3
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        -1,
+        0,
+        -1
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        1,
+        0,
+        -7
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        1,
+        0,
+        -5
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        1,
+        0,
+        -3
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        1,
+        0,
+        -1
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        11,
+        0,
+        -1
+      ],
+      "rotation": 0,
+      "color": 1
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        13,
+        0,
+        -1
+      ],
+      "rotation": 0,
+      "color": 1
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        15,
+        0,
+        -1
+      ],
+      "rotation": 0,
+      "color": 1
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        17,
+        0,
+        -1
+      ],
+      "rotation": 0,
+      "color": 1
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        19,
+        0,
+        -1
+      ],
+      "rotation": 0,
+      "color": 1
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        21,
+        0,
+        -1
+      ],
+      "rotation": 0,
+      "color": 1
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        23,
+        0,
+        -1
+      ],
+      "rotation": 0,
+      "color": 1
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        25,
+        0,
+        -1
+      ],
+      "rotation": 0,
+      "color": 1
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        27,
+        0,
+        -1
+      ],
+      "rotation": 0,
+      "color": 1
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        29,
+        0,
+        -1
+      ],
+      "rotation": 0,
+      "color": 1
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        31,
+        0,
+        -1
+      ],
+      "rotation": 0,
+      "color": 1
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        17,
+        0,
+        19
+      ],
+      "rotation": 0,
+      "color": 1
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        19,
+        0,
+        19
+      ],
+      "rotation": 0,
+      "color": 1
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        21,
+        0,
+        19
+      ],
+      "rotation": 0,
+      "color": 1
+    },
+    {
+      "item": "sidewalk",
+      "position": [
+        23,
+        0,
+        19
+      ],
+      "rotation": 0,
+      "color": 1
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -36,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -36,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -32,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -32,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -28,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -28,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -24,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -24,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -20,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -20,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -16,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -16,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -12,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -12,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -8,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue_cross",
+      "position": [
+        -8,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -4,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -4,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue_cross",
+      "position": [
+        0,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        0,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        4,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        4,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        8,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        8,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        12,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        12,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        16,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        16,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        20,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        20,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        24,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        24,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        28,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        28,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        32,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        32,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        36,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        36,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -36,
+        0,
+        6
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -36,
+        0,
+        10
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -36,
+        0,
+        14
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        -36,
+        0,
+        18
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        12,
+        0,
+        6
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        12,
+        0,
+        10
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        12,
+        0,
+        14
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        12,
+        0,
+        18
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        36,
+        0,
+        6
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        36,
+        0,
+        10
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        36,
+        0,
+        14
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "avenue",
+      "position": [
+        36,
+        0,
+        18
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "parking",
+      "position": [
+        24,
+        0,
+        6
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "parking",
+      "position": [
+        -20,
+        0,
+        6
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "bus_stop",
+      "position": [
+        -28,
+        0,
+        -1
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "bus_stop",
+      "position": [
+        4,
+        0,
+        25
+      ],
+      "rotation": 180,
+      "color": 1
+    },
+    {
+      "item": "guideway",
+      "position": [
+        -38,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        -34,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        -30,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        -26,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        -22,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        -18,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        -14,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        -10,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        -6,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        -2,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        2,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        6,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        10,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        14,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        18,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        22,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        26,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        30,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        34,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        38,
+        0,
+        -25
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        9,
+        0,
+        -22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        9,
+        0,
+        -18
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        9,
+        0,
+        -14
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        9,
+        0,
+        -10
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        9,
+        0,
+        -6
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        9,
+        0,
+        -2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "guideway_span",
+      "position": [
+        9,
+        0,
+        2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        9,
+        0,
+        6
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        9,
+        0,
+        10
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        9,
+        0,
+        14
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        9,
+        0,
+        18
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "guideway_span",
+      "position": [
+        9,
+        0,
+        22
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "guideway",
+      "position": [
+        9,
+        0,
+        26
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "raised_station",
+      "position": [
+        2,
+        0,
+        -22
+      ],
+      "rotation": 180,
+      "color": 0
+    },
+    {
+      "item": "raised_station",
+      "position": [
+        6,
+        0,
+        10
+      ],
+      "rotation": 90,
+      "color": 1
+    },
+    {
+      "item": "fountain",
+      "position": [
+        -2,
+        0,
+        12
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "pentas",
+      "position": [
+        -12,
+        0,
+        13
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "wakaf",
+      "position": [
+        4,
+        0,
+        18
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "market_stall",
+      "position": [
+        -32,
+        0,
+        9
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "market_stall",
+      "position": [
+        -32,
+        0,
+        15
+      ],
+      "rotation": 180,
+      "color": 2
+    },
+    {
+      "item": "market_stall",
+      "position": [
+        -28,
+        0,
+        9
+      ],
+      "rotation": 0,
+      "color": 1
+    },
+    {
+      "item": "market_stall",
+      "position": [
+        -28,
+        0,
+        15
+      ],
+      "rotation": 180,
+      "color": 3
+    },
+    {
+      "item": "market_stall",
+      "position": [
+        -24,
+        0,
+        9
+      ],
+      "rotation": 0,
+      "color": 2
+    },
+    {
+      "item": "market_stall",
+      "position": [
+        -24,
+        0,
+        15
+      ],
+      "rotation": 180,
+      "color": 0
+    },
+    {
+      "item": "flagpole",
+      "position": [
+        4.5,
+        0,
+        -5.5
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "wau",
+      "position": [
+        -6,
+        0,
+        -5.5
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "hibiscus",
+      "position": [
+        -7.5,
+        0,
+        -3
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "hibiscus",
+      "position": [
+        5.5,
+        0,
+        -3.2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "hibiscus",
+      "position": [
+        -22.8,
+        0,
+        -5
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "flower_bed",
+      "position": [
+        -2,
+        0,
+        16.5
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "water_jar",
+      "position": [
+        -23,
+        0,
+        -2.8
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "bench",
+      "position": [
+        -5.5,
+        0,
+        8
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "bench",
+      "position": [
+        1.5,
+        0,
+        8.2
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "bench",
+      "position": [
+        -9,
+        0,
+        -1.2
+      ],
+      "rotation": 180,
+      "color": 0
+    },
+    {
+      "item": "rain_tree",
+      "position": [
+        -11,
+        0,
+        -3
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "rain_tree",
+      "position": [
+        -6,
+        0,
+        18
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "rain_tree",
+      "position": [
+        30.5,
+        0,
+        9
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "rain_tree",
+      "position": [
+        -15,
+        0,
+        8
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "coconut_palm",
+      "position": [
+        -35.5,
+        0,
+        -5
+      ],
+      "rotation": 40,
+      "color": 0
+    },
+    {
+      "item": "coconut_palm",
+      "position": [
+        -37,
+        0,
+        -11
+      ],
+      "rotation": 200,
+      "color": 1
+    },
+    {
+      "item": "coconut_palm",
+      "position": [
+        -8.5,
+        0,
+        -14.5
+      ],
+      "rotation": 90,
+      "color": 0
+    },
+    {
+      "item": "jungle_tree",
+      "position": [
+        -36,
+        0,
+        -18
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "jungle_tree",
+      "position": [
+        -34,
+        0,
+        -21.5
+      ],
+      "rotation": 60,
+      "color": 1
+    },
+    {
+      "item": "banana",
+      "position": [
+        -33,
+        0,
+        -16.5
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "banana",
+      "position": [
+        -31.8,
+        0,
+        -17.6
+      ],
+      "rotation": 30,
+      "color": 1
+    },
+    {
+      "item": "bamboo_fence",
+      "position": [
+        -34,
+        0,
+        -3.6
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "bamboo_fence",
+      "position": [
+        -32,
+        0,
+        -3.6
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "bamboo_fence",
+      "position": [
+        -30,
+        0,
+        -3.6
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "street_lamp",
+      "position": [
+        -16,
+        0,
+        -0.7
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "street_lamp",
+      "position": [
+        -6,
+        0,
+        -0.7
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "street_lamp",
+      "position": [
+        6.6,
+        0,
+        -0.7
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "street_lamp",
+      "position": [
+        24,
+        0,
+        -0.7000000000000002
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "street_lamp",
+      "position": [
+        -20,
+        0,
+        18.6
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "street_lamp",
+      "position": [
+        -8,
+        0,
+        18.6
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "street_lamp",
+      "position": [
+        1.2,
+        0,
+        19.4
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "street_lamp",
+      "position": [
+        -7,
+        0,
+        9
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "street_lamp",
+      "position": [
+        -33.2,
+        0,
+        12
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "street_lamp",
+      "position": [
+        -20,
+        0,
+        12
+      ],
+      "rotation": 0,
+      "color": 0
+    },
+    {
+      "item": "street_lamp",
+      "position": [
+        15,
+        0,
+        19
+      ],
+      "rotation": 0,
+      "color": 0
+    }
+  ]
+}

@@ -1,0 +1,537 @@
+{
+ "categories": [
+  {
+   "id": "blocks",
+   "name": "Balok Bangunan"
+  }
+ ],
+ "items": [
+  {
+   "id": "block_grass",
+   "name": "Balok Rumput",
+   "category": "blocks",
+   "placement": "grid",
+   "grid": 1,
+   "grid_offset": [
+    0.5,
+    0.5
+   ],
+   "layer": "prop",
+   "stack": true,
+   "paint": true,
+   "model": "block_grass",
+   "footprint": [
+    1,
+    1
+   ],
+   "colors": [
+    "#6fb04c",
+    "#8bc34a",
+    "#4f9a45",
+    "#f4f7fa"
+   ],
+   "style": "modern",
+   "size": "kecil"
+  },
+  {
+   "id": "block_dirt",
+   "name": "Balok Tanah",
+   "category": "blocks",
+   "placement": "grid",
+   "grid": 1,
+   "grid_offset": [
+    0.5,
+    0.5
+   ],
+   "layer": "prop",
+   "stack": true,
+   "paint": true,
+   "model": "block_dirt",
+   "footprint": [
+    1,
+    1
+   ],
+   "colors": [
+    "#8a6240",
+    "#a87850",
+    "#6b4a30"
+   ],
+   "style": "modern",
+   "size": "kecil"
+  },
+  {
+   "id": "block_stone",
+   "name": "Balok Batu",
+   "category": "blocks",
+   "placement": "grid",
+   "grid": 1,
+   "grid_offset": [
+    0.5,
+    0.5
+   ],
+   "layer": "prop",
+   "stack": true,
+   "paint": true,
+   "model": "block_stone",
+   "footprint": [
+    1,
+    1
+   ],
+   "colors": [
+    "#8f949a",
+    "#b8ad98",
+    "#5f646c",
+    "#c9b08a"
+   ],
+   "style": "modern",
+   "size": "kecil"
+  },
+  {
+   "id": "block_sand",
+   "name": "Balok Pasir",
+   "category": "blocks",
+   "placement": "grid",
+   "grid": 1,
+   "grid_offset": [
+    0.5,
+    0.5
+   ],
+   "layer": "prop",
+   "stack": true,
+   "paint": true,
+   "model": "block_sand",
+   "footprint": [
+    1,
+    1
+   ],
+   "colors": [
+    "#e8d49a",
+    "#d8a768",
+    "#c87a4a"
+   ],
+   "style": "modern",
+   "size": "kecil"
+  },
+  {
+   "id": "block_wood",
+   "name": "Balok Kayu",
+   "category": "blocks",
+   "placement": "grid",
+   "grid": 1,
+   "grid_offset": [
+    0.5,
+    0.5
+   ],
+   "layer": "prop",
+   "stack": true,
+   "paint": true,
+   "model": "block_wood",
+   "footprint": [
+    1,
+    1
+   ],
+   "colors": [
+    "#b9804f",
+    "#7a4a2a",
+    "#e0b880",
+    "#c8402f",
+    "#2f6fae"
+   ],
+   "style": "modern",
+   "size": "kecil"
+  },
+  {
+   "id": "block_concrete",
+   "name": "Balok Beton",
+   "category": "blocks",
+   "placement": "grid",
+   "grid": 1,
+   "grid_offset": [
+    0.5,
+    0.5
+   ],
+   "layer": "prop",
+   "stack": true,
+   "paint": true,
+   "model": "block_concrete",
+   "footprint": [
+    1,
+    1
+   ],
+   "colors": [
+    "#c4c6c4",
+    "#f4f1ea",
+    "#7c8086",
+    "#f2b8c6",
+    "#a8d4e8",
+    "#f6dc8c"
+   ],
+   "style": "modern",
+   "size": "kecil"
+  },
+  {
+   "id": "block_brick",
+   "name": "Balok Bata",
+   "category": "blocks",
+   "placement": "grid",
+   "grid": 1,
+   "grid_offset": [
+    0.5,
+    0.5
+   ],
+   "layer": "prop",
+   "stack": true,
+   "paint": true,
+   "model": "block_brick",
+   "footprint": [
+    1,
+    1
+   ],
+   "colors": [
+    "#b5532f",
+    "#8c3f2a",
+    "#d9a06a",
+    "#e8e0d0"
+   ],
+   "style": "modern",
+   "size": "kecil"
+  },
+  {
+   "id": "block_glass",
+   "name": "Balok Kaca",
+   "category": "blocks",
+   "placement": "grid",
+   "grid": 1,
+   "grid_offset": [
+    0.5,
+    0.5
+   ],
+   "layer": "prop",
+   "stack": true,
+   "paint": true,
+   "model": "block_glass",
+   "footprint": [
+    1,
+    1
+   ],
+   "colors": [
+    "#9fd6ea",
+    "#a8e0c0",
+    "#f6c8a0",
+    "#d0b8ec"
+   ],
+   "style": "modern",
+   "size": "kecil"
+  },
+  {
+   "id": "block_tile",
+   "name": "Balok Ubin",
+   "category": "blocks",
+   "placement": "grid",
+   "grid": 1,
+   "grid_offset": [
+    0.5,
+    0.5
+   ],
+   "layer": "prop",
+   "stack": true,
+   "paint": true,
+   "model": "block_tile",
+   "footprint": [
+    1,
+    1
+   ],
+   "colors": [
+    "#2f6fae",
+    "#3f8f5b",
+    "#c8402f",
+    "#33363b"
+   ],
+   "style": "modern",
+   "size": "kecil"
+  },
+  {
+   "id": "block_roof",
+   "name": "Balok Atap",
+   "category": "blocks",
+   "placement": "grid",
+   "grid": 1,
+   "grid_offset": [
+    0.5,
+    0.5
+   ],
+   "layer": "prop",
+   "stack": true,
+   "paint": true,
+   "model": "block_roof",
+   "footprint": [
+    1,
+    1
+   ],
+   "colors": [
+    "#b5532f",
+    "#3f6f8c",
+    "#5b4636",
+    "#3f8f5b"
+   ],
+   "style": "modern",
+   "size": "kecil"
+  },
+  {
+   "id": "block_slab",
+   "name": "Balok Setengah",
+   "category": "blocks",
+   "placement": "grid",
+   "grid": 1,
+   "grid_offset": [
+    0.5,
+    0.5
+   ],
+   "layer": "prop",
+   "stack": true,
+   "paint": true,
+   "model": "block_slab",
+   "footprint": [
+    1,
+    1
+   ],
+   "colors": [
+    "#b9804f",
+    "#c4c6c4",
+    "#b5532f",
+    "#f4f1ea"
+   ],
+   "style": "modern",
+   "size": "kecil"
+  },
+  {
+   "id": "block_stairs",
+   "name": "Balok Tangga",
+   "category": "blocks",
+   "placement": "grid",
+   "grid": 1,
+   "grid_offset": [
+    0.5,
+    0.5
+   ],
+   "layer": "prop",
+   "stack": true,
+   "paint": true,
+   "model": "block_stairs",
+   "footprint": [
+    1,
+    1
+   ],
+   "colors": [
+    "#b9804f",
+    "#c4c6c4",
+    "#b5532f",
+    "#f4f1ea"
+   ],
+   "style": "modern",
+   "size": "kecil"
+  },
+  {
+   "id": "block_pillar",
+   "name": "Balok Tiang",
+   "category": "blocks",
+   "placement": "grid",
+   "grid": 1,
+   "grid_offset": [
+    0.5,
+    0.5
+   ],
+   "layer": "prop",
+   "stack": true,
+   "paint": true,
+   "model": "block_pillar",
+   "footprint": [
+    1,
+    1
+   ],
+   "colors": [
+    "#f4f1ea",
+    "#b9804f",
+    "#d9a441",
+    "#8f949a"
+   ],
+   "style": "modern",
+   "size": "kecil"
+  },
+  {
+   "id": "block_rail",
+   "name": "Balok Pagar",
+   "category": "blocks",
+   "placement": "grid",
+   "grid": 1,
+   "grid_offset": [
+    0.5,
+    0.5
+   ],
+   "layer": "prop",
+   "stack": true,
+   "paint": true,
+   "model": "block_rail",
+   "footprint": [
+    1,
+    1
+   ],
+   "colors": [
+    "#f4f1ea",
+    "#b9804f",
+    "#33363b",
+    "#d9a441"
+   ],
+   "style": "modern",
+   "size": "kecil"
+  },
+  {
+   "id": "food_truck",
+   "name": "Truk Makanan",
+   "category": "shops",
+   "placement": "free",
+   "layer": "structure",
+   "model": "food_truck",
+   "footprint": [
+    5,
+    3
+   ],
+   "colors": [
+    "#e0502e",
+    "#2f8f9a",
+    "#ffb02e",
+    "#ff8fae"
+   ],
+   "style": "modern",
+   "size": "sedang",
+   "activity": "shop",
+   "fun": "eat"
+  },
+  {
+   "id": "coffee_stand",
+   "name": "Kedai Kopi",
+   "category": "shops",
+   "placement": "free",
+   "layer": "prop",
+   "model": "coffee_stand",
+   "footprint": [
+    3,
+    3
+   ],
+   "colors": [
+    "#8c5a34",
+    "#3f8f5b",
+    "#c8402f"
+   ],
+   "style": "modern",
+   "size": "kecil",
+   "activity": "shop",
+   "fun": "eat"
+  },
+  {
+   "id": "juice_bar",
+   "name": "Kedai Jus",
+   "category": "shops",
+   "placement": "free",
+   "layer": "prop",
+   "model": "juice_bar",
+   "footprint": [
+    3,
+    3
+   ],
+   "colors": [
+    "#ff9a3e",
+    "#6fb04c",
+    "#ff7f9a"
+   ],
+   "style": "modern",
+   "size": "kecil",
+   "activity": "shop",
+   "fun": "eat"
+  },
+  {
+   "id": "food_court",
+   "name": "Pujasera",
+   "category": "shops",
+   "placement": "free",
+   "layer": "structure",
+   "model": "food_court",
+   "footprint": [
+    12,
+    10
+   ],
+   "colors": [
+    "#b5532f",
+    "#3f6f8c",
+    "#5b8a4a"
+   ],
+   "style": "modern",
+   "size": "besar",
+   "activity": "market",
+   "fun": "eat",
+   "shelter": true
+  },
+  {
+   "id": "serving_counter",
+   "name": "Meja Saji",
+   "category": "shops",
+   "placement": "free",
+   "layer": "prop",
+   "model": "serving_counter",
+   "footprint": [
+    4,
+    1
+   ],
+   "colors": [
+    "#b9804f",
+    "#c8402f",
+    "#3f8f5b"
+   ],
+   "style": "modern",
+   "size": "kecil",
+   "activity": "shop",
+   "fun": "eat"
+  },
+  {
+   "id": "dining_set",
+   "name": "Meja Makan",
+   "category": "decor",
+   "placement": "free",
+   "layer": "prop",
+   "model": "dining_set",
+   "footprint": [
+    3,
+    3
+   ],
+   "colors": [
+    "#b9804f",
+    "#f4f1ea",
+    "#c8402f",
+    "#2f8f9a"
+   ],
+   "style": "modern",
+   "size": "kecil",
+   "activity": "rest",
+   "fun": "picnic"
+  },
+  {
+   "id": "menu_board",
+   "name": "Papan Menu",
+   "category": "decor",
+   "placement": "free",
+   "layer": "prop",
+   "model": "menu_board",
+   "footprint": [
+    1,
+    1
+   ],
+   "colors": [
+    "#b9804f",
+    "#c8402f",
+    "#3f8f5b"
+   ],
+   "style": "modern",
+   "size": "kecil"
+  }
+ ]
+}

@@ -1,0 +1,396 @@
+{
+	"id": "GB",
+	"world_id": "united_kingdom_world",
+	"name": "Inggris Raya",
+	"flag": "res://assets/countryballs/flag_gb.svg",
+	"flag_icon": "res://assets/countryballs/flag_gb_icon.svg",
+	"catalog": "res://data/architecture/united_kingdom.json",
+	"starter": "res://data/countries/united_kingdom_starter.json",
+	"landmark_id": "elizabeth_tower",
+	"landmark": "res://data/landmarks/elizabeth_tower.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/united_kingdom_npcs.json",
+	"transportation": "res://data/transportation/united_kingdom.json",
+	"animals": "res://data/characters/united_kingdom_animals.json",
+	"living": "res://data/living/united_kingdom.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 117,
+		"colors": {
+			"grass": "#74ab52",
+			"high": "#8a9a5a",
+			"rock": "#8a8a84",
+			"sand": "#dccfa6",
+			"bank": "#dccfa6"
+		},
+		"rolling": 3.6,
+		"city": {
+			"x": 101,
+			"z": -76,
+			"w": 31,
+			"d": 78,
+			"columns": 4,
+			"rows": 9,
+			"style": "gables",
+			"paints": [
+				"#a85a42",
+				"#c98f6a",
+				"#d8c8a8",
+				"#8f6a5a"
+			],
+			"roofs": [
+				"#5a5f66",
+				"#7a4a3a"
+			],
+			"low": 5,
+			"high": 10
+		},
+		"river": [
+			[
+				96,
+				-122
+			],
+			[
+				90,
+				-92
+			],
+			[
+				93,
+				-60
+			],
+			[
+				89,
+				-28
+			],
+			[
+				92,
+				4
+			],
+			[
+				90,
+				34
+			],
+			[
+				94,
+				60
+			]
+		],
+		"hills": [
+			{
+				"kind": "dome",
+				"x": -60,
+				"z": -126,
+				"r": 50,
+				"h": 13
+			},
+			{
+				"kind": "dome",
+				"x": 10,
+				"z": -132,
+				"r": 54,
+				"h": 16
+			},
+			{
+				"kind": "dome",
+				"x": 76,
+				"z": -126,
+				"r": 42,
+				"h": 12
+			},
+			{
+				"kind": "dome",
+				"x": -122,
+				"z": -70,
+				"r": 28,
+				"h": 11
+			},
+			{
+				"kind": "dome",
+				"x": 126,
+				"z": -100,
+				"r": 28,
+				"h": 10
+			}
+		],
+		"flats": [
+			[
+				116.5,
+				-37,
+				17,
+				41,
+				0.4,
+				12
+			],
+			[
+				-30,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-6,
+				-98,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				20,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				-22,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-100,
+				0,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				20,
+				7,
+				7,
+				0.5,
+				9
+			]
+		],
+		"homes": [
+			[
+				"cottage_jerami",
+				"#b8935a",
+				-30,
+				-97,
+				0
+			],
+			[
+				"terrace_georgia",
+				"#c9b08a",
+				-6,
+				-98,
+				0
+			],
+			[
+				"rumah_tudor",
+				"#7a4a3a",
+				20,
+				-97,
+				0
+			],
+			[
+				"cottage_jerami",
+				"#b8935a",
+				-98,
+				-22,
+				90
+			],
+			[
+				"terrace_georgia",
+				"#c9b08a",
+				-100,
+				0,
+				90
+			],
+			[
+				"rumah_tudor",
+				"#7a4a3a",
+				-98,
+				20,
+				90
+			]
+		],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"oak",
+				"#4f8f45",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"oak",
+				"#4f8f45",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"oak",
+				"#5f9a4a",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"oak",
+				"#4f8f45",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"birch",
+				"#e8c24a",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"birch",
+				"#e8c24a",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"birch",
+				"#9ab84a",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"birch",
+				"#e8c24a",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"pine",
+				"#4a7a4a",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"pine",
+				"#4a7a4a",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"pine",
+				"#2f6b46",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"pine",
+				"#4a7a4a",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				21.0,
+				1.15
+			]
+		]
+	},
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "gb_ferry_terminal",
+		"ship": "#e98a3a"
+	}
+}

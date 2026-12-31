@@ -1,0 +1,264 @@
+{
+	"road": [
+		{
+			"id": "bus",
+			"name": "Bus",
+			"model": "bus",
+			"color": "#c8283c",
+			"length": 5.4,
+			"width": 1.66,
+			"height": 2.3,
+			"speed": 4.2,
+			"parks": false,
+			"stops": true,
+			"horn": "Tooot!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "teksi",
+			"name": "Teksi",
+			"model": "teksi",
+			"color": "#d42a2f",
+			"length": 3,
+			"width": 1.4,
+			"height": 1.5,
+			"speed": 4.8,
+			"parks": true,
+			"stops": true,
+			"horn": "Tin tin!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "motorcycle",
+			"name": "Motor",
+			"model": "motorcycle",
+			"color": "#2b6cb0",
+			"length": 1.9,
+			"width": 0.7,
+			"height": 1.5,
+			"speed": 5.2,
+			"parks": true,
+			"stops": false,
+			"horn": "Tin!",
+			"riders": [
+				[
+					0,
+					1.08,
+					0.15,
+					0.38
+				]
+			],
+			"national": true
+		},
+		{
+			"id": "car",
+			"name": "Mobil",
+			"model": "car",
+			"color": "#3f7fbf",
+			"length": 3,
+			"width": 1.4,
+			"height": 1.3,
+			"speed": 5,
+			"parks": true,
+			"stops": false,
+			"horn": "Tin tin!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "compact",
+			"name": "Mobil Kompak",
+			"model": "car",
+			"color": "#e8c33a",
+			"length": 3,
+			"width": 1.4,
+			"height": 1.3,
+			"speed": 4.7,
+			"parks": true,
+			"stops": false,
+			"horn": "Tin tin!",
+			"riders": []
+		},
+		{
+			"id": "truck",
+			"name": "Lori",
+			"model": "truck",
+			"color": "#2f8f5b",
+			"length": 3.1,
+			"width": 1.56,
+			"height": 1.9,
+			"speed": 3.8,
+			"parks": false,
+			"stops": false,
+			"horn": "Tooot!",
+			"riders": []
+		}
+	],
+	"rail": [
+		{
+			"id": "lrt",
+			"name": "LRT",
+			"model": "lrt_cab",
+			"car_model": "lrt_car",
+			"both_ends": true,
+			"color": "#eef1f3",
+			"speed": 8,
+			"riders": []
+		},
+		{
+			"id": "mrt",
+			"name": "MRT",
+			"model": "mrt_cab",
+			"car_model": "mrt_car",
+			"both_ends": true,
+			"color": "#e3e8ea",
+			"speed": 7.5,
+			"riders": []
+		}
+	],
+	"water": [
+		{
+			"id": "ferry",
+			"name": "Feri",
+			"model": "ferry",
+			"color": "#f4f1e8",
+			"speed": 3.2,
+			"dwell": 14,
+			"size": [
+				2.9,
+				2.2,
+				9
+			],
+			"riders": [],
+			"points": [
+				[
+					16,
+					58.6
+				],
+				[
+					-12,
+					72
+				],
+				[
+					-56,
+					84
+				],
+				[
+					-78,
+					86
+				],
+				[
+					-70,
+					97
+				],
+				[
+					0,
+					104
+				],
+				[
+					72,
+					94
+				],
+				[
+					70,
+					84
+				],
+				[
+					36,
+					70
+				]
+			],
+			"stops": [
+				0
+			],
+			"board": [
+				16,
+				0.1,
+				55.2
+			]
+		},
+		{
+			"id": "sampan",
+			"name": "Sampan",
+			"model": "sampan",
+			"color": "#2f7d6b",
+			"speed": 1.8,
+			"dwell": 18,
+			"size": [
+				1.4,
+				1.4,
+				4.8
+			],
+			"riders": [
+				[
+					0,
+					0.75,
+					1.1,
+					0.38
+				]
+			],
+			"points": [
+				[
+					48,
+					51.8
+				],
+				[
+					62,
+					53.5
+				],
+				[
+					75,
+					59
+				],
+				[
+					70,
+					67
+				],
+				[
+					54,
+					68
+				],
+				[
+					38,
+					62
+				],
+				[
+					36,
+					54.5
+				]
+			],
+			"stops": [
+				0
+			],
+			"board": [
+				48,
+				0.1,
+				48.8
+			]
+		}
+	],
+	"air": [
+		{
+			"id": "plane",
+			"name": "Pesawat",
+			"model": "plane",
+			"color": "#f7f7f4",
+			"speed": 22,
+			"first": 35,
+			"every": 75,
+			"riders": [],
+			"from": [
+				250,
+				46,
+				-197
+			],
+			"to": [
+				-250,
+				54,
+				-152
+			]
+		}
+	]
+}

@@ -1,0 +1,253 @@
+{
+	"road": [
+		{
+			"id": "suv",
+			"name": "Mobil Besar",
+			"model": "suv",
+			"color": "#f4f1ea",
+			"length": 3,
+			"width": 1.4,
+			"height": 1.5,
+			"speed": 5,
+			"parks": true,
+			"stops": false,
+			"horn": "Tin tin!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "taxi",
+			"name": "Taksi",
+			"model": "taxi",
+			"color": "#e8dcc0",
+			"length": 3,
+			"width": 1.4,
+			"height": 1.5,
+			"speed": 4.8,
+			"parks": true,
+			"stops": true,
+			"horn": "Tin tin!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "car",
+			"name": "Mobil",
+			"model": "car",
+			"color": "#c8322a",
+			"length": 3,
+			"width": 1.4,
+			"height": 1.3,
+			"speed": 5,
+			"parks": true,
+			"stops": false,
+			"horn": "Tin tin!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "bus",
+			"name": "Bus",
+			"model": "bus",
+			"color": "#c8322a",
+			"length": 5.4,
+			"width": 1.66,
+			"height": 2.3,
+			"speed": 4.2,
+			"parks": false,
+			"stops": true,
+			"horn": "Tooot!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "pickup",
+			"name": "Pikap",
+			"model": "pickup",
+			"color": "#8a9aa3",
+			"length": 3,
+			"width": 1.4,
+			"height": 1.5,
+			"speed": 4.8,
+			"parks": true,
+			"stops": false,
+			"horn": "Tin tin!",
+			"riders": [],
+			"national": false
+		}
+	],
+	"rail": [
+		{
+			"id": "metro",
+			"name": "Metro Dubai",
+			"model": "metro_cab",
+			"car_model": "metro_car",
+			"both_ends": true,
+			"color": "#2f8fa8",
+			"speed": 8,
+			"riders": []
+		}
+	],
+	"water": [
+		{
+			"id": "dhow",
+			"name": "Dhow",
+			"model": "dhow",
+			"color": "#a8743f",
+			"speed": 2.8,
+			"dwell": 14,
+			"size": [
+				2.4,
+				2.4,
+				6.2
+			],
+			"riders": [
+				[
+					0,
+					1.0,
+					0.3,
+					0.38
+				],
+				[
+					0.4,
+					1.0,
+					-1.4,
+					0.38
+				]
+			],
+			"points": [
+				[
+					16,
+					58.6
+				],
+				[
+					-12,
+					72
+				],
+				[
+					-56,
+					84
+				],
+				[
+					-78,
+					86
+				],
+				[
+					-70,
+					97
+				],
+				[
+					0,
+					104
+				],
+				[
+					72,
+					94
+				],
+				[
+					70,
+					84
+				],
+				[
+					36,
+					70
+				]
+			],
+			"stops": [
+				0
+			],
+			"board": [
+				16,
+				0.1,
+				55.2
+			]
+		},
+		{
+			"id": "motorboat",
+			"name": "Abra",
+			"model": "motorboat",
+			"color": "#f4f1ea",
+			"speed": 1.8,
+			"dwell": 18,
+			"size": [
+				2,
+				1.6,
+				5
+			],
+			"riders": [
+				[
+					-0.3,
+					1.15,
+					0.5,
+					0.36
+				],
+				[
+					0.35,
+					1.15,
+					1.3,
+					0.36
+				]
+			],
+			"points": [
+				[
+					48,
+					51.8
+				],
+				[
+					62,
+					53.5
+				],
+				[
+					75,
+					59
+				],
+				[
+					70,
+					67
+				],
+				[
+					54,
+					68
+				],
+				[
+					38,
+					62
+				],
+				[
+					36,
+					54.5
+				]
+			],
+			"stops": [
+				0
+			],
+			"board": [
+				48,
+				0.1,
+				48.8
+			]
+		}
+	],
+	"air": [
+		{
+			"id": "plane",
+			"name": "Pesawat",
+			"model": "plane",
+			"color": "#f7f7f4",
+			"speed": 22,
+			"first": 35,
+			"every": 75,
+			"riders": [],
+			"from": [
+				250,
+				46,
+				-197
+			],
+			"to": [
+				-250,
+				54,
+				-152
+			]
+		}
+	]
+}

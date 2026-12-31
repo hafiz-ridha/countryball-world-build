@@ -1,0 +1,350 @@
+{
+	"id": "NZ",
+	"world_id": "new_zealand_world",
+	"name": "Selandia Baru",
+	"flag": "res://assets/countryballs/flag_nz.svg",
+	"flag_icon": "res://assets/countryballs/flag_nz_icon.svg",
+	"catalog": "res://data/architecture/new_zealand.json",
+	"starter": "res://data/countries/new_zealand_starter.json",
+	"landmark_id": "sky_tower_auckland",
+	"landmark": "res://data/landmarks/sky_tower_auckland.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/new_zealand_npcs.json",
+	"transportation": "res://data/transportation/new_zealand.json",
+	"animals": "res://data/characters/new_zealand_animals.json",
+	"living": "res://data/living/new_zealand.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 187,
+		"colors": {
+			"grass": "#6fb04c",
+			"high": "#7fa04f",
+			"rock": "#8a8d90",
+			"sand": "#cfc6a0",
+			"bank": "#cfc6a0"
+		},
+		"rolling": 5.0,
+		"deep": 16,
+		"snow": 22,
+		"city": {
+			"x": 101,
+			"z": -76,
+			"w": 31,
+			"d": 78,
+			"columns": 4,
+			"rows": 9,
+			"style": "gables",
+			"paints": [
+				"#eef0ea",
+				"#cfdde2",
+				"#e0d2b4",
+				"#c9d8c0"
+			],
+			"roofs": [
+				"#4f6a6f",
+				"#8a3f3a"
+			],
+			"low": 5,
+			"high": 13
+		},
+		"river": [
+			[
+				96,
+				-122
+			],
+			[
+				90,
+				-92
+			],
+			[
+				93,
+				-60
+			],
+			[
+				89,
+				-28
+			],
+			[
+				92,
+				4
+			],
+			[
+				90,
+				34
+			],
+			[
+				94,
+				60
+			]
+		],
+		"hills": [
+			{
+				"kind": "peak",
+				"x": -56,
+				"z": -136,
+				"r": 42,
+				"h": 33
+			},
+			{
+				"kind": "cone",
+				"x": 6,
+				"z": -138,
+				"r": 42,
+				"h": 37
+			},
+			{
+				"kind": "dome",
+				"x": 62,
+				"z": -130,
+				"r": 40,
+				"h": 15
+			},
+			{
+				"kind": "dome",
+				"x": -122,
+				"z": -72,
+				"r": 30,
+				"h": 14
+			},
+			{
+				"kind": "dome",
+				"x": 126,
+				"z": -92,
+				"r": 32,
+				"h": 14
+			}
+		],
+		"flats": [
+			[
+				116.5,
+				-37,
+				17,
+				41,
+				0.4,
+				12
+			],
+			[
+				-30,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-6,
+				-98,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				20,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				-22,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-100,
+				0,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				20,
+				7,
+				7,
+				0.5,
+				9
+			]
+		],
+		"homes": [
+			[
+				"villa_nz",
+				"#8a3f3a",
+				-30,
+				-97,
+				0
+			],
+			[
+				"bach",
+				"#3f8fa8",
+				-6,
+				-98,
+				0
+			],
+			[
+				"rumah_bukit",
+				"#6f9f4a",
+				20,
+				-97,
+				0
+			],
+			[
+				"villa_nz",
+				"#8a3f3a",
+				-98,
+				-22,
+				90
+			],
+			[
+				"bach",
+				"#3f8fa8",
+				-100,
+				0,
+				90
+			],
+			[
+				"rumah_bukit",
+				"#6f9f4a",
+				-98,
+				20,
+				90
+			]
+		],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"tree_fern",
+				"#4f9a52",
+				-134,
+				-154,
+				268,
+				66,
+				67,
+				0.25,
+				19.0,
+				1.15
+			],
+			[
+				"tree_fern",
+				"#4f9a52",
+				84,
+				-88,
+				50,
+				118,
+				31,
+				0.25,
+				19.0,
+				1.15
+			],
+			[
+				"tree_fern",
+				"#5fa85a",
+				-134,
+				-88,
+				50,
+				118,
+				40,
+				0.25,
+				19.0,
+				1.15
+			],
+			[
+				"tree_fern",
+				"#4f9a52",
+				-132,
+				30,
+				264,
+				12,
+				22,
+				0.25,
+				19.0,
+				1.15
+			],
+			[
+				"pine",
+				"#3f7f5a",
+				-134,
+				-154,
+				268,
+				66,
+				67,
+				0.25,
+				19.0,
+				1.15
+			],
+			[
+				"pine",
+				"#3f7f5a",
+				84,
+				-88,
+				50,
+				118,
+				31,
+				0.25,
+				19.0,
+				1.15
+			],
+			[
+				"pine",
+				"#4a7a4a",
+				-134,
+				-88,
+				50,
+				118,
+				40,
+				0.25,
+				19.0,
+				1.15
+			],
+			[
+				"pine",
+				"#3f7f5a",
+				-132,
+				30,
+				264,
+				12,
+				22,
+				0.25,
+				19.0,
+				1.15
+			]
+		]
+	},
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "nz_ferry_terminal",
+		"ship": "#e98a3a"
+	}
+}

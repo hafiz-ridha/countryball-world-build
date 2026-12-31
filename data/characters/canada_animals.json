@@ -1,0 +1,119 @@
+{
+ "animals": [
+  {
+   "id": "moose",
+   "name": "Moose",
+   "model": "moose",
+   "scale": 1.0,
+   "home": [
+    -28.5,
+    0,
+    -20
+   ],
+   "roam": 8,
+   "speed": 1.1,
+   "radius": 0.9,
+   "height": 2.3,
+   "legs": 0.85,
+   "bow": 1.0,
+   "peck": 0.004,
+   "stride": 4.8,
+   "call": "Moo!",
+   "sound": "cow",
+   "solid": [
+    0.8,
+    1.7,
+    1.8
+   ],
+   "naps": true
+  },
+  {
+   "id": "beaver",
+   "name": "Berang Kanada",
+   "model": "beaver",
+   "scale": 1.2,
+   "home": [
+    30,
+    0,
+    -20
+   ],
+   "roam": 7,
+   "speed": 1.0,
+   "radius": 0.45,
+   "height": 0.85,
+   "legs": 0.13,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "Krik krik.",
+   "naps": true
+  },
+  {
+   "id": "goose",
+   "name": "Angsa Kanada",
+   "model": "goose",
+   "scale": 1.0,
+   "home": [
+    -7.5,
+    0,
+    11
+   ],
+   "roam": 8,
+   "speed": 1.1,
+   "radius": 0.4,
+   "height": 1.15,
+   "legs": 0.16,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "Honk honk!",
+   "sound": "bird",
+   "curious": true
+  },
+  {
+   "id": "squirrel",
+   "name": "Tupai",
+   "model": "squirrel",
+   "scale": 1.5,
+   "home": [
+    -62,
+    0,
+    10
+   ],
+   "roam": 10,
+   "speed": 2.4,
+   "radius": 0.25,
+   "height": 0.85,
+   "legs": 0.1,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "Cik cik!",
+   "sound": "bird",
+   "shy": 2.5
+  },
+  {
+   "id": "st_bernard",
+   "name": "Santo Bernard",
+   "model": "st_bernard",
+   "scale": 1.05,
+   "home": [
+    62,
+    0,
+    10
+   ],
+   "roam": 8,
+   "speed": 1.4,
+   "radius": 0.6,
+   "height": 1.3,
+   "legs": 0.42,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 8.4,
+   "call": "Guk!",
+   "sound": "dog",
+   "naps": true,
+   "curious": true
+  }
+ ]
+}

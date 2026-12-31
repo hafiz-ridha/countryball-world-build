@@ -1,0 +1,365 @@
+{
+	"id": "MA",
+	"world_id": "morocco_world",
+	"name": "Maroko",
+	"flag": "res://assets/countryballs/flag_ma.svg",
+	"flag_icon": "res://assets/countryballs/flag_ma_icon.svg",
+	"catalog": "res://data/architecture/morocco.json",
+	"starter": "res://data/countries/morocco_starter.json",
+	"landmark_id": "hassan_ii_mosque",
+	"landmark": "res://data/landmarks/hassan_ii_mosque.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/morocco_npcs.json",
+	"transportation": "res://data/transportation/morocco.json",
+	"animals": "res://data/characters/morocco_animals.json",
+	"living": "res://data/living/morocco.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 103,
+		"colors": {
+			"grass": "#b9ad66",
+			"high": "#b88a5a",
+			"rock": "#a8623f",
+			"sand": "#e8cf9c",
+			"bank": "#e8cf9c"
+		},
+		"rolling": 2.8,
+		"snow": 24,
+		"city": {
+			"x": 101,
+			"z": -76,
+			"w": 31,
+			"d": 78,
+			"columns": 4,
+			"rows": 9,
+			"style": "flats",
+			"paints": [
+				"#d98f6a",
+				"#c97a52",
+				"#e0a884",
+				"#cfe0ea"
+			],
+			"roofs": [
+				"#3f8f7a"
+			],
+			"low": 3,
+			"high": 8
+		},
+		"river": [
+			[
+				96,
+				-122
+			],
+			[
+				90,
+				-92
+			],
+			[
+				93,
+				-60
+			],
+			[
+				89,
+				-28
+			],
+			[
+				92,
+				4
+			],
+			[
+				90,
+				34
+			],
+			[
+				94,
+				60
+			]
+		],
+		"hills": [
+			{
+				"kind": "ridge",
+				"x": -20,
+				"z": -134,
+				"r": 50.6,
+				"h": 33,
+				"rz": 25.3
+			},
+			{
+				"kind": "ridge",
+				"x": 56,
+				"z": -132,
+				"r": 46.2,
+				"h": 29,
+				"rz": 23.1
+			},
+			{
+				"kind": "dome",
+				"x": 126,
+				"z": -84,
+				"r": 30,
+				"h": 12
+			},
+			{
+				"kind": "dune",
+				"x": -118,
+				"z": -112,
+				"r": 26,
+				"h": 8
+			}
+		],
+		"flats": [
+			[
+				116.5,
+				-37,
+				17,
+				41,
+				0.4,
+				12
+			],
+			[
+				-108,
+				-6,
+				24,
+				25,
+				0.1,
+				12,
+				"#d6cab0"
+			],
+			[
+				-84,
+				-6,
+				5,
+				3,
+				0.1,
+				6,
+				"#cfc4ad"
+			],
+			[
+				-30,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-6,
+				-98,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				20,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			]
+		],
+		"homes": [
+			[
+				"riad",
+				"#d98f6a",
+				-30,
+				-97,
+				0
+			],
+			[
+				"kasbah",
+				"#c97a52",
+				-6,
+				-98,
+				0
+			],
+			[
+				"rumah_biru",
+				"#5f9fd8",
+				20,
+				-97,
+				0
+			]
+		],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"date_palm",
+				"#4f9a45",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"date_palm",
+				"#4f9a45",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"date_palm",
+				"#6b9a45",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"date_palm",
+				"#4f9a45",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"olive_tree",
+				"#7f9a62",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"olive_tree",
+				"#7f9a62",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"olive_tree",
+				"#8a9f72",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"olive_tree",
+				"#7f9a62",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"cypress",
+				"#3f6b3c",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"cypress",
+				"#3f6b3c",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"cypress",
+				"#2f5f3f",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"cypress",
+				"#3f6b3c",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				21.0,
+				1.15
+			]
+		]
+	},
+	"drives_on": "right",
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "ma_ferry_terminal",
+		"ship": "#1f7a6d"
+	}
+}

@@ -1,0 +1,23 @@
+Countryball World 3.0 untuk Nintendo Switch
+
+MEMASANG
+1. Klik dua kali "KEMAS NSP.bat" (memakai prod.keys milik Anda di folder ini).
+2. Pasang "Countryball World [01004342574E0000][3.0].nsp" lewat DBI. Kode aplikasinya sama dengan 2.0. Kalau DBI menolak, hapus dulu versi 2.0 dari konsol.
+3. JANGAN hapus folder switch/godot di kartu SD: di situ simpanan dunia. Dunia dari 2.0 tetap terbuka di 3.0.
+Petunjuk lengkap: docs/INSTALASI.md. Daftar perubahan: docs/PERUBAHAN.md.
+
+TOMBOL
+Globe       : kiri kanan negara, atas bawah dunia tersimpan, L R benua, A masuk, X hapus, Y kelola, B menu
+Jalan-jalan : stik kiri gerak, stik kanan kamera, A lompat, X menggelinding (Arab Saudi hanya melompat), B sapa / main / makan / naik kendaraan, Y membangun, ZL ZR zoom, L R pilih kotak hotbar, - tas, tombol arah emosi (tekan stik kiri: sedih), + menu
+Menyetir    : ZR gas, ZL rem dan mundur, stik kiri setir, A klakson, X kembali ke jalan, B turun
+Membangun   : L R kategori, kiri kanan pilih benda, A taruh atau pilih, X putar, R3 warna, L3 kisi, ZL urungkan, ZR ulangi, B batal, Y selesai
+              saat belum memilih apa pun: X saring, R3 tempel, - pilih satu area
+              saat memegang benda baru: - masukkan ke Favorit
+              saat benda terpilih: atas gandakan, - hapus
+Tas         : A ambil, Y taruh di hotbar, X favorit, L R ganti rak, B tutup
+Makan       : pegang makanan, B makan atau berikan ke teman. Masak sendiri di tempat makan, atau dari tas.
+Main berdua : + lalu "Main berdua", kemudian tekan tombol di kontroler kedua
+Tombol lain : + lalu Pengaturan > Atur tombol. Pelajaran bermain ada di menu + "Belajar bermain".
+
+Kalau terasa berat: Pengaturan > Gambar > Grafik > Ringan.
+Kalau game tertutup sendiri: buka lagi, foto kotak catatan di layar globe, lalu sambungkan DBI.

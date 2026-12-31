@@ -1,0 +1,77 @@
+{
+  "animals": [
+    {
+      "id": "tapir",
+      "name": "Tapir",
+      "model": "tapir",
+      "scale": 0.95,
+      "home": [
+        -28.5,
+        0,
+        -19
+      ],
+      "roam": 7,
+      "speed": 0.8,
+      "radius": 1.05,
+      "height": 1.35,
+      "solid": [
+        0.9,
+        1.2,
+        1.9
+      ],
+      "legs": 0.52,
+      "bow": 1,
+      "peck": 0.004,
+      "stride": 5,
+      "sound": "tapir",
+      "call": "Halo, Tapir! Hidungmu lucu.",
+      "naps": true
+    },
+    {
+      "id": "cat",
+      "name": "Kucing",
+      "model": "cat",
+      "scale": 1.15,
+      "home": [
+        -7.5,
+        0,
+        11
+      ],
+      "roam": 8,
+      "speed": 1.7,
+      "radius": 0.35,
+      "height": 0.75,
+      "legs": 0.2,
+      "bow": 0.55,
+      "peck": 0.006,
+      "stride": 9,
+      "sound": "cat",
+      "call": "Meow, sini manis!",
+      "naps": true,
+      "curious": true
+    },
+    {
+      "id": "monkey",
+      "name": "Kera",
+      "model": "monkey",
+      "scale": 1.15,
+      "home": [
+        -17.5,
+        0,
+        -19
+      ],
+      "roam": 8,
+      "speed": 1.8,
+      "radius": 0.4,
+      "height": 1.05,
+      "legs": 0.37,
+      "bow": 0.7,
+      "peck": 0.006,
+      "stride": 10,
+      "sound": "monkey",
+      "call": "Hai, Kera! Jangan ambil makananku.",
+      "shy": 3,
+      "naps": true
+    }
+  ]
+}

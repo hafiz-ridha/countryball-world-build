@@ -1,0 +1,24 @@
+{
+  "id": "obelisk_of_buenos_aires",
+  "country_id": "AR",
+  "name": "Obelisk Buenos Aires",
+  "title": "Obelisk Buenos Aires",
+  "place": "Buenos Aires",
+  "about": "Tugu setinggi 67,5 m di Avenida 9 de Julio, didirikan tahun 1936.",
+  "item": {
+    "model": "obelisk",
+    "footprint": [
+      14,
+      14
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      6.0,
+      8
+    ]
+  }
+}

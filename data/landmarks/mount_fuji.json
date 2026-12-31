@@ -1,0 +1,24 @@
+{
+  "id": "mount_fuji",
+  "country_id": "JP",
+  "name": "Gunung Fuji",
+  "title": "Gunung Fuji",
+  "place": "Honshu",
+  "about": "Gunung tertinggi di Jepang, 3.776 m, berdiri di utara. Teras pandang ini tempat terbaik untuk menikmatinya.",
+  "item": {
+    "model": "fuji_view",
+    "footprint": [
+      16,
+      12
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      5.0,
+      8
+    ]
+  }
+}

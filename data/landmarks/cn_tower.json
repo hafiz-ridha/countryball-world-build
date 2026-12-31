@@ -1,0 +1,24 @@
+{
+  "id": "cn_tower",
+  "country_id": "CA",
+  "name": "CN Tower",
+  "title": "CN Tower",
+  "place": "Toronto",
+  "about": "Menara setinggi 553 m dengan lantai kaca, pernah menjadi bangunan tertinggi di dunia.",
+  "item": {
+    "model": "cn_tower",
+    "footprint": [
+      16,
+      16
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      7.0,
+      8
+    ]
+  }
+}

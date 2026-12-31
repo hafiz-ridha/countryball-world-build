@@ -1,0 +1,244 @@
+{
+	"road": [
+		{
+			"id": "taxi",
+			"name": "Taksi",
+			"model": "black_cab",
+			"color": "#2a2c32",
+			"length": 3.1,
+			"width": 1.44,
+			"height": 1.5,
+			"speed": 4.8,
+			"parks": true,
+			"stops": true,
+			"horn": "Tin tin!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "colectivo",
+			"name": "Colectivo",
+			"model": "bus",
+			"color": "#c8322a",
+			"length": 5.4,
+			"width": 1.66,
+			"height": 2.3,
+			"speed": 4.2,
+			"parks": false,
+			"stops": true,
+			"horn": "Tooot!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "car",
+			"name": "Mobil",
+			"model": "car",
+			"color": "#75aadb",
+			"length": 3,
+			"width": 1.4,
+			"height": 1.3,
+			"speed": 5,
+			"parks": true,
+			"stops": false,
+			"horn": "Tin tin!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "pickup",
+			"name": "Pikap",
+			"model": "pickup",
+			"color": "#f4f1ea",
+			"length": 3,
+			"width": 1.4,
+			"height": 1.5,
+			"speed": 4.8,
+			"parks": true,
+			"stops": false,
+			"horn": "Tin tin!",
+			"riders": [],
+			"national": true
+		},
+		{
+			"id": "truck",
+			"name": "Truk",
+			"model": "truck",
+			"color": "#3f7f52",
+			"length": 3.1,
+			"width": 1.56,
+			"height": 1.9,
+			"speed": 3.8,
+			"parks": false,
+			"stops": false,
+			"horn": "Tooot!",
+			"riders": [],
+			"national": false
+		}
+	],
+	"rail": [
+		{
+			"id": "tram",
+			"name": "Subte Tua",
+			"model": "tram_cab",
+			"car_model": "tram_car",
+			"both_ends": true,
+			"color": "#c8a05a",
+			"speed": 6.5,
+			"riders": []
+		},
+		{
+			"id": "train",
+			"name": "Kereta Pampas",
+			"model": "train_cab",
+			"car_model": "train_car",
+			"both_ends": true,
+			"color": "#75aadb",
+			"speed": 8,
+			"riders": []
+		}
+	],
+	"water": [
+		{
+			"id": "ferry",
+			"name": "Feri",
+			"model": "ferry",
+			"color": "#75aadb",
+			"speed": 2.8,
+			"dwell": 14,
+			"size": [
+				2.9,
+				2.2,
+				9
+			],
+			"riders": [],
+			"points": [
+				[
+					16,
+					58.6
+				],
+				[
+					-12,
+					72
+				],
+				[
+					-56,
+					84
+				],
+				[
+					-78,
+					86
+				],
+				[
+					-70,
+					97
+				],
+				[
+					0,
+					104
+				],
+				[
+					72,
+					94
+				],
+				[
+					70,
+					84
+				],
+				[
+					36,
+					70
+				]
+			],
+			"stops": [
+				0
+			],
+			"board": [
+				16,
+				0.1,
+				55.2
+			]
+		},
+		{
+			"id": "rowboat",
+			"name": "Perahu Tigre",
+			"model": "rowboat",
+			"color": "#8a5a36",
+			"speed": 1.8,
+			"dwell": 18,
+			"size": [
+				1.5,
+				1.2,
+				3.5
+			],
+			"riders": [
+				[
+					0,
+					0.8,
+					0.55,
+					0.38
+				]
+			],
+			"points": [
+				[
+					48,
+					51.8
+				],
+				[
+					62,
+					53.5
+				],
+				[
+					75,
+					59
+				],
+				[
+					70,
+					67
+				],
+				[
+					54,
+					68
+				],
+				[
+					38,
+					62
+				],
+				[
+					36,
+					54.5
+				]
+			],
+			"stops": [
+				0
+			],
+			"board": [
+				48,
+				0.1,
+				48.8
+			]
+		}
+	],
+	"air": [
+		{
+			"id": "plane",
+			"name": "Pesawat",
+			"model": "plane",
+			"color": "#f7f7f4",
+			"speed": 22,
+			"first": 35,
+			"every": 75,
+			"riders": [],
+			"from": [
+				250,
+				46,
+				-197
+			],
+			"to": [
+				-250,
+				54,
+				-152
+			]
+		}
+	]
+}

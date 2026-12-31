@@ -1,0 +1,23 @@
+{
+  "id": "kaaba",
+  "country_id": "SA",
+  "name": "Ka'bah",
+  "title": "Ka'bah di Masjid al-Haram",
+  "place": "Makkah",
+  "about": "Kiblat umat Islam, di tengah pelataran Masjid al-Haram. Berdiri di lembahnya sendiri di selatan kota.",
+  "fixed": true,
+  "position": [0, 0, 58.5],
+  "rotation": 135,
+  "parts": [
+    {"model": "masjid_al_haram", "position": [0, 0, 58], "rotation": 0},
+    {"model": "kaaba", "position": [0, 0, 58.5], "rotation": 135}
+  ],
+  "quiet_zone": [-21, 41, 42, 34],
+  "quiet_text": "Masjid al-Haram. Suasana di sini tenang.",
+  "lights": [[0, 58, 17], [0, 35, 6], [0, 30, 6]],
+  "item": {
+    "model": "kaaba",
+    "footprint": [18, 18],
+    "colors": ["#ffffff"]
+  }
+}

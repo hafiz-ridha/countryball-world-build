@@ -1,0 +1,392 @@
+{
+	"id": "US",
+	"world_id": "united_states_world",
+	"name": "Amerika Serikat",
+	"flag": "res://assets/countryballs/flag_us.svg",
+	"flag_icon": "res://assets/countryballs/flag_us_icon.svg",
+	"catalog": "res://data/architecture/united_states.json",
+	"starter": "res://data/countries/united_states_starter.json",
+	"landmark_id": "statue_of_liberty",
+	"landmark": "res://data/landmarks/statue_of_liberty.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/united_states_npcs.json",
+	"transportation": "res://data/transportation/united_states.json",
+	"animals": "res://data/characters/united_states_animals.json",
+	"living": "res://data/living/united_states.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 145,
+		"colors": {
+			"grass": "#7fae55",
+			"high": "#a8945a",
+			"rock": "#b5633f",
+			"sand": "#e4d3a4",
+			"bank": "#e4d3a4"
+		},
+		"rolling": 2.4,
+		"city": {
+			"x": 101,
+			"z": -76,
+			"w": 31,
+			"d": 78,
+			"columns": 4,
+			"rows": 9,
+			"style": "towers",
+			"paints": [
+				"#9fb4c0",
+				"#b8604a",
+				"#d8c8a8",
+				"#7f98a8"
+			],
+			"roofs": [
+				"#5f6d7a"
+			],
+			"low": 12,
+			"high": 28
+		},
+		"river": [
+			[
+				96,
+				-122
+			],
+			[
+				90,
+				-92
+			],
+			[
+				93,
+				-60
+			],
+			[
+				89,
+				-28
+			],
+			[
+				92,
+				4
+			],
+			[
+				90,
+				34
+			],
+			[
+				94,
+				60
+			]
+		],
+		"hills": [
+			{
+				"kind": "mesa",
+				"x": -66,
+				"z": -128,
+				"r": 26,
+				"h": 22,
+				"rz": 15.6
+			},
+			{
+				"kind": "mesa",
+				"x": 60,
+				"z": -132,
+				"r": 32,
+				"h": 27,
+				"rz": 19.2
+			},
+			{
+				"kind": "mesa",
+				"x": 14,
+				"z": -138,
+				"r": 22,
+				"h": 18,
+				"rz": 13.2
+			},
+			{
+				"kind": "dome",
+				"x": -122,
+				"z": -70,
+				"r": 28,
+				"h": 10
+			}
+		],
+		"flats": [
+			[
+				116.5,
+				-37,
+				17,
+				41,
+				0.4,
+				12
+			],
+			[
+				-30,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-6,
+				-98,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				20,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				-22,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-100,
+				0,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				20,
+				7,
+				7,
+				0.5,
+				9
+			]
+		],
+		"homes": [
+			[
+				"craftsman",
+				"#5a5f4a",
+				-30,
+				-97,
+				0
+			],
+			[
+				"brownstone",
+				"#8a4a3a",
+				-6,
+				-98,
+				0
+			],
+			[
+				"rumah_ranch",
+				"#6a6f76",
+				20,
+				-97,
+				0
+			],
+			[
+				"craftsman",
+				"#5a5f4a",
+				-98,
+				-22,
+				90
+			],
+			[
+				"brownstone",
+				"#8a4a3a",
+				-100,
+				0,
+				90
+			],
+			[
+				"rumah_ranch",
+				"#6a6f76",
+				-98,
+				20,
+				90
+			]
+		],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"maple_tree",
+				"#d9562f",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"maple_tree",
+				"#d9562f",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"maple_tree",
+				"#e8903a",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"maple_tree",
+				"#d9562f",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"oak",
+				"#5f9a4a",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"oak",
+				"#5f9a4a",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"oak",
+				"#c98a3a",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"oak",
+				"#5f9a4a",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"pine",
+				"#4a7a4a",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"pine",
+				"#4a7a4a",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"pine",
+				"#2f6b46",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"pine",
+				"#4a7a4a",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				21.0,
+				1.15
+			]
+		]
+	},
+	"drives_on": "right",
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "us_ferry_terminal",
+		"ship": "#3a3f6e"
+	}
+}

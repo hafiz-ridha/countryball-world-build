@@ -1,0 +1,24 @@
+{
+  "id": "eiffel_tower",
+  "country_id": "FR",
+  "name": "Menara Eiffel",
+  "title": "Menara Eiffel",
+  "place": "Paris",
+  "about": "Menara besi setinggi 330 m yang dibangun untuk Pameran Dunia 1889.",
+  "item": {
+    "model": "eiffel_tower",
+    "footprint": [
+      18,
+      18
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      7,
+      8
+    ]
+  }
+}

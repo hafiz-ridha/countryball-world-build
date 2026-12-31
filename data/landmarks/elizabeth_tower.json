@@ -1,0 +1,24 @@
+{
+  "id": "elizabeth_tower",
+  "country_id": "GB",
+  "name": "Elizabeth Tower",
+  "title": "Elizabeth Tower (Big Ben)",
+  "place": "London",
+  "about": "Menara jam setinggi 96 m. Big Ben sebenarnya nama lonceng besar di dalamnya.",
+  "item": {
+    "model": "elizabeth_tower",
+    "footprint": [
+      12,
+      12
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      5.0,
+      8
+    ]
+  }
+}

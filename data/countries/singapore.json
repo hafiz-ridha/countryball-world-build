@@ -1,0 +1,329 @@
+{
+	"id": "SG",
+	"world_id": "singapore_world",
+	"name": "Singapura",
+	"flag": "res://assets/countryballs/flag_sg.svg",
+	"flag_icon": "res://assets/countryballs/flag_sg_icon.svg",
+	"catalog": "res://data/architecture/singapore.json",
+	"starter": "res://data/countries/singapore_starter.json",
+	"landmark_id": "merlion",
+	"landmark": "res://data/landmarks/merlion.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/singapore_npcs.json",
+	"transportation": "res://data/transportation/singapore.json",
+	"animals": "res://data/characters/singapore_animals.json",
+	"living": "res://data/living/singapore.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 61,
+		"colors": {
+			"grass": "#76b255",
+			"high": "#5f9f4a",
+			"rock": "#8f8a80",
+			"sand": "#ead9ac",
+			"bank": "#ead9ac"
+		},
+		"rolling": 1.2,
+		"city": {
+			"x": -62,
+			"z": -129,
+			"w": 124,
+			"d": 26,
+			"columns": 12,
+			"rows": 3,
+			"style": "towers",
+			"paints": [
+				"#cfe0e6",
+				"#9fb8c4",
+				"#e6ded0",
+				"#7f98a8"
+			],
+			"roofs": [
+				"#5f6d7a"
+			],
+			"low": 12,
+			"high": 26
+		},
+		"river": [
+			[
+				96,
+				-122
+			],
+			[
+				90,
+				-92
+			],
+			[
+				93,
+				-60
+			],
+			[
+				89,
+				-28
+			],
+			[
+				92,
+				4
+			],
+			[
+				90,
+				34
+			],
+			[
+				94,
+				60
+			]
+		],
+		"hills": [
+			{
+				"kind": "dome",
+				"x": -118,
+				"z": -60,
+				"r": 30,
+				"h": 9
+			},
+			{
+				"kind": "dome",
+				"x": 110,
+				"z": -112,
+				"r": 30,
+				"h": 8
+			}
+		],
+		"flats": [
+			[
+				0,
+				-116,
+				65,
+				16,
+				0.4,
+				13
+			],
+			[
+				-98,
+				-22,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-100,
+				0,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				20,
+				7,
+				7,
+				0.5,
+				9
+			]
+		],
+		"homes": [
+			[
+				"hdb",
+				"#e8742f",
+				-98,
+				-22,
+				90
+			],
+			[
+				"rumah_peranakan",
+				"#e8a0a8",
+				-100,
+				0,
+				90
+			],
+			[
+				"bungalo_hitam_putih",
+				"#8a4a3a",
+				-98,
+				20,
+				90
+			]
+		],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"rain_tree",
+				"#4f9a45",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"rain_tree",
+				"#4f9a45",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"rain_tree",
+				"#6dac3f",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"rain_tree",
+				"#4f9a45",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"coconut_palm",
+				"#6dac3f",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"coconut_palm",
+				"#6dac3f",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"coconut_palm",
+				"#3b7f4a",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"coconut_palm",
+				"#6dac3f",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"jungle_tree",
+				"#6dac3f",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"jungle_tree",
+				"#6dac3f",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"jungle_tree",
+				"#2f7d42",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"jungle_tree",
+				"#6dac3f",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				21.0,
+				1.15
+			]
+		]
+	},
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "sg_ferry_terminal",
+		"ship": "#c8402f"
+	}
+}

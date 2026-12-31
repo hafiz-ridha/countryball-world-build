@@ -1,0 +1,269 @@
+{
+	"id": "PS",
+	"world_id": "palestine_world",
+	"name": "Palestina",
+	"flag": "res://assets/countryballs/flag_ps.svg",
+	"flag_icon": "res://assets/countryballs/flag_ps_icon.svg",
+	"catalog": "res://data/architecture/palestine.json",
+	"starter": "res://data/countries/palestine_starter.json",
+	"landmark_id": "dome_of_the_rock",
+	"landmark": "res://data/landmarks/dome_of_the_rock.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/palestine_npcs.json",
+	"transportation": "res://data/transportation/palestine.json",
+	"animals": "res://data/characters/palestine_animals.json",
+	"living": "res://data/living/palestine.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 40,
+		"colors": {
+			"grass": "#a9ad63",
+			"high": "#b8ac72",
+			"rock": "#cbb78c",
+			"sand": "#e6d3a2",
+			"bank": "#e6d3a2"
+		},
+		"rolling": 3.4,
+		"city": {
+			"x": -62,
+			"z": -129,
+			"w": 124,
+			"d": 26,
+			"columns": 12,
+			"rows": 3,
+			"style": "flats",
+			"paints": [
+				"#e8dcc0",
+				"#dcc9a0",
+				"#f0e8d4",
+				"#d3bf95"
+			],
+			"roofs": [
+				"#6f9a86",
+				"#d9b45a"
+			],
+			"low": 3,
+			"high": 8
+		},
+		"river": [
+			[
+				96,
+				-122
+			],
+			[
+				90,
+				-92
+			],
+			[
+				93,
+				-60
+			],
+			[
+				89,
+				-28
+			],
+			[
+				92,
+				4
+			],
+			[
+				90,
+				34
+			],
+			[
+				94,
+				60
+			]
+		],
+		"hills": [
+			{
+				"kind": "dome",
+				"x": -30,
+				"z": -128,
+				"r": 60,
+				"h": 15
+			},
+			{
+				"kind": "dome",
+				"x": 50,
+				"z": -126,
+				"r": 56,
+				"h": 13
+			},
+			{
+				"kind": "dome",
+				"x": 128,
+				"z": -60,
+				"r": 30,
+				"h": 11
+			},
+			{
+				"kind": "dome",
+				"x": -118,
+				"z": -112,
+				"r": 34,
+				"h": 12
+			}
+		],
+		"flats": [
+			[
+				0,
+				-116,
+				65,
+				16,
+				0.4,
+				13
+			],
+			[
+				-108,
+				-6,
+				24,
+				25,
+				0.1,
+				12,
+				"#d6cab0"
+			],
+			[
+				-84,
+				-6,
+				5,
+				3,
+				0.1,
+				6,
+				"#cfc4ad"
+			]
+		],
+		"homes": [],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"olive_tree",
+				"#8a9f72",
+				-134,
+				-138,
+				268,
+				50,
+				67,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"olive_tree",
+				"#8a9f72",
+				84,
+				-88,
+				50,
+				118,
+				31,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"olive_tree",
+				"#7f9a62",
+				-134,
+				-88,
+				50,
+				118,
+				40,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"olive_tree",
+				"#8a9f72",
+				-132,
+				30,
+				264,
+				12,
+				22,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"cypress",
+				"#2f5f3f",
+				-134,
+				-138,
+				268,
+				50,
+				67,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"cypress",
+				"#2f5f3f",
+				84,
+				-88,
+				50,
+				118,
+				31,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"cypress",
+				"#3f6b3c",
+				-134,
+				-88,
+				50,
+				118,
+				40,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"cypress",
+				"#2f5f3f",
+				-132,
+				30,
+				264,
+				12,
+				22,
+				0.25,
+				21.0,
+				1.15
+			]
+		]
+	},
+	"drives_on": "right",
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "ps_ferry_terminal",
+		"ship": "#3a3f6e"
+	}
+}

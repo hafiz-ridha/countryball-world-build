@@ -1,0 +1,338 @@
+{
+	"id": "JP",
+	"world_id": "japan_world",
+	"name": "Jepang",
+	"flag": "res://assets/countryballs/flag_jp.svg",
+	"flag_icon": "res://assets/countryballs/flag_jp_icon.svg",
+	"catalog": "res://data/architecture/japan.json",
+	"starter": "res://data/countries/japan_starter.json",
+	"landmark_id": "mount_fuji",
+	"landmark": "res://data/landmarks/mount_fuji.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/japan_npcs.json",
+	"transportation": "res://data/transportation/japan.json",
+	"animals": "res://data/characters/japan_animals.json",
+	"living": "res://data/living/japan.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 47,
+		"colors": {
+			"grass": "#7fae5a",
+			"high": "#6f8f52",
+			"rock": "#7d7468",
+			"sand": "#d9cfae",
+			"bank": "#d9cfae"
+		},
+		"rolling": 2.6,
+		"deep": 30,
+		"snow": 26,
+		"city": {
+			"x": 101,
+			"z": -76,
+			"w": 31,
+			"d": 78,
+			"columns": 4,
+			"rows": 9,
+			"style": "towers",
+			"paints": [
+				"#dfe6e8",
+				"#b9c6cc",
+				"#e8dcc8",
+				"#8fa3ad"
+			],
+			"roofs": [
+				"#4f5a63"
+			],
+			"low": 7,
+			"high": 17
+		},
+		"river": [
+			[
+				-96,
+				-122
+			],
+			[
+				-90,
+				-92
+			],
+			[
+				-93,
+				-60
+			],
+			[
+				-89,
+				-28
+			],
+			[
+				-92,
+				4
+			],
+			[
+				-90,
+				34
+			],
+			[
+				-94,
+				60
+			]
+		],
+		"hills": [
+			{
+				"kind": "cone",
+				"x": 0,
+				"z": -138,
+				"r": 56,
+				"h": 47
+			},
+			{
+				"kind": "dome",
+				"x": -112,
+				"z": -70,
+				"r": 34,
+				"h": 13
+			},
+			{
+				"kind": "dome",
+				"x": 122,
+				"z": -92,
+				"r": 30,
+				"h": 12
+			}
+		],
+		"flats": [
+			[
+				116.5,
+				-37,
+				17,
+				41,
+				0.4,
+				12
+			],
+			[
+				-30,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-6,
+				-98,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				20,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			]
+		],
+		"homes": [
+			[
+				"machiya",
+				"#4f5a63",
+				-30,
+				-97,
+				0
+			],
+			[
+				"minka",
+				"#a08a5a",
+				-6,
+				-98,
+				0
+			],
+			[
+				"rumah_dango",
+				"#4f5a63",
+				20,
+				-97,
+				0
+			]
+		],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"pine",
+				"#2f6b46",
+				-134,
+				-168,
+				268,
+				80,
+				45,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"pine",
+				"#2f6b46",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"pine",
+				"#3f7f5a",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"pine",
+				"#2f6b46",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"cherry_tree",
+				"#f7c9d6",
+				-134,
+				-168,
+				268,
+				80,
+				45,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"cherry_tree",
+				"#f7c9d6",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"cherry_tree",
+				"#f4f1ea",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"cherry_tree",
+				"#f7c9d6",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"bamboo",
+				"#4f8f5a",
+				-134,
+				-168,
+				268,
+				80,
+				45,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"bamboo",
+				"#4f8f5a",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"bamboo",
+				"#7fae4a",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"bamboo",
+				"#4f8f5a",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				22,
+				1.15
+			]
+		]
+	},
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "jp_ferry_terminal",
+		"ship": "#e98a3a"
+	}
+}

@@ -1,0 +1,117 @@
+{
+ "animals": [
+  {
+   "id": "kangaroo",
+   "name": "Kanguru",
+   "model": "kangaroo",
+   "scale": 1.05,
+   "home": [
+    -28.5,
+    0,
+    -20
+   ],
+   "roam": 10,
+   "speed": 2.2,
+   "radius": 0.5,
+   "height": 1.75,
+   "legs": 0.26,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 12.3,
+   "call": "Boing!",
+   "shy": 2.5,
+   "naps": true
+  },
+  {
+   "id": "koala",
+   "name": "Koala",
+   "model": "koala",
+   "scale": 1.2,
+   "home": [
+    30,
+    0,
+    -20
+   ],
+   "roam": 5,
+   "speed": 0.6,
+   "radius": 0.4,
+   "height": 1.0,
+   "legs": 0.16,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "Zzz...",
+   "naps": true
+  },
+  {
+   "id": "emu",
+   "name": "Emu",
+   "model": "emu",
+   "scale": 1.0,
+   "home": [
+    -7.5,
+    0,
+    11
+   ],
+   "roam": 11,
+   "speed": 2.2,
+   "radius": 0.65,
+   "height": 2.1,
+   "legs": 0.68,
+   "bow": 1.0,
+   "peck": 0.004,
+   "stride": 5.7,
+   "call": "Dum dum!",
+   "solid": [
+    0.7,
+    1.2,
+    0.9
+   ],
+   "curious": true
+  },
+  {
+   "id": "quokka",
+   "name": "Quokka",
+   "model": "quokka",
+   "scale": 1.25,
+   "home": [
+    -62,
+    0,
+    10
+   ],
+   "roam": 8,
+   "speed": 1.6,
+   "radius": 0.35,
+   "height": 0.9,
+   "legs": 0.14,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "Hihi!",
+   "curious": true,
+   "naps": true
+  },
+  {
+   "id": "seagull",
+   "name": "Camar",
+   "model": "seagull",
+   "scale": 1.4,
+   "home": [
+    62,
+    0,
+    10
+   ],
+   "roam": 10,
+   "speed": 1.6,
+   "radius": 0.28,
+   "height": 0.7,
+   "legs": 0.12,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "Kiaa!",
+   "sound": "bird",
+   "shy": 2
+  }
+ ]
+}

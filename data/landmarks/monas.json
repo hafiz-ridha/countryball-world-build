@@ -1,0 +1,15 @@
+{
+  "id": "monas",
+  "country_id": "ID",
+  "name": "Monas",
+  "title": "Monumen Nasional",
+  "place": "Jakarta",
+  "about": "Tugu 132 m dengan cawan marmer dan lidah api berlapis emas.",
+  "item": {
+    "model": "monas",
+    "footprint": [16, 16],
+    "colors": ["#ffffff"],
+    "activity": "admire",
+    "light": [0, 0, 8.5]
+  }
+}

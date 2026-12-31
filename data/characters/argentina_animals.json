@@ -1,0 +1,130 @@
+{
+ "animals": [
+  {
+   "id": "llama",
+   "name": "Llama",
+   "model": "llama",
+   "scale": 1.0,
+   "home": [
+    -28.5,
+    0,
+    -20
+   ],
+   "roam": 8,
+   "speed": 1.3,
+   "radius": 0.7,
+   "height": 2.0,
+   "legs": 0.6,
+   "bow": 1.0,
+   "peck": 0.004,
+   "stride": 6.3,
+   "call": "Mmm~",
+   "solid": [
+    0.7,
+    1.4,
+    1.3
+   ],
+   "naps": true,
+   "curious": true
+  },
+  {
+   "id": "horse",
+   "name": "Kuda",
+   "model": "horse",
+   "scale": 0.95,
+   "home": [
+    30,
+    0,
+    -20
+   ],
+   "roam": 7,
+   "speed": 1.3,
+   "radius": 1.05,
+   "height": 1.9,
+   "legs": 1.0,
+   "bow": 1.0,
+   "peck": 0.004,
+   "stride": 4.5,
+   "call": "Hiihii!",
+   "sound": "horse",
+   "solid": [
+    0.8,
+    1.7,
+    2.0
+   ],
+   "naps": true
+  },
+  {
+   "id": "penguin",
+   "name": "Penguin Magellan",
+   "model": "penguin",
+   "scale": 1.15,
+   "home": [
+    -7.5,
+    0,
+    11
+   ],
+   "roam": 7,
+   "speed": 0.8,
+   "radius": 0.3,
+   "height": 1.1,
+   "legs": 0.06,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "Honk!",
+   "sound": "seal",
+   "curious": true
+  },
+  {
+   "id": "cow",
+   "name": "Sapi Pampas",
+   "model": "cow",
+   "scale": 0.95,
+   "home": [
+    -62,
+    0,
+    10
+   ],
+   "roam": 7,
+   "speed": 0.8,
+   "radius": 1.05,
+   "height": 1.7,
+   "legs": 0.74,
+   "bow": 1.0,
+   "peck": 0.004,
+   "stride": 5.3,
+   "call": "Moo!",
+   "sound": "cow",
+   "solid": [
+    0.9,
+    1.4,
+    2.0
+   ],
+   "naps": true
+  },
+  {
+   "id": "cat",
+   "name": "Kucing",
+   "model": "cat",
+   "scale": 1.15,
+   "home": [
+    62,
+    0,
+    10
+   ],
+   "roam": 8,
+   "speed": 1.7,
+   "radius": 0.35,
+   "height": 0.75,
+   "legs": 0.2,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "Meong!",
+   "sound": "cat",
+   "naps": true,
+   "curious": true
+  }
+ ]
+}

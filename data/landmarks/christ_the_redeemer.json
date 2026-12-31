@@ -1,0 +1,56 @@
+{
+  "id": "christ_the_redeemer",
+  "country_id": "BR",
+  "name": "Kristus Penebus",
+  "title": "Patung Kristus Penebus",
+  "place": "Rio de Janeiro",
+  "about": "Patung setinggi 30 m di puncak Gunung Corcovado, dengan lengan terbuka ke arah kota.",
+  "fixed": true,
+  "position": [
+    -112,
+    14,
+    -46
+  ],
+  "rotation": 90,
+  "parts": [
+    {
+      "model": "christ_the_redeemer",
+      "position": [
+        -112,
+        14,
+        -46
+      ],
+      "rotation": 90
+    }
+  ],
+  "quiet_zone": [
+    -127,
+    -61,
+    30,
+    30
+  ],
+  "quiet_text": "Puncak Corcovado. Suasana di sini tenang.",
+  "lights": [
+    [
+      -112,
+      -46,
+      9
+    ]
+  ],
+  "item": {
+    "model": "christ_the_redeemer",
+    "footprint": [
+      20,
+      20
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      5.0,
+      8
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://scripts/globe/globe.gd" type="Script" id=1]
+
+[node name="Globe" type="Spatial"]
+script = ExtResource( 1 )

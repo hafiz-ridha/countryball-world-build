@@ -1,0 +1,5221 @@
+{
+ "ID": [
+  {
+   "id": "id_peci",
+   "name": "Pak Peci",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "peci",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "sarong",
+     "color": "#7a1f2b"
+    }
+   ]
+  },
+  {
+   "id": "id_jawa",
+   "name": "Pangeran Jawa",
+   "eyes": "sleepy",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "blangkon",
+     "color": "#6b4226"
+    },
+    {
+     "type": "sash",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "id_bali",
+   "name": "Penari Bali",
+   "eyes": "sparkle",
+   "brows": "curious",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "udeng",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "garland",
+     "color": "#f2c230"
+    },
+    {
+     "type": "flower",
+     "color": "#e36a8a"
+    }
+   ]
+  },
+  {
+   "id": "id_petani",
+   "name": "Petani Sawah",
+   "eyes": "tall",
+   "brows": "none",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "caping",
+     "color": "#d9b86a"
+    },
+    {
+     "type": "basket",
+     "color": "#c99f5c"
+    }
+   ]
+  },
+  {
+   "id": "id_angklung",
+   "name": "Pemusik Sunda",
+   "eyes": "big",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#2f6fae"
+    },
+    {
+     "type": "guitar",
+     "color": "#b5713a"
+    }
+   ]
+  },
+  {
+   "id": "id_karnaval",
+   "name": "Peserta Karnaval",
+   "eyes": "wide",
+   "brows": "curious",
+   "cheeks": "star",
+   "accessories": [
+    {
+     "type": "star_crown",
+     "color": "#d9a441"
+    },
+    {
+     "type": "umbul",
+     "color": "#c8402f"
+    },
+    {
+     "type": "cape",
+     "color": "#8c2f3d"
+    }
+   ]
+  },
+  {
+   "id": "id_koki",
+   "name": "Koki Nasi Goreng",
+   "eyes": "round",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "chef",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "apron",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "bandana",
+     "color": "#c8402f"
+    }
+   ]
+  },
+  {
+   "id": "id_layang",
+   "name": "Juara Layang-layang",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "cap",
+     "color": "#c8402f"
+    },
+    {
+     "type": "kite",
+     "color": "#2f6fae"
+    }
+   ]
+  },
+  {
+   "id": "id_pendaki",
+   "name": "Pendaki Gunung",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "explorer",
+     "color": "#8a6a42"
+    },
+    {
+     "type": "backpack",
+     "color": "#3f7f6b"
+    },
+    {
+     "type": "scarf",
+     "color": "#c8402f"
+    }
+   ]
+  },
+  {
+   "id": "id_penyelam",
+   "name": "Penyelam Karang",
+   "eyes": "big",
+   "brows": "none",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "goggles",
+     "color": "#2f6fae"
+    },
+    {
+     "type": "ponytail",
+     "color": "#6b4226"
+    },
+    {
+     "type": "garland",
+     "color": "#46b3a5"
+    }
+   ]
+  },
+  {
+   "id": "id_batik",
+   "name": "Pembatik",
+   "eyes": "sparkle",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "ponytail",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "sarong",
+     "color": "#6b4226"
+    },
+    {
+     "type": "flower",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "id_suporter",
+   "name": "Suporter Garuda",
+   "eyes": "wide",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "cap",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "scarf",
+     "color": "#c8402f"
+    },
+    {
+     "type": "balloon",
+     "color": "#c8402f"
+    }
+   ]
+  }
+ ],
+ "MY": [
+  {
+   "id": "my_tengkolok",
+   "name": "Datuk Tengkolok",
+   "eyes": "sleepy",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "tengkolok",
+     "color": "#7a1f2b"
+    },
+    {
+     "type": "sash",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "my_songkok",
+   "name": "Pak Songkok",
+   "eyes": "round",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "peci",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "sarong",
+     "color": "#3f7f6b"
+    }
+   ]
+  },
+  {
+   "id": "my_wau",
+   "name": "Pemain Wau",
+   "eyes": "glance",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#7a4fa0"
+    },
+    {
+     "type": "kite",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "my_kopi",
+   "name": "Barista Kopitiam",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "apron",
+     "color": "#6b4226"
+    },
+    {
+     "type": "bowtie",
+     "color": "#c8402f"
+    },
+    {
+     "type": "tuft",
+     "color": "#1d1d22"
+    }
+   ]
+  },
+  {
+   "id": "my_hutan",
+   "name": "Penjaga Hutan",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "explorer",
+     "color": "#3f7f6b"
+    },
+    {
+     "type": "satchel",
+     "color": "#8a6a42"
+    },
+    {
+     "type": "butterflies",
+     "color": "#f2a33c"
+    }
+   ]
+  },
+  {
+   "id": "my_kota",
+   "name": "Arsitek Kota",
+   "eyes": "glance",
+   "brows": "none",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#f2c230"
+    },
+    {
+     "type": "vest",
+     "color": "#e4872e"
+    },
+    {
+     "type": "glasses",
+     "color": "#1d1d22"
+    }
+   ]
+  },
+  {
+   "id": "my_raya",
+   "name": "Bunga Raya",
+   "eyes": "sparkle",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "rose_crown",
+     "color": "#c8402f"
+    },
+    {
+     "type": "garland",
+     "color": "#c8402f"
+    },
+    {
+     "type": "wings",
+     "color": "#e36a8a"
+    }
+   ]
+  },
+  {
+   "id": "my_badminton",
+   "name": "Atlet Bulu Tangkis",
+   "eyes": "wide",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "medal",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "my_nelayan",
+   "name": "Nelayan Pantai Timur",
+   "eyes": "sleepy",
+   "brows": "none",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "straw_hat",
+     "color": "#e2c27a"
+    },
+    {
+     "type": "basket",
+     "color": "#c99f5c"
+    },
+    {
+     "type": "bandana",
+     "color": "#2f6fae"
+    }
+   ]
+  },
+  {
+   "id": "my_konser",
+   "name": "Bintang Kuala Lumpur",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "star",
+   "accessories": [
+    {
+     "type": "headphones",
+     "color": "#7a4fa0"
+    },
+    {
+     "type": "sunglasses",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "guitar",
+     "color": "#c8402f"
+    }
+   ]
+  },
+  {
+   "id": "my_penunggu",
+   "name": "Pelancong LRT",
+   "eyes": "dot",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "cap",
+     "color": "#2f6fae"
+    },
+    {
+     "type": "backpack",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "my_pelita",
+   "name": "Pembawa Pelita",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "taqiyah",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "lantern",
+     "color": "#d9a441"
+    },
+    {
+     "type": "sarong",
+     "color": "#7a4fa0"
+    }
+   ]
+  }
+ ],
+ "SA": [
+  {
+   "id": "sa_ghutra",
+   "name": "Tuan Rumah Najd",
+   "eyes": "round",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "ghutra",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "sa_shemagh",
+   "name": "Penjelajah Gurun",
+   "eyes": "sleepy",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "ghutra",
+     "color": "#c8402f"
+    },
+    {
+     "type": "satchel",
+     "color": "#6b4226"
+    }
+   ]
+  },
+  {
+   "id": "sa_taqiyah",
+   "name": "Pelajar Riyadh",
+   "eyes": "big",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "taqiyah",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "glasses",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "satchel",
+     "color": "#2f6fae"
+    }
+   ]
+  },
+  {
+   "id": "sa_taif",
+   "name": "Pemetik Mawar Taif",
+   "eyes": "sparkle",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "rose_crown",
+     "color": "#e36a8a"
+    },
+    {
+     "type": "garland",
+     "color": "#e36a8a"
+    }
+   ]
+  },
+  {
+   "id": "sa_kurma",
+   "name": "Petani Kurma",
+   "eyes": "tall",
+   "brows": "none",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "straw_hat",
+     "color": "#e2c27a"
+    },
+    {
+     "type": "apron",
+     "color": "#3f7f6b"
+    }
+   ]
+  },
+  {
+   "id": "sa_lentera",
+   "name": "Penjaga Lentera",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "ghutra",
+     "color": "#e8d9b5"
+    },
+    {
+     "type": "lantern",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "sa_bintang",
+   "name": "Pengamat Bintang",
+   "eyes": "wide",
+   "brows": "curious",
+   "cheeks": "star",
+   "accessories": [
+    {
+     "type": "stars",
+     "color": "#f2c230"
+    },
+    {
+     "type": "scarf",
+     "color": "#2f6fae"
+    },
+    {
+     "type": "beanie",
+     "color": "#7a4fa0"
+    }
+   ]
+  },
+  {
+   "id": "sa_selam",
+   "name": "Penyelam Laut Merah",
+   "eyes": "big",
+   "brows": "none",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "goggles",
+     "color": "#c8402f"
+    },
+    {
+     "type": "tuft",
+     "color": "#1d1d22"
+    }
+   ]
+  },
+  {
+   "id": "sa_arkeolog",
+   "name": "Arkeolog AlUla",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "explorer",
+     "color": "#8a6a42"
+    },
+    {
+     "type": "bandana",
+     "color": "#c8402f"
+    },
+    {
+     "type": "lantern",
+     "color": "#6b4226"
+    }
+   ]
+  },
+  {
+   "id": "sa_insinyur",
+   "name": "Insinyur Surya",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "vest",
+     "color": "#e4872e"
+    },
+    {
+     "type": "necktie",
+     "color": "#2f6fae"
+    }
+   ]
+  },
+  {
+   "id": "sa_kopi",
+   "name": "Penyaji Qahwa",
+   "eyes": "sleepy",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "taqiyah",
+     "color": "#d9a441"
+    },
+    {
+     "type": "apron",
+     "color": "#6b4226"
+    },
+    {
+     "type": "bowtie",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "sa_bola",
+   "name": "Suporter Hijau",
+   "eyes": "wide",
+   "brows": "curious",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "cap",
+     "color": "#3f7f6b"
+    },
+    {
+     "type": "scarf",
+     "color": "#3f7f6b"
+    },
+    {
+     "type": "balloon",
+     "color": "#3f7f6b"
+    }
+   ]
+  }
+ ],
+ "all": [
+  {
+   "id": "polos",
+   "name": "Polos",
+   "eyes": "round",
+   "brows": "none",
+   "cheeks": "none",
+   "accessories": []
+  },
+  {
+   "id": "ceria",
+   "name": "Si Ceria",
+   "eyes": "sparkle",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "leaves",
+     "color": "#5f9f4a"
+    }
+   ]
+  },
+  {
+   "id": "pemberani",
+   "name": "Si Pemberani",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#c8402f"
+    },
+    {
+     "type": "medal",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "pemalu",
+   "name": "Si Pemalu",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "bow",
+     "color": "#e36a8a"
+    }
+   ]
+  },
+  {
+   "id": "musim_dingin",
+   "name": "Musim Dingin",
+   "eyes": "round",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "beanie",
+     "color": "#2f6fae"
+    },
+    {
+     "type": "scarf",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "pesta",
+   "name": "Ulang Tahun",
+   "eyes": "wide",
+   "brows": "curious",
+   "cheeks": "star",
+   "accessories": [
+    {
+     "type": "party_hat",
+     "color": "#7a4fa0"
+    },
+    {
+     "type": "balloon",
+     "color": "#e36a8a"
+    }
+   ]
+  },
+  {
+   "id": "wisuda",
+   "name": "Wisudawan",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "graduate",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "medal",
+     "color": "#d9a441"
+    },
+    {
+     "type": "glasses",
+     "color": "#1d1d22"
+    }
+   ]
+  },
+  {
+   "id": "pantai",
+   "name": "Liburan Pantai",
+   "eyes": "glance",
+   "brows": "none",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "straw_hat",
+     "color": "#e2c27a"
+    },
+    {
+     "type": "sunglasses",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "garland",
+     "color": "#e36a8a"
+    }
+   ]
+  },
+  {
+   "id": "dj",
+   "name": "DJ Malam",
+   "eyes": "sleepy",
+   "brows": "none",
+   "cheeks": "star",
+   "accessories": [
+    {
+     "type": "headphones",
+     "color": "#c8402f"
+    },
+    {
+     "type": "sunglasses",
+     "color": "#7a4fa0"
+    }
+   ]
+  },
+  {
+   "id": "tukang",
+   "name": "Tukang Bangunan",
+   "eyes": "round",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#f2c230"
+    },
+    {
+     "type": "overalls",
+     "color": "#2f6fae"
+    }
+   ]
+  },
+  {
+   "id": "berkebun",
+   "name": "Tukang Kebun",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "straw_hat",
+     "color": "#d9b86a"
+    },
+    {
+     "type": "overalls",
+     "color": "#3f7f6b"
+    },
+    {
+     "type": "flower",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "koki",
+   "name": "Koki Kecil",
+   "eyes": "dot",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "chef",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "apron",
+     "color": "#e36a8a"
+    }
+   ]
+  },
+  {
+   "id": "rocker",
+   "name": "Anak Band",
+   "eyes": "glance",
+   "brows": "thick",
+   "cheeks": "star",
+   "accessories": [
+    {
+     "type": "spikes",
+     "color": "#e36a8a"
+    },
+    {
+     "type": "bandana",
+     "color": "#1d1d22"
+    }
+   ]
+  },
+  {
+   "id": "kribo",
+   "name": "Si Kribo",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "curls",
+     "color": "#3a2a20"
+    },
+    {
+     "type": "glasses",
+     "color": "#c8402f"
+    }
+   ]
+  },
+  {
+   "id": "jambul",
+   "name": "Si Jambul",
+   "eyes": "dot",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "tuft",
+     "color": "#e4872e"
+    },
+    {
+     "type": "bowtie",
+     "color": "#2f6fae"
+    }
+   ]
+  },
+  {
+   "id": "kuncir",
+   "name": "Si Kuncir",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "ponytail",
+     "color": "#6b4226"
+    },
+    {
+     "type": "bandana",
+     "color": "#e36a8a"
+    }
+   ]
+  },
+  {
+   "id": "raja",
+   "name": "Raja Mainan",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "star_crown",
+     "color": "#d9a441"
+    },
+    {
+     "type": "sash",
+     "color": "#c8402f"
+    }
+   ]
+  },
+  {
+   "id": "kupu",
+   "name": "Sahabat Kupu-kupu",
+   "eyes": "sparkle",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "butterflies",
+     "color": "#7a4fa0"
+    },
+    {
+     "type": "rose_crown",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "hujan",
+   "name": "Hari Hujan",
+   "eyes": "round",
+   "brows": "shy",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "payung",
+     "color": "#d9a441"
+    },
+    {
+     "type": "overalls",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "bintang",
+   "name": "Penidur Bintang",
+   "eyes": "sleepy",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "stars",
+     "color": "#f2c230"
+    },
+    {
+     "type": "beanie",
+     "color": "#7a4fa0"
+    }
+   ]
+  }
+ ],
+ "PS": [
+  {
+   "id": "ps_1",
+   "name": "Penari Dabke",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "kufiya",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "vest",
+     "color": "#1f1f1f"
+    }
+   ]
+  },
+  {
+   "id": "ps_2",
+   "name": "Penyulam Tatreez",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "kerudung",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "tatreez",
+     "color": "#8a1f2f"
+    }
+   ]
+  },
+  {
+   "id": "ps_3",
+   "name": "Petani Zaitun",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "straw_hat",
+     "color": "#e2c27a"
+    },
+    {
+     "type": "basket",
+     "color": "#c99f5c"
+    },
+    {
+     "type": "shirt",
+     "color": "#7f9a62"
+    }
+   ]
+  },
+  {
+   "id": "ps_4",
+   "name": "Pembuat Sabun",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "flat_cap",
+     "color": "#5a5f66"
+    },
+    {
+     "type": "apron",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "ps_5",
+   "name": "Pemain Bola",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#c8322a"
+    },
+    {
+     "type": "jersey",
+     "color": "#2f7f4a"
+    }
+   ]
+  },
+  {
+   "id": "ps_6",
+   "name": "Penjual Kopi",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "taqiyah",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "vest",
+     "color": "#8a1f2f"
+    },
+    {
+     "type": "sash",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "ps_7",
+   "name": "Pelukis Keramik",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "bandana",
+     "color": "#2f6fae"
+    },
+    {
+     "type": "overalls",
+     "color": "#2f4f7a"
+    }
+   ]
+  },
+  {
+   "id": "ps_8",
+   "name": "Penjelajah Bukit",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "bucket_hat",
+     "color": "#a89a6a"
+    },
+    {
+     "type": "backpack",
+     "color": "#7f9a62"
+    },
+    {
+     "type": "camera",
+     "color": "#1d1d22"
+    }
+   ]
+  },
+  {
+   "id": "ps_9",
+   "name": "Putri Pesisir",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "kerudung",
+     "color": "#2f8fa8"
+    },
+    {
+     "type": "dress",
+     "color": "#cfe6e2"
+    },
+    {
+     "type": "flower",
+     "color": "#e36a8a"
+    }
+   ]
+  },
+  {
+   "id": "ps_10",
+   "name": "Pemusik Oud",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "kufiya",
+     "color": "#c8322a"
+    },
+    {
+     "type": "suit",
+     "color": "#3a3a42"
+    },
+    {
+     "type": "guitar",
+     "color": "#a86a3f"
+    }
+   ]
+  }
+ ],
+ "JP": [
+  {
+   "id": "jp_1",
+   "name": "Penari Matsuri",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "kimono",
+     "color": "#2f6fae"
+    },
+    {
+     "type": "headband",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "jp_2",
+   "name": "Putri Sakura",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "kimono",
+     "color": "#e36a8a"
+    },
+    {
+     "type": "flower",
+     "color": "#f7c9d6"
+    },
+    {
+     "type": "fan",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "jp_3",
+   "name": "Koki Ramen",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bandana",
+     "color": "#c8322a"
+    },
+    {
+     "type": "apron",
+     "color": "#1d1d22"
+    }
+   ]
+  },
+  {
+   "id": "jp_4",
+   "name": "Pelajar",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "sailor",
+     "color": "#2f4f7a"
+    },
+    {
+     "type": "backpack",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "jp_5",
+   "name": "Pemain Taiko",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#c8322a"
+    },
+    {
+     "type": "sash",
+     "color": "#1d1d22"
+    }
+   ]
+  },
+  {
+   "id": "jp_6",
+   "name": "Ahli Teh",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "kimono",
+     "color": "#5f7f52"
+    },
+    {
+     "type": "bun",
+     "color": "#1d1d22"
+    }
+   ]
+  },
+  {
+   "id": "jp_7",
+   "name": "Masinis Kereta Peluru",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "cap",
+     "color": "#2f4f7a"
+    },
+    {
+     "type": "suit",
+     "color": "#2f4f7a"
+    }
+   ]
+  },
+  {
+   "id": "jp_8",
+   "name": "Pendaki Fuji",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bucket_hat",
+     "color": "#e8742f"
+    },
+    {
+     "type": "puffer",
+     "color": "#2f6fae"
+    },
+    {
+     "type": "backpack",
+     "color": "#3f7f52"
+    }
+   ]
+  },
+  {
+   "id": "jp_9",
+   "name": "Pencipta Gim",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "headphones",
+     "color": "#7a4fa0"
+    },
+    {
+     "type": "hoodie",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "star_glasses",
+     "color": "#46b3a5"
+    }
+   ]
+  },
+  {
+   "id": "jp_10",
+   "name": "Penjaga Taman Zen",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "straw_hat",
+     "color": "#d9b86a"
+    },
+    {
+     "type": "shirt",
+     "color": "#8a8f7a"
+    },
+    {
+     "type": "leaves",
+     "color": "#d9562f"
+    }
+   ]
+  }
+ ],
+ "KR": [
+  {
+   "id": "kr_1",
+   "name": "Bangsawan Joseon",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "gat",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "hanbok",
+     "color": "#cfe0ea"
+    }
+   ]
+  },
+  {
+   "id": "kr_2",
+   "name": "Penari Kipas",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "hanbok",
+     "color": "#e36a8a"
+    },
+    {
+     "type": "fan",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "kr_3",
+   "name": "Pemain Janggu",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "hanbok",
+     "color": "#2f5fa8"
+    },
+    {
+     "type": "sash",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "kr_4",
+   "name": "Bintang Musik",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "headphones",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "jacket",
+     "color": "#7a4fa0"
+    },
+    {
+     "type": "star_glasses",
+     "color": "#e36a8a"
+    }
+   ]
+  },
+  {
+   "id": "kr_5",
+   "name": "Koki Kimchi",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bandana",
+     "color": "#c8322a"
+    },
+    {
+     "type": "apron",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "kr_6",
+   "name": "Atlet Taekwondo",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "sash",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "shirt",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "kr_7",
+   "name": "Pendaki Namsan",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bucket_hat",
+     "color": "#5f7f52"
+    },
+    {
+     "type": "puffer",
+     "color": "#e8742f"
+    },
+    {
+     "type": "backpack",
+     "color": "#2f6fae"
+    }
+   ]
+  },
+  {
+   "id": "kr_8",
+   "name": "Pelajar Seoul",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "bob",
+     "color": "#2a1f1a"
+    },
+    {
+     "type": "sweater",
+     "color": "#d9c8a0"
+    },
+    {
+     "type": "satchel",
+     "color": "#8a5a36"
+    }
+   ]
+  },
+  {
+   "id": "kr_9",
+   "name": "Raja Kecil",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "star_crown",
+     "color": "#d9a441"
+    },
+    {
+     "type": "hanbok",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "kr_10",
+   "name": "Musim Dingin",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "earflaps",
+     "color": "#8a5a36"
+    },
+    {
+     "type": "puffer",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "scarf",
+     "color": "#c8322a"
+    }
+   ]
+  }
+ ],
+ "SG": [
+  {
+   "id": "sg_1",
+   "name": "Penjaga Taman",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "bucket_hat",
+     "color": "#5f9f4a"
+    },
+    {
+     "type": "overalls",
+     "color": "#3f7f52"
+    },
+    {
+     "type": "butterflies",
+     "color": "#f2a33c"
+    }
+   ]
+  },
+  {
+   "id": "sg_2",
+   "name": "Penjual Kopi",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "flat_cap",
+     "color": "#d8c49a"
+    },
+    {
+     "type": "apron",
+     "color": "#5a3a2a"
+    }
+   ]
+  },
+  {
+   "id": "sg_3",
+   "name": "Penari Chingay",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "star_crown",
+     "color": "#d9a441"
+    },
+    {
+     "type": "cape",
+     "color": "#c8322a"
+    },
+    {
+     "type": "fan",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "sg_4",
+   "name": "Gadis Peranakan",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bun",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "dress",
+     "color": "#46b3a5"
+    },
+    {
+     "type": "flower",
+     "color": "#e36a8a"
+    }
+   ]
+  },
+  {
+   "id": "sg_5",
+   "name": "Insinyur MRT",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "vest",
+     "color": "#e8742f"
+    }
+   ]
+  },
+  {
+   "id": "sg_6",
+   "name": "Koki Hawker",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "bandana",
+     "color": "#c8322a"
+    },
+    {
+     "type": "apron",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "sg_7",
+   "name": "Pelancong",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "sunglasses",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "shirt",
+     "color": "#f2c230"
+    },
+    {
+     "type": "camera",
+     "color": "#1d1d22"
+    }
+   ]
+  },
+  {
+   "id": "sg_8",
+   "name": "Penari Bharatanatyam",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bun",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "garland",
+     "color": "#f2c230"
+    },
+    {
+     "type": "thai_silk",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "sg_9",
+   "name": "Pembalap Malam",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#c8322a"
+    },
+    {
+     "type": "jacket",
+     "color": "#1d1d22"
+    }
+   ]
+  },
+  {
+   "id": "sg_10",
+   "name": "Ilmuwan Muda",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "goggles",
+     "color": "#46b3a5"
+    },
+    {
+     "type": "lab_coat",
+     "color": "#f4f1ea"
+    }
+   ]
+  }
+ ],
+ "TH": [
+  {
+   "id": "th_1",
+   "name": "Penari Khon",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "star_crown",
+     "color": "#d9a441"
+    },
+    {
+     "type": "thai_silk",
+     "color": "#2f7f52"
+    }
+   ]
+  },
+  {
+   "id": "th_2",
+   "name": "Penari Kipas Lanna",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "thai_silk",
+     "color": "#e36a8a"
+    },
+    {
+     "type": "flower",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "umbul",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "th_3",
+   "name": "Pengemudi Tuktuk",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "cap",
+     "color": "#c8322a"
+    },
+    {
+     "type": "vest",
+     "color": "#2f6fae"
+    }
+   ]
+  },
+  {
+   "id": "th_4",
+   "name": "Penjual Pasar Apung",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "caping",
+     "color": "#d9b86a"
+    },
+    {
+     "type": "sarong",
+     "color": "#7a4fa0"
+    },
+    {
+     "type": "basket",
+     "color": "#c99f5c"
+    }
+   ]
+  },
+  {
+   "id": "th_5",
+   "name": "Koki Tom Yum",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "chef",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "apron",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "th_6",
+   "name": "Atlet Takraw",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#2f5fa8"
+    },
+    {
+     "type": "jersey",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "th_7",
+   "name": "Penjaga Gajah",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bandana",
+     "color": "#8a3f2a"
+    },
+    {
+     "type": "shirt",
+     "color": "#5f7f52"
+    }
+   ]
+  },
+  {
+   "id": "th_8",
+   "name": "Penyelam Andaman",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "goggles",
+     "color": "#46b3a5"
+    },
+    {
+     "type": "tuft",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "surfboard",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "th_9",
+   "name": "Pembuat Payung",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "straw_hat",
+     "color": "#e2c27a"
+    },
+    {
+     "type": "payung",
+     "color": "#c8322a"
+    },
+    {
+     "type": "apron",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "th_10",
+   "name": "Putri Teratai",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "bun",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "garland",
+     "color": "#e36a8a"
+    },
+    {
+     "type": "wings",
+     "color": "#f2a9c0"
+    }
+   ]
+  }
+ ],
+ "CN": [
+  {
+   "id": "cn_1",
+   "name": "Penari Naga",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#f2c230"
+    },
+    {
+     "type": "tangzhuang",
+     "color": "#c8322a"
+    },
+    {
+     "type": "sash",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "cn_2",
+   "name": "Putri Lentera",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "bun",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "tangzhuang",
+     "color": "#e36a8a"
+    },
+    {
+     "type": "lantern",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "cn_3",
+   "name": "Guru Tai Chi",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "cap",
+     "color": "#3a3a42"
+    },
+    {
+     "type": "tangzhuang",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "cn_4",
+   "name": "Koki Pangsit",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "chef",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "apron",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "cn_5",
+   "name": "Penjaga Panda",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bucket_hat",
+     "color": "#5f7f52"
+    },
+    {
+     "type": "overalls",
+     "color": "#3f6f4a"
+    },
+    {
+     "type": "leaves",
+     "color": "#5f9f4a"
+    }
+   ]
+  },
+  {
+   "id": "cn_6",
+   "name": "Ahli Kaligrafi",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "glasses",
+     "color": "#22242a"
+    },
+    {
+     "type": "tangzhuang",
+     "color": "#2f3f5a"
+    }
+   ]
+  },
+  {
+   "id": "cn_7",
+   "name": "Penjelajah Tembok",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "explorer",
+     "color": "#a89a6a"
+    },
+    {
+     "type": "backpack",
+     "color": "#c8322a"
+    },
+    {
+     "type": "camera",
+     "color": "#1d1d22"
+    }
+   ]
+  },
+  {
+   "id": "cn_8",
+   "name": "Pemain Tenis Meja",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#c8322a"
+    },
+    {
+     "type": "jersey",
+     "color": "#f2c230"
+    },
+    {
+     "type": "medal",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "cn_9",
+   "name": "Astronaut Cilik",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "jacket",
+     "color": "#dfe6e8"
+    },
+    {
+     "type": "stars",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "cn_10",
+   "name": "Penari Kipas",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "pigtails",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "fan",
+     "color": "#f2c230"
+    },
+    {
+     "type": "dress",
+     "color": "#46b3a5"
+    }
+   ]
+  }
+ ],
+ "TR": [
+  {
+   "id": "tr_1",
+   "name": "Pemusik Mehter",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "fez",
+     "color": "#a8232f"
+    },
+    {
+     "type": "vest",
+     "color": "#d9a441"
+    },
+    {
+     "type": "sash",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "tr_2",
+   "name": "Pelukis Ubin",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "kerudung",
+     "color": "#2f8fa8"
+    },
+    {
+     "type": "apron",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "tr_3",
+   "name": "Penjual Es Krim",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "fez",
+     "color": "#a8232f"
+    },
+    {
+     "type": "apron",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "vest",
+     "color": "#8a1f2f"
+    }
+   ]
+  },
+  {
+   "id": "tr_4",
+   "name": "Pilot Balon",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "goggles",
+     "color": "#c8a05a"
+    },
+    {
+     "type": "jacket",
+     "color": "#8a5a36"
+    },
+    {
+     "type": "balloon",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "tr_5",
+   "name": "Penari Halay",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "kerudung",
+     "color": "#c8322a"
+    },
+    {
+     "type": "kaftan",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "tr_6",
+   "name": "Nelayan Bosporus",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "beanie",
+     "color": "#2f4f7a"
+    },
+    {
+     "type": "puffer",
+     "color": "#e8742f"
+    }
+   ]
+  },
+  {
+   "id": "tr_7",
+   "name": "Penenun Kilim",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bandana",
+     "color": "#8a1f2f"
+    },
+    {
+     "type": "dress",
+     "color": "#c98f5a"
+    }
+   ]
+  },
+  {
+   "id": "tr_8",
+   "name": "Pencinta Kucing",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bob",
+     "color": "#5a3a2a"
+    },
+    {
+     "type": "sweater",
+     "color": "#46b3a5"
+    },
+    {
+     "type": "hearts",
+     "color": "#e36a8a"
+    }
+   ]
+  },
+  {
+   "id": "tr_9",
+   "name": "Arkeolog Muda",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "explorer",
+     "color": "#a89a6a"
+    },
+    {
+     "type": "satchel",
+     "color": "#6b4226"
+    },
+    {
+     "type": "shirt",
+     "color": "#d8c49a"
+    }
+   ]
+  },
+  {
+   "id": "tr_10",
+   "name": "Putri Tulip",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "star_crown",
+     "color": "#d9a441"
+    },
+    {
+     "type": "kaftan",
+     "color": "#c8322a"
+    },
+    {
+     "type": "flower",
+     "color": "#f2c230"
+    }
+   ]
+  }
+ ],
+ "AE": [
+  {
+   "id": "ae_1",
+   "name": "Tuan Rumah",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "ghutra",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "thobe",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "ae_2",
+   "name": "Penari Ayyala",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "ghutra",
+     "color": "#c8322a"
+    },
+    {
+     "type": "thobe",
+     "color": "#e8dcc0"
+    },
+    {
+     "type": "sash",
+     "color": "#8a5a36"
+    }
+   ]
+  },
+  {
+   "id": "ae_3",
+   "name": "Penyelam Mutiara",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "goggles",
+     "color": "#46b3a5"
+    },
+    {
+     "type": "sarong",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "ae_4",
+   "name": "Pelatih Elang",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "ghutra",
+     "color": "#e8d9b5"
+    },
+    {
+     "type": "satchel",
+     "color": "#6b4226"
+    }
+   ]
+  },
+  {
+   "id": "ae_5",
+   "name": "Astronaut Emirat",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "jacket",
+     "color": "#2f5fa8"
+    },
+    {
+     "type": "stars",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "ae_6",
+   "name": "Arsitek Menara",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#f2c230"
+    },
+    {
+     "type": "suit",
+     "color": "#5a6a7a"
+    }
+   ]
+  },
+  {
+   "id": "ae_7",
+   "name": "Putri Henna",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "kerudung",
+     "color": "#8a1f2f"
+    },
+    {
+     "type": "kaftan",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "ae_8",
+   "name": "Peselancar Pasir",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "sunglasses",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "bandana",
+     "color": "#e8742f"
+    },
+    {
+     "type": "surfboard",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "ae_9",
+   "name": "Penyaji Karak",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "taqiyah",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "apron",
+     "color": "#8a5a36"
+    }
+   ]
+  },
+  {
+   "id": "ae_10",
+   "name": "Penjaga Oriks",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bucket_hat",
+     "color": "#d8c49a"
+    },
+    {
+     "type": "vest",
+     "color": "#7f8a5a"
+    }
+   ]
+  }
+ ],
+ "EG": [
+  {
+   "id": "eg_1",
+   "name": "Firaun Cilik",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "nemes",
+     "color": "#d9a441"
+    },
+    {
+     "type": "sash",
+     "color": "#2f6fae"
+    }
+   ]
+  },
+  {
+   "id": "eg_2",
+   "name": "Ratu Nil",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "bob",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "garland",
+     "color": "#2f8f9a"
+    },
+    {
+     "type": "star_crown",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "eg_3",
+   "name": "Penari Tanoura",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "fez",
+     "color": "#c8322a"
+    },
+    {
+     "type": "dress",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "eg_4",
+   "name": "Arkeolog Giza",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "explorer",
+     "color": "#a89a6a"
+    },
+    {
+     "type": "satchel",
+     "color": "#6b4226"
+    }
+   ]
+  },
+  {
+   "id": "eg_5",
+   "name": "Pelaut Felucca",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "taqiyah",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "kaftan",
+     "color": "#cfe0ea"
+    }
+   ]
+  },
+  {
+   "id": "eg_6",
+   "name": "Penabuh Tabla",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "vest",
+     "color": "#8a1f2f"
+    },
+    {
+     "type": "fez",
+     "color": "#8a1f2f"
+    }
+   ]
+  },
+  {
+   "id": "eg_7",
+   "name": "Koki Koshari",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "chef",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "apron",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "eg_8",
+   "name": "Gadis Nubia",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "bandana",
+     "color": "#e8742f"
+    },
+    {
+     "type": "dress",
+     "color": "#46b3a5"
+    },
+    {
+     "type": "flower",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "eg_9",
+   "name": "Penulis Hieroglif",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "nemes",
+     "color": "#2f6fae"
+    },
+    {
+     "type": "shirt",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "eg_10",
+   "name": "Pemandu Unta",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "kufiya",
+     "color": "#c8322a"
+    },
+    {
+     "type": "kaftan",
+     "color": "#d8c49a"
+    }
+   ]
+  }
+ ],
+ "MA": [
+  {
+   "id": "ma_1",
+   "name": "Pemusik Gnawa",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "fez",
+     "color": "#2f6fae"
+    },
+    {
+     "type": "kaftan",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "ma_2",
+   "name": "Penyaji Teh",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "fez",
+     "color": "#c8322a"
+    },
+    {
+     "type": "vest",
+     "color": "#d9a441"
+    },
+    {
+     "type": "kaftan",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "ma_3",
+   "name": "Pengrajin Zellige",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "bandana",
+     "color": "#2f7f8a"
+    },
+    {
+     "type": "apron",
+     "color": "#8a5a36"
+    }
+   ]
+  },
+  {
+   "id": "ma_4",
+   "name": "Pengembara Sahara",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "kufiya",
+     "color": "#2f5fa8"
+    },
+    {
+     "type": "kaftan",
+     "color": "#2f5fa8"
+    }
+   ]
+  },
+  {
+   "id": "ma_5",
+   "name": "Putri Riad",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "kerudung",
+     "color": "#d9a441"
+    },
+    {
+     "type": "kaftan",
+     "color": "#2f7f6a"
+    }
+   ]
+  },
+  {
+   "id": "ma_6",
+   "name": "Penjual Rempah",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "taqiyah",
+     "color": "#d9a441"
+    },
+    {
+     "type": "apron",
+     "color": "#c8402f"
+    },
+    {
+     "type": "basket",
+     "color": "#c99f5c"
+    }
+   ]
+  },
+  {
+   "id": "ma_7",
+   "name": "Gembala Atlas",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "beanie",
+     "color": "#8a5a36"
+    },
+    {
+     "type": "poncho",
+     "color": "#c98f5a"
+    }
+   ]
+  },
+  {
+   "id": "ma_8",
+   "name": "Pelari Maraton",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#2f7f4a"
+    },
+    {
+     "type": "jersey",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "ma_9",
+   "name": "Pemetik Mawar",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "straw_hat",
+     "color": "#e2c27a"
+    },
+    {
+     "type": "basket",
+     "color": "#c99f5c"
+    },
+    {
+     "type": "flower",
+     "color": "#e36a8a"
+    }
+   ]
+  },
+  {
+   "id": "ma_10",
+   "name": "Pelukis Kota Biru",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "beret",
+     "color": "#2f6fae"
+    },
+    {
+     "type": "overalls",
+     "color": "#7fb0d0"
+    }
+   ]
+  }
+ ],
+ "ZA": [
+  {
+   "id": "za_1",
+   "name": "Penari Gumboot",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#f2c230"
+    },
+    {
+     "type": "overalls",
+     "color": "#2f5fa8"
+    }
+   ]
+  },
+  {
+   "id": "za_2",
+   "name": "Penjaga Savana",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "safari",
+     "color": "#d8c49a"
+    },
+    {
+     "type": "bucket_hat",
+     "color": "#a89a6a"
+    }
+   ]
+  },
+  {
+   "id": "za_3",
+   "name": "Seniman Ndebele",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "garland",
+     "color": "#f2c230"
+    },
+    {
+     "type": "dress",
+     "color": "#c8322a"
+    },
+    {
+     "type": "headband",
+     "color": "#2f6fae"
+    }
+   ]
+  },
+  {
+   "id": "za_4",
+   "name": "Penyanyi Kaapse Klopse",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "bowler",
+     "color": "#d9a441"
+    },
+    {
+     "type": "suit",
+     "color": "#2f7f8a"
+    }
+   ]
+  },
+  {
+   "id": "za_5",
+   "name": "Pemain Rugby",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "jersey",
+     "color": "#2f7f4a"
+    },
+    {
+     "type": "headband",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "za_6",
+   "name": "Pemain Marimba",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "dashiki",
+     "color": "#e8742f"
+    },
+    {
+     "type": "tuft",
+     "color": "#1d1d22"
+    }
+   ]
+  },
+  {
+   "id": "za_7",
+   "name": "Peselancar Cape",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "surfboard",
+     "color": "#f2c230"
+    },
+    {
+     "type": "shirt",
+     "color": "#46b3a5"
+    }
+   ]
+  },
+  {
+   "id": "za_8",
+   "name": "Pemanjat Table Mountain",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#c8322a"
+    },
+    {
+     "type": "backpack",
+     "color": "#2f6fae"
+    }
+   ]
+  },
+  {
+   "id": "za_9",
+   "name": "Koki Braai",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "chef",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "apron",
+     "color": "#8a3f2a"
+    }
+   ]
+  },
+  {
+   "id": "za_10",
+   "name": "Putri Protea",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "star_crown",
+     "color": "#e36a8a"
+    },
+    {
+     "type": "dress",
+     "color": "#3f8f5b"
+    },
+    {
+     "type": "flower",
+     "color": "#e36a8a"
+    }
+   ]
+  }
+ ],
+ "GB": [
+  {
+   "id": "gb_1",
+   "name": "Detektif Cilik",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "flat_cap",
+     "color": "#8a6a4a"
+    },
+    {
+     "type": "monocle",
+     "color": "#d9a441"
+    },
+    {
+     "type": "cape",
+     "color": "#8a6a4a"
+    }
+   ]
+  },
+  {
+   "id": "gb_2",
+   "name": "Pemain Bagpipe",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "beret",
+     "color": "#2f4f7a"
+    },
+    {
+     "type": "kilt",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "gb_3",
+   "name": "Tuan Payung",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bowler",
+     "color": "#26282e"
+    },
+    {
+     "type": "suit",
+     "color": "#4a5560"
+    },
+    {
+     "type": "payung",
+     "color": "#26282e"
+    }
+   ]
+  },
+  {
+   "id": "gb_4",
+   "name": "Ratu Teh",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "star_crown",
+     "color": "#d9a441"
+    },
+    {
+     "type": "dress",
+     "color": "#7a4fa0"
+    }
+   ]
+  },
+  {
+   "id": "gb_5",
+   "name": "Penyihir Buku",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "top_hat",
+     "color": "#26282e"
+    },
+    {
+     "type": "cape",
+     "color": "#5a3a7a"
+    },
+    {
+     "type": "glasses",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "gb_6",
+   "name": "Bintang Rock",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "spikes",
+     "color": "#c8322a"
+    },
+    {
+     "type": "jacket",
+     "color": "#26282e"
+    },
+    {
+     "type": "guitar",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "gb_7",
+   "name": "Penjaga Kebun",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "straw_hat",
+     "color": "#e2c27a"
+    },
+    {
+     "type": "overalls",
+     "color": "#3f7f52"
+    },
+    {
+     "type": "flower",
+     "color": "#e36a8a"
+    }
+   ]
+  },
+  {
+   "id": "gb_8",
+   "name": "Pemain Kriket",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "cap",
+     "color": "#2f4f7a"
+    },
+    {
+     "type": "sweater",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "gb_9",
+   "name": "Anak Hujan",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "raincoat",
+     "color": "#f2c230"
+    },
+    {
+     "type": "bucket_hat",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "gb_10",
+   "name": "Kesatria Meja Bundar",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#aab2b8"
+    },
+    {
+     "type": "cape",
+     "color": "#c8322a"
+    },
+    {
+     "type": "sash",
+     "color": "#d9a441"
+    }
+   ]
+  }
+ ],
+ "FR": [
+  {
+   "id": "fr_1",
+   "name": "Pelukis Montmartre",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "beret",
+     "color": "#c8322a"
+    },
+    {
+     "type": "striped_shirt",
+     "color": "#26282e"
+    }
+   ]
+  },
+  {
+   "id": "fr_2",
+   "name": "Koki Bistro",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "chef",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "apron",
+     "color": "#2f4f8a"
+    },
+    {
+     "type": "baguette",
+     "color": "#d9a45a"
+    }
+   ]
+  },
+  {
+   "id": "fr_3",
+   "name": "Pembalap Sepeda",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#c8322a"
+    },
+    {
+     "type": "jersey",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "fr_4",
+   "name": "Pemain Akordeon",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "beret",
+     "color": "#26282e"
+    },
+    {
+     "type": "vest",
+     "color": "#7a1f2b"
+    }
+   ]
+  },
+  {
+   "id": "fr_5",
+   "name": "Penari Kabaret",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bun",
+     "color": "#c98f5a"
+    },
+    {
+     "type": "dress",
+     "color": "#c8322a"
+    },
+    {
+     "type": "fan",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "fr_6",
+   "name": "Perancang Busana",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "top_hat",
+     "color": "#7a4fa0"
+    },
+    {
+     "type": "suit",
+     "color": "#e36a8a"
+    },
+    {
+     "type": "scarf",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "fr_7",
+   "name": "Musketir",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "cowboy",
+     "color": "#2f4f7a"
+    },
+    {
+     "type": "cape",
+     "color": "#2f4f7a"
+    },
+    {
+     "type": "sash",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "fr_8",
+   "name": "Gadis Lavender",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "straw_hat",
+     "color": "#e2c27a"
+    },
+    {
+     "type": "dress",
+     "color": "#8f6fc4"
+    },
+    {
+     "type": "basket",
+     "color": "#c99f5c"
+    }
+   ]
+  },
+  {
+   "id": "fr_9",
+   "name": "Pantomim",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "beret",
+     "color": "#26282e"
+    },
+    {
+     "type": "striped_shirt",
+     "color": "#26282e"
+    },
+    {
+     "type": "sash",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "fr_10",
+   "name": "Pendaki Alpen",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "earflaps",
+     "color": "#c8322a"
+    },
+    {
+     "type": "puffer",
+     "color": "#2f6fae"
+    },
+    {
+     "type": "goggles",
+     "color": "#f2c230"
+    }
+   ]
+  }
+ ],
+ "IT": [
+  {
+   "id": "it_1",
+   "name": "Gondolier",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "straw_hat",
+     "color": "#e2c27a"
+    },
+    {
+     "type": "striped_shirt",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "it_2",
+   "name": "Koki Pizza",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "chef",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "apron",
+     "color": "#3f8f5b"
+    }
+   ]
+  },
+  {
+   "id": "it_3",
+   "name": "Topeng Venesia",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "top_hat",
+     "color": "#7a4fa0"
+    },
+    {
+     "type": "star_glasses",
+     "color": "#d9a441"
+    },
+    {
+     "type": "cape",
+     "color": "#7a4fa0"
+    }
+   ]
+  },
+  {
+   "id": "it_4",
+   "name": "Kaisar Romawi",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "laurel",
+     "color": "#d9a441"
+    },
+    {
+     "type": "sash",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "it_5",
+   "name": "Pembalap Merah",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#c8322a"
+    },
+    {
+     "type": "jacket",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "it_6",
+   "name": "Seniman Renaisans",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "beret",
+     "color": "#8a3f2a"
+    },
+    {
+     "type": "overalls",
+     "color": "#5a6a7a"
+    }
+   ]
+  },
+  {
+   "id": "it_7",
+   "name": "Penyanyi Opera",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "bun",
+     "color": "#3a2a1f"
+    },
+    {
+     "type": "dress",
+     "color": "#8a1f2f"
+    },
+    {
+     "type": "medal",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "it_8",
+   "name": "Pemetik Lemon",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bandana",
+     "color": "#f2c230"
+    },
+    {
+     "type": "basket",
+     "color": "#c99f5c"
+    },
+    {
+     "type": "shirt",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "it_9",
+   "name": "Pengendara Skuter",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#8fd0c0"
+    },
+    {
+     "type": "sunglasses",
+     "color": "#26282e"
+    },
+    {
+     "type": "scarf",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "it_10",
+   "name": "Gladiator Ramah",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#d9a441"
+    },
+    {
+     "type": "cape",
+     "color": "#c8322a"
+    },
+    {
+     "type": "sash",
+     "color": "#8a5a36"
+    }
+   ]
+  }
+ ],
+ "CH": [
+  {
+   "id": "ch_1",
+   "name": "Pemain Alphorn",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "edelweiss",
+     "color": "#2f4f7a"
+    },
+    {
+     "type": "bucket_hat",
+     "color": "#26282e"
+    }
+   ]
+  },
+  {
+   "id": "ch_2",
+   "name": "Gembala Alpen",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "edelweiss",
+     "color": "#c8322a"
+    },
+    {
+     "type": "flat_cap",
+     "color": "#5a4a3a"
+    }
+   ]
+  },
+  {
+   "id": "ch_3",
+   "name": "Pembuat Jam",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "monocle",
+     "color": "#d9a441"
+    },
+    {
+     "type": "vest",
+     "color": "#3a3a42"
+    }
+   ]
+  },
+  {
+   "id": "ch_4",
+   "name": "Pemain Ski",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "goggles",
+     "color": "#f2c230"
+    },
+    {
+     "type": "puffer",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "ch_5",
+   "name": "Pembuat Cokelat",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "chef",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "apron",
+     "color": "#6b3f2a"
+    }
+   ]
+  },
+  {
+   "id": "ch_6",
+   "name": "Pendaki Matterhorn",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#e8742f"
+    },
+    {
+     "type": "backpack",
+     "color": "#2f6fae"
+    },
+    {
+     "type": "puffer",
+     "color": "#e8742f"
+    }
+   ]
+  },
+  {
+   "id": "ch_7",
+   "name": "Penyanyi Yodel",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bun",
+     "color": "#d9a441"
+    },
+    {
+     "type": "edelweiss",
+     "color": "#3f7f52"
+    }
+   ]
+  },
+  {
+   "id": "ch_8",
+   "name": "Pembuat Keju",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "cap",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "overalls",
+     "color": "#cfe0ea"
+    }
+   ]
+  },
+  {
+   "id": "ch_9",
+   "name": "Penjaga Kereta",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "cap",
+     "color": "#c8322a"
+    },
+    {
+     "type": "suit",
+     "color": "#3a3a42"
+    }
+   ]
+  },
+  {
+   "id": "ch_10",
+   "name": "Putri Salju Alpen",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "earflaps",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "cape",
+     "color": "#7fb0d0"
+    },
+    {
+     "type": "snowflakes",
+     "color": "#f4f1ea"
+    }
+   ]
+  }
+ ],
+ "US": [
+  {
+   "id": "us_1",
+   "name": "Koboi",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "cowboy",
+     "color": "#8a5a36"
+    },
+    {
+     "type": "bandana",
+     "color": "#c8322a"
+    },
+    {
+     "type": "vest",
+     "color": "#6b4226"
+    }
+   ]
+  },
+  {
+   "id": "us_2",
+   "name": "Astronaut",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "jacket",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "stars",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "us_3",
+   "name": "Pemain Basket",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#c8322a"
+    },
+    {
+     "type": "jersey",
+     "color": "#2f4f8a"
+    }
+   ]
+  },
+  {
+   "id": "us_4",
+   "name": "Pemusik Jazz",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "top_hat",
+     "color": "#26282e"
+    },
+    {
+     "type": "suit",
+     "color": "#26282e"
+    },
+    {
+     "type": "sunglasses",
+     "color": "#26282e"
+    }
+   ]
+  },
+  {
+   "id": "us_5",
+   "name": "Bintang Film",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "sunglasses",
+     "color": "#26282e"
+    },
+    {
+     "type": "dress",
+     "color": "#c8322a"
+    },
+    {
+     "type": "star_crown",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "us_6",
+   "name": "Peselancar California",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "surfboard",
+     "color": "#46b3a5"
+    },
+    {
+     "type": "shirt",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "us_7",
+   "name": "Penjaga Taman Nasional",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "safari",
+     "color": "#8a7a4a"
+    },
+    {
+     "type": "bucket_hat",
+     "color": "#6b5a3a"
+    }
+   ]
+  },
+  {
+   "id": "us_8",
+   "name": "Pemandu Sorak",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "pigtails",
+     "color": "#d9a441"
+    },
+    {
+     "type": "jersey",
+     "color": "#c8322a"
+    },
+    {
+     "type": "flower",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "us_9",
+   "name": "Petani Jagung",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "straw_hat",
+     "color": "#e2c27a"
+    },
+    {
+     "type": "overalls",
+     "color": "#2f4f7a"
+    }
+   ]
+  },
+  {
+   "id": "us_10",
+   "name": "Pahlawan Super",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "cape",
+     "color": "#c8322a"
+    },
+    {
+     "type": "star_glasses",
+     "color": "#2f4f8a"
+    }
+   ]
+  }
+ ],
+ "CA": [
+  {
+   "id": "ca_1",
+   "name": "Pemain Hoki",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "jersey",
+     "color": "#c8322a"
+    },
+    {
+     "type": "hockey",
+     "color": "#8a5a36"
+    }
+   ]
+  },
+  {
+   "id": "ca_2",
+   "name": "Penebang Kayu",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "beanie",
+     "color": "#c8322a"
+    },
+    {
+     "type": "shirt",
+     "color": "#c8322a"
+    },
+    {
+     "type": "overalls",
+     "color": "#2f4f7a"
+    }
+   ]
+  },
+  {
+   "id": "ca_3",
+   "name": "Pembuat Sirup Maple",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "flat_cap",
+     "color": "#6a3a2a"
+    },
+    {
+     "type": "apron",
+     "color": "#c98f5a"
+    },
+    {
+     "type": "maple",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "ca_4",
+   "name": "Penunggang Kuda Merah",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "cowboy",
+     "color": "#8a6a4a"
+    },
+    {
+     "type": "jacket",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "ca_5",
+   "name": "Pendayung Kano",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "bucket_hat",
+     "color": "#5f7f52"
+    },
+    {
+     "type": "vest",
+     "color": "#e8742f"
+    }
+   ]
+  },
+  {
+   "id": "ca_6",
+   "name": "Penjelajah Kutub",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "earflaps",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "puffer",
+     "color": "#2f6fae"
+    },
+    {
+     "type": "snowflakes",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "ca_7",
+   "name": "Pengamat Aurora",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "beanie",
+     "color": "#7a4fa0"
+    },
+    {
+     "type": "scarf",
+     "color": "#46b3a5"
+    },
+    {
+     "type": "stars",
+     "color": "#9fe0c0"
+    }
+   ]
+  },
+  {
+   "id": "ca_8",
+   "name": "Pemain Biola",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "flat_cap",
+     "color": "#26282e"
+    },
+    {
+     "type": "vest",
+     "color": "#7a4a2a"
+    },
+    {
+     "type": "guitar",
+     "color": "#a8683a"
+    }
+   ]
+  },
+  {
+   "id": "ca_9",
+   "name": "Pesky Berang",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "earflaps",
+     "color": "#7a4f32"
+    },
+    {
+     "type": "overalls",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "ca_10",
+   "name": "Peselancar Salju",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "goggles",
+     "color": "#f2c230"
+    },
+    {
+     "type": "puffer",
+     "color": "#e36a8a"
+    },
+    {
+     "type": "beanie",
+     "color": "#26282e"
+    }
+   ]
+  }
+ ],
+ "MX": [
+  {
+   "id": "mx_1",
+   "name": "Mariachi",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "sombrero",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "suit",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "guitar",
+     "color": "#c98a4a"
+    }
+   ]
+  },
+  {
+   "id": "mx_2",
+   "name": "Penari Folklorico",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "pigtails",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "dress",
+     "color": "#c8322a"
+    },
+    {
+     "type": "flower",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "mx_3",
+   "name": "Pelukis Bunga",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "bun",
+     "color": "#1d1d22"
+    },
+    {
+     "type": "dress",
+     "color": "#2f7f8a"
+    },
+    {
+     "type": "garland",
+     "color": "#e36a8a"
+    }
+   ]
+  },
+  {
+   "id": "mx_4",
+   "name": "Prajurit Elang",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "star_crown",
+     "color": "#3f8f5b"
+    },
+    {
+     "type": "cape",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "mx_5",
+   "name": "Pegulat Bertopeng",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "goggles",
+     "color": "#c8322a"
+    },
+    {
+     "type": "cape",
+     "color": "#2f6fae"
+    }
+   ]
+  },
+  {
+   "id": "mx_6",
+   "name": "Penjual Taco",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "cap",
+     "color": "#c8322a"
+    },
+    {
+     "type": "apron",
+     "color": "#3f8f5b"
+    }
+   ]
+  },
+  {
+   "id": "mx_7",
+   "name": "Petani Agave",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "sombrero",
+     "color": "#d9b86a"
+    },
+    {
+     "type": "shirt",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "mx_8",
+   "name": "Penjaga Kupu-kupu Raja",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "bucket_hat",
+     "color": "#8a6a42"
+    },
+    {
+     "type": "butterflies",
+     "color": "#e8742f"
+    }
+   ]
+  },
+  {
+   "id": "mx_9",
+   "name": "Penabuh Marakas",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "sombrero",
+     "color": "#c8322a"
+    },
+    {
+     "type": "poncho",
+     "color": "#2f7f8a"
+    },
+    {
+     "type": "maracas",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "mx_10",
+   "name": "Astronom Maya",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#d9a441"
+    },
+    {
+     "type": "cape",
+     "color": "#2f5f4a"
+    },
+    {
+     "type": "stars",
+     "color": "#f2c230"
+    }
+   ]
+  }
+ ],
+ "BR": [
+  {
+   "id": "br_1",
+   "name": "Penari Samba",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "star_crown",
+     "color": "#f2c230"
+    },
+    {
+     "type": "garland",
+     "color": "#e36a8a"
+    },
+    {
+     "type": "wings",
+     "color": "#46b3a5"
+    }
+   ]
+  },
+  {
+   "id": "br_2",
+   "name": "Pesepak Bola",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#2f5fa8"
+    },
+    {
+     "type": "jersey",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "br_3",
+   "name": "Penabuh Surdo",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "straw_hat",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "shirt",
+     "color": "#3f9f5a"
+    }
+   ]
+  },
+  {
+   "id": "br_4",
+   "name": "Peselancar Ipanema",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "surfboard",
+     "color": "#46b3a5"
+    },
+    {
+     "type": "lei",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "br_5",
+   "name": "Penjaga Amazon",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bucket_hat",
+     "color": "#5f7f52"
+    },
+    {
+     "type": "vest",
+     "color": "#8a7a4a"
+    },
+    {
+     "type": "leaves",
+     "color": "#3f8f5b"
+    }
+   ]
+  },
+  {
+   "id": "br_6",
+   "name": "Pemain Capoeira",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "trousers",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "sash",
+     "color": "#3f9f5a"
+    }
+   ]
+  },
+  {
+   "id": "br_7",
+   "name": "Penjual Kelapa",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "straw_hat",
+     "color": "#e2c27a"
+    },
+    {
+     "type": "apron",
+     "color": "#3f9f5a"
+    }
+   ]
+  },
+  {
+   "id": "br_8",
+   "name": "Gadis Festa Junina",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "pigtails",
+     "color": "#8a5a36"
+    },
+    {
+     "type": "dress",
+     "color": "#c8322a"
+    },
+    {
+     "type": "straw_hat",
+     "color": "#e2c27a"
+    }
+   ]
+  },
+  {
+   "id": "br_9",
+   "name": "Pilot Amazon",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "goggles",
+     "color": "#c8a05a"
+    },
+    {
+     "type": "jacket",
+     "color": "#8a5a36"
+    }
+   ]
+  },
+  {
+   "id": "br_10",
+   "name": "Pengamat Tukan",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "camera",
+     "color": "#26282e"
+    },
+    {
+     "type": "safari",
+     "color": "#8f9a62"
+    }
+   ]
+  }
+ ],
+ "AR": [
+  {
+   "id": "ar_1",
+   "name": "Gaucho",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "cowboy",
+     "color": "#26282e"
+    },
+    {
+     "type": "gaucho",
+     "color": "#8a3f2a"
+    }
+   ]
+  },
+  {
+   "id": "ar_2",
+   "name": "Penari Tango",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bun",
+     "color": "#26282e"
+    },
+    {
+     "type": "dress",
+     "color": "#c8322a"
+    },
+    {
+     "type": "flower",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "ar_3",
+   "name": "Pemain Bandoneon",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "top_hat",
+     "color": "#26282e"
+    },
+    {
+     "type": "suit",
+     "color": "#26282e"
+    }
+   ]
+  },
+  {
+   "id": "ar_4",
+   "name": "Kapten Tim",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "jersey",
+     "color": "#75aadb"
+    },
+    {
+     "type": "medal",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "ar_5",
+   "name": "Pemain Polo",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "jersey",
+     "color": "#3f7f52"
+    }
+   ]
+  },
+  {
+   "id": "ar_6",
+   "name": "Pendaki Aconcagua",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "earflaps",
+     "color": "#c8322a"
+    },
+    {
+     "type": "puffer",
+     "color": "#75aadb"
+    },
+    {
+     "type": "backpack",
+     "color": "#e8742f"
+    }
+   ]
+  },
+  {
+   "id": "ar_7",
+   "name": "Koki Asado",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "beret",
+     "color": "#8a1f2f"
+    },
+    {
+     "type": "apron",
+     "color": "#6b4226"
+    }
+   ]
+  },
+  {
+   "id": "ar_8",
+   "name": "Pembuat Alfajor",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "chef",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "apron",
+     "color": "#c98f5a"
+    }
+   ]
+  },
+  {
+   "id": "ar_9",
+   "name": "Pencari Dinosaurus",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "explorer",
+     "color": "#a89a6a"
+    },
+    {
+     "type": "goggles",
+     "color": "#c8a05a"
+    },
+    {
+     "type": "satchel",
+     "color": "#6b4226"
+    }
+   ]
+  },
+  {
+   "id": "ar_10",
+   "name": "Penjaga Penguin",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "beanie",
+     "color": "#26282e"
+    },
+    {
+     "type": "puffer",
+     "color": "#f2c230"
+    }
+   ]
+  }
+ ],
+ "AU": [
+  {
+   "id": "au_1",
+   "name": "Peselancar",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "surfboard",
+     "color": "#f2c230"
+    },
+    {
+     "type": "shirt",
+     "color": "#46b3a5"
+    }
+   ]
+  },
+  {
+   "id": "au_2",
+   "name": "Penjelajah Pedalaman",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "cowboy",
+     "color": "#8a6a42"
+    },
+    {
+     "type": "safari",
+     "color": "#c8a05a"
+    }
+   ]
+  },
+  {
+   "id": "au_3",
+   "name": "Penjaga Pantai",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "cap",
+     "color": "#f2c230"
+    },
+    {
+     "type": "jersey",
+     "color": "#c8322a"
+    }
+   ]
+  },
+  {
+   "id": "au_4",
+   "name": "Penyelam Karang",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "goggles",
+     "color": "#46b3a5"
+    },
+    {
+     "type": "tuft",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "au_5",
+   "name": "Pemain Kriket",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bucket_hat",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "sweater",
+     "color": "#f4f1ea"
+    }
+   ]
+  },
+  {
+   "id": "au_6",
+   "name": "Sahabat Koala",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "bucket_hat",
+     "color": "#5f7f52"
+    },
+    {
+     "type": "teddy",
+     "color": "#a89f98"
+    },
+    {
+     "type": "vest",
+     "color": "#8a7a4a"
+    }
+   ]
+  },
+  {
+   "id": "au_7",
+   "name": "Penyanyi Opera",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "bun",
+     "color": "#8a5a36"
+    },
+    {
+     "type": "dress",
+     "color": "#7a4fa0"
+    },
+    {
+     "type": "medal",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  {
+   "id": "au_8",
+   "name": "Pilot Pedalaman",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "goggles",
+     "color": "#c8a05a"
+    },
+    {
+     "type": "jacket",
+     "color": "#8a5a36"
+    }
+   ]
+  },
+  {
+   "id": "au_9",
+   "name": "Pencukur Domba",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "flat_cap",
+     "color": "#5a5f66"
+    },
+    {
+     "type": "overalls",
+     "color": "#2f4f7a"
+    }
+   ]
+  },
+  {
+   "id": "au_10",
+   "name": "Penari Cahaya",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "star_glasses",
+     "color": "#e36a8a"
+    },
+    {
+     "type": "jacket",
+     "color": "#7a4fa0"
+    },
+    {
+     "type": "balloon",
+     "color": "#46b3a5"
+    }
+   ]
+  }
+ ],
+ "NZ": [
+  {
+   "id": "nz_1",
+   "name": "Penari Poi",
+   "eyes": "sparkle",
+   "brows": "none",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#c8322a"
+    },
+    {
+     "type": "dress",
+     "color": "#26282e"
+    },
+    {
+     "type": "garland",
+     "color": "#3f8f5b"
+    }
+   ]
+  },
+  {
+   "id": "nz_2",
+   "name": "Pemain Rugby",
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "headband",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "jersey",
+     "color": "#26282e"
+    }
+   ]
+  },
+  {
+   "id": "nz_3",
+   "name": "Peternak Domba",
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bucket_hat",
+     "color": "#8a7a5a"
+    },
+    {
+     "type": "overalls",
+     "color": "#5f7f52"
+    }
+   ]
+  },
+  {
+   "id": "nz_4",
+   "name": "Pelompat Bungee",
+   "eyes": "round",
+   "brows": "soft",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "helmet",
+     "color": "#e8742f"
+    },
+    {
+     "type": "vest",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "nz_5",
+   "name": "Pelaut Teluk",
+   "eyes": "big",
+   "brows": "curious",
+   "cheeks": "freckles",
+   "accessories": [
+    {
+     "type": "sailor",
+     "color": "#2f5fa8"
+    },
+    {
+     "type": "striped_shirt",
+     "color": "#2f4f7a"
+    }
+   ]
+  },
+  {
+   "id": "nz_6",
+   "name": "Pendaki Alpen Selatan",
+   "eyes": "glance",
+   "brows": "brave",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "beanie",
+     "color": "#c8322a"
+    },
+    {
+     "type": "puffer",
+     "color": "#2f6fae"
+    },
+    {
+     "type": "backpack",
+     "color": "#f2c230"
+    }
+   ]
+  },
+  {
+   "id": "nz_7",
+   "name": "Pembuat Film",
+   "eyes": "big",
+   "brows": "shy",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "cap",
+     "color": "#26282e"
+    },
+    {
+     "type": "camera",
+     "color": "#26282e"
+    },
+    {
+     "type": "vest",
+     "color": "#8a7a4a"
+    }
+   ]
+  },
+  {
+   "id": "nz_8",
+   "name": "Penjaga Kiwi",
+   "eyes": "sleepy",
+   "brows": "thick",
+   "cheeks": "none",
+   "accessories": [
+    {
+     "type": "bucket_hat",
+     "color": "#4f6f5a"
+    },
+    {
+     "type": "lantern",
+     "color": "#d9a441"
+    },
+    {
+     "type": "shirt",
+     "color": "#8a7a5a"
+    }
+   ]
+  },
+  {
+   "id": "nz_9",
+   "name": "Peri Pakis",
+   "eyes": "wide",
+   "brows": "soft",
+   "cheeks": "blush",
+   "accessories": [
+    {
+     "type": "leaves",
+     "color": "#5fa85a"
+    },
+    {
+     "type": "wings",
+     "color": "#9fd6b8"
+    }
+   ]
+  },
+  {
+   "id": "nz_10",
+   "name": "Pemetik Buah Kiwi",
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "stripes",
+   "accessories": [
+    {
+     "type": "straw_hat",
+     "color": "#e2c27a"
+    },
+    {
+     "type": "basket",
+     "color": "#c99f5c"
+    },
+    {
+     "type": "shirt",
+     "color": "#7fae4a"
+    }
+   ]
+  }
+ ]
+}

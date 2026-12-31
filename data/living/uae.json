@@ -1,0 +1,140 @@
+{
+	"weather": {
+		"sunny": 8,
+		"cloudy": 1,
+		"rain": 0.3,
+		"fog": 0.3,
+		"dust": 1.6
+	},
+	"schedule": {
+		"morning": {
+			"shop": 1.5,
+			"nap": 0,
+			"play": 0.7,
+			"wait": 1.5,
+			"feed": 1.5,
+			"sport": 1.4
+		},
+		"day": {
+			"nap": 1.5
+		},
+		"afternoon": {
+			"play": 2,
+			"rest": 1.5,
+			"nap": 0.3,
+			"sport": 1.8
+		},
+		"night": {
+			"sleep": {
+				"add": 14
+			},
+			"wander": 0.3,
+			"play": 0,
+			"nap": 0,
+			"shop": 0.3,
+			"wait": 0.2,
+			"visit": 0.1,
+			"admire": 0.3,
+			"feed": 0,
+			"rest": 0.6,
+			"chat": 0.6,
+			"sport": 0
+		}
+	},
+	"events": [
+		{
+			"id": "market",
+			"name": "Souk Pagi",
+			"from": 6,
+			"to": 9.5,
+			"every": 1,
+			"venue": "market",
+			"activity": "market"
+		},
+		{
+			"id": "parade",
+			"name": "Al-Ayyala",
+			"from": 15.5,
+			"to": 17.2,
+			"every": 2,
+			"venue": "square",
+			"activity": "parade",
+			"music": "samri",
+			"festive": true
+		},
+		{
+			"id": "festival",
+			"name": "Malam Festival",
+			"from": 18.8,
+			"to": 21,
+			"every": 2,
+			"venue": "stage",
+			"activity": "festival",
+			"music": "samri",
+			"festive": true,
+			"fireworks": 19.8
+		},
+		{
+			"id": "night_market",
+			"name": "Souk Malam",
+			"from": 18.8,
+			"to": 22,
+			"every": 2,
+			"offset": 1,
+			"venue": "market",
+			"activity": "market",
+			"festive": true
+		}
+	],
+	"seasons": [
+		{
+			"name": "Eid Al Etihad",
+			"from": [
+				12,
+				1
+			],
+			"to": [
+				12,
+				4
+			],
+			"daily": [
+				"parade",
+				"festival"
+			]
+		},
+		{
+			"name": "Hari Bendera",
+			"from": [
+				11,
+				2
+			],
+			"to": [
+				11,
+				4
+			],
+			"daily": [
+				"parade"
+			]
+		},
+		{
+			"name": "Tahun Baru",
+			"from": [
+				12,
+				31
+			],
+			"to": [
+				1,
+				1
+			],
+			"daily": [
+				"festival"
+			]
+		}
+	],
+	"pennants": [
+		"#c8322a",
+		"#2f7f4a",
+		"#f4f1ea",
+		"#1d1d22"
+	]
+}

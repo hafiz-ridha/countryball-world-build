@@ -1,0 +1,41 @@
+{
+	"id": "ID",
+	"world_id": "indonesia_world",
+	"name": "Indonesia",
+	"flag": "res://assets/countryballs/flag_id.svg",
+	"catalog": "res://data/architecture/indonesia.json",
+	"starter": "res://data/countries/indonesia_starter.json",
+	"landmark_id": "monas",
+	"landmark": "res://data/landmarks/monas.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/indonesia_npcs.json",
+	"transportation": "res://data/transportation/indonesia.json",
+	"animals": "res://data/characters/indonesia_animals.json",
+	"living": "res://data/living/indonesia.json",
+	"harbour": {
+		"at": [
+			56,
+			29
+		],
+		"yaw": 0,
+		"outer": 1,
+		"jetty": [
+			-48,
+			30.5
+		],
+		"terminal": "id_ferry_terminal",
+		"ship": "#2f6fae"
+	}
+}

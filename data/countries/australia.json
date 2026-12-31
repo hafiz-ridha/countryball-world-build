@@ -1,0 +1,348 @@
+{
+	"id": "AU",
+	"world_id": "australia_world",
+	"name": "Australia",
+	"flag": "res://assets/countryballs/flag_au.svg",
+	"flag_icon": "res://assets/countryballs/flag_au_icon.svg",
+	"catalog": "res://data/architecture/australia.json",
+	"starter": "res://data/countries/australia_starter.json",
+	"landmark_id": "sydney_opera_house",
+	"landmark": "res://data/landmarks/sydney_opera_house.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/australia_npcs.json",
+	"transportation": "res://data/transportation/australia.json",
+	"animals": "res://data/characters/australia_animals.json",
+	"living": "res://data/living/australia.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 180,
+		"colors": {
+			"grass": "#a8b25c",
+			"high": "#c07a48",
+			"rock": "#b8552f",
+			"sand": "#f2dca8",
+			"bank": "#f2dca8"
+		},
+		"rolling": 1.6,
+		"city": {
+			"x": 101,
+			"z": -76,
+			"w": 31,
+			"d": 78,
+			"columns": 4,
+			"rows": 9,
+			"style": "slabs",
+			"paints": [
+				"#cfdde2",
+				"#e6d6b8",
+				"#b8ccd4",
+				"#e8c9a0"
+			],
+			"roofs": [
+				"#8a4f3f"
+			],
+			"low": 7,
+			"high": 17
+		},
+		"river": [
+			[
+				96,
+				-122
+			],
+			[
+				90,
+				-92
+			],
+			[
+				93,
+				-60
+			],
+			[
+				89,
+				-28
+			],
+			[
+				92,
+				4
+			],
+			[
+				90,
+				34
+			],
+			[
+				94,
+				60
+			]
+		],
+		"hills": [
+			{
+				"kind": "mesa",
+				"x": -8,
+				"z": -134,
+				"r": 58,
+				"h": 24,
+				"rz": 34.8
+			},
+			{
+				"kind": "dome",
+				"x": 70,
+				"z": -132,
+				"r": 28,
+				"h": 15
+			},
+			{
+				"kind": "dome",
+				"x": 50,
+				"z": -138,
+				"r": 24,
+				"h": 18
+			},
+			{
+				"kind": "dune",
+				"x": -120,
+				"z": -80,
+				"r": 28,
+				"h": 7
+			},
+			{
+				"kind": "dome",
+				"x": 126,
+				"z": -96,
+				"r": 26,
+				"h": 8
+			}
+		],
+		"flats": [
+			[
+				116.5,
+				-37,
+				17,
+				41,
+				0.4,
+				12
+			],
+			[
+				-30,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-6,
+				-98,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				20,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				-22,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-100,
+				0,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				20,
+				7,
+				7,
+				0.5,
+				9
+			]
+		],
+		"homes": [
+			[
+				"queenslander",
+				"#8a4f3f",
+				-30,
+				-97,
+				0
+			],
+			[
+				"terrace_paddington",
+				"#c98a6a",
+				-6,
+				-98,
+				0
+			],
+			[
+				"homestead",
+				"#a8b0b4",
+				20,
+				-97,
+				0
+			],
+			[
+				"queenslander",
+				"#8a4f3f",
+				-98,
+				-22,
+				90
+			],
+			[
+				"terrace_paddington",
+				"#c98a6a",
+				-100,
+				0,
+				90
+			],
+			[
+				"homestead",
+				"#a8b0b4",
+				-98,
+				20,
+				90
+			]
+		],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"eucalyptus",
+				"#7f9f7a",
+				-134,
+				-138,
+				268,
+				50,
+				67,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"eucalyptus",
+				"#7f9f7a",
+				84,
+				-88,
+				50,
+				118,
+				31,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"eucalyptus",
+				"#8fa884",
+				-134,
+				-88,
+				50,
+				118,
+				40,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"eucalyptus",
+				"#7f9f7a",
+				-132,
+				30,
+				264,
+				12,
+				22,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"acacia_tree",
+				"#8fa84a",
+				-134,
+				-138,
+				268,
+				50,
+				67,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"acacia_tree",
+				"#8fa84a",
+				84,
+				-88,
+				50,
+				118,
+				31,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"acacia_tree",
+				"#7f9a42",
+				-134,
+				-88,
+				50,
+				118,
+				40,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"acacia_tree",
+				"#8fa84a",
+				-132,
+				30,
+				264,
+				12,
+				22,
+				0.25,
+				21.0,
+				1.15
+			]
+		]
+	},
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "au_ferry_terminal",
+		"ship": "#3a3f6e"
+	}
+}

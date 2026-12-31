@@ -1,0 +1,24 @@
+class_name ItemIcons
+extends Reference
+## The little pictures of things to build and to eat: one sheet per country,
+## and one for all food. tests/icons.tscn draws them.
+
+const FOLDER = "res://assets/icons/sheets/"
+const SIZE = Vector2(96, 72)
+const COLUMNS = 16
+
+
+static func of(sheet: String, id: String):
+	var key = sheet + " " + id
+	if St.item_icons.has(key):
+		return St.item_icons[key]
+	if not St.icon_places.has(sheet):
+		St.icon_places[sheet] = JsonData.load_dict(FOLDER + sheet + ".json") if File.new().file_exists(FOLDER + sheet + ".json") else {}
+	var place = St.icon_places[sheet].get(id)
+	if place == null:
+		return null
+	var picture = AtlasTexture.new()
+	picture.atlas = load(FOLDER + sheet + ".png")
+	picture.region = Rect2(Vector2(int(place) % COLUMNS, int(place) / COLUMNS) * SIZE, SIZE)
+	St.item_icons[key] = picture
+	return picture

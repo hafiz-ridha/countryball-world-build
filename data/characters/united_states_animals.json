@@ -1,0 +1,120 @@
+{
+  "animals": [
+    {
+      "id": "squirrel",
+      "name": "Tupai",
+      "model": "squirrel",
+      "scale": 1.5,
+      "home": [
+        -28.5,
+        0,
+        -20
+      ],
+      "roam": 10,
+      "speed": 2.4,
+      "radius": 0.25,
+      "height": 0.85,
+      "legs": 0.1,
+      "bow": 0.6,
+      "peck": 0.006,
+      "stride": 14,
+      "call": "Cik cik!",
+      "sound": "bird",
+      "shy": 2.5
+    },
+    {
+      "id": "turkey",
+      "name": "Kalkun",
+      "model": "turkey",
+      "scale": 1.1,
+      "home": [
+        30,
+        0,
+        -20
+      ],
+      "roam": 8,
+      "speed": 1.1,
+      "radius": 0.4,
+      "height": 1.1,
+      "legs": 0.2,
+      "bow": 0.6,
+      "peck": 0.006,
+      "stride": 14,
+      "call": "Gobel gobel!",
+      "sound": "bird",
+      "naps": true
+    },
+    {
+      "id": "horse",
+      "name": "Kuda",
+      "model": "horse",
+      "scale": 0.95,
+      "home": [
+        -23.5,
+        0,
+        -15.5
+      ],
+      "roam": 7,
+      "speed": 1.3,
+      "radius": 1.05,
+      "height": 1.9,
+      "legs": 1.0,
+      "bow": 1.0,
+      "peck": 0.004,
+      "stride": 4.5,
+      "call": "Hiihii!",
+      "sound": "horse",
+      "solid": [
+        0.8,
+        1.7,
+        2.0
+      ],
+      "naps": true
+    },
+    {
+      "id": "cat",
+      "name": "Kucing",
+      "model": "cat",
+      "scale": 1.15,
+      "home": [
+        -62,
+        0,
+        10
+      ],
+      "roam": 8,
+      "speed": 1.7,
+      "radius": 0.35,
+      "height": 0.75,
+      "legs": 0.2,
+      "bow": 0.6,
+      "peck": 0.006,
+      "stride": 14,
+      "call": "Meong!",
+      "sound": "cat",
+      "naps": true,
+      "curious": true
+    },
+    {
+      "id": "goose",
+      "name": "Angsa Kanada",
+      "model": "goose",
+      "scale": 1.0,
+      "home": [
+        62,
+        0,
+        10
+      ],
+      "roam": 8,
+      "speed": 1.1,
+      "radius": 0.4,
+      "height": 1.15,
+      "legs": 0.16,
+      "bow": 0.6,
+      "peck": 0.006,
+      "stride": 14,
+      "call": "Honk honk!",
+      "sound": "bird",
+      "curious": true
+    }
+  ]
+}

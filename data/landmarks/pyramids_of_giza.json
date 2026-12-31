@@ -1,0 +1,59 @@
+{
+  "id": "pyramids_of_giza",
+  "country_id": "EG",
+  "name": "Piramida Giza",
+  "title": "Piramida Giza dan Sphinx",
+  "place": "Giza",
+  "about": "Makam raja yang berumur lebih dari 4.500 tahun. Piramida Agung dulu setinggi sekitar 146 m.",
+  "fixed": true,
+  "position": [
+    -110,
+    0.1,
+    -10
+  ],
+  "rotation": 0,
+  "parts": [
+    {
+      "model": "pyramids",
+      "position": [
+        -110,
+        0.1,
+        -10
+      ],
+      "rotation": 0
+    }
+  ],
+  "lights": [
+    [
+      -110,
+      -10,
+      9
+    ],
+    [
+      -94,
+      4,
+      9
+    ],
+    [
+      -94,
+      -24,
+      9
+    ]
+  ],
+  "item": {
+    "model": "pyramids",
+    "footprint": [
+      20,
+      20
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      5.0,
+      8
+    ]
+  }
+}

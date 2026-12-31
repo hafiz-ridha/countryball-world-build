@@ -1,0 +1,392 @@
+{
+	"id": "MX",
+	"world_id": "mexico_world",
+	"name": "Meksiko",
+	"flag": "res://assets/countryballs/flag_mx.svg",
+	"flag_icon": "res://assets/countryballs/flag_mx_icon.svg",
+	"catalog": "res://data/architecture/mexico.json",
+	"starter": "res://data/countries/mexico_starter.json",
+	"landmark_id": "chichen_itza",
+	"landmark": "res://data/landmarks/chichen_itza.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/mexico_npcs.json",
+	"transportation": "res://data/transportation/mexico.json",
+	"animals": "res://data/characters/mexico_animals.json",
+	"living": "res://data/living/mexico.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 159,
+		"colors": {
+			"grass": "#b5ae60",
+			"high": "#a8935a",
+			"rock": "#a87a55",
+			"sand": "#ecd6a2",
+			"bank": "#ecd6a2"
+		},
+		"rolling": 2.6,
+		"snow": 33,
+		"city": {
+			"x": 101,
+			"z": -76,
+			"w": 31,
+			"d": 78,
+			"columns": 4,
+			"rows": 9,
+			"style": "flats",
+			"paints": [
+				"#e8a04a",
+				"#e8889a",
+				"#7fb8b0",
+				"#f2cf7a",
+				"#c8604a"
+			],
+			"roofs": [
+				"#d8622f"
+			],
+			"low": 3,
+			"high": 8
+		},
+		"river": [
+			[
+				96,
+				-122
+			],
+			[
+				90,
+				-92
+			],
+			[
+				93,
+				-60
+			],
+			[
+				89,
+				-28
+			],
+			[
+				92,
+				4
+			],
+			[
+				90,
+				34
+			],
+			[
+				94,
+				60
+			]
+		],
+		"hills": [
+			{
+				"kind": "cone",
+				"x": -54,
+				"z": -134,
+				"r": 44,
+				"h": 30
+			},
+			{
+				"kind": "cone",
+				"x": 30,
+				"z": -138,
+				"r": 46,
+				"h": 40
+			},
+			{
+				"kind": "dome",
+				"x": -122,
+				"z": -76,
+				"r": 28,
+				"h": 11
+			},
+			{
+				"kind": "mesa",
+				"x": 128,
+				"z": -92,
+				"r": 24,
+				"h": 13,
+				"rz": 14.399999999999999
+			}
+		],
+		"flats": [
+			[
+				116.5,
+				-37,
+				17,
+				41,
+				0.4,
+				12
+			],
+			[
+				-30,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-6,
+				-98,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				20,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				-22,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-100,
+				0,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				20,
+				7,
+				7,
+				0.5,
+				9
+			]
+		],
+		"homes": [
+			[
+				"hacienda",
+				"#e8a04a",
+				-30,
+				-97,
+				0
+			],
+			[
+				"rumah_guanajuato",
+				"#e36a8a",
+				-6,
+				-98,
+				0
+			],
+			[
+				"palapa",
+				"#c9a860",
+				20,
+				-97,
+				0
+			],
+			[
+				"hacienda",
+				"#e8a04a",
+				-98,
+				-22,
+				90
+			],
+			[
+				"rumah_guanajuato",
+				"#e36a8a",
+				-100,
+				0,
+				90
+			],
+			[
+				"palapa",
+				"#c9a860",
+				-98,
+				20,
+				90
+			]
+		],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"saguaro",
+				"#4f8f5a",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"saguaro",
+				"#4f8f5a",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"saguaro",
+				"#5f9a62",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"saguaro",
+				"#4f8f5a",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"agave",
+				"#7fae7a",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"agave",
+				"#7fae7a",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"agave",
+				"#6f9f8a",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"agave",
+				"#7fae7a",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"acacia_tree",
+				"#7f9a42",
+				-134,
+				-138,
+				268,
+				50,
+				45,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"acacia_tree",
+				"#7f9a42",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"acacia_tree",
+				"#8fa84a",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				22,
+				1.15
+			],
+			[
+				"acacia_tree",
+				"#7f9a42",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				22,
+				1.15
+			]
+		]
+	},
+	"drives_on": "right",
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "mx_ferry_terminal",
+		"ship": "#2f6fae"
+	}
+}

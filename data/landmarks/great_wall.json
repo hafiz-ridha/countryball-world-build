@@ -1,0 +1,49 @@
+{
+  "id": "great_wall",
+  "country_id": "CN",
+  "name": "Tembok Besar",
+  "title": "Tembok Besar Tiongkok",
+  "place": "Badaling",
+  "about": "Sepenggal Tembok Besar dengan menara jaganya, naik mengikuti punggung bukit di barat. Seluruh temboknya ribuan kilometer.",
+  "fixed": true,
+  "position": [
+    -110,
+    0,
+    0
+  ],
+  "rotation": 0,
+  "parts": [
+    {
+      "model": "great_wall",
+      "position": [
+        -110,
+        0,
+        0
+      ],
+      "rotation": 0
+    }
+  ],
+  "lights": [
+    [
+      -110,
+      0,
+      9
+    ]
+  ],
+  "item": {
+    "model": "great_wall",
+    "footprint": [
+      20,
+      20
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      5.0,
+      8
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+ "animals": [
+  {
+   "id": "shiba",
+   "name": "Shiba",
+   "model": "shiba",
+   "scale": 1.1,
+   "home": [
+    -28.5,
+    0,
+    -20
+   ],
+   "roam": 9,
+   "speed": 2.0,
+   "radius": 0.4,
+   "height": 1.0,
+   "legs": 0.3,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 11.0,
+   "call": "Guk!",
+   "sound": "dog",
+   "naps": true,
+   "curious": true
+  },
+  {
+   "id": "sika_deer",
+   "name": "Rusa Sika",
+   "model": "sika_deer",
+   "scale": 1.0,
+   "home": [
+    30,
+    0,
+    -20
+   ],
+   "roam": 9,
+   "speed": 1.6,
+   "radius": 0.55,
+   "height": 1.6,
+   "legs": 0.62,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 6.2,
+   "call": "Piii!",
+   "solid": [
+    0.5,
+    1.2,
+    1.2
+   ],
+   "naps": true,
+   "curious": true
+  },
+  {
+   "id": "crane",
+   "name": "Bangau Mahkota Merah",
+   "model": "crane",
+   "scale": 1.05,
+   "home": [
+    -7.5,
+    0,
+    11
+   ],
+   "roam": 8,
+   "speed": 1.0,
+   "radius": 0.45,
+   "height": 1.6,
+   "legs": 0.62,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 6.2,
+   "call": "Kruuu!",
+   "sound": "bird",
+   "shy": 2.5
+  },
+  {
+   "id": "cat",
+   "name": "Kucing",
+   "model": "cat",
+   "scale": 1.15,
+   "home": [
+    -62,
+    0,
+    10
+   ],
+   "roam": 8,
+   "speed": 1.7,
+   "radius": 0.35,
+   "height": 0.75,
+   "legs": 0.2,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "Meong!",
+   "sound": "cat",
+   "naps": true,
+   "curious": true
+  },
+  {
+   "id": "duck",
+   "name": "Bebek",
+   "model": "duck",
+   "scale": 1.2,
+   "home": [
+    62,
+    0,
+    10
+   ],
+   "roam": 7,
+   "speed": 1.0,
+   "radius": 0.3,
+   "height": 0.8,
+   "legs": 0.1,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "Kwek!",
+   "sound": "bird",
+   "naps": true
+  }
+ ]
+}

@@ -1,0 +1,392 @@
+{
+	"id": "AR",
+	"world_id": "argentina_world",
+	"name": "Argentina",
+	"flag": "res://assets/countryballs/flag_ar.svg",
+	"flag_icon": "res://assets/countryballs/flag_ar_icon.svg",
+	"catalog": "res://data/architecture/argentina.json",
+	"starter": "res://data/countries/argentina_starter.json",
+	"landmark_id": "obelisk_of_buenos_aires",
+	"landmark": "res://data/landmarks/obelisk_of_buenos_aires.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/argentina_npcs.json",
+	"transportation": "res://data/transportation/argentina.json",
+	"animals": "res://data/characters/argentina_animals.json",
+	"living": "res://data/living/argentina.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 173,
+		"colors": {
+			"grass": "#9db55c",
+			"high": "#a39a62",
+			"rock": "#8f8a90",
+			"sand": "#e4d4a6",
+			"bank": "#e4d4a6"
+		},
+		"rolling": 1.8,
+		"deep": 20,
+		"snow": 20,
+		"city": {
+			"x": 101,
+			"z": -76,
+			"w": 31,
+			"d": 78,
+			"columns": 4,
+			"rows": 9,
+			"style": "mansard",
+			"paints": [
+				"#f0e4cc",
+				"#e8b08a",
+				"#dfd3bb",
+				"#c9d6dc"
+			],
+			"roofs": [
+				"#5f6d7a",
+				"#b8683f"
+			],
+			"low": 6,
+			"high": 12
+		},
+		"river": [
+			[
+				96,
+				-122
+			],
+			[
+				90,
+				-92
+			],
+			[
+				93,
+				-60
+			],
+			[
+				89,
+				-28
+			],
+			[
+				92,
+				4
+			],
+			[
+				90,
+				34
+			],
+			[
+				94,
+				60
+			]
+		],
+		"hills": [
+			{
+				"kind": "peak",
+				"x": -58,
+				"z": -136,
+				"r": 38,
+				"h": 32
+			},
+			{
+				"kind": "peak",
+				"x": -6,
+				"z": -142,
+				"r": 46,
+				"h": 46
+			},
+			{
+				"kind": "peak",
+				"x": 50,
+				"z": -136,
+				"r": 40,
+				"h": 34
+			},
+			{
+				"kind": "dome",
+				"x": 126,
+				"z": -90,
+				"r": 26,
+				"h": 9
+			}
+		],
+		"flats": [
+			[
+				116.5,
+				-37,
+				17,
+				41,
+				0.4,
+				12
+			],
+			[
+				-30,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-6,
+				-98,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				20,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				-22,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-100,
+				0,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				20,
+				7,
+				7,
+				0.5,
+				9
+			]
+		],
+		"homes": [
+			[
+				"conventillo",
+				"#2f6fae",
+				-30,
+				-97,
+				0
+			],
+			[
+				"estancia",
+				"#b8683f",
+				-6,
+				-98,
+				0
+			],
+			[
+				"casa_chorizo",
+				"#e8b08a",
+				20,
+				-97,
+				0
+			],
+			[
+				"conventillo",
+				"#2f6fae",
+				-98,
+				-22,
+				90
+			],
+			[
+				"estancia",
+				"#b8683f",
+				-100,
+				0,
+				90
+			],
+			[
+				"casa_chorizo",
+				"#e8b08a",
+				-98,
+				20,
+				90
+			]
+		],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"plane_tree",
+				"#6fa84f",
+				-134,
+				-158,
+				268,
+				70,
+				45,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"plane_tree",
+				"#6fa84f",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"plane_tree",
+				"#7fae5a",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"plane_tree",
+				"#6fa84f",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"acacia_tree",
+				"#8fa84a",
+				-134,
+				-158,
+				268,
+				70,
+				45,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"acacia_tree",
+				"#8fa84a",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"acacia_tree",
+				"#7f9a42",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"acacia_tree",
+				"#8fa84a",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"jacaranda",
+				"#9a7fd0",
+				-134,
+				-158,
+				268,
+				70,
+				45,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"jacaranda",
+				"#9a7fd0",
+				84,
+				-88,
+				50,
+				118,
+				21,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"jacaranda",
+				"#b08fe0",
+				-134,
+				-88,
+				50,
+				118,
+				27,
+				0.25,
+				17.0,
+				1.15
+			],
+			[
+				"jacaranda",
+				"#9a7fd0",
+				-132,
+				30,
+				264,
+				12,
+				15,
+				0.25,
+				17.0,
+				1.15
+			]
+		]
+	},
+	"drives_on": "right",
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "ar_ferry_terminal",
+		"ship": "#1f7a6d"
+	}
+}

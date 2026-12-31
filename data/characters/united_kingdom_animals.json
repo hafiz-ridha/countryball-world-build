@@ -1,0 +1,126 @@
+{
+  "animals": [
+    {
+      "id": "corgi",
+      "name": "Corgi",
+      "model": "corgi",
+      "scale": 1.15,
+      "home": [
+        -28.5,
+        0,
+        -20
+      ],
+      "roam": 9,
+      "speed": 1.8,
+      "radius": 0.4,
+      "height": 0.85,
+      "legs": 0.17,
+      "bow": 0.6,
+      "peck": 0.006,
+      "stride": 14,
+      "call": "Guk!",
+      "sound": "dog",
+      "naps": true,
+      "curious": true
+    },
+    {
+      "id": "fox",
+      "name": "Rubah",
+      "model": "fox",
+      "scale": 1.1,
+      "home": [
+        30,
+        0,
+        -20
+      ],
+      "roam": 10,
+      "speed": 2.0,
+      "radius": 0.4,
+      "height": 1.0,
+      "legs": 0.3,
+      "bow": 0.6,
+      "peck": 0.006,
+      "stride": 11.0,
+      "call": "Yip!",
+      "sound": "dog",
+      "shy": 3,
+      "naps": true
+    },
+    {
+      "id": "sheep",
+      "name": "Domba",
+      "model": "sheep",
+      "scale": 1.0,
+      "home": [
+        -7.5,
+        0,
+        11
+      ],
+      "roam": 7,
+      "speed": 1.0,
+      "radius": 0.6,
+      "height": 1.2,
+      "legs": 0.36,
+      "bow": 0.6,
+      "peck": 0.006,
+      "stride": 9.5,
+      "call": "Mbeee!",
+      "sound": "sheep",
+      "solid": [
+        0.7,
+        1.0,
+        1.2
+      ],
+      "naps": true
+    },
+    {
+      "id": "highland",
+      "name": "Sapi Highland",
+      "model": "highland",
+      "scale": 1.0,
+      "home": [
+        -35.5,
+        0,
+        -19.5
+      ],
+      "roam": 7,
+      "speed": 0.8,
+      "radius": 1.05,
+      "height": 1.6,
+      "legs": 0.5,
+      "bow": 1.0,
+      "peck": 0.004,
+      "stride": 7.3,
+      "call": "Moo!",
+      "sound": "cow",
+      "solid": [
+        0.9,
+        1.3,
+        1.9
+      ],
+      "naps": true
+    },
+    {
+      "id": "swan",
+      "name": "Angsa Putih",
+      "model": "swan",
+      "scale": 1.0,
+      "home": [
+        62,
+        0,
+        10
+      ],
+      "roam": 7,
+      "speed": 0.9,
+      "radius": 0.4,
+      "height": 1.2,
+      "legs": 0.12,
+      "bow": 0.6,
+      "peck": 0.006,
+      "stride": 14,
+      "call": "Huuu.",
+      "sound": "bird",
+      "naps": true
+    }
+  ]
+}

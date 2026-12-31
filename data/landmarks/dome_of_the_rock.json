@@ -1,0 +1,66 @@
+{
+  "id": "dome_of_the_rock",
+  "country_id": "PS",
+  "name": "Kubah Shakhrah",
+  "title": "Kubah Shakhrah (Dome of the Rock)",
+  "place": "Yerusalem",
+  "about": "Bangunan suci segi delapan dengan kubah emas dan ubin biru, berdiri di pelatarannya sendiri. Dibangun pada abad ke-7.",
+  "fixed": true,
+  "position": [
+    -108,
+    0.1,
+    -6
+  ],
+  "rotation": 90,
+  "parts": [
+    {
+      "model": "dome_of_the_rock",
+      "position": [
+        -108,
+        0.1,
+        -6
+      ],
+      "rotation": 90
+    }
+  ],
+  "quiet_zone": [
+    -132,
+    -30,
+    48,
+    48
+  ],
+  "quiet_text": "Pelataran Kubah Shakhrah. Suasana di sini tenang.",
+  "lights": [
+    [
+      -108,
+      -6,
+      9
+    ],
+    [
+      -92,
+      8,
+      9
+    ],
+    [
+      -92,
+      -20,
+      9
+    ]
+  ],
+  "item": {
+    "model": "dome_of_the_rock",
+    "footprint": [
+      20,
+      20
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      5.0,
+      8
+    ]
+  }
+}

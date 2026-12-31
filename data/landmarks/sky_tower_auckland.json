@@ -1,0 +1,24 @@
+{
+  "id": "sky_tower_auckland",
+  "country_id": "NZ",
+  "name": "Sky Tower Auckland",
+  "title": "Sky Tower",
+  "place": "Auckland",
+  "about": "Menara setinggi 328 m di tengah kota Auckland, tempat orang berani melompat dengan tali.",
+  "item": {
+    "model": "sky_tower",
+    "footprint": [
+      14,
+      14
+    ],
+    "colors": [
+      "#ffffff"
+    ],
+    "activity": "admire",
+    "light": [
+      0,
+      6.0,
+      8
+    ]
+  }
+}

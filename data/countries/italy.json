@@ -1,0 +1,349 @@
+{
+	"id": "IT",
+	"world_id": "italy_world",
+	"name": "Italia",
+	"flag": "res://assets/countryballs/flag_it.svg",
+	"flag_icon": "res://assets/countryballs/flag_it_icon.svg",
+	"catalog": "res://data/architecture/italy.json",
+	"starter": "res://data/countries/italy_starter.json",
+	"landmark_id": "colosseum",
+	"landmark": "res://data/landmarks/colosseum.json",
+	"spawn": [
+		0,
+		0.2,
+		9
+	],
+	"water_level": -0.7,
+	"build_area": [
+		-80,
+		-84,
+		160,
+		112
+	],
+	"max_objects": 1400,
+	"npcs": "res://data/characters/italy_npcs.json",
+	"transportation": "res://data/transportation/italy.json",
+	"animals": "res://data/characters/italy_animals.json",
+	"living": "res://data/living/italy.json",
+	"bird_height": 11,
+	"terrain": {
+		"seed": 131,
+		"colors": {
+			"grass": "#a2b05a",
+			"high": "#b3a560",
+			"rock": "#b8a588",
+			"sand": "#ead6a6",
+			"bank": "#ead6a6"
+		},
+		"rolling": 4.0,
+		"city": {
+			"x": 101,
+			"z": -76,
+			"w": 31,
+			"d": 78,
+			"columns": 4,
+			"rows": 9,
+			"style": "hips",
+			"paints": [
+				"#e8b27a",
+				"#f0dcb4",
+				"#d98f5a",
+				"#f2d9ae"
+			],
+			"roofs": [
+				"#c4633f",
+				"#b0523a"
+			],
+			"low": 4,
+			"high": 9
+		},
+		"river": [
+			[
+				96,
+				-122
+			],
+			[
+				90,
+				-92
+			],
+			[
+				93,
+				-60
+			],
+			[
+				89,
+				-28
+			],
+			[
+				92,
+				4
+			],
+			[
+				90,
+				34
+			],
+			[
+				94,
+				60
+			]
+		],
+		"hills": [
+			{
+				"kind": "dome",
+				"x": -60,
+				"z": -124,
+				"r": 44,
+				"h": 13
+			},
+			{
+				"kind": "dome",
+				"x": 6,
+				"z": -130,
+				"r": 46,
+				"h": 15
+			},
+			{
+				"kind": "cone",
+				"x": 74,
+				"z": -132,
+				"r": 38,
+				"h": 28
+			},
+			{
+				"kind": "dome",
+				"x": -122,
+				"z": -74,
+				"r": 28,
+				"h": 11
+			},
+			{
+				"kind": "dome",
+				"x": 126,
+				"z": -94,
+				"r": 28,
+				"h": 10
+			}
+		],
+		"flats": [
+			[
+				116.5,
+				-37,
+				17,
+				41,
+				0.4,
+				12
+			],
+			[
+				-30,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-6,
+				-98,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				20,
+				-97,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				-22,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-100,
+				0,
+				7,
+				7,
+				0.5,
+				9
+			],
+			[
+				-98,
+				20,
+				7,
+				7,
+				0.5,
+				9
+			]
+		],
+		"homes": [
+			[
+				"vila_toscana",
+				"#c4633f",
+				-30,
+				-97,
+				0
+			],
+			[
+				"trullo",
+				"#8a8478",
+				-6,
+				-98,
+				0
+			],
+			[
+				"rumah_venesia",
+				"#c86a4a",
+				20,
+				-97,
+				0
+			],
+			[
+				"vila_toscana",
+				"#c4633f",
+				-98,
+				-22,
+				90
+			],
+			[
+				"trullo",
+				"#8a8478",
+				-100,
+				0,
+				90
+			],
+			[
+				"rumah_venesia",
+				"#c86a4a",
+				-98,
+				20,
+				90
+			]
+		],
+		"pier": [
+			14.4,
+			31.5,
+			3.2,
+			24.5
+		],
+		"woods": [
+			[
+				"cypress",
+				"#3f6b3c",
+				-134,
+				-138,
+				268,
+				50,
+				67,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"cypress",
+				"#3f6b3c",
+				84,
+				-88,
+				50,
+				118,
+				31,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"cypress",
+				"#2f5f3f",
+				-134,
+				-88,
+				50,
+				118,
+				40,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"cypress",
+				"#3f6b3c",
+				-132,
+				30,
+				264,
+				12,
+				22,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"olive_tree",
+				"#7f9a62",
+				-134,
+				-138,
+				268,
+				50,
+				67,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"olive_tree",
+				"#7f9a62",
+				84,
+				-88,
+				50,
+				118,
+				31,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"olive_tree",
+				"#8a9f72",
+				-134,
+				-88,
+				50,
+				118,
+				40,
+				0.25,
+				21.0,
+				1.15
+			],
+			[
+				"olive_tree",
+				"#7f9a62",
+				-132,
+				30,
+				264,
+				12,
+				22,
+				0.25,
+				21.0,
+				1.15
+			]
+		]
+	},
+	"drives_on": "right",
+	"harbour": {
+		"at": [
+			-56,
+			29
+		],
+		"yaw": 0,
+		"outer": -1,
+		"jetty": [
+			48,
+			30.5
+		],
+		"terminal": "it_ferry_terminal",
+		"ship": "#c8402f"
+	}
+}

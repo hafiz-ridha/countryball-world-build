@@ -1,0 +1,117 @@
+{
+ "animals": [
+  {
+   "id": "otter",
+   "name": "Berang-berang",
+   "model": "otter",
+   "scale": 1.15,
+   "home": [
+    -28.5,
+    0,
+    -20
+   ],
+   "roam": 8,
+   "speed": 1.7,
+   "radius": 0.4,
+   "height": 0.75,
+   "legs": 0.14,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "Kwik kwik!",
+   "sound": "bird",
+   "curious": true,
+   "naps": true
+  },
+  {
+   "id": "monkey",
+   "name": "Monyet Ekor Panjang",
+   "model": "monkey",
+   "scale": 1.15,
+   "home": [
+    30,
+    0,
+    -20
+   ],
+   "roam": 8,
+   "speed": 1.8,
+   "radius": 0.4,
+   "height": 1.05,
+   "legs": 0.37,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 9.3,
+   "call": "Uu-aa!",
+   "sound": "monkey",
+   "shy": 3,
+   "naps": true
+  },
+  {
+   "id": "cat",
+   "name": "Kucing",
+   "model": "cat",
+   "scale": 1.15,
+   "home": [
+    -7.5,
+    0,
+    11
+   ],
+   "roam": 8,
+   "speed": 1.7,
+   "radius": 0.35,
+   "height": 0.75,
+   "legs": 0.2,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "Meong!",
+   "sound": "cat",
+   "naps": true,
+   "curious": true
+  },
+  {
+   "id": "chicken",
+   "name": "Ayam Jago",
+   "model": "chicken",
+   "scale": 1.0,
+   "home": [
+    -62,
+    0,
+    10
+   ],
+   "roam": 8,
+   "speed": 1.3,
+   "radius": 0.3,
+   "height": 0.8,
+   "legs": 0.2,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "Kukuruyuk!",
+   "sound": "chicken",
+   "naps": true
+  },
+  {
+   "id": "pigeon",
+   "name": "Merpati",
+   "model": "pigeon",
+   "scale": 1.4,
+   "home": [
+    62,
+    0,
+    10
+   ],
+   "roam": 10,
+   "speed": 1.4,
+   "radius": 0.25,
+   "height": 0.65,
+   "legs": 0.09,
+   "bow": 0.6,
+   "peck": 0.006,
+   "stride": 14,
+   "call": "Kukuruu.",
+   "sound": "bird",
+   "shy": 2
+  }
+ ]
+}
