@@ -446,6 +446,13 @@ func _on_bumped(by, brain):
 	brain.start("look", [{"act": "", "seconds": 0.8}, {"act": "laugh", "seconds": 1.6, "face": by.global_translation}])
 
 
+func is_resident(character):
+	for brain in brains:
+		if brain.character == character:
+			return true
+	return false
+
+
 ## A train waits for someone who stands on the rails: off to the nearer side.
 ## Whoever is still there after two hops is caught on something and is set down
 ## beside the track.
@@ -461,6 +468,8 @@ func leave_the_track(character, side: Vector3, at_once = false):
 					if character.simplified or at_once:
 						brain.interrupt()
 						character.global_translation = Vector3(aside.x, here.y, aside.z)
+						# Not straight back again.
+						brain.start("wander", [{"act": "", "seconds": 5.0, "face": here}])
 					else:
 						# A hop, so that nothing on the way can hold it up.
 						brain.start("wander", [{"walk": aside}, {"act": "", "seconds": 3.0, "face": here}])
@@ -470,6 +479,7 @@ func leave_the_track(character, side: Vector3, at_once = false):
 			# No free place is known here; three steps aside will do.
 			brain.interrupt()
 			character.global_translation = here + side * 3.0 + Vector3.UP * 0.3
+			brain.start("wander", [{"act": "", "seconds": 5.0, "face": here}])
 		return
 
 

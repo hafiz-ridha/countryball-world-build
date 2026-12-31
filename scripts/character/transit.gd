@@ -349,8 +349,7 @@ func _drive(_delta: float):
 
 
 func _is_water(at: Vector3):
-	var edge = world.terrain.half_size
-	return abs(at.x) < edge.x + 30.0 and abs(at.z - world.terrain.MIDDLE) < edge.y + 30.0 and world.terrain.height_at(at.x, at.z) < float(world.config["water_level"]) - 0.4
+	return world.terrain.whole().grow(30.0).has_point(Vector2(at.x, at.z)) and world.terrain.height_at(at.x, at.z) < float(world.config["water_level"]) - 0.4
 
 
 func _steer(delta: float):

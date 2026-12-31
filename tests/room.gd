@@ -4,7 +4,7 @@ extends Node
 
 
 func _ready():
-	SaveManager.root = "TestRoom%s" % OS.get_process_id()
+	SaveManager.root = "TestRoom%s" % (str(OS.get_process_id()) + "_" + str(OS.get_unix_time()))
 	var world = TestCountry.create()
 	add_child(world)
 	while not TestCountry.opened(world):

@@ -7,6 +7,9 @@ extends Spatial
 const BESIDE = Vector3(0.88, 0.46, -0.3)
 const BITES = 4
 const BITE_SECONDS = 0.62
+## So long a dish of one's own is held up for everyone to see.
+const MARVEL_SECONDS = 3.2
+const ABOVE = Vector3(0, 1.5, 0)
 const PRAISE = ["Enak sekali!", "Mmm, lezat!", "Nyam nyam!", "Wah, sedap!"]
 
 var world
@@ -23,6 +26,7 @@ var _eating = false
 var _time: float = 0.0
 var _again_in: float = 0.0
 var _size = Vector3.ONE
+var _marvel: float = 0.0
 
 
 func setup(new_world, who, is_second = false):
@@ -49,6 +53,15 @@ func take(id: String):
 	_bites = 0
 	_show(id)
 	world.note_activity("treat")
+
+
+## Fresh from the pot: high up in the air, with eyes wide open.
+func marvel():
+	if dish == "":
+		return
+	_marvel = MARVEL_SECONDS
+	actor.visual.play_emote("surprised")
+	world.hud.toast(U.t("Wah! %s!") % U.t(world.foods.of(dish)["name"]), false)
 
 
 ## Puts down whatever it is.
@@ -78,6 +91,7 @@ func prompt():
 ## The button, when nothing else is near. False when the hand is empty.
 func use():
 	if dish != "":
+		_marvel = 0.0
 		if _again_in <= 0.0:
 			_eating = not _eating
 			_time = 0.0
@@ -156,6 +170,7 @@ func share():
 func _on_changed():
 	var slot = inventory.held()
 	_eating = false
+	_marvel = 0.0
 	_bites = 0
 	_again_in = 0.0
 	dish = slot["id"] if slot != null and world.foods.has(slot["id"]) else ""
@@ -207,13 +222,22 @@ func _physics_process(delta: float):
 			world.life.sounds.play_at("slurp" if Foods.is_drink(dish) else "munch", actor.global_translation, 0.35)
 			if _bites >= BITES:
 				_finish()
+	var spin = 0.0
+	var bigger = 1.0
+	if _marvel > 0.0:
+		_marvel = max(_marvel - delta, 0.0)
+		# Up at once, down again slowly.
+		var up = min(min((MARVEL_SECONDS - _marvel) * 4.0, 1.0), _marvel * 2.0)
+		at = BESIDE.linear_interpolate(ABOVE, up)
+		bigger = 1.0 + 0.7 * up
+		spin = _marvel * 2.0 * up
 	var left = 1.0 - 0.19 * _bites
 	# A glass keeps its size; it is only lifted higher each time.
 	if dish != "" and Foods.is_drink(dish):
 		left = 1.0
 	_thing.translation = at + Vector3(0, abs(sin(Time.get_ticks_msec() * 0.002)) * 0.02, 0)
-	_thing.rotation = Vector3(tilt, 0, 0)
-	_thing.scale = _size * left
+	_thing.rotation = Vector3(tilt, spin, 0)
+	_thing.scale = _size * left * bigger
 
 
 func _finish():

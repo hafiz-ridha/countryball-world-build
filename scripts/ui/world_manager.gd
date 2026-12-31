@@ -206,6 +206,10 @@ func _refresh():
 	var picture = SaveManager.read_picture("user://" + SaveManager.picture_of(id, _slot), 0)
 	_picture.texture = picture if picture != null and state != "empty" else load(_country["preview"])
 	_picture.modulate = Color(1, 1, 1, 0.4 if state == "empty" else 1.0)
+	var focus = get_focus_owner()
+	if focus != null and focus.get_parent() == _actions:
+		# These buttons go; the choice must not go with them.
+		_rows[_slot - 1].grab_focus()
 	for old in _actions.get_children():
 		_actions.remove_child(old)
 		old.queue_free()

@@ -104,7 +104,7 @@ func holds():
 
 ## Where the player stands in the land, also while inside a mosque.
 func outside():
-	return _started_at if kind == "pray" and outings.hall != null else actor.global_translation
+	return _started_at if kind == "pray" and outings.hall != null or kind == "inside" else actor.global_translation
 
 
 ## The button to use something. False when there is nothing to use.
@@ -112,6 +112,8 @@ func interact():
 	if kind != "":
 		if kind == "saddle":
 			saddle.let_off()
+		elif kind == "inside" and outings.let_go():
+			pass
 		elif flight.let_off() if Flight.WORDS.has(kind) else transit.let_off():
 			stop()
 		return true
@@ -373,7 +375,7 @@ func _find():
 
 
 func uses(uid: int):
-	return kind == "drive" and ride != null and ride.uid == uid or kind != "" and is_instance_valid(_object) and _object.uid == uid and not (kind in ["ball", "swim", "sit", "picnic", "stage", "look", "camp", "festival", "kite", "clean", "pray", "fireworks", "race"])
+	return kind == "drive" and ride != null and ride.uid == uid or kind != "" and is_instance_valid(_object) and _object.uid == uid and not (kind in ["ball", "swim", "sit", "picnic", "stage", "look", "camp", "festival", "kite", "clean", "pray", "fireworks", "race", "inside"])
 
 
 ## Everything but driving and the ball: where the player is at this moment.

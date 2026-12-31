@@ -22,6 +22,9 @@ var river = PoolVector3Array()
 ## The water of the river, or null.
 var river_node
 
+## The empty land off the coast, when it is there.
+var spare = null
+
 var _river_bounds = Rect2()
 ## Where the harbour lies: areas that stay under its planks.
 var _docks = []
@@ -82,6 +85,20 @@ func _key():
 
 ## Height of the visible surface, matching its triangles.
 func height_at(x: float, z: float):
+	if spare != null and x < -112.0:
+		var there = spare.height_at(x, z)
+		if there > -90.0 and (x < -half_size.x or there > _ground_at(x, z)):
+			return there
+	return _ground_at(x, z)
+
+
+## All that can be walked, driven and flown over, seen from above.
+func whole():
+	var all = Rect2(-half_size.x, MIDDLE - half_size.y, half_size.x * 2.0, half_size.y * 2.0)
+	return all if spare == null else all.merge(spare.AREA.grow(6.0))
+
+
+func _ground_at(x: float, z: float):
 	var gx = clamp((x + half_size.x) / CELL, 0.0, _columns - 1.001)
 	var gz = clamp((z - MIDDLE + half_size.y) / CELL, 0.0, _rows - 1.001)
 	var c = int(gx)

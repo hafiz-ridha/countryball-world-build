@@ -5,6 +5,7 @@ extends Reference
 const INK = Color("3b2f2a")
 const CREAM = Color("fff8ea")
 const ACCENT = Color("e4572e")
+const FOCUS = Color("1f6fe0")
 
 
 ## Size of the words and contrast, as the player set them.
@@ -24,8 +25,10 @@ static func create():
 	theme.set_stylebox("pressed", "Button", box(ACCENT, 12, 9))
 	theme.set_stylebox("disabled", "Button", box(Color("eee6d8"), 12, 9))
 	var focus = box(Color.transparent, 12, 9)
-	focus.border_color = ACCENT
-	focus.set_border_width_all(5 if St.contrast else 3)
+	# Blue, because what is switched on is orange: both have to be seen at once.
+	focus.border_color = FOCUS
+	focus.set_border_width_all(5 if St.contrast or GameInput.using_gamepad else 3)
+	focus.set_expand_margin_all(2)
 	theme.set_stylebox("focus", "Button", focus)
 	for state in ["font_color", "font_color_hover", "font_color_focus"]:
 		theme.set_color(state, "Button", INK)
@@ -83,6 +86,40 @@ static func label(text: String, size: int = 17, color = INK):
 	if St.contrast and U.luminance(color) < 0.75:
 		color = Color.black
 	result.add_color_override("font_color", color)
+	return result
+
+
+## In a grid the D-pad stays in its row, and a short last row is still found
+## from above. Without this the engine jumps to whatever looks near.
+static func keep_rows(grid, left_too = false):
+	var all = []
+	for child in grid.get_children():
+		if child is Button and child.visible and child.focus_mode != Control.FOCUS_NONE:
+			all.append(child)
+	var wide = grid.columns
+	for i in all.size():
+		var tile = all[i]
+		var here = NodePath(".")
+		if i % wide > 0:
+			tile.focus_neighbour_left = tile.get_path_to(all[i - 1])
+		elif left_too:
+			tile.focus_neighbour_left = here
+		if i % wide < wide - 1 and i + 1 < all.size():
+			tile.focus_neighbour_right = tile.get_path_to(all[i + 1])
+		elif left_too or i % wide < wide - 1:
+			tile.focus_neighbour_right = here
+		if i >= wide:
+			tile.focus_neighbour_top = tile.get_path_to(all[i - wide])
+		if i + wide < all.size():
+			tile.focus_neighbour_bottom = tile.get_path_to(all[i + wide])
+		elif i / wide < (all.size() - 1) / wide:
+			tile.focus_neighbour_bottom = tile.get_path_to(all[-1])
+
+
+## The sign of a controller button, to stand beside what it does.
+static func pad_sign(button: String, size: int = 26):
+	var result = label(GameInput.sign_of(button), size)
+	result.visible = GameInput.using_gamepad
 	return result
 
 

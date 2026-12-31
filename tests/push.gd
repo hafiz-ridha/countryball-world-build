@@ -60,7 +60,7 @@ func _run_at(brain, roll: bool):
 
 func _ready():
 	OS.vsync_enabled = false
-	SaveManager.root = "TestPush%s" % OS.get_process_id()
+	SaveManager.root = "TestPush%s" % (str(OS.get_process_id()) + "_" + str(OS.get_unix_time()))
 	world = TestCountry.create()
 	add_child(world)
 	while not TestCountry.opened(world):

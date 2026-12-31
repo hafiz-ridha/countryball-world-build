@@ -42,7 +42,7 @@ func _shot(name: String):
 
 func _ready():
 	OS.vsync_enabled = false
-	SaveManager.root = "TestCook%s" % OS.get_process_id()
+	SaveManager.root = "TestCook%s" % (str(OS.get_process_id()) + "_" + str(OS.get_unix_time()))
 	world = TestCountry.create()
 	add_child(world)
 	while not TestCountry.opened(world):
@@ -56,8 +56,10 @@ func _ready():
 	yield(_free("grill", ["fish", "chili", "lemon"], "food:ikan_bakar"), "completed")
 	yield(_free("pan", ["chicken", "flour"], "food:ayam_goreng"), "completed")
 	yield(_free("pot", ["chicken", "carrot", "potato"], "food:sup_ayam"), "completed")
-	yield(_free("blender", ["avocado"], "food:jus_alpukat"), "completed")
-	yield(_free("bowl", ["durian", "cheese"], "food:salad_campur"), "completed")
+	yield(_free("blender", ["avocado", "milk", "chocolate"], "food:jus_alpukat"), "completed")
+	yield(_free("bowl", ["durian", "cheese"], "food:salad_buah"), "completed")
+	yield(_again(), "completed")
+	yield(_recipes(), "completed")
 	yield(_fresh(), "completed")
 	print("%s cook: %d checks, %d failed" % [id, checks, failures])
 	get_tree().quit(int(failures > 0))
@@ -65,12 +67,26 @@ func _ready():
 
 func _book():
 	var data = Foods.book()["cook"]
-	for dish in Foods.home_ids():
+	for dish in world.foods.ids() + Foods.home_ids():
 		var needs = world.foods.of(dish)["needs"]
-		check(Foods.cook(Foods.tool_of(dish), needs) == dish, "%s comes out of its own things (%s)" % [dish, Foods.cook(Foods.tool_of(dish), needs)])
+		var made = Foods.cook(Foods.tool_of(dish), needs, world.foods.country)
+		# Tea from hot water is the tea of the country, where it has its own.
+		check(made == dish or not dish in world.foods.ids() and made in world.foods.ids() and world.foods.of(made)["needs"] == needs, "%s comes out of its own things (%s)" % [dish, made])
 		check(needs.size() <= Larder.MOST, "%s fits in" % dish)
 		for need in needs:
 			check(need in data["goes_in"][Foods.tool_of(dish)], "%s: %s is on the shelf of %s" % [dish, need, Foods.tool_of(dish)])
+	for entry in [["pan", "noodle oil", "mie_goreng"], ["pan", "noodle", "mie_goreng"], ["pan", "noodle egg oil garlic", "mie_goreng"], ["pan", "noodle chicken oil", "mie_goreng"], ["pan", "noodle cabbage carrot oil", "chow_mein"],
+			["pan", "rice egg", "nasi_goreng"], ["pan", "rice oil", "nasi_goreng"], ["pan", "rice chicken chili", "nasi_goreng"], ["pan", "chicken oil", "ayam_goreng"], ["pan", "fish oil", "ikan_goreng"], ["pan", "egg", "telur_mata_sapi"],
+			["pan", "potato oil", "kentang_goreng"], ["pan", "fish potato", "fish_and_chips"], ["pan", "bread cheese", "croque_monsieur"], ["pan", "bread beef cheese", "hamburger"], ["pan", "flour egg milk", "pancakes"], ["pan", "beef onion soy", "bulgogi"],
+			["pan", "carrot cabbage oil", "tumis_sayur"], ["pan", "cabbage", "tumis_sayur"], ["pan", "carrot broccoli garlic oil", "tumis_sayur"], ["pan", "banana oil", "pisang_goreng"], ["pan", "flour chocolate cheese", "martabak"],
+			["pot", "noodle water", "mi_kuah"], ["pot", "noodle chicken water", "mie_ayam"], ["pot", "noodle beef water", "bakso"], ["pot", "chicken water", "sup_ayam"], ["pot", "chicken carrot water", "sup_ayam"], ["pot", "rice water", "ketupat"],
+			["pot", "rice chicken water", "bubur_ayam"], ["pot", "beef coconut chili", "rendang"], ["pot", "carrot cabbage water", "sup_sayur"], ["pot", "egg water", "telur_rebus"], ["pot", "chocolate milk", "hot_chocolate"], ["pot", "fish water", "sup_ikan"],
+			["grill", "chicken", "ayam_bakar"], ["grill", "chicken peanut", "satay"], ["grill", "corn", "jagung_bakar"], ["grill", "noodle oil", "mie_goreng"], ["grill", "bread sausage", "sosis_bakar"], ["grill", "beef", "daging_bakar"], ["grill", "apple mango", "sate_buah"],
+			["bowl", "lettuce tomato", "salad_sayur"], ["bowl", "apple grape", "salad_buah"], ["bowl", "cabbage peanut", "gado_gado"], ["blender", "milk chocolate ice", "milo_dino"], ["blender", "strawberry", "jus_stroberi"], ["blender", "carrot", "jus_wortel"], ["pot", "tea water", "teh_hangat"], ["pot", "tea", "teh_hangat"], ["pot", "tea sugar water", "teh_manis"],
+			["pot", "tea sugar ice", "es_teh"], ["blender", "tea sugar ice", "es_teh"], ["pot", "tea ice water", "es_teh"], ["blender", "tea water", "teh_hangat"], ["pot", "tea milk", "teh_tarik"], ["pot", "coffee sugar", "kopi"], ["pot", "coffee water", "kopi"],
+			["blender", "orange sugar ice", "es_jeruk"], ["pot", "pasta tomato", "spaghetti"]]:
+		var made = Foods.cook(entry[0], Array(entry[1].split(" ")), "indonesia")
+		check(made == "food:" + entry[2], "%s: %s becomes %s (%s)" % [entry[0], entry[1], entry[2], made])
 	for dish in Foods.home_ids() + Foods.fresh_ids():
 		var size = Foods.mesh(dish).get_aabb().size
 		check(size.x < 1.1 and size.y < 0.66 and size.z < 0.9 and ItemIcons.of("food", dish.substr(5)) != null, "%s fits in the hand %s" % [dish, size])
@@ -108,7 +124,11 @@ func _places():
 		else:
 			check(screen._kitchen is Larder and screen._kitchen.tool_now == ("grill" if item == "cook_grill" else "pot"), "%s with its own tool" % item)
 			yield(_tap("menu_next"), "completed")
-			check(screen._kitchen is Larder and screen._kitchen.tool_now != ("grill" if item == "cook_grill" else "pot"), "another tool")
+			check(screen._kitchen.shelf == "greens" and screen._grid.get_child_count() > 0, "another shelf")
+			screen._kitchen.use("blender")
+			check(screen._kitchen.tool_now == "blender" and screen._kitchen._stage._glass.visible, "another tool")
+			yield(_tap("menu_more"), "completed")
+			check(screen._kitchen.inside.size() > 1, "a surprise fills it")
 		yield(_tap("build_cancel"), "completed")
 		yield(_wait(3), "completed")
 		check(world.hud.overlay == null and world.controller.enabled, "%s: and closed" % item)
@@ -122,10 +142,9 @@ func _free(tool_id: String, inside: Array, dish: String):
 	check(larder is Larder and larder._go.disabled, "nothing in yet")
 	for need in inside:
 		larder.toggle(need)
-	for need in ["ice", "milk", "honey", "sugar", "water", "egg"]:
-		if larder.inside.size() < Larder.MOST and tool_id == "none":
-			larder.toggle(need)
 	check(larder.inside.size() == inside.size(), "%s: %s" % [tool_id, larder.inside])
+	check(larder._stage._things.size() == inside.size() and larder._slots.get_child(inside.size() - 1).get_node("Picture").texture == ItemIcons.of("food", "need_" + inside[-1]), "%s: and there to see" % tool_id)
+	yield(_wait(40), "completed")
 	yield(_shot("choose_" + tool_id), "completed")
 	yield(_tap("menu_delete"), "completed")
 	var kitchen = screen._kitchen
@@ -135,10 +154,25 @@ func _free(tool_id: String, inside: Array, dish: String):
 	yield(_shot("stir_" + tool_id), "completed")
 	for i in 3:
 		yield(_tap("ui_accept"), "completed")
+	check(screen._kitchen == kitchen and not kitchen._take.visible, "the lid is on")
+	yield(_wait(50), "completed")
+	yield(_shot("lid_" + tool_id), "completed")
+	# Still pressing away, as children do: the dish has to stay.
+	for i in 30:
+		if kitchen._shown_for < 0.0 or kitchen._shown_for < Kitchen.HOLD_SECONDS - 0.2:
+			yield(_tap("ui_accept"), "completed")
+	check(is_instance_valid(kitchen) and kitchen._name.visible, "%s: it is there, and stays" % tool_id)
+	yield(_shot("wow_" + tool_id), "completed")
+	while not kitchen._take.visible:
+		yield(get_tree(), "physics_frame")
+	yield(_wait(200), "completed")
+	check(screen._kitchen == kitchen, "nobody takes it away")
 	check(kitchen._done and kitchen._dish == dish, "%s makes %s (%s)" % [inside, dish, kitchen._dish])
 	yield(_shot("done_" + tool_id), "completed")
 	yield(_tap("ui_accept"), "completed")
 	yield(_wait(5), "completed")
+	check(world.hands._marvel > 0.0 and world.player.visual.emote == "surprised", "held up high, with wide eyes")
+	yield(_wait(20), "completed")
 	check(world.hud.overlay == null and world.hands.dish == dish, "%s in hand: %s" % [dish, world.hands.dish])
 	yield(_shot("hold_" + tool_id), "completed")
 	world.hands.empty()
@@ -182,3 +216,83 @@ func _fresh():
 	yield(_wait(200), "completed")
 	check(not world.hands._eating and world.hands._bites == 0 or world.hands._again_in > 0.0, "and eaten")
 	world.hands.empty()
+
+
+## A recipe with its own tiles, back with everything in, and once more.
+func _again():
+	world.hud.open_cooking(world.hands, "pot")
+	yield(_wait(4), "completed")
+	var screen = world.hud.overlay
+	for need in ["egg", "corn", "rice", "salt", "apple", "milk", "bean"]:
+		if need in Foods.book()["cook"]["goes_in"]["pot"]:
+			screen._kitchen.toggle(need)
+	check(screen._kitchen.inside.size() == Larder.MOST, "no more than five")
+	screen._kitchen._on_slot(0)
+	check(screen._kitchen.inside.size() == Larder.MOST - 1 and screen._kitchen._stage._things.size() == Larder.MOST - 1, "a slot takes it out")
+	var had = screen._kitchen.inside.duplicate()
+	yield(_tap("menu_delete"), "completed")
+	yield(_tap("build_cancel"), "completed")
+	check(screen._kitchen is Larder and screen._kitchen.inside == had, "back, and everything is still in")
+	yield(_tap("menu_delete"), "completed")
+	for i in 3:
+		yield(_tap("ui_accept"), "completed")
+	while not screen._kitchen._take.visible:
+		yield(get_tree(), "physics_frame")
+	screen._kitchen._on_again()
+	yield(_wait(3), "completed")
+	check(screen._kitchen is Larder and screen._kitchen.inside.empty(), "once more, with an empty pot")
+	yield(_tap("build_cancel"), "completed")
+	yield(_wait(3), "completed")
+	world.hud.open_bag(world.hands)
+	yield(_wait(4), "completed")
+	screen = world.hud.overlay
+	screen._show_group("home")
+	screen._pick("food:ayam_goreng")
+	screen._start_cooking()
+	yield(_wait(3), "completed")
+	check(screen._kitchen is Kitchen and not screen._kitchen.free, "with a recipe")
+	yield(_tap("ui_accept"), "completed")
+	yield(_wait(30), "completed")
+	yield(_shot("recipe"), "completed")
+	for i in 3:
+		yield(_tap("ui_accept"), "completed")
+	check(screen._kitchen._stir.visible, "all in, one press each")
+	yield(_tap("build_cancel"), "completed")
+	yield(_wait(2), "completed")
+	check(screen._kitchen == null and screen._tabs.visible, "and back on the shelf")
+	screen.close()
+	yield(_wait(3), "completed")
+
+
+## The recipe book: every dish of this country and of home cooking stands in it,
+## with what goes in, and one press puts that into the pot.
+func _recipes():
+	var told = {}
+	world.hud.open_cooking(world.hands, "pot")
+	yield(_wait(4), "completed")
+	var screen = world.hud.overlay
+	screen._kitchen.toggle("egg")
+	screen._kitchen._open_book()
+	yield(_wait(3), "completed")
+	check(screen._kitchen is RecipeBook, "the recipe book opens")
+	yield(_shot("recipes"), "completed")
+	yield(_tap("build_cancel"), "completed")
+	check(screen._kitchen is Larder and screen._kitchen.inside == ["egg"], "back from the book, the egg is still in")
+	for tool_id in Kitchen.TOOLS:
+		for dish in world.foods.recipes(tool_id):
+			told[dish] = true
+		screen._kitchen._open_book()
+		screen._kitchen.use(tool_id)
+		var dish = screen._kitchen.dish
+		var needs = world.foods.of(dish)["needs"]
+		check(screen._kitchen._page.get_child(2).get_child_count() == needs.size() + 1, "%s: the tool and all that goes in" % dish)
+		yield(_shot("recipes_" + tool_id), "completed")
+		yield(_wait(2), "completed")
+		screen._kitchen._on_take()
+		yield(_wait(2), "completed")
+		check(screen._kitchen is Larder and screen._kitchen.tool_now == tool_id and screen._kitchen.inside == needs, "%s goes in at once (%s)" % [dish, screen._kitchen.inside])
+		check(screen._kitchen._go.has_focus(), "and may be cooked")
+	for dish in world.foods.ids() + Foods.home_ids():
+		check(told.has(dish), "%s stands in the book" % dish)
+	yield(_tap("build_cancel"), "completed")
+	yield(_wait(3), "completed")

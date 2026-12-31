@@ -276,8 +276,9 @@ func drive(delta: float):
 		return
 	_blocker = null
 	var gap = min(left, _gap_to_characters())
-	_waited = _waited + delta if _blocker != null and speed < 0.1 else 0.0
-	if speed > 0.5:
+	# Creeping behind somebody who strolls along the rails counts as well.
+	_waited = _waited + delta if _blocker != null and speed < 2.5 else 0.0
+	if speed > 0.5 and _blocker == null:
 		_asked_to_leave = 0
 	if _waited > 1.8 and npcs != null:
 		_waited = 0.4
@@ -290,11 +291,16 @@ func drive(delta: float):
 	_update_cars()
 
 
+## A player on the rails does not leave when asked; the others need not wait then.
+func _held_by_player():
+	return _asked_to_leave > 3 and _blocker != null and npcs != null and not npcs.is_resident(_blocker)
+
+
 ## Someone beside the track who is about to step onto it while this train comes:
 ## better to let it pass. Not when it is held up anyway, by a player perhaps.
 func is_coming_at(from: Vector3, to: Vector3):
 	var place = position_now()
-	if _dwell > 1.0 or driver or _asked_to_leave > 3 or Vector2(place.x - from.x, place.z - from.z).length() > 14.0 or _beside(from) < 1.9:
+	if _dwell > 1.0 or driver or _held_by_player() or Vector2(place.x - from.x, place.z - from.z).length() > 14.0 or _beside(from) < 1.9:
 		return false
 	for i in 5:
 		if _beside(from.move_toward(to, 0.5 + i * 0.5)) < 1.9:

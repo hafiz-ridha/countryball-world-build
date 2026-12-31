@@ -35,7 +35,7 @@ func _whole(visual, look: Dictionary, when: String):
 
 func _ready():
 	OS.vsync_enabled = false
-	SaveManager.root = "TestAvatars%s" % OS.get_process_id()
+	SaveManager.root = "TestAvatars%s" % (str(OS.get_process_id()) + "_" + str(OS.get_unix_time()))
 	seed(3)
 	world = TestCountry.create()
 	add_child(world)

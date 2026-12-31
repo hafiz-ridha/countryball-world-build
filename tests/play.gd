@@ -13,7 +13,7 @@ func check(ok: bool, what: String):
 
 
 func _ready():
-	SaveManager.root = "PlaySaves%s_%d" % [id, OS.get_process_id()]
+	SaveManager.root = "PlaySaves%s_%s" % [id, (str(OS.get_process_id()) + "_" + str(OS.get_unix_time()))]
 	for n in range(1, 7):
 		for end in ["", ".bak"]:
 			U.remove("user://%s/%s/slot_%d.json%s" % [SaveManager.root, id, n, end])
@@ -60,6 +60,13 @@ func _try_pastimes():
 		yield(_wait(24), "completed")
 		var p = world.pastimes
 		var words = p.prompt()
+		for aside in [0.0, -0.3, 0.3]:
+			if words != "":
+				break
+			# Somebody stood right there and both slid aside; step back, or beside them.
+			world.player.teleport(Vector3(-20 + aside * size.x, 0.1, 6 + size.y * 0.5 + 0.95))
+			yield(_wait(24), "completed")
+			words = p.prompt()
 		if words == "":
 			check(false, "%s offers something" % item_id)
 			continue
@@ -84,15 +91,15 @@ func _try_pastimes():
 					# Sitting down, the jump button opens the food menu.
 					world.hud.close_overlay()
 			# The prayer hall lies far below the town; the way back is what counts.
-			if p.outings.hall == null:
+			if p.outings.hall == null and p.outings.room == null:
 				least = min(least, world.player.global_translation.y)
-		var inside = p.outings.hall != null
+		var inside = p.outings.hall != null or p.outings.room != null
 		var there = inside or world.player.global_translation.distance_to(before) < 14.0
 		p.stop()
 		yield(_wait(40), "completed")
 		var y = world.player.global_translation.y
-		if kind == "pray":
-			check(inside and p.outings.hall == null and world.player.global_translation.distance_to(before) < 8.0, "%s: inside to pray, then where one came from" % item_id)
+		if kind in ["pray", "inside"]:
+			check(inside and p.outings.hall == null and p.outings.room == null and world.player.global_translation.distance_to(before) < 8.0, "%s: inside, then where one came from" % item_id)
 		check(kind != "" and there and least > -1.2 and world.objects.objects[uid].visible and not world.player.simplified and not world._is_blocked(world.player.global_translation)
 				and abs(y - world.terrain.height_at(world.player.global_translation.x, world.player.global_translation.z)) < 1.2,
 				"%s: %s, and back on the ground (%s, y %.2f)" % [item_id, words, kind, y])
@@ -210,9 +217,10 @@ func _try_district():
 				if put:
 					d.press(Vector3(x, 0, z))
 	check(put and o.objects.size() == now + held, "a copy is put down (%d + %d = %d)" % [now, held, o.objects.size()])
+	var spot = d._shown if U.fin(d._shown) else Vector3(56, 0, -6)
 	for i in 4:
 		b.rotate_step()
-		d.aim(d._shown)
+		d.aim(spot)
 	check(d._turn == 0, "four quarters make a whole turn")
 	b.escape()
 	b.undo()
@@ -280,7 +288,8 @@ func _try_together():
 	var e = InputEventJoypadMotion.new()
 	e.device = 1
 	e.axis = JOY_ANALOG_LX
-	e.axis_value = 1.0
+	# Away from the first, who would be nudged along otherwise.
+	e.axis_value = 1.0 if at.x >= mine.x else -1.0
 	Input.parse_input_event(e)
 	yield(_wait(60), "completed")
 	check(two.global_translation.distance_to(at) > 1.0 and world.player.global_translation.distance_to(mine) < 1.5, "their own stick moves only them (%.1f, %.1f)" % [two.global_translation.distance_to(at), world.player.global_translation.distance_to(mine)])

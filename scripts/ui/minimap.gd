@@ -135,10 +135,10 @@ func _process(delta: float):
 # --- Painting --------------------------------------------------------------------
 
 func _paint_land():
-	var half = world.terrain.half_size
 	if _image == null:
-		_origin = Vector2(-half.x, world.terrain.MIDDLE - half.y)
-		_span = half * 2.0
+		var all = world.terrain.whole()
+		_origin = all.position
+		_span = all.size
 		_image = Image.new()
 		_image.create(int(_span.x / CELL), int(_span.y / CELL), false, Image.FORMAT_RGBA8)
 		_row = 0
@@ -182,7 +182,7 @@ func _paint_land():
 
 
 func _paint_town():
-	var area = world.objects.build_area
+	var area = world.objects.build_area.merge(world.objects.spare_area)
 	var image = Image.new()
 	image.create(int(area.size.x) * 2, int(area.size.y) * 2, false, Image.FORMAT_RGBA8)
 	image.fill(Color(0, 0, 0, 0))
@@ -218,6 +218,7 @@ func _paint_town():
 		elif id in PLACES and not found.has(id):
 			found[id] = true
 			_marks.append({"at": Vector2(at.x, at.z), "name": item["name"], "landmark": false, "icon": ItemIcons.of(world.config["id"], id)})
+	_marks.append({"at": SpareLand.AREA.get_center(), "name": "Lahan kosong", "landmark": false, "icon": UiTheme.icon_for("Lahan kosong")})
 	# Ink first, then the light of the road in it, so that crossings stay open.
 	for box in streets:
 		image.fill_rect(box.grow(1.0), SEPIA.lightened(0.15))
@@ -288,7 +289,7 @@ func _draw():
 	var view = _view()
 	_put(_land, Rect2(_origin, _span), view, inside)
 	if _town != null:
-		_put(_town, world.objects.build_area, view, inside)
+		_put(_town, world.objects.build_area.merge(world.objects.spare_area), view, inside)
 	var font = U.font(13)
 	var large = state == "large"
 	var taken = []

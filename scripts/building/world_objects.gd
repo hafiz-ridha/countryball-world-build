@@ -19,6 +19,8 @@ const BIN = 16.0
 
 var catalog
 var build_area = Rect2()
+## A second piece of land to build on, away from the town.
+var spare_area = Rect2()
 var max_objects: int = 400
 ## Returns ground height for (x, z).
 var ground = Cb.new(self, "_fn_world_objects0", [])
@@ -481,4 +483,4 @@ func _fn_world_objects0(_x: float, _z: float):
 
 
 func _fn_world_objects1(p):
-	return build_area.grow(0.01).has_point(p)
+	return build_area.grow(0.01).has_point(p) or spare_area.grow(0.01).has_point(p)

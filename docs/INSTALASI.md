@@ -1,11 +1,11 @@
-# Memasang Countryball World 3.1
+# Memasang Countryball World 3.3
 
 ## Nintendo Switch (CFW)
 
 1. Taruh `prod.keys` dari konsol Anda sendiri di folder ini (sekali saja).
-2. Klik dua kali `KEMAS NSP.bat`. Hasilnya: `Countryball World [01004342574E0000][3.2.0].nsp`.
+2. Klik dua kali `KEMAS NSP.bat`. Hasilnya: `Countryball World [01004342574E0000][3.3.0].nsp`.
 3. Pasang berkas itu lewat DBI. Kode aplikasinya sama dengan 2.0. Kalau DBI menolak menimpa, hapus dulu versi 2.0 dari konsol.
-4. **Jangan hapus folder `switch/godot` di kartu SD.** Di situ simpanan dunia. Dunia dari 2.0 dan 3.0 dibuka langsung oleh 3.1. Kalau ingin aman, salin dulu folder itu ke komputer.
+4. **Jangan hapus folder `switch/godot` di kartu SD.** Di situ simpanan dunia. Dunia dari 2.0 dan 3.0 dibuka langsung oleh versi ini. Kalau ingin aman, salin dulu folder itu ke komputer.
 
 ## Komputer (untuk mencoba atau mengubah)
 
@@ -37,6 +37,10 @@ Tiap adegan di `tests/` dijalankan sendiri, misalnya `godot --no-window --fixed-
 | `push` | mendorong Countryball lain saat menggelinding |
 | `story` | kisah landmark |
 | `cook` | buah, sayur, dan masak bebas |
+| `academy` | semua pelajaran dimainkan sampai selesai dan semua misi: `a`, `b`, `c` untuk sepertiga bagian, `en` untuk bahasa Inggris |
+| `rooms` | sepuluh gedung yang bisa dimasuki: `a`, `b`, `c` |
+| `lot` | lahan kosong dan jembatannya |
+| `pad` | semua layar hanya dengan controller |
 | `link` | tiap cara menemukan dan menyambung ke Switch lain, dengan `AS_CONSOLE=1` |
 | `visit`, `journey`, `travel` | semua negara terbuka, animasi perjalanan |
 | `lively`, `friends` | warga hidup setelah pindah negara, mengajak warga, bola, foto bersama |
@@ -53,6 +57,8 @@ Semua dijalankan dari folder proyek. Hanya perlu kalau ada data atau model yang 
 |---|---|
 | Kota, negara, benda | `python tools/make_catalog.py`, `tools/make_towns.py`, `tools/world/make.py`, `tools/make_harbours.py`, `tools/make_lots.py` (urutannya harus begitu) |
 | Benda umum, makanan | `python tools/make_blocks.py`, `python tools/world/food.py` |
+| Academy | `python tools/make_learn_models.py`, `python tools/make_academy.py`, lalu adegan `tests/icons.tscn -- learn` |
+| Ruangan | `python tools/make_rooms.py` |
 | Kata bahasa Inggris | ubah `tools/lang_en.txt`, lalu `python tools/make_lang.py` |
 | Ikon benda | adegan `tests/icons.tscn -- <kode negara>`, lalu `python tools/pack_icons.py` |
 | Model yang sudah dipanggang | adegan `tests/bake.tscn` (selalu setelah model atau tanah berubah) |

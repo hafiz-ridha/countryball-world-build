@@ -60,6 +60,9 @@ var _free_in: int = 0
 var _save_locked = false
 var _autosave_left = 30.0 if GameInput.is_console() else AUTOSAVE_SECONDS
 
+## The empty land off the coast.
+var spare = null
+
 onready var terrain = $Terrain
 onready var daylight = $Daylight
 onready var objects = $Objects
@@ -82,7 +85,8 @@ func _enter_tree():
 	landmarks.configure(config, store)
 	store.build_area = Rect2(area[0], area[1], area[2], area[3])
 	store.max_objects = int(config["max_objects"])
-	($CameraRig).pan_bounds = store.build_area
+	store.spare_area = SpareLand.AREA
+	($CameraRig).pan_bounds = store.build_area.merge(store.spare_area)
 	var build = $BuildController
 	build.world = store
 	build.camera_rig = $CameraRig
@@ -101,7 +105,7 @@ func _ready():
 			["susun objek", "_open_saved", []]]
 	if Guard.staged:
 		steps += [["tampilkan tanah", "_show", [terrain]], ["tampilkan cahaya", "_show", [daylight]], ["langit", "_show_part", ["langit"]],
-				["laut", "_show_part", ["laut"]], ["sungai", "_show_river", []], ["pelabuhan", "_show_harbour", []], ["awan", "_show_part", ["awan"]],
+				["laut", "_show_part", ["laut"]], ["lahan kosong", "_show_spare", []], ["sungai", "_show_river", []], ["pelabuhan", "_show_harbour", []], ["awan", "_show_part", ["awan"]],
 				["tampilkan objek", "_show", [objects]], ["bayangan", "_show_shadows", []],
 				["tampilkan pemain", "_show", [player]], ["tampilkan warga", "_show", [npcs]], ["tampilkan kendaraan", "_show", [traffic]],
 				["tampilkan hewan", "_show", [life]], ["lampu", "_show_life", ["lampu"]], ["pemandangan", "_show_life", ["pemandangan"]],
@@ -117,6 +121,10 @@ func _open_terrain():
 	if terrain.has_method("prepare"):
 		terrain.prepare(config)
 	terrain.build()
+	spare = SpareLand.new()
+	spare.visible = not Guard.staged
+	add_child(spare)
+	spare.setup(terrain, config)
 	if Harbour.has(config):
 		harbour = Harbour.new()
 		harbour.visible = not Guard.staged
@@ -224,6 +232,10 @@ func _show_part(part: String):
 
 func _show_life(part: String):
 	life.parts[part].visible = Guard.allows(part)
+
+
+func _show_spare():
+	spare.visible = true
 
 
 func _show_river():
@@ -720,8 +732,7 @@ func _free_player_now():
 
 ## A little past the land and its shallow water the world ends.
 func _give_edge(who):
-	var half = terrain.half_size + Vector2.ONE * EDGE_WATER
-	who.bounds = Rect2(-half.x, terrain.MIDDLE - half.y, half.x * 2.0, half.y * 2.0)
+	who.bounds = terrain.whole().grow(EDGE_WATER)
 	who.connect("fell", self, "_on_fell", [who])
 	who.connect("came_back", self, "_on_came_back", [who])
 
@@ -750,6 +761,19 @@ func _on_came_back(who):
 
 ## Out of any corner, vehicle or roof: the players stand on the square again.
 func back_to_town():
+	_bring_to(JsonData.to_vec3(config["spawn"]))
+	hud.toast("Kembali ke kota!", false)
+
+
+## Over to the empty land, with room to build.
+func to_spare_land():
+	_bring_to(SpareLand.DOOR)
+	camera_rig.yaw = PI * 0.5
+	camera_rig.snap_to_target()
+	hud.toast("Lahan kosong! Silakan membangun.", false)
+
+
+func _bring_to(at: Vector3):
 	stop_pastimes()
 	set_building(false)
 	for who in [player, player2]:
@@ -759,13 +783,12 @@ func back_to_town():
 		who.get_node("Shape").disabled = false
 		who.visual.stop_emote()
 		who.respawn_point = JsonData.to_vec3(config["spawn"])
-		who.teleport(who.respawn_point + (Vector3.ZERO if who == player else Vector3(1.6, 0, 0)))
+		who.teleport(at + (Vector3.ZERO if who == player else Vector3(1.6, 0, 0)))
 		free_from_walls(who)
 		who.teleport(who.global_translation + Vector3.UP * 1.5, who.visual.rotation.y)
 	camera_rig.snap_to_target()
 	_free_player()
 	life.sounds.play_at("pop", player.global_translation, 0.7)
-	hud.toast("Kembali ke kota!", false)
 
 
 func free_from_walls(who):
@@ -862,6 +885,8 @@ func _tend_gardens(delta: float):
 
 func note_activity(kind: String):
 	guide.note(kind)
+	if hud != null and hud.quest != null:
+		hud.quest.note(kind)
 
 
 # --- Playing together ------------------------------------------------------------

@@ -35,7 +35,7 @@ func _tap(action: String):
 
 func _ready():
 	OS.vsync_enabled = false
-	SaveManager.root = "TestRescue%s" % OS.get_process_id()
+	SaveManager.root = "TestRescue%s" % (str(OS.get_process_id()) + "_" + str(OS.get_unix_time()))
 	world = TestCountry.create()
 	add_child(world)
 	while not TestCountry.opened(world):

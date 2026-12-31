@@ -18,7 +18,10 @@ Tidak ada pertarungan, uang, misi wajib, atau hukuman.
 - **316 makanan dan minuman** yang bisa dimakan, dibagi, dan dimasak.
 - **Main berdua** di satu layar, atau dengan dua Switch di Wi-Fi yang sama. Ada juga mode foto, dan lemari pakaian.
 - **Polisi, ambulans, dan pemadam kebakaran** di tiap negara, dengan kantor, kendaraan bersirene, dan petugas yang ramah.
-- **Masak bebas** dengan panci, wajan, alat bakar, mangkuk, dan blender.
+- **Masak bebas** dengan panci, wajan, alat bakar, mangkuk, dan blender, lengkap dengan buku resep.
+- **Countryball Academy**: 56 pelajaran interaktif dalam 9 bidang untuk usia 6 sampai 9 tahun, dalam bahasa Indonesia dan Inggris.
+- **Sepuluh gedung yang bisa dimasuki**, dari sekolah sampai planetarium.
+- **Lahan kosong** di tiap negara untuk membangun dari nol.
 - **Kisah landmark** di 25 negara: sejarah singkat untuk anak, dengan satu pertanyaan ringan.
 - **Sholat berjamaah** di dalam masjid.
 - **Enam slot dunia** untuk tiap negara, dengan cadangan.
@@ -30,7 +33,8 @@ Tidak ada pertarungan, uang, misi wajib, atau hukuman.
 | ![Membangun](docs/gambar/membangun.jpg) | ![Kereta](docs/gambar/kereta.jpg) |
 | ![Perahu](docs/gambar/perahu.jpg) | ![Kapal pesiar](docs/gambar/kapal-pesiar.jpg) |
 | ![Pindah negara](docs/gambar/pindah-negara.jpg) | ![Makanan](docs/gambar/makanan.jpg) |
-| ![Main berdua](docs/gambar/main-berdua.jpg) | |
+| ![Main berdua](docs/gambar/main-berdua.jpg) | ![Countryball Academy](docs/gambar/academy.jpg) |
+| ![Planetarium](docs/gambar/planetarium.jpg) | |
 
 Gambar diambil di PC dengan mode yang meniru konsol.
 
@@ -49,7 +53,7 @@ git clone https://github.com/hafiz-ridha/countryball-world-build.git
 2. Jalankan `KEMAS NSP.bat`.
 3. Pasang NSP yang dihasilkan lewat DBI.
 
-NSP 3.2.0 yang sudah dikemas ada di repo ini, begitu juga bahannya di `bahan NSP`.
+NSP 3.3.0 yang sudah dikemas ada di repo ini, begitu juga bahannya di `bahan NSP`.
 
 Jangan hapus folder `switch/godot` di kartu SD, karena simpanan dunia ada di situ. Petunjuk lengkap ada di [docs/INSTALASI.md](docs/INSTALASI.md), daftar tombol di [BACA DULU.txt](BACA%20DULU.txt).
 
@@ -65,7 +69,7 @@ Jangan hapus folder `switch/godot` di kartu SD, karena simpanan dunia ada di sit
 
 ## Yang belum
 
-- Sambungan dua Switch (sejak 3.1.1) dan fitur 3.2.0 belum dicoba di Switch sungguhan.
+- Sambungan dua Switch (sejak 3.1.1) dan fitur 3.2.0 dan 3.3.0 belum dicoba di Switch sungguhan.
 - Dua Switch belum bisa tersambung langsung tanpa Wi-Fi (ad hoc).
 - Warga, hewan, dan lalu lintas berjalan sendiri-sendiri di tiap Switch.
 - Isi budaya belum diperiksa oleh orang dari tiap negara.

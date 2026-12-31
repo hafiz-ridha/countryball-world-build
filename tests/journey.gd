@@ -13,7 +13,7 @@ func check(fine, what):
 
 func _ready():
 	tree = get_tree()
-	SaveManager.root = "TestJourney%d" % OS.get_process_id()
+	SaveManager.root = "TestJourney%s" % (str(OS.get_process_id()) + "_" + str(OS.get_unix_time()))
 	get_parent().call_deferred("remove_child", self)
 	tree.root.call_deferred("add_child", self)
 	call_deferred("_run")

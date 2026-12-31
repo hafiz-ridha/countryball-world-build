@@ -58,11 +58,24 @@ for i, d in food_a.FOOD.items():
 used = {n for d in foods.values() for n in d["needs"]} | set(food_e.FRESH) | set(food_e.MORE)
 for n, (about, _) in food_e.FRESH.items(): foods["need_" + n] = {"name": ING[n][0], "about": about, "needs": [], "drink": False}
 soft = list(food_e.FRESH) + food_e.SWEET
-cook = {"home": list(food_e.HOME), "fresh": ["need_" + n for n in food_e.FRESH], "also": food_e.ALSO, "any": food_e.ANY,
-        "goes_in": {t: list(food_e.FRESH) + food_e.MORE for t in ("pot", "pan", "grill")} | {"bowl": soft + ["peanut", "oil", "cheese", "egg", "onion"], "blender": [n for n in soft if n not in ("potato", "corn", "cabbage", "broccoli", "eggplant", "mushroom", "green_bean", "radish", "zucchini", "pepper", "durian")]}}
-for n in used:
+fresh = list(food_e.FRESH)
+X = food_e.EXTRA
+shelves = {"fruit": fresh[:20] + X["fruit"], "greens": fresh[20:] + X["greens"], "main": food_e.MAIN + X["main"], "taste": [n for n in food_e.MORE if n not in food_e.MAIN and n not in ("milk", "water", "ice")] + X["taste"], "drink": food_e.DRINKS}
+every = list(dict.fromkeys(sum(shelves.values(), [])))
+def goes_in(tool, those):
+    """What belongs there anyway, and whatever a dish of this tool asks for."""
+    those = set(those) | {n for d, t in {**food_e.HOME, **food_e.ALSO}.items() if t == tool for n in foods[d]["needs"]}
+    return [n for n in every if n in those]
+cook = {"shelves": shelves, "home": list(food_e.HOME), "fresh": ["need_" + n for n in food_e.FRESH], "also": food_e.ALSO, "any": food_e.ANY, "key": food_e.KEY, "common": food_e.COMMON, "mostly": food_e.MOSTLY,
+        "goes_in": {t: every for t in ("pot", "pan", "grill")} | {"bowl": goes_in("bowl", soft + ["peanut", "oil", "cheese", "egg", "onion"]), "blender": goes_in("blender", [n for n in soft if n not in ("potato", "corn", "cabbage", "broccoli", "eggplant", "mushroom", "green_bean", "radish", "zucchini", "pepper", "durian")] + food_e.DRINKS)}}
+none = [d for d in foods if d not in food_e.HOME and d not in food_e.ALSO and not d.startswith("need_")]
+assert not none, none
+assert used <= set(every), used - set(every)
+for n in sorted(used):
     if n in ING: models["need_" + n] = ING[n][1]
 assert not bad, bad
+assert all(set(k) <= set(foods[d]["needs"]) for d, k in food_e.KEY.items()), [d for d, k in food_e.KEY.items() if not set(k) <= set(foods[d]["needs"])]
+assert all(d in foods for d in food_e.ALSO), [d for d in food_e.ALSO if d not in foods]
 save("data/models/food.json", models)
 json.dump({"foods": foods, "needs": {n: ING[n][0] for n in sorted(used)}, "menus": food_a.MENU, "cook": cook}, open("data/food/menus.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, separators=(",", ":"))
 json.dump({**{d["name"]: d["en"] for d in food_a.FOOD.values()}, **food_e.ABOUT, **dict(food_e.FRESH.values()), **{ING[n][0]: e for n, e in {"strawberry": "Strawberry", "dragonfruit": "Dragon fruit", "durian": "Durian", "guava": "Guava", "melon": "Melon", "green_bean": "Green beans", "radish": "Radish", "squid": "Squid"}.items()}}, open("tools/world/food_en.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=0)

@@ -29,7 +29,14 @@ const TOKENS = {"Jump": "jump", "Roll": "roll", "Use": "interact", "Bag": "bag",
 const PAD_NAMES = {JOY_XBOX_A: "A", JOY_XBOX_B: "B", JOY_XBOX_X: "X", JOY_XBOX_Y: "Y", JOY_L: "LB", JOY_R: "RB", JOY_L2: "LT", JOY_R2: "RT", JOY_L3: "L3", JOY_R3: "R3", JOY_SELECT: "Back",
 		JOY_START: "Start", JOY_DPAD_UP: "Up", JOY_DPAD_DOWN: "Down", JOY_DPAD_LEFT: "Left", JOY_DPAD_RIGHT: "Right"}
 
+const WAYS = ["ui_left", "ui_right", "ui_up", "ui_down"]
+const WALK_AFTER = 0.42
+const WALK_EVERY = 0.12
+
 var using_gamepad = false
+## How long each way has been held, and something that can ask for the focus.
+var _walking = {}
+var _eye
 ## A finger was the last to do something; never on the console, which always has
 ## its controller.
 var touching = false
@@ -320,6 +327,8 @@ func _map_actions():
 	_action("menu_next", [KEY_PAGEDOWN], [JOY_R])
 	_action("menu_delete", [KEY_DELETE], [JOY_XBOX_X])
 	_action("menu_more", [KEY_M], [JOY_XBOX_Y])
+	_action("menu_cook", [], [JOY_R2], [[JOY_ANALOG_R2, 1.0]])
+	_action("menu_filter", [], [JOY_L2], [[JOY_ANALOG_L2, 1.0]])
 	_action("photo_filter", [KEY_TAB], [JOY_R])
 	_action("photo_face", [KEY_V], [JOY_SELECT])
 
@@ -344,6 +353,29 @@ func repeats(action: String, delta: float):
 		return false
 	_repeat[action] = 0.16
 	return true
+
+
+## Holding the D-pad or the stick walks on through a menu; the engine itself
+## only repeats keys.
+func _process(delta: float):
+	if not using_gamepad:
+		return
+	for way in WAYS:
+		if not Input.is_action_pressed(way):
+			_walking.erase(way)
+			continue
+		_walking[way] = _walking.get(way, 0.0) + delta
+		if _walking[way] > WALK_AFTER:
+			_walking[way] -= WALK_EVERY
+			if _eye == null:
+				_eye = Control.new()
+				_eye.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				add_child(_eye)
+			if _eye.get_focus_owner() != null:
+				var step = InputEventAction.new()
+				step.action = way
+				step.pressed = true
+				Input.parse_input_event(step)
 
 
 ## Forgets held buttons: they count again only after a new press.

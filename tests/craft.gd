@@ -82,7 +82,7 @@ func _rails():
 
 func _ready():
 	OS.vsync_enabled = false
-	SaveManager.root = "TestCraft%s" % OS.get_process_id()
+	SaveManager.root = "TestCraft%s" % (str(OS.get_process_id()) + "_" + str(OS.get_unix_time()))
 	SaveManager.set_setting("panel_folded", false)
 	shots = "shots" in OS.get_cmdline_args()
 	world = TestCountry.create()
@@ -198,14 +198,35 @@ func _ring():
 	world.set_building(false)
 	world.player.teleport(lines[0]["platforms"][0]["at"] + Vector3.UP * 0.1)
 	yield(_wait(20), "completed")
-	p.interact()
 	var waited = 0
+	while (train.here >= 0 or train.speed < 5.0 or train.position_now().distance_to(world.player.global_translation) < 15.0) and waited < 60 * 60:
+		waited += 1
+		yield(get_tree(), "physics_frame")
+	p.interact()
+	waited = 0
+	# Somebody strolls along the rails before the train, and has to make way.
+	var cleared = -1
+	var stroller = world.npcs.brains[0].character
+	var ahead = train.at(train.along + (train.length * 0.5 + 5.0) * train.heading)
+	stroller.global_translation = Vector3(ahead.x, 0.05, ahead.z)
+	# And four more stand behind each other on the rails.
+	for i in range(1, 5):
+		var spot = train.at(train.along + (train.length * 0.5 + 5.0 + i * 5.0) * train.heading)
+		world.npcs.brains[i].interrupt()
+		world.npcs.brains[i].character.global_translation = Vector3(spot.x, 0.05, spot.z)
 	while p.kind != "train" and waited < 60 * 60:
 		waited += 1
+		var place = train.offset_of(stroller.global_translation)
+		if place > -999.0 and cleared < 0:
+			var on = train.at(place)
+			stroller.global_translation += (train.at(place + 0.02 * train.heading) - on) * Vector3(1, 0, 1)
+		elif cleared < 0:
+			cleared = waited
 		yield(get_tree(), "physics_frame")
 	if p.kind != "train":
 		print("   waits for ", train._blocker, " at ", train._blocker.global_translation if train._blocker != null else null, " train ", train.position_now(), " here ", train.here, " dwell ", train._dwell, " asked ", train._asked_to_leave, " kind '", p.kind, "' near ", p.near, " player at ", world.player.global_translation, " platform ", lines[0]["platforms"][0]["at"])
-	check(p.kind == "train", "one can get in")
+	check(cleared > 0 and cleared < 60 * 8, "who strolls along the rails makes way (%.1f s)" % (cleared / 60.0))
+	check(p.kind == "train", "one can get in, whoever strolls along the rails (%d s)" % (waited / 60))
 	yield(_wait(600), "completed")
 	yield(_shot("ride"), "completed")
 	p.interact()

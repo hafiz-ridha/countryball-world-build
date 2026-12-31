@@ -1,0 +1,5858 @@
+{
+ "subjects": [
+  {
+   "id": "geo",
+   "name": [
+    "Geografi",
+    "Geography"
+   ],
+   "icon": "menu:globe",
+   "color": "#8fc7e0",
+   "about": [
+    "Negara, bendera, benua, dan peta",
+    "Countries, flags, continents and maps"
+   ],
+   "lessons": [
+    {
+     "id": "flags",
+     "kind": "quiz",
+     "name": [
+      "Tebak Bendera",
+      "Guess the Flag"
+     ],
+     "icon": "flag:JP",
+     "make": "flag"
+    },
+    {
+     "id": "capitals",
+     "kind": "quiz",
+     "name": [
+      "Ibu Kota",
+      "Capital Cities"
+     ],
+     "icon": "menu:city",
+     "make": "capital"
+    },
+    {
+     "id": "continents",
+     "kind": "sort",
+     "name": [
+      "Benua Mana?",
+      "Which Continent?"
+     ],
+     "icon": "menu:globe",
+     "make": "continent"
+    },
+    {
+     "id": "landmarks",
+     "kind": "quiz",
+     "name": [
+      "Landmark Dunia",
+      "World Landmarks"
+     ],
+     "icon": "mark:FR",
+     "make": "landmark"
+    },
+    {
+     "id": "map",
+     "kind": "quiz",
+     "name": [
+      "Peta Dunia",
+      "World Map"
+     ],
+     "icon": "menu:world",
+     "make": "map"
+    },
+    {
+     "id": "oceans",
+     "kind": "quiz",
+     "name": [
+      "Laut dan Daratan",
+      "Sea and Land"
+     ],
+     "icon": "learn:show_globe",
+     "bank": [
+      {
+       "level": 1,
+       "ask": [
+        "Apa warna laut di peta dan globe?",
+        "What colour is the sea on maps and globes?"
+       ],
+       "show": "learn:show_globe",
+       "answers": [
+        [
+         "Biru",
+         "Blue"
+        ],
+        [
+         "Hijau",
+         "Green"
+        ],
+        [
+         "Kuning",
+         "Yellow"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Bumi berbentuk apa?",
+        "What shape is the Earth?"
+       ],
+       "show": "learn:show_globe",
+       "answers": [
+        [
+         "Bulat seperti bola",
+         "Round like a ball"
+        ],
+        [
+         "Kotak",
+         "A box"
+        ],
+        [
+         "Segitiga",
+         "A triangle"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Daratan yang dikelilingi laut disebut apa?",
+        "What do we call land with sea all around it?"
+       ],
+       "show": "learn:pic_island",
+       "answers": [
+        [
+         "Pulau",
+         "An island",
+         "learn:pic_island"
+        ],
+        [
+         "Danau",
+         "A lake",
+         "learn:pic_lake"
+        ],
+        [
+         "Sungai",
+         "A river",
+         "learn:pic_river"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Mana yang lebih luas di Bumi?",
+        "Which covers more of the Earth?"
+       ],
+       "show": "learn:show_globe",
+       "answers": [
+        [
+         "Laut",
+         "Sea"
+        ],
+        [
+         "Daratan",
+         "Land"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Matahari terbit dari arah mana?",
+        "Where does the sun come up?"
+       ],
+       "show": "menu:morning",
+       "answers": [
+        [
+         "Timur",
+         "In the east"
+        ],
+        [
+         "Barat",
+         "In the west"
+        ],
+        [
+         "Utara",
+         "In the north"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Gunung yang bisa mengeluarkan lava disebut apa?",
+        "What do we call a mountain that can pour out lava?"
+       ],
+       "show": "learn:show_volcano",
+       "answers": [
+        [
+         "Gunung berapi",
+         "A volcano"
+        ],
+        [
+         "Bukit pasir",
+         "A sand dune"
+        ],
+        [
+         "Lembah",
+         "A valley"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Samudra terbesar di dunia adalah...",
+        "The largest ocean in the world is..."
+       ],
+       "show": "draw:map:-160:0",
+       "answers": [
+        [
+         "Samudra Pasifik",
+         "The Pacific Ocean"
+        ],
+        [
+         "Samudra Hindia",
+         "The Indian Ocean"
+        ],
+        [
+         "Samudra Atlantik",
+         "The Atlantic Ocean"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Jarum kompas menunjuk ke arah mana?",
+        "Which way does a compass needle point?"
+       ],
+       "show": "learn:pic_compass",
+       "answers": [
+        [
+         "Utara",
+         "North"
+        ],
+        [
+         "Atas",
+         "Up"
+        ],
+        [
+         "Ke rumah kita",
+         "To our home"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Garis khayal yang membagi Bumi jadi utara dan selatan disebut...",
+        "The imaginary line that splits the Earth into north and south is called..."
+       ],
+       "show": "draw:equator",
+       "answers": [
+        [
+         "Khatulistiwa",
+         "The equator"
+        ],
+        [
+         "Pantai",
+         "The coast"
+        ],
+        [
+         "Cakrawala",
+         "The horizon"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Benua yang paling dingin adalah...",
+        "The coldest continent is..."
+       ],
+       "show": "menu:snow",
+       "answers": [
+        [
+         "Antarktika",
+         "Antarctica"
+        ],
+        [
+         "Afrika",
+         "Africa"
+        ],
+        [
+         "Asia",
+         "Asia"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Benua terbesar di dunia adalah...",
+        "The largest continent in the world is..."
+       ],
+       "show": "draw:map:90:45",
+       "answers": [
+        [
+         "Asia",
+         "Asia"
+        ],
+        [
+         "Eropa",
+         "Europe"
+        ],
+        [
+         "Australia",
+         "Australia"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m_landmark",
+     "kind": "mission",
+     "name": [
+      "Misi: Kunjungi Landmark",
+      "Mission: Visit the Landmark"
+     ],
+     "icon": "menu:star",
+     "need": {
+      "near": "landmark",
+      "count": 1
+     },
+     "text": [
+      "Pergilah ke landmark negara ini. Kalau belum berdiri, ambil dulu dari rak Istimewa di Tas dan letakkan!",
+      "Go to the landmark of this country. If it is not there yet, take it from the Special shelf in the Bag and place it first!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "math",
+   "name": [
+    "Matematika",
+    "Maths"
+   ],
+   "icon": "learn:show_abacus",
+   "color": "#ffd98a",
+   "about": [
+    "Berhitung, bentuk, dan mengukur",
+    "Counting, shapes and measuring"
+   ],
+   "lessons": [
+    {
+     "id": "count",
+     "kind": "quiz",
+     "name": [
+      "Ayo Berhitung",
+      "Let's Count"
+     ],
+     "icon": "draw:dots:5",
+     "make": "count"
+    },
+    {
+     "id": "plusminus",
+     "kind": "quiz",
+     "name": [
+      "Tambah dan Kurang",
+      "Plus and Minus"
+     ],
+     "icon": "draw:big:+",
+     "make": "plusminus"
+    },
+    {
+     "id": "times",
+     "kind": "quiz",
+     "name": [
+      "Perkalian",
+      "Times Tables"
+     ],
+     "icon": "draw:big:×",
+     "make": "times"
+    },
+    {
+     "id": "shapes",
+     "kind": "quiz",
+     "name": [
+      "Bentuk Geometri",
+      "Shapes"
+     ],
+     "icon": "draw:shape:triangle",
+     "make": "shapes"
+    },
+    {
+     "id": "measure",
+     "kind": "quiz",
+     "name": [
+      "Mengukur",
+      "Measuring"
+     ],
+     "icon": "draw:ruler:6",
+     "make": "measure"
+    },
+    {
+     "id": "clock",
+     "kind": "quiz",
+     "name": [
+      "Membaca Jam",
+      "Telling the Time"
+     ],
+     "icon": "draw:clock:3:0",
+     "make": "clock"
+    },
+    {
+     "id": "market",
+     "kind": "quiz",
+     "name": [
+      "Belanja di Pasar",
+      "At the Market"
+     ],
+     "icon": "food:need_apple",
+     "make": "market"
+    },
+    {
+     "id": "m_ten",
+     "kind": "mission",
+     "name": [
+      "Misi: Bangun 10 Balok",
+      "Mission: Build 10 Blocks"
+     ],
+     "icon": "menu:grid",
+     "need": {
+      "category": "blocks",
+      "count": 10
+     },
+     "text": [
+      "Pasang 10 balok bangunan. Hitung sambil membangun: satu, dua, tiga...",
+      "Place 10 building blocks. Count while you build: one, two, three..."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "science",
+   "name": [
+    "Sains",
+    "Science"
+   ],
+   "icon": "learn:show_microscope",
+   "color": "#b7e0a0",
+   "about": [
+    "Hewan, tumbuhan, cuaca, dan antariksa",
+    "Animals, plants, weather and space"
+   ],
+   "lessons": [
+    {
+     "id": "animals",
+     "kind": "sort",
+     "name": [
+      "Rumah Hewan",
+      "Animal Homes"
+     ],
+     "icon": "learn:camel",
+     "ask": [
+      "Di mana hewan ini hidup?",
+      "Where does this animal live?"
+     ],
+     "baskets": [
+      [
+       "Hutan",
+       "Forest",
+       "#8fc98a",
+       "learn:pic_forest"
+      ],
+      [
+       "Peternakan",
+       "Farm",
+       "#ffd98a",
+       "learn:pic_farm"
+      ],
+      [
+       "Dekat air",
+       "Near water",
+       "#8fc7e0",
+       "learn:pic_pond"
+      ]
+     ],
+     "items": [
+      [
+       "learn:tiger_cub",
+       "Harimau",
+       "Tiger",
+       0
+      ],
+      [
+       "learn:monkey",
+       "Monyet",
+       "Monkey",
+       0
+      ],
+      [
+       "learn:panda",
+       "Panda",
+       "Panda",
+       0
+      ],
+      [
+       "learn:toucan",
+       "Tukan",
+       "Toucan",
+       0
+      ],
+      [
+       "learn:tapir",
+       "Tapir",
+       "Tapir",
+       0
+      ],
+      [
+       "learn:squirrel",
+       "Tupai",
+       "Squirrel",
+       0
+      ],
+      [
+       "learn:cow",
+       "Sapi",
+       "Cow",
+       1
+      ],
+      [
+       "learn:chicken",
+       "Ayam",
+       "Chicken",
+       1
+      ],
+      [
+       "learn:goat",
+       "Kambing",
+       "Goat",
+       1
+      ],
+      [
+       "learn:sheep",
+       "Domba",
+       "Sheep",
+       1
+      ],
+      [
+       "learn:donkey",
+       "Keledai",
+       "Donkey",
+       1
+      ],
+      [
+       "learn:horse",
+       "Kuda",
+       "Horse",
+       1
+      ],
+      [
+       "learn:penguin",
+       "Penguin",
+       "Penguin",
+       2
+      ],
+      [
+       "learn:swan",
+       "Angsa putih",
+       "Swan",
+       2
+      ],
+      [
+       "learn:seagull",
+       "Camar",
+       "Seagull",
+       2
+      ],
+      [
+       "learn:flamingo",
+       "Flamingo",
+       "Flamingo",
+       2
+      ],
+      [
+       "learn:otter",
+       "Berang-berang",
+       "Otter",
+       2
+      ]
+     ]
+    },
+    {
+     "id": "bodies",
+     "kind": "quiz",
+     "name": [
+      "Kenali Hewan",
+      "Know the Animals"
+     ],
+     "icon": "learn:elephant",
+     "bank": [
+      {
+       "level": 1,
+       "ask": [
+        "Hewan mana yang punya belalai?",
+        "Which animal has a trunk?"
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Gajah",
+         "Elephant",
+         "learn:elephant"
+        ],
+        [
+         "Unta",
+         "Camel",
+         "learn:camel"
+        ],
+        [
+         "Sapi",
+         "Cow",
+         "learn:cow"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Hewan mana yang bertelur?",
+        "Which animal lays eggs?"
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Ayam",
+         "Chicken",
+         "learn:chicken"
+        ],
+        [
+         "Kucing",
+         "Cat",
+         "learn:cat"
+        ],
+        [
+         "Kambing",
+         "Goat",
+         "learn:goat"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Hewan mana yang memberi kita susu?",
+        "Which animal gives us milk?"
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Sapi",
+         "Cow",
+         "learn:cow"
+        ],
+        [
+         "Merpati",
+         "Pigeon",
+         "learn:pigeon"
+        ],
+        [
+         "Rubah",
+         "Fox",
+         "learn:fox"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Hewan mana yang membawa anaknya di kantong?",
+        "Which animal carries its baby in a pouch?"
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Kanguru",
+         "Kangaroo",
+         "learn:kangaroo"
+        ],
+        [
+         "Kuda",
+         "Horse",
+         "learn:horse"
+        ],
+        [
+         "Bebek",
+         "Duck",
+         "learn:duck"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Burung mana yang tidak bisa terbang?",
+        "Which bird cannot fly?"
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Burung unta",
+         "Ostrich",
+         "learn:ostrich"
+        ],
+        [
+         "Camar",
+         "Seagull",
+         "learn:seagull"
+        ],
+        [
+         "Merpati",
+         "Pigeon",
+         "learn:pigeon"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Hewan mana yang tahan lama tanpa minum di gurun?",
+        "Which animal can go long without water in the desert?"
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Unta",
+         "Camel",
+         "learn:camel"
+        ],
+        [
+         "Bebek",
+         "Duck",
+         "learn:duck"
+        ],
+        [
+         "Penguin",
+         "Penguin",
+         "learn:penguin"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Panda paling suka makan apa?",
+        "What does a panda like to eat most?"
+       ],
+       "show": "learn:panda",
+       "answers": [
+        [
+         "Bambu",
+         "Bamboo"
+        ],
+        [
+         "Ikan",
+         "Fish"
+        ],
+        [
+         "Roti",
+         "Bread"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Koala makan daun apa?",
+        "Which leaves does a koala eat?"
+       ],
+       "show": "learn:koala",
+       "answers": [
+        [
+         "Daun ekaliptus",
+         "Eucalyptus leaves"
+        ],
+        [
+         "Daun pisang",
+         "Banana leaves"
+        ],
+        [
+         "Daun teh",
+         "Tea leaves"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Hewan yang makan tumbuhan saja disebut...",
+        "Animals that eat only plants are called..."
+       ],
+       "show": "learn:sheep",
+       "answers": [
+        [
+         "Herbivora",
+         "Herbivores"
+        ],
+        [
+         "Karnivora",
+         "Carnivores"
+        ],
+        [
+         "Omnivora",
+         "Omnivores"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Penguin termasuk kelompok hewan apa?",
+        "What kind of animal is a penguin?"
+       ],
+       "show": "learn:penguin",
+       "answers": [
+        [
+         "Burung",
+         "A bird"
+        ],
+        [
+         "Ikan",
+         "A fish"
+        ],
+        [
+         "Mamalia",
+         "A mammal"
+        ]
+       ],
+       "why": [
+        "Penguin punya bulu, sayap, dan bertelur.",
+        "Penguins have feathers and wings, and they lay eggs."
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Landak kecil menggulung badannya untuk apa?",
+        "Why does a hedgehog roll itself up?"
+       ],
+       "show": "learn:hedgehog",
+       "answers": [
+        [
+         "Melindungi diri",
+         "To protect itself"
+        ],
+        [
+         "Bermain bola",
+         "To play ball"
+        ],
+        [
+         "Mencari makan",
+         "To find food"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "plant",
+     "kind": "order",
+     "name": [
+      "Tumbuhnya Tanaman",
+      "How a Plant Grows"
+     ],
+     "icon": "learn:show_seeds",
+     "ask": [
+      "Urutkan dari yang pertama!",
+      "Put them in order, first things first!"
+     ],
+     "sets": [
+      [
+       [
+        "Tanam biji",
+        "Plant the seed",
+        "learn:pic_seed"
+       ],
+       [
+        "Siram air",
+        "Give it water",
+        "learn:show_can"
+       ],
+       [
+        "Tunas muncul",
+        "A sprout comes up",
+        "learn:pic_sprout"
+       ],
+       [
+        "Daun tumbuh",
+        "Leaves grow",
+        "learn:pic_leaves"
+       ],
+       [
+        "Bunga mekar",
+        "The flower opens",
+        "learn:pic_flower"
+       ]
+      ],
+      [
+       [
+        "Telur",
+        "Egg",
+        "learn:pic_bug_eggs"
+       ],
+       [
+        "Ulat",
+        "Caterpillar",
+        "learn:pic_caterpillar"
+       ],
+       [
+        "Kepompong",
+        "Cocoon",
+        "learn:pic_cocoon"
+       ],
+       [
+        "Kupu-kupu",
+        "Butterfly",
+        "learn:pic_butterfly"
+       ]
+      ],
+      [
+       [
+        "Telur ayam",
+        "Hen's egg",
+        "learn:pic_nest_egg"
+       ],
+       [
+        "Menetas",
+        "It hatches",
+        "learn:pic_hatching"
+       ],
+       [
+        "Anak ayam",
+        "Chick",
+        "learn:pic_chick"
+       ],
+       [
+        "Ayam besar",
+        "Grown chicken",
+        "learn:chicken"
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "weather",
+     "kind": "quiz",
+     "name": [
+      "Cuaca",
+      "Weather"
+     ],
+     "icon": "menu:rain",
+     "bank": [
+      {
+       "level": 1,
+       "ask": [
+        "Langit seperti ini, apa yang kita pakai?",
+        "When the sky looks like this, what do we use?"
+       ],
+       "show": "menu:rain",
+       "answers": [
+        [
+         "Payung",
+         "An umbrella",
+         "learn:pic_umbrella"
+        ],
+        [
+         "Kacamata hitam",
+         "Sunglasses",
+         "learn:pic_sunglasses"
+        ],
+        [
+         "Kipas",
+         "A fan",
+         "learn:pic_hand_fan"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Cuaca apakah ini?",
+        "What weather is this?"
+       ],
+       "show": "menu:snow",
+       "answers": [
+        [
+         "Bersalju",
+         "Snowy"
+        ],
+        [
+         "Cerah",
+         "Sunny"
+        ],
+        [
+         "Berdebu",
+         "Dusty"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Cuaca apakah ini?",
+        "What weather is this?"
+       ],
+       "show": "menu:day",
+       "answers": [
+        [
+         "Cerah",
+         "Sunny"
+        ],
+        [
+         "Hujan",
+         "Rainy"
+        ],
+        [
+         "Berkabut",
+         "Foggy"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Saat ada petir, kita sebaiknya...",
+        "When there is lightning, we should..."
+       ],
+       "show": "menu:storm",
+       "answers": [
+        [
+         "Masuk ke dalam rumah",
+         "Go inside a house"
+        ],
+        [
+         "Berteduh di bawah pohon",
+         "Stand under a tree"
+        ],
+        [
+         "Berenang",
+         "Go swimming"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Dari mana datangnya hujan?",
+        "Where does rain come from?"
+       ],
+       "show": "menu:rain",
+       "answers": [
+        [
+         "Dari awan",
+         "From clouds"
+        ],
+        [
+         "Dari bulan",
+         "From the moon"
+        ],
+        [
+         "Dari pohon",
+         "From trees"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Pelangi muncul saat ada...",
+        "A rainbow appears when there is..."
+       ],
+       "show": "learn:pic_rainbow",
+       "answers": [
+        [
+         "Matahari dan hujan",
+         "Sun and rain"
+        ],
+        [
+         "Salju dan malam",
+         "Snow and night"
+        ],
+        [
+         "Angin saja",
+         "Only wind"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Air laut yang dipanaskan matahari berubah menjadi...",
+        "Sea water warmed by the sun turns into..."
+       ],
+       "show": "menu:day",
+       "answers": [
+        [
+         "Uap air",
+         "Water vapour"
+        ],
+        [
+         "Pasir",
+         "Sand"
+        ],
+        [
+         "Batu",
+         "Stone"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Alat untuk mengukur suhu adalah...",
+        "The tool that measures temperature is a..."
+       ],
+       "show": "learn:pic_thermometer",
+       "answers": [
+        [
+         "Termometer",
+         "Thermometer"
+        ],
+        [
+         "Penggaris",
+         "Ruler"
+        ],
+        [
+         "Timbangan",
+         "Scale"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Kabut sebenarnya adalah...",
+        "Fog is really..."
+       ],
+       "show": "menu:fog",
+       "answers": [
+        [
+         "Awan di dekat tanah",
+         "A cloud near the ground"
+        ],
+        [
+         "Asap mobil",
+         "Car smoke"
+        ],
+        [
+         "Debu bulan",
+         "Moon dust"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "planets",
+     "kind": "order",
+     "name": [
+      "Urutan Planet",
+      "Planets in Order"
+     ],
+     "icon": "draw:planet:saturn",
+     "ask": [
+      "Urutkan dari yang paling dekat dengan Matahari!",
+      "Start with the one closest to the Sun!"
+     ],
+     "sets": [
+      [
+       [
+        "Merkurius",
+        "Mercury",
+        "draw:planet:mercury"
+       ],
+       [
+        "Venus",
+        "Venus",
+        "draw:planet:venus"
+       ],
+       [
+        "Bumi",
+        "Earth",
+        "draw:planet:earth"
+       ],
+       [
+        "Mars",
+        "Mars",
+        "draw:planet:mars"
+       ]
+      ],
+      [
+       [
+        "Bumi",
+        "Earth",
+        "draw:planet:earth"
+       ],
+       [
+        "Mars",
+        "Mars",
+        "draw:planet:mars"
+       ],
+       [
+        "Jupiter",
+        "Jupiter",
+        "draw:planet:jupiter"
+       ],
+       [
+        "Saturnus",
+        "Saturn",
+        "draw:planet:saturn"
+       ]
+      ],
+      [
+       [
+        "Jupiter",
+        "Jupiter",
+        "draw:planet:jupiter"
+       ],
+       [
+        "Saturnus",
+        "Saturn",
+        "draw:planet:saturn"
+       ],
+       [
+        "Uranus",
+        "Uranus",
+        "draw:planet:uranus"
+       ],
+       [
+        "Neptunus",
+        "Neptune",
+        "draw:planet:neptune"
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "space",
+     "kind": "quiz",
+     "name": [
+      "Tata Surya",
+      "The Solar System"
+     ],
+     "icon": "learn:show_planets",
+     "bank": [
+      {
+       "level": 1,
+       "ask": [
+        "Planet mana tempat kita tinggal?",
+        "Which planet do we live on?"
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Bumi",
+         "Earth",
+         "draw:planet:earth"
+        ],
+        [
+         "Mars",
+         "Mars",
+         "draw:planet:mars"
+        ],
+        [
+         "Saturnus",
+         "Saturn",
+         "draw:planet:saturn"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Matahari sebenarnya adalah...",
+        "The Sun is really..."
+       ],
+       "show": "draw:planet:sun",
+       "answers": [
+        [
+         "Sebuah bintang",
+         "A star"
+        ],
+        [
+         "Sebuah planet",
+         "A planet"
+        ],
+        [
+         "Sebuah lampu",
+         "A lamp"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Apa yang mengelilingi Bumi dan terang di malam hari?",
+        "What goes round the Earth and shines at night?"
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Bulan",
+         "The Moon",
+         "draw:planet:moon"
+        ],
+        [
+         "Matahari",
+         "The Sun",
+         "draw:planet:sun"
+        ],
+        [
+         "Mars",
+         "Mars",
+         "draw:planet:mars"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Planet mana yang punya cincin besar?",
+        "Which planet has large rings?"
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Saturnus",
+         "Saturn",
+         "draw:planet:saturn"
+        ],
+        [
+         "Venus",
+         "Venus",
+         "draw:planet:venus"
+        ],
+        [
+         "Bumi",
+         "Earth",
+         "draw:planet:earth"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Planet mana yang disebut planet merah?",
+        "Which one is called the red planet?"
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Mars",
+         "Mars",
+         "draw:planet:mars"
+        ],
+        [
+         "Neptunus",
+         "Neptune",
+         "draw:planet:neptune"
+        ],
+        [
+         "Uranus",
+         "Uranus",
+         "draw:planet:uranus"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Mengapa ada siang dan malam?",
+        "Why do we have day and night?"
+       ],
+       "show": "draw:planet:earth",
+       "answers": [
+        [
+         "Bumi berputar",
+         "The Earth turns"
+        ],
+        [
+         "Matahari tidur",
+         "The Sun sleeps"
+        ],
+        [
+         "Awan menutup langit",
+         "Clouds cover the sky"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Berapa planet di tata surya kita?",
+        "How many planets are in our solar system?"
+       ],
+       "show": "learn:show_planets",
+       "answers": [
+        [
+         "8",
+         "8"
+        ],
+        [
+         "5",
+         "5"
+        ],
+        [
+         "12",
+         "12"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Planet terbesar di tata surya adalah...",
+        "The largest planet in the solar system is..."
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Jupiter",
+         "Jupiter",
+         "draw:planet:jupiter"
+        ],
+        [
+         "Merkurius",
+         "Mercury",
+         "draw:planet:mercury"
+        ],
+        [
+         "Bumi",
+         "Earth",
+         "draw:planet:earth"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Bumi mengelilingi Matahari satu putaran dalam...",
+        "The Earth goes round the Sun once in..."
+       ],
+       "show": "draw:planet:sun",
+       "answers": [
+        [
+         "Satu tahun",
+         "One year"
+        ],
+        [
+         "Satu hari",
+         "One day"
+        ],
+        [
+         "Satu minggu",
+         "One week"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "waste",
+     "kind": "sort",
+     "name": [
+      "Pilah Sampah",
+      "Sort the Rubbish"
+     ],
+     "icon": "learn:trash_bins",
+     "ask": [
+      "Masuk tempat sampah yang mana?",
+      "Which bin does it go in?"
+     ],
+     "baskets": [
+      [
+       "Sisa makhluk hidup",
+       "From living things",
+       "#8fc98a",
+       "learn:pic_bin_green"
+      ],
+      [
+       "Bisa didaur ulang",
+       "Can be recycled",
+       "#ffd98a",
+       "learn:pic_bin_yellow"
+      ]
+     ],
+     "items": [
+      [
+       "learn:pic_banana_peel",
+       "Kulit pisang",
+       "Banana peel",
+       0
+      ],
+      [
+       "learn:pic_apple_core",
+       "Sisa apel",
+       "Apple core",
+       0
+      ],
+      [
+       "learn:pic_eggshell",
+       "Kulit telur",
+       "Eggshell",
+       0
+      ],
+      [
+       "learn:pic_dry_leaf",
+       "Daun kering",
+       "Dry leaf",
+       0
+      ],
+      [
+       "learn:pic_orange_peel",
+       "Kulit jeruk",
+       "Orange peel",
+       0
+      ],
+      [
+       "learn:pic_carrot_top",
+       "Sisa wortel",
+       "Bit of carrot",
+       0
+      ],
+      [
+       "learn:pic_bottle",
+       "Botol plastik",
+       "Plastic bottle",
+       1
+      ],
+      [
+       "learn:pic_paper",
+       "Kertas bekas",
+       "Used paper",
+       1
+      ],
+      [
+       "learn:pic_can",
+       "Kaleng",
+       "Tin can",
+       1
+      ],
+      [
+       "learn:pic_cardboard",
+       "Kardus",
+       "Cardboard box",
+       1
+      ],
+      [
+       "learn:pic_jar",
+       "Stoples kaca",
+       "Glass jar",
+       1
+      ]
+     ]
+    },
+    {
+     "id": "energy",
+     "kind": "sort",
+     "name": [
+      "Hemat Energi",
+      "Save Energy"
+     ],
+     "icon": "learn:wind_turbine",
+     "ask": [
+      "Hemat atau boros?",
+      "Saving or wasting?"
+     ],
+     "baskets": [
+      [
+       "Hemat energi",
+       "Saves energy",
+       "#8fc98a",
+       "learn:solar_field"
+      ],
+      [
+       "Boros energi",
+       "Wastes energy",
+       "#f4b0a0",
+       "learn:pic_lamp_day"
+      ]
+     ],
+     "items": [
+      [
+       "learn:drive_bicycle",
+       "Naik sepeda ke sekolah",
+       "Cycling to school",
+       0
+      ],
+      [
+       "learn:pic_window_open",
+       "Buka jendela saat siang",
+       "Opening the curtains by day",
+       0
+      ],
+      [
+       "learn:solar_field",
+       "Pakai panel surya",
+       "Using solar panels",
+       0
+      ],
+      [
+       "learn:drive_bus",
+       "Naik bus bersama",
+       "Taking the bus together",
+       0
+      ],
+      [
+       "learn:pic_lamp_off",
+       "Matikan lampu saat pergi",
+       "Lights off when leaving",
+       0
+      ],
+      [
+       "learn:pic_lamp_day",
+       "Lampu menyala saat siang",
+       "Lights on by day",
+       1
+      ],
+      [
+       "learn:pic_tap_running",
+       "Keran dibiarkan terbuka",
+       "Leaving the tap open",
+       1
+      ],
+      [
+       "learn:pic_tv_on",
+       "TV menyala tanpa ditonton",
+       "TV on with nobody watching",
+       1
+      ],
+      [
+       "learn:pic_fridge_open",
+       "Kulkas dibiarkan terbuka",
+       "Leaving the fridge open",
+       1
+      ]
+     ]
+    },
+    {
+     "id": "m_trees",
+     "kind": "mission",
+     "name": [
+      "Misi: Tanam 5 Tanaman",
+      "Mission: Plant 5 Plants"
+     ],
+     "icon": "draw:shape:leaf",
+     "need": {
+      "category": "nature",
+      "count": 5
+     },
+     "text": [
+      "Tanam 5 pohon atau tanaman dari rak Alam. Pohon membuat udara segar!",
+      "Plant 5 trees or plants from the Nature shelf. Trees make fresh air!"
+     ]
+    },
+    {
+     "id": "m_energy",
+     "kind": "mission",
+     "name": [
+      "Misi: Energi Bersih",
+      "Mission: Clean Energy"
+     ],
+     "icon": "learn:solar_field",
+     "need": {
+      "items": [
+       "solar_field",
+       "wind_turbine",
+       "solar_lamp"
+      ],
+      "count": 2
+     },
+     "text": [
+      "Bangun 2 panel surya, lampu surya, atau kincir angin.",
+      "Build 2 solar panels, solar lamps or wind turbines."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lang",
+   "name": [
+    "Bahasa",
+    "Language"
+   ],
+   "icon": "menu:letters",
+   "color": "#f4c0b0",
+   "about": [
+    "Membaca, menulis, dan kosakata",
+    "Reading, writing and words"
+   ],
+   "lessons": [
+    {
+     "id": "words",
+     "kind": "quiz",
+     "name": [
+      "Kosakata Inggris",
+      "Indonesian Words"
+     ],
+     "icon": "food:need_banana",
+     "make": "words"
+    },
+    {
+     "id": "spell",
+     "kind": "order",
+     "name": [
+      "Susun Huruf",
+      "Spell the Word"
+     ],
+     "icon": "draw:big:ABC",
+     "make": "spell"
+    },
+    {
+     "id": "missing",
+     "kind": "quiz",
+     "name": [
+      "Huruf yang Hilang",
+      "The Missing Letter"
+     ],
+     "icon": "draw:big:?",
+     "make": "missing"
+    },
+    {
+     "id": "sentence",
+     "kind": "order",
+     "name": [
+      "Susun Kalimat",
+      "Build a Sentence"
+     ],
+     "icon": "menu:pencil",
+     "ask": [
+      "Susun jadi kalimat yang benar!",
+      "Build a good sentence!"
+     ],
+     "words": true,
+     "sets": [
+      [
+       "Ayah memasak nasi goreng",
+       "Father cooks fried rice"
+      ],
+      [
+       "Kucing tidur di kursi",
+       "The cat sleeps on a chair"
+      ],
+      [
+       "Kami bermain bola bersama",
+       "We play ball together"
+      ],
+      [
+       "Ibu membaca buku cerita",
+       "Mother reads a story book"
+      ],
+      [
+       "Burung itu terbang tinggi sekali",
+       "That bird flies very high"
+      ],
+      [
+       "Aku mencuci tangan sebelum makan",
+       "I wash my hands before eating"
+      ],
+      [
+       "Kereta berhenti di stasiun kota",
+       "The train stops at the station"
+      ],
+      [
+       "Adik menyiram bunga setiap pagi",
+       "My sister waters flowers every morning"
+      ]
+     ]
+    },
+    {
+     "id": "read",
+     "kind": "quiz",
+     "name": [
+      "Membaca Cerita",
+      "Read a Story"
+     ],
+     "icon": "menu:book",
+     "bank": [
+      {
+       "level": 1,
+       "ask": [
+        "\"Rani punya kucing. Namanya Oyen. Oyen suka ikan.\"\nApa yang disukai Oyen?",
+        "\"Rani has a cat. His name is Oyen. Oyen likes fish.\"\nWhat does Oyen like?"
+       ],
+       "show": "learn:cat",
+       "answers": [
+        [
+         "Ikan",
+         "Fish"
+        ],
+        [
+         "Apel",
+         "Apples"
+        ],
+        [
+         "Roti",
+         "Bread"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "\"Hari hujan. Budi memakai payung kuning.\"\nApa warna payung Budi?",
+        "\"It is raining. Budi has a yellow umbrella.\"\nWhat colour is the umbrella?"
+       ],
+       "show": "menu:rain",
+       "answers": [
+        [
+         "Kuning",
+         "Yellow"
+        ],
+        [
+         "Merah",
+         "Red"
+        ],
+        [
+         "Biru",
+         "Blue"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "\"Sari bangun pagi. Ia mandi, lalu sarapan.\"\nApa yang dilakukan Sari setelah mandi?",
+        "\"Sari gets up early. She washes, then has breakfast.\"\nWhat does Sari do after washing?"
+       ],
+       "show": "menu:morning",
+       "answers": [
+        [
+         "Sarapan",
+         "Has breakfast"
+        ],
+        [
+         "Tidur lagi",
+         "Sleeps again"
+        ],
+        [
+         "Bermain bola",
+         "Plays ball"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "\"Kakek menanam mangga. Setelah lima tahun, pohonnya berbuah. Kakek membaginya dengan tetangga.\"\nDengan siapa Kakek berbagi?",
+        "\"Grandpa planted a mango tree. After five years it bore fruit. Grandpa shared it with the neighbours.\"\nWho did Grandpa share with?"
+       ],
+       "show": "food:need_mango",
+       "answers": [
+        [
+         "Tetangga",
+         "The neighbours"
+        ],
+        [
+         "Burung",
+         "The birds"
+        ],
+        [
+         "Tidak ada",
+         "Nobody"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "\"Kura-kura berjalan pelan tetapi tidak berhenti. Kelinci cepat tetapi tertidur. Kura-kura sampai lebih dulu.\"\nMengapa kura-kura menang?",
+        "\"The tortoise walked slowly but never stopped. The rabbit was fast but fell asleep. The tortoise got there first.\"\nWhy did the tortoise win?"
+       ],
+       "show": "learn:rabbit",
+       "answers": [
+        [
+         "Ia terus berusaha",
+         "It kept trying"
+        ],
+        [
+         "Ia paling cepat",
+         "It was the fastest"
+        ],
+        [
+         "Ia naik mobil",
+         "It took a car"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "\"Dua sahabat menemukan satu kue. Mereka memotongnya menjadi dua sama besar.\"\nApa sifat dua sahabat itu?",
+        "\"Two friends found one cake. They cut it into two equal pieces.\"\nWhat are the two friends like?"
+       ],
+       "show": "learn:pic_cake",
+       "answers": [
+        [
+         "Adil",
+         "Fair"
+        ],
+        [
+         "Pemarah",
+         "Angry"
+        ],
+        [
+         "Malas",
+         "Lazy"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "\"Lebah pergi dari bunga ke bunga. Serbuk sari menempel di kakinya dan terbawa. Karena itu buah bisa tumbuh.\"\nApa yang dibawa lebah?",
+        "\"The bee goes from flower to flower. Pollen sticks to its legs and travels along. That is why fruit can grow.\"\nWhat does the bee carry?"
+       ],
+       "show": "learn:show_bee",
+       "answers": [
+        [
+         "Serbuk sari",
+         "Pollen"
+        ],
+        [
+         "Air laut",
+         "Sea water"
+        ],
+        [
+         "Biji jagung",
+         "Corn"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "\"Kota itu dulu penuh sampah. Warga membersihkannya setiap Minggu. Sekarang sungainya jernih dan ikannya kembali.\"\nMengapa ikan kembali?",
+        "\"The town was once full of rubbish. People cleaned it every Sunday. Now the river is clear and the fish are back.\"\nWhy did the fish come back?"
+       ],
+       "show": "learn:pic_river",
+       "answers": [
+        [
+         "Sungainya bersih",
+         "The river is clean"
+        ],
+        [
+         "Hari Minggu libur",
+         "Sunday is a holiday"
+        ],
+        [
+         "Warga memancing",
+         "People went fishing"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "polite",
+     "kind": "quiz",
+     "name": [
+      "Kata yang Sopan",
+      "Polite Words"
+     ],
+     "icon": "menu:wave",
+     "bank": [
+      {
+       "level": 1,
+       "ask": [
+        "Saat diberi hadiah, kita berkata...",
+        "When we get a present, we say..."
+       ],
+       "show": "draw:scene:FR,happy:JP,happy:learn/pic_gift",
+       "answers": [
+        [
+         "Terima kasih",
+         "Thank you"
+        ],
+        [
+         "Maaf",
+         "Sorry"
+        ],
+        [
+         "Selamat malam",
+         "Good night"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Saat tidak sengaja menabrak teman, kita berkata...",
+        "When we bump into a friend by accident, we say..."
+       ],
+       "show": "draw:scene:ID,sad:TH,surprised:",
+       "answers": [
+        [
+         "Maaf",
+         "Sorry"
+        ],
+        [
+         "Selamat pagi",
+         "Good morning"
+        ],
+        [
+         "Hore",
+         "Hooray"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Saat meminta bantuan, kita berkata...",
+        "When we ask for help, we say..."
+       ],
+       "show": "draw:scene:KR,sad:IT,happy:learn/pic_blocks_tower",
+       "answers": [
+        [
+         "Tolong",
+         "Please"
+        ],
+        [
+         "Cepat!",
+         "Hurry up!"
+        ],
+        [
+         "Tidak mau",
+         "I don't want to"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "\"Good morning\" artinya...",
+        "\"Selamat pagi\" means..."
+       ],
+       "show": "menu:morning",
+       "answers": [
+        [
+         "Selamat pagi",
+         "Good morning"
+        ],
+        [
+         "Selamat tidur",
+         "Good night"
+        ],
+        [
+         "Sampai jumpa",
+         "See you"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "\"Thank you\" artinya...",
+        "\"Terima kasih\" means..."
+       ],
+       "show": "draw:scene:FR,happy:JP,happy:learn/pic_gift",
+       "answers": [
+        [
+         "Terima kasih",
+         "Thank you"
+        ],
+        [
+         "Permisi",
+         "Excuse me"
+        ],
+        [
+         "Halo",
+         "Hello"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "\"See you tomorrow\" artinya...",
+        "\"Sampai jumpa besok\" means..."
+       ],
+       "show": "draw:scene:GB,happy:ID,happy:menu/wave",
+       "answers": [
+        [
+         "Sampai jumpa besok",
+         "See you tomorrow"
+        ],
+        [
+         "Selamat makan",
+         "Enjoy your meal"
+        ],
+        [
+         "Apa kabar?",
+         "How are you?"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "\"How are you?\" artinya...",
+        "\"Apa kabar?\" means..."
+       ],
+       "show": "draw:scene:US,happy:ID,happy:learn/pic_speech",
+       "answers": [
+        [
+         "Apa kabar?",
+         "How are you?"
+        ],
+        [
+         "Siapa namamu?",
+         "What is your name?"
+        ],
+        [
+         "Di mana kamu?",
+         "Where are you?"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "\"What is your name?\" artinya...",
+        "\"Siapa namamu?\" means..."
+       ],
+       "show": "draw:scene:AU,happy:ID,happy:learn/pic_speech",
+       "answers": [
+        [
+         "Siapa namamu?",
+         "What is your name?"
+        ],
+        [
+         "Berapa umurmu?",
+         "How old are you?"
+        ],
+        [
+         "Apa kabar?",
+         "How are you?"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code",
+   "name": [
+    "Coding",
+    "Coding"
+   ],
+   "icon": "draw:big:</>",
+   "color": "#c9b8f0",
+   "about": [
+    "Logika, urutan, dan blok program",
+    "Logic, steps and code blocks"
+   ],
+   "lessons": [
+    {
+     "id": "robot",
+     "kind": "robot",
+     "name": [
+      "Countryball Robot",
+      "Robot Countryball"
+     ],
+     "icon": "draw:arrow:right"
+    },
+    {
+     "id": "steps",
+     "kind": "order",
+     "name": [
+      "Algoritma Sehari-hari",
+      "Everyday Algorithms"
+     ],
+     "icon": "menu:slots",
+     "ask": [
+      "Algoritma adalah urutan langkah. Susun dari langkah pertama!",
+      "An algorithm is a list of steps. Start with the first one!"
+     ],
+     "sets": [
+      [
+       [
+        "Ambil sikat gigi",
+        "Take the toothbrush",
+        "learn:pic_toothbrush"
+       ],
+       [
+        "Beri pasta gigi",
+        "Put on toothpaste",
+        "learn:pic_toothpaste_on"
+       ],
+       [
+        "Sikat gigi",
+        "Brush your teeth",
+        "learn:pic_brushing"
+       ],
+       [
+        "Berkumur",
+        "Rinse",
+        "learn:pic_glass"
+       ]
+      ],
+      [
+       [
+        "Didihkan air",
+        "Boil the water",
+        "learn:pic_boil"
+       ],
+       [
+        "Masukkan mie",
+        "Put in the noodles",
+        "learn:pic_noodles_in"
+       ],
+       [
+        "Tunggu matang",
+        "Wait until done",
+        "learn:pic_clock_wait"
+       ],
+       [
+        "Tuang ke mangkuk",
+        "Pour into a bowl",
+        "learn:pic_noodle_bowl"
+       ],
+       [
+        "Makan",
+        "Eat",
+        "learn:pic_noodle_eat"
+       ]
+      ],
+      [
+       [
+        "Berhenti di tepi jalan",
+        "Stop at the kerb",
+        "draw:thing:stop"
+       ],
+       [
+        "Lihat kanan dan kiri",
+        "Look both ways",
+        "draw:thing:look"
+       ],
+       [
+        "Jalan sepi",
+        "The road is clear",
+        "learn:road"
+       ],
+       [
+        "Menyeberang",
+        "Cross over",
+        "learn:show_crossing"
+       ]
+      ],
+      [
+       [
+        "Pakai kaus kaki",
+        "Put on socks",
+        "learn:pic_socks"
+       ],
+       [
+        "Pakai sepatu",
+        "Put on shoes",
+        "learn:pic_shoes"
+       ],
+       [
+        "Ikat tali sepatu",
+        "Tie the laces",
+        "learn:pic_laces"
+       ],
+       [
+        "Pergi ke sekolah",
+        "Go to school",
+        "learn:school"
+       ]
+      ],
+      [
+       [
+        "Ambil kertas",
+        "Take some paper",
+        "learn:pic_blank_paper"
+       ],
+       [
+        "Tulis surat",
+        "Write a letter",
+        "learn:pic_letter"
+       ],
+       [
+        "Masukkan amplop",
+        "Put it in an envelope",
+        "learn:pic_envelope"
+       ],
+       [
+        "Tempel prangko",
+        "Stick on a stamp",
+        "learn:pic_stamp"
+       ],
+       [
+        "Kirim di kotak pos",
+        "Post it",
+        "learn:mailbox"
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "pattern",
+     "kind": "quiz",
+     "name": [
+      "Teka-teki Pola",
+      "Pattern Puzzle"
+     ],
+     "icon": "draw:seq:cr,sb,cr",
+     "make": "pattern"
+    },
+    {
+     "id": "logic",
+     "kind": "quiz",
+     "name": [
+      "Jika ... Maka ...",
+      "If ... Then ..."
+     ],
+     "icon": "menu:dice",
+     "bank": [
+      {
+       "level": 1,
+       "ask": [
+        "JIKA hujan, MAKA pakai payung.\nSekarang hujan. Apa yang dilakukan robot?",
+        "IF it rains, THEN use an umbrella.\nIt is raining now. What does the robot do?"
+       ],
+       "show": "menu:rain",
+       "answers": [
+        [
+         "Pakai payung",
+         "Uses an umbrella"
+        ],
+        [
+         "Melepas payung",
+         "Puts it away"
+        ],
+        [
+         "Tidur",
+         "Sleeps"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "JIKA lampu merah, MAKA berhenti.\nLampunya merah. Mobil...",
+        "IF the light is red, THEN stop.\nThe light is red. The car..."
+       ],
+       "show": "learn:show_trafficlight",
+       "answers": [
+        [
+         "Berhenti",
+         "Stops"
+        ],
+        [
+         "Jalan terus",
+         "Goes on"
+        ],
+        [
+         "Terbang",
+         "Flies"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "JIKA lapar, MAKA makan. JIKA tidak, MAKA main.\nRobot tidak lapar. Ia...",
+        "IF hungry, THEN eat. IF NOT, THEN play.\nThe robot is not hungry. It..."
+       ],
+       "show": "learn:show_robot",
+       "answers": [
+        [
+         "Main",
+         "Plays"
+        ],
+        [
+         "Makan",
+         "Eats"
+        ],
+        [
+         "Menangis",
+         "Cries"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "ULANGI 3 kali: lompat.\nBerapa kali robot melompat?",
+        "REPEAT 3 times: jump.\nHow often does the robot jump?"
+       ],
+       "show": "learn:show_robot",
+       "answers": [
+        [
+         "3",
+         "3"
+        ],
+        [
+         "1",
+         "1"
+        ],
+        [
+         "6",
+         "6"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "ULANGI 2 kali: tepuk, lompat.\nApa yang terjadi?",
+        "REPEAT 2 times: clap, jump.\nWhat happens?"
+       ],
+       "show": "learn:show_robot",
+       "answers": [
+        [
+         "Tepuk, lompat, tepuk, lompat",
+         "Clap, jump, clap, jump"
+        ],
+        [
+         "Tepuk, tepuk, lompat",
+         "Clap, clap, jump"
+        ],
+        [
+         "Tepuk, lompat",
+         "Clap, jump"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Semua kucing punya ekor. Oyen adalah kucing. Jadi...",
+        "All cats have tails. Oyen is a cat. So..."
+       ],
+       "show": "learn:cat",
+       "answers": [
+        [
+         "Oyen punya ekor",
+         "Oyen has a tail"
+        ],
+        [
+         "Oyen bisa terbang",
+         "Oyen can fly"
+        ],
+        [
+         "Oyen adalah ikan",
+         "Oyen is a fish"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "JIKA cerah DAN libur, MAKA ke pantai.\nHari ini cerah, tetapi sekolah. Kita ke pantai?",
+        "IF sunny AND a holiday, THEN go to the beach.\nIt is sunny, but a school day. Do we go?"
+       ],
+       "show": "menu:day",
+       "answers": [
+        [
+         "Tidak",
+         "No"
+        ],
+        [
+         "Ya",
+         "Yes"
+        ]
+       ],
+       "why": [
+        "DAN berarti keduanya harus benar.",
+        "AND means both must be true."
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "JIKA ada apel ATAU pisang, MAKA buat jus.\nAda pisang saja. Robot membuat jus?",
+        "IF there is an apple OR a banana, THEN make juice.\nThere is only a banana. Does the robot make juice?"
+       ],
+       "show": "food:need_banana",
+       "answers": [
+        [
+         "Ya",
+         "Yes"
+        ],
+        [
+         "Tidak",
+         "No"
+        ]
+       ],
+       "why": [
+        "ATAU berarti satu saja sudah cukup.",
+        "OR means one is enough."
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "x = 2. Lalu x = x + 3.\nBerapa x sekarang?",
+        "x = 2. Then x = x + 3.\nWhat is x now?"
+       ],
+       "show": "draw:seq:2,?",
+       "answers": [
+        [
+         "5",
+         "5"
+        ],
+        [
+         "2",
+         "2"
+        ],
+        [
+         "23",
+         "23"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Kesalahan di dalam program disebut...",
+        "A mistake in a program is called a..."
+       ],
+       "show": "learn:pic_beetle",
+       "answers": [
+        [
+         "Bug",
+         "Bug"
+        ],
+        [
+         "Bola",
+         "Ball"
+        ],
+        [
+         "Baut",
+         "Bolt"
+        ]
+       ],
+       "why": [
+        "Mencari dan memperbaiki bug disebut debugging.",
+        "Finding and fixing bugs is called debugging."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "culture",
+   "name": [
+    "Budaya",
+    "Culture"
+   ],
+   "icon": "food:satay",
+   "color": "#f7d08a",
+   "about": [
+    "Sejarah, makanan, pakaian, dan tradisi",
+    "History, food, clothes and traditions"
+   ],
+   "lessons": [
+    {
+     "id": "history",
+     "kind": "quiz",
+     "name": [
+      "Sejarah Landmark",
+      "Landmark History"
+     ],
+     "icon": "mark:EG",
+     "make": "history"
+    },
+    {
+     "id": "dishes",
+     "kind": "quiz",
+     "name": [
+      "Makanan Dunia",
+      "Food of the World"
+     ],
+     "icon": "food:sushi",
+     "make": "dishes"
+    },
+    {
+     "id": "houses",
+     "kind": "quiz",
+     "name": [
+      "Rumah Dunia",
+      "Houses of the World"
+     ],
+     "icon": "learn:house_ID_rumah_gadang",
+     "make": "houses"
+    },
+    {
+     "id": "clothes",
+     "kind": "quiz",
+     "name": [
+      "Pakaian Dunia",
+      "Clothes of the World"
+     ],
+     "icon": "menu:ball",
+     "bank": [
+      {
+       "level": 1,
+       "ask": [
+        "Kimono adalah pakaian tradisional dari...",
+        "The kimono is traditional dress from..."
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Jepang",
+         "Japan",
+         "flag:JP"
+        ],
+        [
+         "Brasil",
+         "Brazil",
+         "flag:BR"
+        ],
+        [
+         "Mesir",
+         "Egypt",
+         "flag:EG"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Batik adalah kain indah dari...",
+        "Batik is a beautiful cloth from..."
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Indonesia",
+         "Indonesia",
+         "flag:ID"
+        ],
+        [
+         "Kanada",
+         "Canada",
+         "flag:CA"
+        ],
+        [
+         "Italia",
+         "Italy",
+         "flag:IT"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Topi lebar sombrero berasal dari...",
+        "The wide sombrero hat comes from..."
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Meksiko",
+         "Mexico",
+         "flag:MX"
+        ],
+        [
+         "Korea Selatan",
+         "South Korea",
+         "flag:KR"
+        ],
+        [
+         "Swiss",
+         "Switzerland",
+         "flag:CH"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Hanbok adalah pakaian tradisional dari...",
+        "The hanbok is traditional dress from..."
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Korea Selatan",
+         "South Korea",
+         "flag:KR"
+        ],
+        [
+         "Prancis",
+         "France",
+         "flag:FR"
+        ],
+        [
+         "Australia",
+         "Australia",
+         "flag:AU"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Kilt, rok kotak-kotak, dikenal dari Skotlandia di...",
+        "The kilt is known from Scotland, in the..."
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Inggris Raya",
+         "United Kingdom",
+         "flag:GB"
+        ],
+        [
+         "Thailand",
+         "Thailand",
+         "flag:TH"
+        ],
+        [
+         "Maroko",
+         "Morocco",
+         "flag:MA"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Selendang keffiyeh bermotif jaring dikenal dari...",
+        "The keffiyeh scarf with its net pattern is known from..."
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Palestina",
+         "Palestine",
+         "flag:PS"
+        ],
+        [
+         "Selandia Baru",
+         "New Zealand",
+         "flag:NZ"
+        ],
+        [
+         "Tiongkok",
+         "China",
+         "flag:CN"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Poncho hangat dipakai para gaucho di...",
+        "Warm ponchos are worn by the gauchos of..."
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Argentina",
+         "Argentina",
+         "flag:AR"
+        ],
+        [
+         "Singapura",
+         "Singapore",
+         "flag:SG"
+        ],
+        [
+         "Jepang",
+         "Japan",
+         "flag:JP"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Topi fez merah pernah banyak dipakai di...",
+        "The red fez hat was once common in..."
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Turki",
+         "Turkey",
+         "flag:TR"
+        ],
+        [
+         "Kanada",
+         "Canada",
+         "flag:CA"
+        ],
+        [
+         "Brasil",
+         "Brazil",
+         "flag:BR"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Djellaba, jubah bertudung, dipakai di...",
+        "The djellaba, a robe with a hood, is worn in..."
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Maroko",
+         "Morocco",
+         "flag:MA"
+        ],
+        [
+         "Italia",
+         "Italy",
+         "flag:IT"
+        ],
+        [
+         "Korea Selatan",
+         "South Korea",
+         "flag:KR"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "traditions",
+     "kind": "quiz",
+     "name": [
+      "Tradisi Dunia",
+      "Traditions of the World"
+     ],
+     "icon": "menu:dance",
+     "bank": [
+      {
+       "level": 1,
+       "ask": [
+        "Di mana orang mengadakan karnaval samba yang meriah?",
+        "Where is the lively samba carnival?"
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Brasil",
+         "Brazil",
+         "flag:BR"
+        ],
+        [
+         "Jepang",
+         "Japan",
+         "flag:JP"
+        ],
+        [
+         "Mesir",
+         "Egypt",
+         "flag:EG"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Saat bunga sakura mekar, orang piknik di bawahnya. Di negara mana?",
+        "When the cherry trees bloom, people picnic under them. In which country?"
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Jepang",
+         "Japan",
+         "flag:JP"
+        ],
+        [
+         "Arab Saudi",
+         "Saudi Arabia",
+         "flag:SA"
+        ],
+        [
+         "Argentina",
+         "Argentina",
+         "flag:AR"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Setelah bulan Ramadan, umat Islam merayakan...",
+        "After the month of Ramadan, Muslims celebrate..."
+       ],
+       "show": "learn:pic_ketupat",
+       "answers": [
+        [
+         "Idulfitri",
+         "Eid al-Fitr"
+        ],
+        [
+         "Karnaval",
+         "Carnival"
+        ],
+        [
+         "Halloween",
+         "Halloween"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Tahun Baru Imlek dirayakan dengan barongsai. Dari mana asalnya?",
+        "Lunar New Year is celebrated with lion dances. Where do they come from?"
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Tiongkok",
+         "China",
+         "flag:CN"
+        ],
+        [
+         "Meksiko",
+         "Mexico",
+         "flag:MX"
+        ],
+        [
+         "Prancis",
+         "France",
+         "flag:FR"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Songkran, tahun baru dengan bermain air, ada di...",
+        "Songkran, the new year with water splashing, is in..."
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Thailand",
+         "Thailand",
+         "flag:TH"
+        ],
+        [
+         "Swiss",
+         "Switzerland",
+         "flag:CH"
+        ],
+        [
+         "Turki",
+         "Turkey",
+         "flag:TR"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Angklung, alat musik bambu, berasal dari...",
+        "The angklung, a bamboo instrument, comes from..."
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Indonesia",
+         "Indonesia",
+         "flag:ID"
+        ],
+        [
+         "Inggris Raya",
+         "United Kingdom",
+         "flag:GB"
+        ],
+        [
+         "Mesir",
+         "Egypt",
+         "flag:EG"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Haka adalah tarian tradisional orang Maori di...",
+        "The haka is a traditional dance of the Maori in..."
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Selandia Baru",
+         "New Zealand",
+         "flag:NZ"
+        ],
+        [
+         "Italia",
+         "Italy",
+         "flag:IT"
+        ],
+        [
+         "Uni Emirat Arab",
+         "United Arab Emirates",
+         "flag:AE"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Tarian tango lahir di Buenos Aires, ibu kota...",
+        "The tango was born around Buenos Aires, the capital of..."
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Argentina",
+         "Argentina",
+         "flag:AR"
+        ],
+        [
+         "Korea Selatan",
+         "South Korea",
+         "flag:KR"
+        ],
+        [
+         "Maroko",
+         "Morocco",
+         "flag:MA"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Alphorn, terompet kayu yang sangat panjang, dimainkan di...",
+        "The alphorn, a very long wooden horn, is played in..."
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Swiss",
+         "Switzerland",
+         "flag:CH"
+        ],
+        [
+         "Singapura",
+         "Singapore",
+         "flag:SG"
+        ],
+        [
+         "Brasil",
+         "Brazil",
+         "flag:BR"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m_cook",
+     "kind": "mission",
+     "name": [
+      "Misi: Masak Hidangan",
+      "Mission: Cook a Dish"
+     ],
+     "icon": "menu:pot_big",
+     "need": {
+      "note": "cook",
+      "count": 1
+     },
+     "text": [
+      "Masak satu hidangan negara ini. Buka Tas, lalu pilih masak!",
+      "Cook one dish of this country. Open the Bag and choose cooking!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "life",
+   "name": [
+    "Kehidupan Sehari-hari",
+    "Everyday Life"
+   ],
+   "icon": "learn:show_firstaid",
+   "color": "#a8dcd6",
+   "about": [
+    "Sehat, bersih, aman, dan profesi",
+    "Healthy, clean, safe, and jobs"
+   ],
+   "lessons": [
+    {
+     "id": "healthy",
+     "kind": "sort",
+     "name": [
+      "Makanan Sehat",
+      "Healthy Food"
+     ],
+     "icon": "food:need_broccoli",
+     "ask": [
+      "Dimakan sering atau sesekali saja?",
+      "Eat it often, or only now and then?"
+     ],
+     "baskets": [
+      [
+       "Sering",
+       "Often",
+       "#8fc98a",
+       "food:salad_sayur"
+      ],
+      [
+       "Sesekali",
+       "Now and then",
+       "#ffd98a",
+       "food:donuts"
+      ]
+     ],
+     "items": [
+      [
+       "food:need_apple",
+       "Apel",
+       "Apple",
+       0
+      ],
+      [
+       "food:need_carrot",
+       "Wortel",
+       "Carrot",
+       0
+      ],
+      [
+       "food:need_broccoli",
+       "Brokoli",
+       "Broccoli",
+       0
+      ],
+      [
+       "food:need_fish",
+       "Ikan",
+       "Fish",
+       0
+      ],
+      [
+       "food:need_egg",
+       "Telur",
+       "Egg",
+       0
+      ],
+      [
+       "food:need_banana",
+       "Pisang",
+       "Banana",
+       0
+      ],
+      [
+       "food:need_water",
+       "Air putih",
+       "Water",
+       0
+      ],
+      [
+       "food:donuts",
+       "Donat",
+       "Donut",
+       1
+      ],
+      [
+       "food:need_chocolate",
+       "Cokelat",
+       "Chocolate",
+       1
+      ],
+      [
+       "food:churros",
+       "Churros",
+       "Churros",
+       1
+      ],
+      [
+       "food:need_sugar",
+       "Gula",
+       "Sugar",
+       1
+      ],
+      [
+       "food:hokey_pokey",
+       "Es krim",
+       "Ice cream",
+       1
+      ]
+     ]
+    },
+    {
+     "id": "hygiene",
+     "kind": "order",
+     "name": [
+      "Cuci Tangan",
+      "Wash Your Hands"
+     ],
+     "icon": "learn:show_sink",
+     "ask": [
+      "Urutkan supaya tangan bersih!",
+      "Put the steps in order for clean hands!"
+     ],
+     "sets": [
+      [
+       [
+        "Basahi tangan",
+        "Wet your hands",
+        "learn:pic_tap"
+       ],
+       [
+        "Beri sabun",
+        "Take soap",
+        "learn:pic_soap"
+       ],
+       [
+        "Gosok 20 detik",
+        "Rub for 20 seconds",
+        "learn:pic_lather"
+       ],
+       [
+        "Bilas air",
+        "Rinse",
+        "learn:pic_rinse"
+       ],
+       [
+        "Keringkan",
+        "Dry them",
+        "learn:pic_towel"
+       ]
+      ],
+      [
+       [
+        "Tutup mulut saat bersin",
+        "Cover your sneeze",
+        "learn:pic_tissue"
+       ],
+       [
+        "Buang tisu",
+        "Throw the tissue away",
+        "learn:pic_bin_green"
+       ],
+       [
+        "Cuci tangan",
+        "Wash your hands",
+        "learn:pic_tap"
+       ]
+      ],
+      [
+       [
+        "Main di luar",
+        "Play outside",
+        "learn:football_pitch"
+       ],
+       [
+        "Mandi",
+        "Take a bath",
+        "learn:pic_bath"
+       ],
+       [
+        "Pakai baju bersih",
+        "Put on clean clothes",
+        "learn:pic_shirt"
+       ],
+       [
+        "Makan malam",
+        "Have dinner",
+        "food:satay"
+       ],
+       [
+        "Sikat gigi",
+        "Brush your teeth",
+        "learn:pic_brushing"
+       ],
+       [
+        "Tidur",
+        "Sleep",
+        "menu:sleep"
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "traffic",
+     "kind": "quiz",
+     "name": [
+      "Aman di Jalan",
+      "Safe on the Road"
+     ],
+     "icon": "learn:show_trafficlight",
+     "bank": [
+      {
+       "level": 1,
+       "ask": [
+        "Lampu merah artinya...",
+        "A red light means..."
+       ],
+       "show": "learn:show_trafficlight",
+       "answers": [
+        [
+         "Berhenti",
+         "Stop"
+        ],
+        [
+         "Jalan",
+         "Go"
+        ],
+        [
+         "Lari",
+         "Run"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Di mana tempat menyeberang yang aman?",
+        "Where is it safe to cross?"
+       ],
+       "show": "",
+       "answers": [
+        [
+         "Zebra cross",
+         "The zebra crossing",
+         "learn:show_crossing"
+        ],
+        [
+         "Tikungan jalan",
+         "On a bend"
+        ],
+        [
+         "Di antara mobil",
+         "Between cars"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Saat naik sepeda, kita memakai...",
+        "When we ride a bicycle, we wear..."
+       ],
+       "show": "learn:drive_bicycle",
+       "answers": [
+        [
+         "Helm",
+         "A helmet",
+         "learn:pic_helmet"
+        ],
+        [
+         "Topi pesta",
+         "A party hat",
+         "learn:pic_party_hat"
+        ],
+        [
+         "Sandal",
+         "Slippers",
+         "learn:pic_slippers"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Di dalam mobil, kita harus memakai...",
+        "In a car we must wear a..."
+       ],
+       "show": "learn:pic_car_seat",
+       "answers": [
+        [
+         "Sabuk pengaman",
+         "Seat belt",
+         "learn:pic_car_seat"
+        ],
+        [
+         "Payung",
+         "Umbrella",
+         "learn:pic_umbrella"
+        ],
+        [
+         "Sepatu roda",
+         "Pair of skates",
+         "learn:pic_skates"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Lampu kuning artinya...",
+        "A yellow light means..."
+       ],
+       "show": "learn:show_trafficlight",
+       "answers": [
+        [
+         "Hati-hati, bersiap berhenti",
+         "Careful, get ready to stop"
+        ],
+        [
+         "Cepat-cepat",
+         "Hurry"
+        ],
+        [
+         "Bermain",
+         "Play"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Bola menggelinding ke jalan. Apa yang kamu lakukan?",
+        "Your ball rolls onto the road. What do you do?"
+       ],
+       "show": "learn:pic_road_ball",
+       "answers": [
+        [
+         "Berhenti dan minta tolong orang dewasa",
+         "Stop and ask a grown-up"
+        ],
+        [
+         "Langsung lari mengambil",
+         "Run after it"
+        ],
+        [
+         "Menutup mata",
+         "Close your eyes"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Saat palang kereta turun, kita...",
+        "When the railway gate comes down, we..."
+       ],
+       "show": "learn:rail_crossing",
+       "answers": [
+        [
+         "Menunggu di belakang palang",
+         "Wait behind the gate"
+        ],
+        [
+         "Lewat di bawahnya",
+         "Go under it"
+        ],
+        [
+         "Memanjat",
+         "Climb it"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Mobil ambulans membunyikan sirene. Mobil lain sebaiknya...",
+        "An ambulance sounds its siren. Other cars should..."
+       ],
+       "show": "learn:drive_ambulance",
+       "answers": [
+        [
+         "Memberi jalan",
+         "Make way"
+        ],
+        [
+         "Berlomba",
+         "Race it"
+        ],
+        [
+         "Ikut membunyikan klakson",
+         "Honk too"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Berjalan di jalan gelap, baju apa yang paling mudah terlihat?",
+        "Walking in the dark, which clothes are easiest to see?"
+       ],
+       "show": "menu:night",
+       "answers": [
+        [
+         "Baju terang",
+         "Bright clothes"
+        ],
+        [
+         "Baju hitam",
+         "Black clothes"
+        ],
+        [
+         "Baju cokelat",
+         "Brown clothes"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "jobs",
+     "kind": "quiz",
+     "name": [
+      "Kenali Profesi",
+      "Who Does What?"
+     ],
+     "icon": "learn:show_suit",
+     "bank": [
+      {
+       "level": 1,
+       "ask": [
+        "Siapa yang mengendarai mobil ini?",
+        "Who drives this one?"
+       ],
+       "show": "learn:drive_fire_truck",
+       "answers": [
+        [
+         "Pemadam kebakaran",
+         "Firefighter"
+        ],
+        [
+         "Guru",
+         "Teacher"
+        ],
+        [
+         "Koki",
+         "Cook"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Siapa yang memakai alat ini?",
+        "Who uses this?"
+       ],
+       "show": "learn:show_stethoscope",
+       "answers": [
+        [
+         "Dokter",
+         "Doctor"
+        ],
+        [
+         "Petani",
+         "Farmer"
+        ],
+        [
+         "Pilot",
+         "Pilot"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Siapa yang mengajar di sekolah?",
+        "Who teaches at school?"
+       ],
+       "show": "learn:show_board",
+       "answers": [
+        [
+         "Guru",
+         "Teacher"
+        ],
+        [
+         "Polisi",
+         "Police officer"
+        ],
+        [
+         "Nelayan",
+         "Fisher"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Siapa yang menanam padi dan sayur?",
+        "Who grows rice and vegetables?"
+       ],
+       "show": "food:need_carrot",
+       "answers": [
+        [
+         "Petani",
+         "Farmer"
+        ],
+        [
+         "Dokter gigi",
+         "Dentist"
+        ],
+        [
+         "Penyanyi",
+         "Singer"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Siapa yang membantu kita mencari buku?",
+        "Who helps us find books?"
+       ],
+       "show": "learn:show_tales",
+       "answers": [
+        [
+         "Pustakawan",
+         "Librarian"
+        ],
+        [
+         "Montir",
+         "Mechanic"
+        ],
+        [
+         "Masinis",
+         "Train driver"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Siapa yang memperbaiki mobil?",
+        "Who repairs cars?"
+       ],
+       "show": "learn:drive_car",
+       "answers": [
+        [
+         "Montir",
+         "Mechanic"
+        ],
+        [
+         "Koki",
+         "Cook"
+        ],
+        [
+         "Pelukis",
+         "Painter"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Siapa yang mengatur lalu lintas dan menjaga keamanan?",
+        "Who directs traffic and keeps us safe?"
+       ],
+       "show": "learn:drive_police_car",
+       "answers": [
+        [
+         "Polisi",
+         "Police officer"
+        ],
+        [
+         "Tukang roti",
+         "Baker"
+        ],
+        [
+         "Penari",
+         "Dancer"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Siapa yang merancang gedung dan jembatan?",
+        "Who designs buildings and bridges?"
+       ],
+       "show": "learn:pic_blueprint",
+       "answers": [
+        [
+         "Arsitek dan insinyur",
+         "Architects and engineers"
+        ],
+        [
+         "Dokter hewan",
+         "Vets"
+        ],
+        [
+         "Penyiar radio",
+         "Radio hosts"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Siapa yang mempelajari bintang dan planet?",
+        "Who studies stars and planets?"
+       ],
+       "show": "learn:show_planets",
+       "answers": [
+        [
+         "Astronom",
+         "Astronomer"
+        ],
+        [
+         "Apoteker",
+         "Pharmacist"
+        ],
+        [
+         "Penjahit",
+         "Tailor"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m_safe",
+     "kind": "mission",
+     "name": [
+      "Misi: Kota Aman",
+      "Mission: A Safe Town"
+     ],
+     "icon": "learn:show_crossing",
+     "need": {
+      "items": [
+       "road_cross",
+       "zebra_lights",
+       "avenue_cross",
+       "street_lamp",
+       "hydrant",
+       "police_station",
+       "fire_station",
+       "hospital",
+       "clinic",
+       "police_post"
+      ],
+      "count": 3
+     },
+     "text": [
+      "Bangun 3 hal yang membuat kota aman: zebra cross, lampu jalan, hidran, atau rumah sakit.",
+      "Build 3 things that keep a town safe: a zebra crossing, street lamp, hydrant or hospital."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "create",
+   "name": [
+    "Kreativitas",
+    "Creativity"
+   ],
+   "icon": "menu:paint",
+   "color": "#f7b8d0",
+   "about": [
+    "Menggambar, musik, dan merancang kota",
+    "Drawing, music and city design"
+   ],
+   "lessons": [
+    {
+     "id": "paint",
+     "kind": "paint",
+     "name": [
+      "Menggambar",
+      "Drawing"
+     ],
+     "icon": "menu:brush"
+    },
+    {
+     "id": "tune",
+     "kind": "tune",
+     "name": [
+      "Bermain Nada",
+      "Play a Tune"
+     ],
+     "icon": "draw:thing:note"
+    },
+    {
+     "id": "colours",
+     "kind": "quiz",
+     "name": [
+      "Mencampur Warna",
+      "Mixing Colours"
+     ],
+     "icon": "learn:show_paint",
+     "make": "colours"
+    },
+    {
+     "id": "m_house",
+     "kind": "mission",
+     "name": [
+      "Misi: Rancang Halaman",
+      "Mission: Design a Garden"
+     ],
+     "icon": "menu:home",
+     "need": {
+      "kinds": [
+       [
+        "homes"
+       ],
+       [
+        "nature"
+       ],
+       [
+        "decor"
+       ]
+      ],
+      "count": 3
+     },
+     "text": [
+      "Bangun satu rumah, satu tanaman, dan satu hiasan. Lahan kosong cocok untuk ini!",
+      "Build one house, one plant and one decoration. The empty land is just right!"
+     ]
+    },
+    {
+     "id": "m_city",
+     "kind": "mission",
+     "name": [
+      "Misi: Rancang Kota",
+      "Mission: Design a City"
+     ],
+     "icon": "menu:city",
+     "need": {
+      "kinds": [
+       [
+        "homes"
+       ],
+       [
+        "shops"
+       ],
+       [
+        "schools"
+       ],
+       [
+        "road"
+       ],
+       [
+        "nature"
+       ],
+       [
+        "sports"
+       ]
+      ],
+      "count": 6
+     },
+     "text": [
+      "Bangun rumah, toko, sekolah, jalan, tanaman, dan tempat bermain. Semua orang butuh itu!",
+      "Build a home, a shop, a school, a road, a plant and a place to play. Everyone needs those!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heart",
+   "name": [
+    "Karakter",
+    "Character"
+   ],
+   "icon": "menu:heart",
+   "color": "#f4a8a0",
+   "about": [
+    "Berbagi, bekerja sama, dan menghargai",
+    "Sharing, teamwork and respect"
+   ],
+   "lessons": [
+    {
+     "id": "kind",
+     "kind": "quiz",
+     "name": [
+      "Apa yang Kamu Lakukan?",
+      "What Would You Do?"
+     ],
+     "icon": "menu:happy",
+     "bank": [
+      {
+       "level": 1,
+       "ask": [
+        "Temanmu tidak membawa bekal. Kamu...",
+        "Your friend has no lunch. You..."
+       ],
+       "show": "draw:scene:ID,happy:JP,sad:learn/pic_lunchbox",
+       "answers": [
+        [
+         "Berbagi bekal",
+         "Share your lunch"
+        ],
+        [
+         "Makan sembunyi-sembunyi",
+         "Eat in secret"
+        ],
+        [
+         "Menertawakannya",
+         "Laugh at them"
+        ]
+       ],
+       "why": [
+        "Berbagi membuat semua senang.",
+        "Sharing makes everyone happy."
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Temanmu jatuh saat bermain. Kamu...",
+        "Your friend falls while playing. You..."
+       ],
+       "show": "draw:scene:TH,surprised:FR,sad:",
+       "answers": [
+        [
+         "Membantunya berdiri",
+         "Help them up"
+        ],
+        [
+         "Terus bermain",
+         "Keep playing"
+        ],
+        [
+         "Pergi",
+         "Walk away"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Kamu memecahkan gelas. Kamu...",
+        "You break a glass. You..."
+       ],
+       "show": "learn:pic_broken_glass",
+       "answers": [
+        [
+         "Berkata jujur dan meminta maaf",
+         "Tell the truth and say sorry"
+        ],
+        [
+         "Menyembunyikannya",
+         "Hide it"
+        ],
+        [
+         "Menyalahkan adik",
+         "Blame your brother"
+        ]
+       ],
+       "why": [
+        "Jujur itu berani!",
+        "Telling the truth is brave!"
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Ada anak baru di kelas yang duduk sendiri. Kamu...",
+        "A new child sits alone in class. You..."
+       ],
+       "show": "draw:scene:KR,happy:MA,sad:learn/show_board",
+       "answers": [
+        [
+         "Mengajaknya bermain",
+         "Ask them to play"
+        ],
+        [
+         "Berbisik tentangnya",
+         "Whisper about them"
+        ],
+        [
+         "Tidak peduli",
+         "Do nothing"
+        ]
+       ],
+       "why": [
+        "Satu sapaan bisa jadi awal persahabatan.",
+        "One hello can start a friendship."
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Kamu kalah dalam permainan. Kamu...",
+        "You lose a game. You..."
+       ],
+       "show": "draw:scene:ID,happy:IT,happy:learn/pic_trophy",
+       "answers": [
+        [
+         "Memberi selamat kepada pemenang",
+         "Congratulate the winner"
+        ],
+        [
+         "Membuang mainannya",
+         "Throw the toy"
+        ],
+        [
+         "Curang lain kali",
+         "Cheat next time"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Dua teman ingin mainan yang sama. Sebaiknya...",
+        "Two friends want the same toy. Better..."
+       ],
+       "show": "draw:scene:FR,surprised:TH,surprised:learn/pic_toy",
+       "answers": [
+        [
+         "Bergantian",
+         "Take turns"
+        ],
+        [
+         "Berebut",
+         "Fight over it"
+        ],
+        [
+         "Dirusak saja",
+         "Break it"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Temanmu diejek. Kamu...",
+        "Your friend is being teased. You..."
+       ],
+       "show": "draw:scene:ID,happy:CH,sad:menu/heart",
+       "answers": [
+        [
+         "Menemaninya dan memberi tahu guru",
+         "Stay with them and tell the teacher"
+        ],
+        [
+         "Ikut mengejek",
+         "Join in"
+        ],
+        [
+         "Merekam videonya",
+         "Film it"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Temanmu punya pendapat berbeda. Kamu...",
+        "Your friend has a different opinion. You..."
+       ],
+       "show": "draw:scene:JP,happy:FR,surprised:learn/pic_speech",
+       "answers": [
+        [
+         "Mendengarkan dulu",
+         "Listen first"
+        ],
+        [
+         "Berteriak",
+         "Shout"
+        ],
+        [
+         "Tidak mau berteman lagi",
+         "Stop being friends"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "respect",
+     "kind": "quiz",
+     "name": [
+      "Berbeda Itu Indah",
+      "Different Is Beautiful"
+     ],
+     "icon": "menu:people",
+     "bank": [
+      {
+       "level": 1,
+       "ask": [
+        "Temanmu berbicara bahasa lain di rumah. Itu...",
+        "Your friend speaks another language at home. That is..."
+       ],
+       "show": "draw:scene:ID,happy:KR,happy:learn/pic_speech",
+       "answers": [
+        [
+         "Menarik, kita bisa belajar kata baru",
+         "Interesting, we can learn new words"
+        ],
+        [
+         "Aneh",
+         "Strange"
+        ],
+        [
+         "Salah",
+         "Wrong"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 1,
+       "ask": [
+        "Setiap Countryball punya bendera berbeda. Artinya...",
+        "Every Countryball has a different flag. That means..."
+       ],
+       "show": "flag:ID",
+       "answers": [
+        [
+         "Kita bisa berteman dengan semua",
+         "We can be friends with all of them"
+        ],
+        [
+         "Hanya satu yang hebat",
+         "Only one is great"
+        ],
+        [
+         "Harus sama semua",
+         "All must be the same"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Temanmu berdoa dengan cara berbeda. Kamu...",
+        "Your friend prays in a different way. You..."
+       ],
+       "show": "learn:pic_prayer_rug",
+       "answers": [
+        [
+         "Menghormatinya dan tenang",
+         "Respect it and stay quiet"
+        ],
+        [
+         "Mengganggunya",
+         "Disturb them"
+        ],
+        [
+         "Menirukan sambil tertawa",
+         "Copy them and laugh"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Temanmu memakai kursi roda. Saat bermain, kita...",
+        "Your friend uses a wheelchair. When we play, we..."
+       ],
+       "show": "learn:pic_wheelchair",
+       "answers": [
+        [
+         "Memilih permainan yang bisa diikuti semua",
+         "Pick a game everyone can join"
+        ],
+        [
+         "Meninggalkannya",
+         "Leave them out"
+        ],
+        [
+         "Menatapnya terus",
+         "Stare"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 2,
+       "ask": [
+        "Temanmu dari negara lain belum lancar berbicara. Kita sebaiknya...",
+        "Your friend from abroad does not speak fluently yet. We should..."
+       ],
+       "show": "menu:letters",
+       "answers": [
+        [
+         "Berbicara pelan dan membantu",
+         "Speak slowly and help"
+        ],
+        [
+         "Menertawakannya",
+         "Laugh at them"
+        ],
+        [
+         "Pura-pura tidak dengar",
+         "Pretend not to hear"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Makanan dari negara lain baunya berbeda. Kita sebaiknya berkata...",
+        "Food from another country smells different. We might say..."
+       ],
+       "show": "food:kimchi",
+       "answers": [
+        [
+         "Boleh aku mencicipi?",
+         "May I try some?"
+        ],
+        [
+         "Ih, jangan dekat-dekat!",
+         "Yuck, keep away!"
+        ],
+        [
+         "Buang saja",
+         "Throw it away"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      },
+      {
+       "level": 3,
+       "ask": [
+        "Kerja kelompok paling baik jika...",
+        "Group work goes best when..."
+       ],
+       "show": "draw:scene:JP,happy:MA,happy:learn/pic_blocks_tower",
+       "answers": [
+        [
+         "Setiap orang mendapat tugas",
+         "Everyone has a task"
+        ],
+        [
+         "Satu orang mengerjakan semua",
+         "One person does it all"
+        ],
+        [
+         "Semua diam",
+         "Nobody does anything"
+        ]
+       ],
+       "why": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "duty",
+     "kind": "sort",
+     "name": [
+      "Tanggung Jawabku",
+      "My Responsibilities"
+     ],
+     "icon": "menu:yes",
+     "ask": [
+      "Anak yang bertanggung jawab melakukannya?",
+      "Would a responsible child do this?"
+     ],
+     "baskets": [
+      [
+       "Ya, bagus!",
+       "Yes, great!",
+       "#8fc98a",
+       "menu:yes"
+      ],
+      [
+       "Jangan, ya",
+       "Better not",
+       "#f4b0a0",
+       "menu:no"
+      ]
+     ],
+     "items": [
+      [
+       "learn:trash_bins",
+       "Buang sampah di tempatnya",
+       "Put rubbish in the bin",
+       0
+      ],
+      [
+       "learn:pic_letter",
+       "Mengerjakan PR",
+       "Do homework",
+       0
+      ],
+      [
+       "learn:cat",
+       "Memberi makan kucing",
+       "Feed the cat",
+       0
+      ],
+      [
+       "menu:sleep",
+       "Tidur tepat waktu",
+       "Go to bed on time",
+       0
+      ],
+      [
+       "learn:show_can",
+       "Menyiram tanaman",
+       "Water the plants",
+       0
+      ],
+      [
+       "menu:heart",
+       "Menepati janji",
+       "Keep a promise",
+       0
+      ],
+      [
+       "menu:slow",
+       "Menunda sampai lupa",
+       "Put it off and forget",
+       1
+      ],
+      [
+       "menu:sad",
+       "Mengejek teman",
+       "Tease a friend",
+       1
+      ],
+      [
+       "learn:pic_wall_crayon",
+       "Mencoret dinding",
+       "Draw on walls",
+       1
+      ],
+      [
+       "learn:pic_tv_on",
+       "Menonton TV sampai larut",
+       "Watch TV until late",
+       1
+      ]
+     ]
+    },
+    {
+     "id": "m_share",
+     "kind": "mission",
+     "name": [
+      "Misi: Berbagi Makanan",
+      "Mission: Share Some Food"
+     ],
+     "icon": "menu:food",
+     "need": {
+      "note": "share",
+      "count": 2
+     },
+     "text": [
+      "Bagikan makanan kepada 2 warga. Pegang makanan, lalu dekati warga.",
+      "Share food with 2 residents. Hold some food and go up to them."
+     ]
+    },
+    {
+     "id": "m_clean",
+     "kind": "mission",
+     "name": [
+      "Misi: Bersih-bersih Bersama",
+      "Mission: Clean Up Together"
+     ],
+     "icon": "learn:trash_bins",
+     "need": {
+      "note": "clean_done",
+      "count": 1
+     },
+     "text": [
+      "Bangun Pos Bersih Pantai dari rak Alam, lalu kumpulkan sampahnya bersama warga.",
+      "Build a Beach Cleaning Post from the Nature shelf, then collect the litter with the residents."
+     ]
+    }
+   ]
+  }
+ ],
+ "capitals": {
+  "ID": [
+   "Jakarta",
+   "Jakarta"
+  ],
+  "MY": [
+   "Kuala Lumpur",
+   "Kuala Lumpur"
+  ],
+  "SA": [
+   "Riyadh",
+   "Riyadh"
+  ],
+  "JP": [
+   "Tokyo",
+   "Tokyo"
+  ],
+  "KR": [
+   "Seoul",
+   "Seoul"
+  ],
+  "SG": [
+   "Singapura",
+   "Singapore"
+  ],
+  "TH": [
+   "Bangkok",
+   "Bangkok"
+  ],
+  "CN": [
+   "Beijing",
+   "Beijing"
+  ],
+  "TR": [
+   "Ankara",
+   "Ankara"
+  ],
+  "AE": [
+   "Abu Dhabi",
+   "Abu Dhabi"
+  ],
+  "EG": [
+   "Kairo",
+   "Cairo"
+  ],
+  "MA": [
+   "Rabat",
+   "Rabat"
+  ],
+  "GB": [
+   "London",
+   "London"
+  ],
+  "FR": [
+   "Paris",
+   "Paris"
+  ],
+  "IT": [
+   "Roma",
+   "Rome"
+  ],
+  "CH": [
+   "Bern",
+   "Bern"
+  ],
+  "US": [
+   "Washington, D.C.",
+   "Washington, D.C."
+  ],
+  "CA": [
+   "Ottawa",
+   "Ottawa"
+  ],
+  "MX": [
+   "Kota Meksiko",
+   "Mexico City"
+  ],
+  "BR": [
+   "Brasília",
+   "Brasília"
+  ],
+  "AR": [
+   "Buenos Aires",
+   "Buenos Aires"
+  ],
+  "AU": [
+   "Canberra",
+   "Canberra"
+  ],
+  "NZ": [
+   "Wellington",
+   "Wellington"
+  ]
+ },
+ "continents": [
+  [
+   "Asia",
+   "Asia",
+   "#ffd98a"
+  ],
+  [
+   "Afrika",
+   "Africa",
+   "#f4b98a"
+  ],
+  [
+   "Eropa",
+   "Europe",
+   "#a8c8f0"
+  ],
+  [
+   "Amerika",
+   "America",
+   "#b7e0a0"
+  ],
+  [
+   "Oseania",
+   "Oceania",
+   "#c9b8f0"
+  ]
+ ],
+ "continent_of": {
+  "ID": 0,
+  "MY": 0,
+  "SA": 0,
+  "PS": 0,
+  "JP": 0,
+  "KR": 0,
+  "SG": 0,
+  "TH": 0,
+  "CN": 0,
+  "AE": 0,
+  "EG": 1,
+  "MA": 1,
+  "ZA": 1,
+  "GB": 2,
+  "FR": 2,
+  "IT": 2,
+  "CH": 2,
+  "US": 3,
+  "CA": 3,
+  "MX": 3,
+  "BR": 3,
+  "AR": 3,
+  "AU": 4,
+  "NZ": 4
+ },
+ "houses": [
+  [
+   "ID",
+   [
+    "joglo",
+    "limasan",
+    "rumah_gadang"
+   ],
+   [
+    "Joglo",
+    "Limasan",
+    "Rumah Gadang"
+   ]
+  ],
+  [
+   "MY",
+   [
+    "rumah_kampung",
+    "rumah_negeri",
+    "rumah_panjang"
+   ],
+   [
+    "Rumah Kampung",
+    "Rumah Negeri Sembilan",
+    "Rumah Panjang"
+   ]
+  ],
+  [
+   "SA",
+   [
+    "rumah_najdi",
+    "rumah_tani",
+    "rumah_hijazi"
+   ],
+   [
+    "Rumah Najdi",
+    "Rumah Kebun",
+    "Rumah Hijazi"
+   ]
+  ],
+  [
+   "PS",
+   [
+    "rumah_batu_ps",
+    "rumah_hosh",
+    "manatir"
+   ],
+   [
+    "Rumah Batu Berkubah",
+    "Rumah Hosh",
+    "Rumah Ladang Zaitun"
+   ]
+  ],
+  [
+   "JP",
+   [
+    "machiya",
+    "minka",
+    "rumah_dango"
+   ],
+   [
+    "Machiya",
+    "Rumah Gassho",
+    "Rumah Engawa"
+   ]
+  ],
+  [
+   "KR",
+   [
+    "hanok_giwa",
+    "hanok_choga"
+   ],
+   [
+    "Hanok Genting",
+    "Rumah Choga"
+   ]
+  ],
+  [
+   "SG",
+   [
+    "hdb",
+    "rumah_peranakan",
+    "bungalo_hitam_putih"
+   ],
+   [
+    "Rusun HDB",
+    "Rumah Peranakan",
+    "Bungalo Hitam Putih"
+   ]
+  ],
+  [
+   "TH",
+   [
+    "ruean_thai",
+    "ruean_isan",
+    "ruko_thai"
+   ],
+   [
+    "Ruean Thai",
+    "Rumah Isan",
+    "Ruko Bangkok"
+   ]
+  ],
+  [
+   "CN",
+   [
+    "siheyuan",
+    "tulou",
+    "rumah_jiangnan"
+   ],
+   [
+    "Siheyuan",
+    "Tulou",
+    "Rumah Jiangnan"
+   ]
+  ],
+  [
+   "TR",
+   [
+    "rumah_safranbolu",
+    "yali",
+    "rumah_gua"
+   ],
+   [
+    "Rumah Safranbolu",
+    "Yalı Tepi Air",
+    "Rumah Gua Kapadokia"
+   ]
+  ],
+  [
+   "AE",
+   [
+    "barjeel",
+    "areesh",
+    "vila_pantai_ae"
+   ],
+   [
+    "Rumah Barjeel",
+    "Rumah Areesh",
+    "Vila Pantai"
+   ]
+  ],
+  [
+   "EG",
+   [
+    "rumah_nubia",
+    "rumah_fellah",
+    "rumah_mashrabiya"
+   ],
+   [
+    "Rumah Nubia",
+    "Rumah Fellah",
+    "Rumah Mashrabiya"
+   ]
+  ],
+  [
+   "MA",
+   [
+    "riad",
+    "kasbah",
+    "rumah_biru"
+   ],
+   [
+    "Riad",
+    "Rumah Kasbah",
+    "Rumah Biru Chefchaouen"
+   ]
+  ],
+  [
+   "ZA",
+   [
+    "cape_dutch",
+    "rondavel",
+    "rumah_ndebele"
+   ],
+   [
+    "Rumah Cape Dutch",
+    "Rondavel",
+    "Rumah Ndebele"
+   ]
+  ],
+  [
+   "GB",
+   [
+    "cottage_jerami",
+    "terrace_georgia",
+    "rumah_tudor"
+   ],
+   [
+    "Cottage Beratap Jerami",
+    "Deret Georgia",
+    "Rumah Tudor"
+   ]
+  ],
+  [
+   "FR",
+   [
+    "haussmann",
+    "colombage",
+    "mas_provence"
+   ],
+   [
+    "Apartemen Haussmann",
+    "Rumah Alsace",
+    "Rumah Provence"
+   ]
+  ],
+  [
+   "IT",
+   [
+    "vila_toscana",
+    "trullo",
+    "rumah_venesia"
+   ],
+   [
+    "Vila Toscana",
+    "Trulli Alberobello",
+    "Rumah Venesia"
+   ]
+  ],
+  [
+   "CH",
+   [
+    "chalet",
+    "rumah_engadin",
+    "rumah_emmental"
+   ],
+   [
+    "Chalet",
+    "Rumah Engadin",
+    "Rumah Tani Emmental"
+   ]
+  ],
+  [
+   "US",
+   [
+    "craftsman",
+    "brownstone",
+    "rumah_ranch"
+   ],
+   [
+    "Rumah Craftsman",
+    "Brownstone",
+    "Rumah Ranch"
+   ]
+  ],
+  [
+   "CA",
+   [
+    "kabin_kayu",
+    "rumah_pesisir_ca",
+    "rumah_victoria"
+   ],
+   [
+    "Kabin Kayu",
+    "Deret Warna Pesisir",
+    "Rumah Victoria"
+   ]
+  ],
+  [
+   "MX",
+   [
+    "hacienda",
+    "rumah_guanajuato",
+    "palapa"
+   ],
+   [
+    "Hacienda",
+    "Rumah Warna-warni",
+    "Rumah Palapa"
+   ]
+  ],
+  [
+   "BR",
+   [
+    "casa_colonial",
+    "sobrado",
+    "palafita"
+   ],
+   [
+    "Rumah Kolonial Paraty",
+    "Sobrado Bahia",
+    "Rumah Panggung Sungai"
+   ]
+  ],
+  [
+   "AR",
+   [
+    "conventillo",
+    "estancia",
+    "casa_chorizo"
+   ],
+   [
+    "Rumah La Boca",
+    "Estancia",
+    "Casa Chorizo"
+   ]
+  ],
+  [
+   "AU",
+   [
+    "queenslander",
+    "terrace_paddington",
+    "homestead"
+   ],
+   [
+    "Rumah Queensland",
+    "Rumah Teras Paddington",
+    "Homestead Outback"
+   ]
+  ],
+  [
+   "NZ",
+   [
+    "villa_nz",
+    "bach",
+    "rumah_bukit"
+   ],
+   [
+    "Vila Selandia Baru",
+    "Bach Tepi Pantai",
+    "Rumah Bukit Rumput"
+   ]
+  ]
+ ],
+ "words": [
+  [
+   "food:need_apple",
+   "apel",
+   "apple",
+   1
+  ],
+  [
+   "food:need_banana",
+   "pisang",
+   "banana",
+   1
+  ],
+  [
+   "food:need_egg",
+   "telur",
+   "egg",
+   1
+  ],
+  [
+   "food:need_fish",
+   "ikan",
+   "fish",
+   1
+  ],
+  [
+   "food:need_milk",
+   "susu",
+   "milk",
+   1
+  ],
+  [
+   "learn:cat",
+   "kucing",
+   "cat",
+   1
+  ],
+  [
+   "learn:cow",
+   "sapi",
+   "cow",
+   1
+  ],
+  [
+   "learn:duck",
+   "bebek",
+   "duck",
+   1
+  ],
+  [
+   "learn:drive_car",
+   "mobil",
+   "car",
+   1
+  ],
+  [
+   "menu:star",
+   "bintang",
+   "star",
+   1
+  ],
+  [
+   "menu:home",
+   "rumah",
+   "house",
+   1
+  ],
+  [
+   "menu:ball",
+   "bola",
+   "ball",
+   1
+  ],
+  [
+   "food:need_bread",
+   "roti",
+   "bread",
+   2
+  ],
+  [
+   "food:need_carrot",
+   "wortel",
+   "carrot",
+   2
+  ],
+  [
+   "food:need_rice",
+   "nasi",
+   "rice",
+   2
+  ],
+  [
+   "learn:horse",
+   "kuda",
+   "horse",
+   2
+  ],
+  [
+   "learn:goat",
+   "kambing",
+   "goat",
+   2
+  ],
+  [
+   "learn:rabbit",
+   "kelinci",
+   "rabbit",
+   2
+  ],
+  [
+   "learn:monkey",
+   "monyet",
+   "monkey",
+   2
+  ],
+  [
+   "learn:drive_bus",
+   "bus",
+   "bus",
+   2
+  ],
+  [
+   "menu:rain",
+   "hujan",
+   "rain",
+   2
+  ],
+  [
+   "menu:book",
+   "buku",
+   "book",
+   2
+  ],
+  [
+   "menu:hand",
+   "tangan",
+   "hand",
+   2
+  ],
+  [
+   "draw:shape:leaf",
+   "daun",
+   "leaf",
+   2
+  ],
+  [
+   "food:need_orange",
+   "jeruk",
+   "orange",
+   3
+  ],
+  [
+   "food:need_cheese",
+   "keju",
+   "cheese",
+   3
+  ],
+  [
+   "learn:elephant",
+   "gajah",
+   "elephant",
+   3
+  ],
+  [
+   "learn:drive_bicycle",
+   "sepeda",
+   "bicycle",
+   3
+  ],
+  [
+   "learn:chicken",
+   "ayam",
+   "chicken",
+   3
+  ],
+  [
+   "learn:sheep",
+   "domba",
+   "sheep",
+   3
+  ],
+  [
+   "learn:drive_fire_truck",
+   "pemadam",
+   "firefighter",
+   3
+  ],
+  [
+   "menu:cloudy",
+   "awan",
+   "cloud",
+   3
+  ],
+  [
+   "menu:night",
+   "bulan",
+   "moon",
+   3
+  ],
+  [
+   "menu:pencil",
+   "pensil",
+   "pencil",
+   3
+  ],
+  [
+   "menu:plane",
+   "pesawat",
+   "plane",
+   3
+  ],
+  [
+   "menu:train",
+   "kereta",
+   "train",
+   3
+  ]
+ ],
+ "robot": [
+  {
+   "rows": [
+    "S..G"
+   ],
+   "level": 1
+  },
+  {
+   "rows": [
+    "S...",
+    "...G"
+   ],
+   "level": 1
+  },
+  {
+   "rows": [
+    "S.#.",
+    "...G",
+    "...."
+   ],
+   "level": 1
+  },
+  {
+   "rows": [
+    "S.*..",
+    "....G"
+   ],
+   "level": 1
+  },
+  {
+   "rows": [
+    "S#...",
+    ".#.#.",
+    "...#G"
+   ],
+   "level": 2
+  },
+  {
+   "rows": [
+    "S...*",
+    "###..",
+    "G...."
+   ],
+   "level": 2
+  },
+  {
+   "rows": [
+    "....G",
+    "...#.",
+    "..#..",
+    ".#...",
+    "S...."
+   ],
+   "level": 2
+  },
+  {
+   "rows": [
+    "S*...",
+    ".##.*",
+    ".#G..",
+    "....."
+   ],
+   "level": 2
+  },
+  {
+   "rows": [
+    "S.*#..",
+    "##.#.G",
+    "...*..",
+    ".####.",
+    "......"
+   ],
+   "level": 3
+  },
+  {
+   "rows": [
+    "*....*",
+    ".####.",
+    "S#G...",
+    ".####.",
+    "*....."
+   ],
+   "level": 3
+  },
+  {
+   "rows": [
+    "S.#...",
+    "#.#.#.",
+    "#...#G"
+   ],
+   "level": 3
+  },
+  {
+   "rows": [
+    "S.#####",
+    "#..####",
+    "##..###",
+    "###..##",
+    "####.G#"
+   ],
+   "level": 3
+  }
+ ],
+ "places": {
+  "school": [
+   "geo",
+   "math",
+   "science",
+   "lang",
+   "code",
+   "culture",
+   "life",
+   "create",
+   "heart"
+  ],
+  "library": [
+   "lang",
+   "culture"
+  ],
+  "museum": [
+   "geo",
+   "culture"
+  ],
+  "university": [
+   "science",
+   "code"
+  ],
+  "observatory": [
+   "science",
+   "geo"
+  ],
+  "market_hall": [
+   "math",
+   "life"
+  ],
+  "hospital": [
+   "life"
+  ],
+  "fire_station": [
+   "life",
+   "heart"
+  ],
+  "police_station": [
+   "life",
+   "heart"
+  ],
+  "greenhouse": [
+   "science"
+  ]
+ },
+ "learn": [
+  "camel",
+  "cat",
+  "chicken",
+  "cow",
+  "donkey",
+  "drive_ambulance",
+  "drive_bicycle",
+  "drive_bus",
+  "drive_car",
+  "drive_fire_truck",
+  "drive_police_car",
+  "duck",
+  "elephant",
+  "flamingo",
+  "football_pitch",
+  "fox",
+  "goat",
+  "hedgehog",
+  "horse",
+  "kangaroo",
+  "koala",
+  "mailbox",
+  "monkey",
+  "ostrich",
+  "otter",
+  "panda",
+  "penguin",
+  "pic_apple_core",
+  "pic_banana_peel",
+  "pic_bath",
+  "pic_beetle",
+  "pic_bin_green",
+  "pic_bin_yellow",
+  "pic_blank_paper",
+  "pic_blocks_tower",
+  "pic_blueprint",
+  "pic_boil",
+  "pic_bottle",
+  "pic_broken_glass",
+  "pic_brushing",
+  "pic_bug_eggs",
+  "pic_butterfly",
+  "pic_cake",
+  "pic_can",
+  "pic_car_seat",
+  "pic_cardboard",
+  "pic_carrot_top",
+  "pic_caterpillar",
+  "pic_chick",
+  "pic_clock_wait",
+  "pic_cocoon",
+  "pic_compass",
+  "pic_dry_leaf",
+  "pic_eggshell",
+  "pic_envelope",
+  "pic_farm",
+  "pic_flower",
+  "pic_forest",
+  "pic_fridge_open",
+  "pic_gift",
+  "pic_glass",
+  "pic_hand_fan",
+  "pic_hatching",
+  "pic_helmet",
+  "pic_island",
+  "pic_jar",
+  "pic_ketupat",
+  "pic_laces",
+  "pic_lake",
+  "pic_lamp_day",
+  "pic_lamp_off",
+  "pic_lather",
+  "pic_leaves",
+  "pic_letter",
+  "pic_lunchbox",
+  "pic_nest_egg",
+  "pic_noodle_bowl",
+  "pic_noodle_eat",
+  "pic_noodles_in",
+  "pic_orange_peel",
+  "pic_paper",
+  "pic_party_hat",
+  "pic_pond",
+  "pic_prayer_rug",
+  "pic_rainbow",
+  "pic_rinse",
+  "pic_river",
+  "pic_road_ball",
+  "pic_seed",
+  "pic_shirt",
+  "pic_shoes",
+  "pic_skates",
+  "pic_slippers",
+  "pic_soap",
+  "pic_socks",
+  "pic_speech",
+  "pic_sprout",
+  "pic_stamp",
+  "pic_sunglasses",
+  "pic_tap",
+  "pic_tap_running",
+  "pic_thermometer",
+  "pic_tissue",
+  "pic_toothbrush",
+  "pic_toothpaste_on",
+  "pic_towel",
+  "pic_toy",
+  "pic_trophy",
+  "pic_tv_on",
+  "pic_umbrella",
+  "pic_wall_crayon",
+  "pic_wheelchair",
+  "pic_window_open",
+  "pigeon",
+  "rabbit",
+  "rail_crossing",
+  "road",
+  "school",
+  "seagull",
+  "sheep",
+  "show_abacus",
+  "show_bee",
+  "show_board",
+  "show_can",
+  "show_crossing",
+  "show_firstaid",
+  "show_globe",
+  "show_microscope",
+  "show_paint",
+  "show_planets",
+  "show_robot",
+  "show_seeds",
+  "show_sink",
+  "show_stethoscope",
+  "show_suit",
+  "show_tales",
+  "show_trafficlight",
+  "show_volcano",
+  "solar_field",
+  "squirrel",
+  "swan",
+  "tapir",
+  "tiger_cub",
+  "toucan",
+  "trash_bins",
+  "wind_turbine",
+  "house_ID_joglo",
+  "house_ID_limasan",
+  "house_ID_rumah_gadang",
+  "house_MY_rumah_kampung",
+  "house_MY_rumah_negeri",
+  "house_MY_rumah_panjang",
+  "house_SA_rumah_najdi",
+  "house_SA_rumah_tani",
+  "house_SA_rumah_hijazi",
+  "house_PS_rumah_batu_ps",
+  "house_PS_rumah_hosh",
+  "house_PS_manatir",
+  "house_JP_machiya",
+  "house_JP_minka",
+  "house_JP_rumah_dango",
+  "house_KR_hanok_giwa",
+  "house_KR_hanok_choga",
+  "house_SG_hdb",
+  "house_SG_rumah_peranakan",
+  "house_SG_bungalo_hitam_putih",
+  "house_TH_ruean_thai",
+  "house_TH_ruean_isan",
+  "house_TH_ruko_thai",
+  "house_CN_siheyuan",
+  "house_CN_tulou",
+  "house_CN_rumah_jiangnan",
+  "house_TR_rumah_safranbolu",
+  "house_TR_yali",
+  "house_TR_rumah_gua",
+  "house_AE_barjeel",
+  "house_AE_areesh",
+  "house_AE_vila_pantai_ae",
+  "house_EG_rumah_nubia",
+  "house_EG_rumah_fellah",
+  "house_EG_rumah_mashrabiya",
+  "house_MA_riad",
+  "house_MA_kasbah",
+  "house_MA_rumah_biru",
+  "house_ZA_cape_dutch",
+  "house_ZA_rondavel",
+  "house_ZA_rumah_ndebele",
+  "house_GB_cottage_jerami",
+  "house_GB_terrace_georgia",
+  "house_GB_rumah_tudor",
+  "house_FR_haussmann",
+  "house_FR_colombage",
+  "house_FR_mas_provence",
+  "house_IT_vila_toscana",
+  "house_IT_trullo",
+  "house_IT_rumah_venesia",
+  "house_CH_chalet",
+  "house_CH_rumah_engadin",
+  "house_CH_rumah_emmental",
+  "house_US_craftsman",
+  "house_US_brownstone",
+  "house_US_rumah_ranch",
+  "house_CA_kabin_kayu",
+  "house_CA_rumah_pesisir_ca",
+  "house_CA_rumah_victoria",
+  "house_MX_hacienda",
+  "house_MX_rumah_guanajuato",
+  "house_MX_palapa",
+  "house_BR_casa_colonial",
+  "house_BR_sobrado",
+  "house_BR_palafita",
+  "house_AR_conventillo",
+  "house_AR_estancia",
+  "house_AR_casa_chorizo",
+  "house_AU_queenslander",
+  "house_AU_terrace_paddington",
+  "house_AU_homestead",
+  "house_NZ_villa_nz",
+  "house_NZ_bach",
+  "house_NZ_rumah_bukit"
+ ]
+}

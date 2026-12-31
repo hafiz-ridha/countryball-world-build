@@ -3,7 +3,7 @@ extends Reference
 ## Placeable items of one country, loaded from data/architecture.
 
 ## Shops where one can get something to eat or drink.
-const FOOD_PLACES = ["restaurant", "cafe", "bakery", "market_stall", "market_hall", "supermarket", "minimarket", "food_cart", "ice_cream", "vending", "warung", "rumah_makan",
+const FOOD_PLACES = ["restaurant", "cafe", "bakery", "market_stall", "supermarket", "minimarket", "food_cart", "ice_cream", "vending", "warung", "rumah_makan",
 		"pizzeria", "kedai_ramen", "mamak", "hawker", "hawker_sg", "taqueria", "mercado", "souk_rempah", "toko_dairy", "parrilla", "gerobak_alfajor", "lanchonete", "pondok_maple",
 		"rumah_teh", "bistro", "gerobak_es_potong", "hanok_kafe", "pasar_pocha", "fonduestube", "pasar_apung", "pub", "ruang_teh", "diner", "shophouse"]
 
@@ -20,6 +20,8 @@ func _init(path: String):
 			items[item["id"]] = item
 			if item["id"] in FOOD_PLACES or item.get("fun", "") == "treat":
 				item["fun"] = "eat"
+			elif RoomVisit.rooms().has(item["id"]) and item.get("fun", "look") == "look":
+				item["fun"] = "inside"
 
 
 func in_category(category_id: String):

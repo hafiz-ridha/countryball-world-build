@@ -334,9 +334,9 @@ func _glide(stick: Vector2, pedal: float, delta: float):
 
 
 func _keep_in(at: Vector3):
-	var edge = world.terrain.half_size
-	at.x = clamp(at.x, -edge.x, edge.x)
-	at.z = clamp(at.z, world.terrain.MIDDLE - edge.y, world.terrain.MIDDLE + edge.y)
+	var all = world.terrain.whole()
+	at.x = clamp(at.x, all.position.x, all.end.x)
+	at.z = clamp(at.z, all.position.y, all.end.y)
 	return at
 
 

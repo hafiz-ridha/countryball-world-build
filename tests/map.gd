@@ -31,7 +31,7 @@ func _shot(what):
 
 
 func _ready():
-	SaveManager.root = "TestMap%d" % OS.get_process_id()
+	SaveManager.root = "TestMap%s" % (str(OS.get_process_id()) + "_" + str(OS.get_unix_time()))
 	world = TestCountry.create()
 	add_child(world)
 	while not TestCountry.opened(world):

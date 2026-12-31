@@ -18,7 +18,7 @@ func check(fine, what):
 func _ready():
 	OS.vsync_enabled = false
 	tree = get_tree()
-	SaveManager.root = "TestLively%d" % OS.get_process_id()
+	SaveManager.root = "TestLively%s" % (str(OS.get_process_id()) + "_" + str(OS.get_unix_time()))
 	seed(OS.get_process_id())
 	if "stopped" in OS.get_cmdline_args():
 		_stop_before()

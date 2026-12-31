@@ -22,7 +22,7 @@ func _wait(frames: int):
 
 func _ready():
 	OS.vsync_enabled = false
-	SaveManager.root = "TestPair%s" % OS.get_process_id()
+	SaveManager.root = "TestPair%s" % (str(OS.get_process_id()) + "_" + str(OS.get_unix_time()))
 	seed(3)
 	world = TestCountry.create()
 	add_child(world)
@@ -65,6 +65,16 @@ func _ready():
 			yield(_wait(30), "completed")
 			check(world.pastimes.kind == "" and world.pastimes2.kind == "" and not two.simplified and not world.player.simplified, "pray: both are outside again")
 			check(two.global_translation.distance_to(seen) < 6.0 and world.player.global_translation.distance_to(seen) < 8.0 and world.camera_rig.cab == null, "pray: where they came from")
+			continue
+		if kind == "inside":
+			check(world.pastimes.kind == "inside" and world.pastimes.outings.room == world.pastimes2.outings.room and world.pastimes.outings.room != null, "inside: both look round")
+			check(world.player.global_translation.distance_to(two.global_translation) > 0.8, "inside: next to each other")
+			for i in 2:
+				if world.pastimes2.kind != "":
+					world.pastimes2.interact()
+			yield(_wait(30), "completed")
+			check(world.pastimes.kind == "" and world.pastimes2.kind == "" and not two.simplified and not world.player.simplified and world.camera_rig.cab == null, "inside: both are outside again")
+			check(two.global_translation.distance_to(seen) < 6.0 and world.player.global_translation.distance_to(seen) < 8.0, "inside: where they came from")
 			continue
 		check(world.pastimes.kind == "" and (not world.player.simplified or kind in ["fly", "pilot"]), "%s: the first one stays free" % kind)
 		if kind in ["sit", "picnic", "swim", "camp", "festival", "bounce", "ball", "pray", "clean", "kite"]:

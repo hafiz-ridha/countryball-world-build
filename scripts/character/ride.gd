@@ -174,6 +174,5 @@ func _ground(at: Vector3):
 
 
 func _may_stand(at: Vector3):
-	var edge = world.terrain.half_size
-	return abs(at.x) < edge.x - 4.0 and abs(at.z - world.terrain.MIDDLE) < edge.y - 4.0 and world.terrain.height_at(at.x, at.z) > world.config["water_level"] + 0.25 \
+	return world.terrain.whole().grow(-4.0).has_point(Vector2(at.x, at.z)) and world.terrain.height_at(at.x, at.z) > world.config["water_level"] + 0.25 \
 			and abs(world.terrain.height_at(at.x, at.z) - translation.y) < 2.2

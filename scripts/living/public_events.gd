@@ -8,7 +8,9 @@ signal ended(event)
 signal sound(name, at)
 
 const BUNTING_SPAN = 13.0
-const BURSTS = 5
+const BURSTS = 7
+## Seconds a rocket climbs.
+const CLIMB = 0.95
 
 ## The running event, or an empty dictionary.
 var current = {}
@@ -32,6 +34,8 @@ var _bunting_key = ""
 var _bursts: Array = []
 var _next_burst: int = 0
 var _burst_in: float = 0.0
+## Rockets on their way: [node, from, to, 0..1].
+var _rockets: Array = []
 
 
 func setup(data: Dictionary, objects, clock, weather):
@@ -79,6 +83,8 @@ func restart():
 
 
 func _process(delta: float):
+	if not _rockets.empty():
+		_fly_rockets(delta)
 	var next = {}
 	var place
 	for event in _events:
@@ -131,23 +137,60 @@ func release():
 	_held_at = null
 
 
-## One burst above this place, high enough to be seen from below.
+## A rocket from this box. It climbs with a tail of light and bursts in the part
+## of the sky one is looking at, so that whoever lit it sees it.
 func launch_from(at: Vector3):
-	_launch()
-	var burst = _bursts[posmod(_next_burst - 1, BURSTS)]
-	burst.global_translation = at + Vector3(rand_range(-5, 5), rand_range(13, 18), rand_range(-14, -8))
-	burst.restart()
+	var from = at + Vector3(rand_range(-0.4, 0.4), 1.0, rand_range(-0.2, 0.2))
+	var goal = at + Vector3(rand_range(-5, 5), rand_range(12, 16), rand_range(-5, 5))
+	var camera = get_viewport().get_camera()
+	if camera != null and camera.global_translation.distance_to(at) < 60.0:
+		var eye = camera.global_translation
+		var way = Vector3(0, 0, -rand_range(24, 29)).rotated(Vector3.UP, camera.global_rotation.y + rand_range(-0.42, 0.42))
+		goal = eye + way
+		goal.y = max(eye.y + rand_range(4.0, 7.5), at.y + 9.0)
+	var rocket = MeshInstance.new()
+	var kit = MeshKit.new()
+	kit.cylinder(Vector3(0, -2.6, 0), 0.02, 0.13, 2.6, 6, MeshKit.lamp(Color("ffb84a")))
+	kit.blob(Vector3.ZERO, Vector3(0.2, 0.32, 0.2), MeshKit.lamp(Color("fff3c4")))
+	rocket.mesh = kit.commit()
+	rocket.cast_shadow = GeometryInstance.SHADOW_CASTING_SETTING_OFF
+	add_child(rocket)
+	rocket.global_translation = from
+	_rockets.append([rocket, from, goal, 0.0])
+	emit_signal("sound", "pop", at)
+
+
+func _fly_rockets(delta: float):
+	for rocket in _rockets.duplicate():
+		rocket[3] += delta / CLIMB
+		var t = min(rocket[3], 1.0)
+		var node = rocket[0]
+		var before = node.global_translation
+		# Straight up at first, then over to its place.
+		var now = Vector3(lerp(rocket[1].x, rocket[2].x, t * t), lerp(rocket[1].y, rocket[2].y, 1.0 - (1.0 - t) * (1.0 - t)), lerp(rocket[1].z, rocket[2].z, t * t))
+		var up = now - before
+		if up.length() > 0.01:
+			up = up.normalized()
+			var side = up.cross(Vector3(0.31, 0.11, 0.94)).normalized()
+			node.global_transform = Transform(Basis(side, up, side.cross(up)), now)
+		if t >= 1.0:
+			_rockets.erase(rocket)
+			node.queue_free()
+			_burst_at(rocket[2])
 
 
 ## Bursts go off at a distance, in the part of the sky the player looks at.
 func _launch():
-	var burst = _bursts[_next_burst]
-	_next_burst = (_next_burst + 1) % BURSTS
 	var camera = get_viewport().get_camera()
 	var turn = camera.global_rotation.y if camera != null else 0.0
 	var from = camera.global_translation if camera != null else venue.global_translation
-	burst.global_translation = Vector3(from.x, rand_range(15, 25), from.z) \
-			+ Vector3(0, 0, rand_range(-62, -48)).rotated(Vector3.UP, turn + rand_range(-0.6, 0.6))
+	_burst_at(Vector3(from.x, rand_range(15, 25), from.z) + Vector3(0, 0, rand_range(-62, -48)).rotated(Vector3.UP, turn + rand_range(-0.6, 0.6)))
+
+
+func _burst_at(place: Vector3):
+	var burst = _bursts[_next_burst]
+	_next_burst = (_next_burst + 1) % BURSTS
+	burst.global_translation = place
 	var color: Color = U.pick([Color("ff5a4a"), Color("ffd24a"), Color("6fe07a"), Color("6fc3ff"), Color("ff8ae0"), Color("ffffff")])
 	burst.color = color
 	burst.restart()

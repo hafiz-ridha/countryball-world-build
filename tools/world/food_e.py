@@ -91,8 +91,52 @@ for i, name, en, about, about_en, needs, c, top, a, b in [
     ("jus_hijau", "Jus Hijau", "Green smoothie", "Bayam dan apel. Rasanya manis, lho!", "Spinach and apple. It really is sweet!", "spinach apple kiwi", "#6fb84a", "#a8dc70", "#6fb04c", "#c8ec90")]:
     H("blender", i, name, en, about, about_en, needs, juice(c, top, SL(a, b)), True)
 
+H("pot", "teh_hangat", "Teh Hangat", "Hot tea", "Daun teh diseduh air panas sampai wangi.", "Tea leaves in hot water, and what a lovely smell.", "tea water", F().cup("#f6f2e8", "#b8662a", True, .1, .11).ring(0, .125, 0, .1, .014, "#6fb04c", 10).steam(.0), True)
+H("pot", "teh_manis", "Teh Manis", "Sweet tea", "Teh hangat dengan gula. Diaduk dulu, ya!", "Warm tea with sugar. Stir it first!", "tea sugar water", F().mug("#6fb7e6", "#b8662a", None, None).steam(.0), True)
+
 # Dishes that were there already and that this tool makes as well.
 ALSO = {"fruit_juice": "blender", "orange_juice": "blender", "apple_juice": "blender", "mango_juice": "blender", "pomegranate_juice": "blender", "pancakes": "pan", "satay": "grill", "guacamole": "bowl"}
+# Dishes of the countries: the tool, and what must be in for it to be that dish.
+# Without a second part the first thing on its list is enough.
+KEY = {"bubur_ayam": ["rice", "chicken"], "satay": ["chicken", "peanut"]}
+for tool, dishes in {
+    "pan": """mie_goreng, nasi_goreng, chow_mein:noodle carrot, hokkien_mee:noodle shrimp, pad_thai:noodle peanut, char_kway_teow:noodle shrimp egg, japchae:noodle spinach, yangzhou_rice:rice shrimp,
+        thai_fried_rice:rice pineapple, martabak:flour chocolate, okonomiyaki:cabbage flour, spring_rolls:flour cabbage carrot, roti_prata:flour butter, crepes:flour milk, quesadillas:flour cheese, churros:flour sugar,
+        donuts:flour sugar milk, menemen:egg tomato, mapo_tofu:tofu beef, bulgogi, geschnetzeltes:beef cream, milanesa:beef egg, hamburger:bread beef, croque_monsieur:bread cheese, kaya_toast, tempura:shrimp pumpkin,
+        korean_chicken:chicken honey, chicken_parma:chicken tomato, fried_chicken:chicken flour spice, fish_and_chips:fish potato, rosti:potato butter, coxinha:chicken potato, bangers_mash, english_breakfast:egg sausage,
+        ratatouille:eggplant, pastel:flour cheese beef, whitebait_fritters:fish egg, brigadeiro:chocolate,
+        roti_canai:flour lentil, pecel_lele:fish chili, falafel, taboon, takoyaki:octopus flour, taiyaki:flour bean, hotteok:flour nut, chilli_crab, regag:flour cheese egg, luqaimat:flour date honey, taameya:bean herb, msemen:flour honey, baghrir:flour wheat, briouat:flour nut, chebakia:flour honey sesame,
+        vetkoek:flour beef oil, koeksisters:flour sugar oil, chakalaka:bean carrot, corn_dog:sausage corn, beavertails:flour sugar spice, poutine:potato cheese, burritos:flour beef rice, chilaquiles:corn tomato, acaraje:bean shrimp, farofa:flour butter egg, balaleet:noodle sugar""",
+    "pot": """mie_ayam:noodle chicken, soto:chicken noodle spice, bakso:beef noodle, ramen:noodle soy, udon:noodle fish, laksa:noodle coconut, rendang:beef coconut, massaman:beef potato coconut, rawon, gudeg, nasi_lemak:rice coconut,
+        kabsa:rice chicken spice, chicken_rice:rice chicken ginger, ketupat, risotto:rice cheese, tteokbokki:rice chili, mango_sticky_rice:mango rice, green_curry:chicken coconut, tom_yum, hot_pot:beef mushroom, feijoada:bean beef,
+        moqueca:fish coconut, onion_soup, fondue, hot_chocolate, dulce_de_leche, jiaozi:flour cabbage, baozi, boil_up:beef potato spinach,
+        mandi:rice lamb, jareesh:wheat milk, maqluba:rice eggplant, qidreh:rice lamb chickpea, warak_dawali:leaf rice, soba:noodle seaweed, mochi:rice bean, mandu:flour beef cabbage, songpyeon:rice sesame, tangyuan:rice sesame, xiaolongbao:flour chicken ginger, boat_noodles:noodle beef bean, manti:flour beef milk,
+        turkish_delight:sugar rose, machboos:rice fish, harees:wheat chicken, madrooba:rice chicken milk, koshari:pasta rice, ful:bean lemon, molokhia:leaf chicken, mahshi:pepper rice, fattah:rice bread, om_ali:bread milk, tagine, couscous:wheat carrot, harira:lentil, rfissa:chicken lentil,
+        bobotie:beef leaf, bunny_chow:bread beef potato, pap:corn, cape_malay_curry:lamb apricot, spaghetti, gnocchi:potato flour, ravioli:pasta spinach, alplermagronen:pasta potato, swiss_chocolate:chocolate sugar, mac_and_cheese:pasta cheese, tamales:corn chicken leaf, locro:corn beef,
+        mint_tea:tea herb, arabic_coffee:coffee spice, teh_tarik:tea milk, kopi, kopi_tarik:coffee milk, matcha, green_tea, sujeonggwa:ginger spice, yuzu_tea:tea honey, yuzu_drink:lemon honey, barley_tea, kopi_o, chinese_tea, jasmine_tea:tea flower, oolong_tea:tea honey, soy_milk, turkish_tea, turkish_coffee,
+        karak:tea milk spice, karkade:flower sugar, sahlab:milk coconut, rooibos:tea honey, breakfast_tea:tea milk, earl_grey:tea orange, cafe_au_lait:coffee milk, espresso, cappuccino:coffee milk, swiss_hot_chocolate:chocolate cream, herbal_tea:flower herb, apple_cider:apple spice,
+        mexican_chocolate:chocolate chili, mate:herb water, submarino:milk chocolate, flat_white:coffee milk, milo:chocolate milk, es_teh:tea ice, iced_tea:tea ice, thai_tea:tea milk ice, thai_coffee:coffee ice, iced_coffee:coffee ice cream, mageu:corn sugar""",
+    "grill": """yakitori:chicken onion, hot_dog:sausage bread tomato, choripan:sausage bread herb, bbq_ribs:beef honey, elote:corn cheese, bruschetta:bread tomato, pizza, provoleta, doner:beef bread, onigiri, hangi:chicken potato pumpkin, barramundi:fish herb,
+        manakish:flour herb, maamoul:flour date, musakhan:chicken bread, knafeh:cheese sugar, peking_duck, mooncake:flour bean, pide:flour cheese egg beef, lahmacun:flour beef tomato, kofte:beef bread onion, borek:flour cheese spinach,
+        simit:flour sesame, baklava:flour nut, chebab:flour date egg, aish_baladi:wheat flour, khobz:flour wheat, hawawshi:bread beef pepper, basbousa:flour coconut, pastilla:flour chicken nut, boerewors:beef spice, biltong:beef herb, melktert:milk flour egg,
+        cornish_pasty:flour beef potato, croissant:flour butter milk, baguette:flour water, quiche:egg cheese flour, scones:flour berry butter, victoria_sponge:flour berry egg, yorkshire_pudding:flour egg milk, roast_dinner:beef potato carrot, shepherds_pie:lamb potato, cottage_pie:beef potato cheese,
+        macarons:nut egg, eclair:flour chocolate egg, tarte_tatin:apple flour sugar, focaccia:flour oil herb, lasagna:pasta beef, raclette:cheese potato, zopf:flour butter egg milk, nusstorte:nut flour, apple_pie:apple flour, cheesecake:cheese berry,
+        butter_tarts:butter egg, tourtiere:beef flour onion, montreal_bagel:flour sesame honey, peameal:bread beef mustard, maple_cookies:maple flour, bannock:flour berry butter, tacos:corn beef, enchiladas:corn chicken, tres_leches:milk egg flour cream,
+        pao_de_queijo:cheese flour, churrasco:beef oil, asado:beef spice, empanadas:flour beef egg, alfajores:flour coconut milk, medialunas:flour butter sugar, meat_pie:beef flour tomato, sausage_roll:flour beef egg, lamington:flour chocolate coconut, anzac_biscuits:oat coconut, vegemite_toast:bread butter, rewena:potato flour""",
+    "bowl": """gado_gado:cabbage peanut, som_tam:papaya tomato, kimchi:cabbage chili, ice_kachang, cendol:ice coconut, acai_bowl:berry banana,
+        shawarma:bread chicken, kurma, hummus:chickpea sesame, fatteh:chickpea bread, sushi:rice fish, bibimbap:rice egg spinach, kimbap:rice seaweed carrot, tiramisu:coffee cream, birchermuesli:oat, nanaimo_bars:chocolate coconut, pavlova:egg berry, fairy_bread:bread sugar, gelato:milk berry, hokey_pokey:milk honey sugar""",
+    "blender": """milo_dino:chocolate ice, lemonade:lemon ice, coconut_water, ayran, tamarind_juice, sugarcane, es_jeruk:orange ice, air_mineral, sirap_bandung, lemon_mint:lemon herb, mugicha, ramune:lemon sugar, sikhye:rice sugar, bandung, butterfly_pea:flower ice, plum_juice, salgam:carrot ice,
+        jallab:date grape, laban:milk ice, date_drink:date milk, almond_milk:nut milk, avocado_smoothie, ginger_beer:ginger lemon, orangina:orange water, limonata, rivella:milk sugar, milk, milkshake:milk berry, root_beer:sugar spice, maple_water, berry_juice, horchata:rice milk, agua_fresca, jamaica:flower ice,
+        tamarindo:tamarind chili, guarana:berry sugar, acai_smoothie:berry banana, lemon_squash:lemon sugar, lemon_paeroa:lemon sugar, feijoa_juice, fruit_smoothie:kiwi banana""",
+}.items():
+    for d in dishes.split(","):
+        d, _, key = d.strip().partition(":")
+        ALSO[d] = tool
+        if key: KEY[d] = key.split()
+# Known everywhere: these come before a dish of another country that fits as well.
+COMMON = ["mie_goreng", "nasi_goreng", "pancakes", "hamburger", "pizza", "spaghetti", "hot_chocolate", "kopi", "kopi_tarik", "es_teh", "es_jeruk", "lemonade", "orange_juice", "apple_juice", "mango_juice", "croissant", "donuts", "milk", "soy_milk"]
+# What it becomes when nothing on any list fits: by what most of it is.
+MOSTLY = {"pot": {"greens": "sup_sayur"}, "pan": {"greens": "tumis_sayur"}, "grill": {"greens": "sate_sayur", "fruit": "sate_buah"}, "bowl": {"greens": "salad_sayur", "fruit": "salad_buah"}, "blender": {"greens": "jus_hijau", "fruit": "fruit_juice"}}
 ANY = {"pot": "sup_campur", "pan": "tumis_campur", "grill": "bakar_campur", "bowl": "salad_campur", "blender": "fruit_juice"}
 FRESH = {
  "apple": ("Renyah dan manis. Ada yang merah, hijau, dan kuning.", "Crunchy and sweet. There are red, green and yellow ones."), "banana": ("Kupas kulitnya, lalu makan. Penuh tenaga!", "Peel it and eat it. Full of energy!"),
@@ -112,4 +156,7 @@ FRESH = {
  "pepper": ("Manis dan tidak pedas.", "Sweet, and not hot at all."), "mushroom": ("Bukan tumbuhan dan bukan hewan, tapi jamur!", "Not a plant and not an animal, but a fungus!"), "green_bean": ("Polong hijau yang renyah.", "Crunchy green pods."),
  "radish": ("Putih, renyah, dan sedikit pedas.", "White, crunchy and a little sharp."), "zucchini": ("Saudara dekat labu.", "A close cousin of the pumpkin.")}
 MORE = ["chicken", "fish", "shrimp", "squid", "beef", "sausage", "egg", "tofu", "bean", "rice", "noodle", "bread", "flour", "garlic", "onion", "ginger", "chili", "herb", "spice", "soy", "oil", "butter", "cheese", "milk", "cream", "water", "ice", "honey", "sugar", "chocolate", "peanut", "mustard"]
+DRINKS = ["tea", "coffee", "matcha", "barley", "flower", "rose", "tamarind", "cane", "milk", "water", "ice", "sugar"]
+EXTRA = {"fruit": ["plum", "date", "apricot", "feijoa"], "greens": ["pea", "sprout"], "main": ["pasta", "lamb", "duck", "crab", "octopus", "chickpea", "lentil"], "taste": ["nut", "sesame", "seaweed", "leaf", "wheat", "maple", "oat"]}
 SWEET = ["milk", "ice", "honey", "sugar", "chocolate", "water"]
+MAIN = ["chicken", "fish", "shrimp", "squid", "beef", "sausage", "egg", "tofu", "rice", "noodle", "bread", "bean", "cheese"]

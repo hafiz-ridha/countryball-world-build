@@ -68,6 +68,13 @@ func _use(object, words: String):
 	world.player.teleport(object.global_transform.xform(Vector3(0, 0.1, size.y * 0.5 + 0.9)))
 	yield(_wait(14), "completed")
 	if p.prompt() != U.t(words):
+		# An animal can stand there just as well; step back once.
+		for animal in world.life.animals.get_children():
+			if animal is Spatial and animal.global_translation.distance_to(world.player.global_translation) < 3.0:
+				print("   beside ", animal.name, " at ", animal.global_translation)
+		world.player.teleport(object.global_transform.xform(Vector3(0, 0.1, size.y * 0.5 + 0.9)))
+		yield(_wait(14), "completed")
+	if p.prompt() != U.t(words):
 		print("   no prompt: kind '", p.kind, "' near ", p.near, " player ", world.player.global_translation, " object ", object.global_translation, " simplified ", world.player.simplified, " enabled ", world.controller.enabled, " overlay ", world.hud.overlay)
 	check(p.prompt() == U.t(words), "it says %s (%s)" % [words, p.prompt()])
 	p.interact()
@@ -76,7 +83,7 @@ func _use(object, words: String):
 
 func _ready():
 	OS.vsync_enabled = false
-	SaveManager.root = "TestOutings%s" % OS.get_process_id()
+	SaveManager.root = "TestOutings%s" % (str(OS.get_process_id()) + "_" + str(OS.get_unix_time()))
 	shots = "shots" in OS.get_cmdline_args()
 	seed(3)
 	world = TestCountry.create()
@@ -265,12 +272,29 @@ func _play():
 	check(p.kind == "camp", "one sits by the fire")
 	var box = _place("firework_box", -14, 8)
 	yield(_use(box, "Nyalakan kembang api"), "completed")
-	yield(_press(3, 50), "completed")
-	yield(_shot("fireworks"), "completed")
-	var on = 0
-	for burst in world.life.events._bursts:
-		on += int(burst.emitting)
-	check(p.kind == "fireworks" and on > 0, "fireworks go up")
+	var seen = {}
+	var rockets = 0
+	for i in 400:
+		if i >= 230 and i % 50 == 0:
+			p.press()
+		yield(get_tree(), "physics_frame")
+		if i == 95:
+			yield(_shot("fireworks_rocket"), "completed")
+		if i == 160:
+			yield(_shot("fireworks"), "completed")
+		rockets = max(rockets, world.life.events._rockets.size())
+		var eye = world.camera_rig.camera
+		for burst in world.life.events._bursts:
+			if burst.emitting and not eye.is_position_behind(burst.global_translation):
+				var on_screen = eye.unproject_position(burst.global_translation) / eye.get_viewport().get_visible_rect().size
+				if Rect2(0.04, 0.02, 0.92, 0.7).has_point(on_screen):
+					seen[burst.global_translation] = i
+	check(p.kind == "fireworks" and rockets > 0, "rockets climb from the box")
+	var first = 999
+	for at in seen:
+		first = min(first, seen[at])
+	check(seen.size() >= 5, "bursts in the picture, some by themselves and one for each press (%d)" % seen.size())
+	yield(_shot("fireworks_more"), "completed")
 	p.interact()
 	yield(_wait(5), "completed")
 	check(p.kind == "" and not world.player.simplified, "and one press ends it")

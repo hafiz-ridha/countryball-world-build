@@ -193,6 +193,7 @@ func _show_tab(id: String):
 					_add(choice[1], "%sitem_%s.png" % [folder, choice[0]], "_put_on", choice)
 	_colors.visible = not (id in ["gallery", "liked", "own", "eyes", "brows", "cheeks"])
 	_own_row.visible = id == "own"
+	UiTheme.keep_rows(_grid)
 	_scroll.scroll_vertical = 0
 	_say("")
 	if id == "own" and _grid.get_child_count() == 0:

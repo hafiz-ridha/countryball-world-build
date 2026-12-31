@@ -1,13 +1,20 @@
 extends Node
 ## Run: godot --no-window --path . res://tests/bake.tscn
 ## Writes assets/baked: every model in every colour and shape, and the terrains.
-## Run it again after changing a model or a terrain.
+## Run it again after changing a model or a terrain. With "-- tools" it only adds
+## the pots and pans and leaves every other file as it is.
 
 
 func _ready():
 	OS.vsync_enabled = false
 	SaveManager.root = "BakeSaves"
 	U.make_dir(Baked.FOLDER)
+	if "tools" in OS.get_cmdline_args():
+		St.baking = true
+		_bake_tools()
+		print("%d files" % U.files_at(Baked.FOLDER).size())
+		get_tree().quit()
+		return
 	for file in U.files_at(Baked.FOLDER):
 		if file.ends_with(".res"):
 			U.remove(Baked.FOLDER + file)
@@ -38,8 +45,19 @@ func _ready():
 	for name in JsonData.load_dict("res://data/models/food.json"):
 		ModelLibrary.get_model(name, Color.white)
 	ModelLibrary.get_model("prayer_hall", Color.white)
+	_bake_tools()
 	print("%d files" % U.files_at(Baked.FOLDER).size())
 	get_tree().quit()
+
+
+func _bake_tools():
+	for name in JsonData.load_dict("res://data/models/blocks.json"):
+		if name.begins_with("tool_"):
+			ModelLibrary.get_model(name, Color.white)
+	for name in JsonData.load_dict("res://data/models/food.json"):
+		ModelLibrary.get_model(name, Color.white)
+	for name in JsonData.load_dict("res://data/models/rooms.json"):
+		ModelLibrary.get_model(name, Color.white)
 
 
 ## Everything that drives, sails, flies and walks.

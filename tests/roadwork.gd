@@ -22,7 +22,7 @@ func _wait(frames: int):
 
 func _ready():
 	OS.vsync_enabled = false
-	SaveManager.root = "TestRoadwork%s" % OS.get_process_id()
+	SaveManager.root = "TestRoadwork%s" % (str(OS.get_process_id()) + "_" + str(OS.get_unix_time()))
 	seed(5)
 	world = TestCountry.create()
 	add_child(world)

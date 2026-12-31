@@ -71,26 +71,94 @@ static func tool_of(id: String):
 	return book()["foods"][dish].get("tool", book()["cook"]["also"].get(dish, "pot"))
 
 
-## What comes out when these things meet in this tool. There is always a dish:
-## the one that fits best, or a bit of everything.
-static func cook(tool_id: String, inside: Array):
+## How much a thing makes a dish what it is: [it is on the list, it is in but
+## not on the list, it is on the list but not in].
+const WEIGHTS = {"base": [6.0, -8.0, -1.5], "main": [6.0, -5.0, -1.5], "greens": [2.0, -1.0, -0.2], "fruit": [3.0, -2.0, -0.6], "taste": [1.0, -0.3, -0.2], "drink": [6.0, -4.0, -1.5]}
+## Noodles are noodles, whatever they are cooked in.
+const WET = ["pot", "blender"]
+const NEXT_TOOLS = {"pot": ["pan"], "pan": ["pot", "grill"], "grill": ["pan", "pot"], "bowl": [], "blender": []}
+
+
+static func _shelf_of(need: String):
+	if need in ["noodle", "rice", "bread"]:
+		return "base"
+	if need in ["milk", "water", "ice", "sugar"]:
+		return "taste"
+	var shelves = book()["cook"]["shelves"]
+	for shelf in shelves:
+		if need in shelves[shelf]:
+			return shelf
+	return "taste"
+
+
+## What must be in before it may be called by this name.
+static func key_of(dish: String):
+	return book()["cook"]["key"].get(dish, [book()["foods"][dish]["needs"][0]])
+
+
+## What comes out when these things meet in this tool: the dish that is closest
+## to what is in. A dish of the country itself wins from one that fits as well.
+static func cook(tool_id: String, inside: Array, country_name: String = ""):
 	var data = book()["cook"]
-	var best = data["any"][tool_id]
-	var most = -1
+	var own = book()["menus"].get(country_name, [])
+	var mix = book()["foods"][data["any"][tool_id]]["needs"]
+	var all_in = inside.size() == mix.size()
+	for one in mix:
+		all_in = all_in and one in inside
+	if all_in:
+		return "food:" + data["any"][tool_id]
+	var best = ""
+	var most = -1000.0
 	for dish in data["home"] + data["also"].keys():
-		if tool_of("food:" + dish) != tool_id:
+		var its_tool = tool_of("food:" + dish)
+		var drink = book()["foods"][dish]["drink"]
+		var score = 0.0
+		if its_tool != tool_id:
+			# From another tool only drinks, and what is really about its meat, rice or noodles.
+			if drink and tool_id in WET and its_tool in WET:
+				score = -1.2
+			elif not drink and its_tool in NEXT_TOOLS[tool_id] and _shelf_of(key_of(dish)[0]) in ["base", "main"]:
+				score = -30.0
+			else:
+				continue
+		if dish == data["any"][its_tool] and its_tool != "blender":
+			continue
+		var fits = true
+		for one in key_of(dish):
+			fits = fits and one in inside
+		if not fits:
 			continue
 		var needs = book()["foods"][dish]["needs"]
-		if not (needs[0] in inside):
-			continue
-		var score = 0
+		var missing = 0
 		for one in inside:
-			score += 4 if one in needs else -4
-		score -= needs.size()
+			score += WEIGHTS[_shelf_of(one)][0 if one in needs else 1]
+			missing += int(not one in needs)
+		for one in needs:
+			if not one in inside:
+				score += WEIGHTS[_shelf_of(one)][2]
+				missing += 1
+		var near = dish in own or dish in data["home"]
+		score += (3.0 if missing == 0 and near else 0.0) + (0.9 if dish in own else (0.5 if near or dish in data["common"] else 0.0))
 		if score > most:
 			most = score
 			best = dish
-	return "food:" + best
+	if best != "":
+		return "food:" + best
+	var counts = {"greens": 0, "fruit": 0}
+	for one in inside:
+		if counts.has(_shelf_of(one)):
+			counts[_shelf_of(one)] += 1
+	var most_of = "greens" if counts["greens"] >= counts["fruit"] else "fruit"
+	return "food:" + (data["mostly"][tool_id].get(most_of, data["any"][tool_id]) if counts[most_of] > 0 else data["any"][tool_id])
+
+
+## The recipes of this tool: what this country is known for, then home cooking.
+func recipes(tool_id: String):
+	var result = []
+	for id in ids() + home_ids():
+		if tool_of(id) == tool_id and not id in result:
+			result.append(id)
+	return result
 
 
 static func need_name(need: String):

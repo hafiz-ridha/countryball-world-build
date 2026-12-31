@@ -1,0 +1,989 @@
+{
+ "school": {
+  "name": "Sekolah",
+  "host": "Bu Guru",
+  "hat": [
+   "graduate",
+   "#1d1d22"
+  ],
+  "more": [
+   "glasses",
+   "#22242a"
+  ],
+  "shows": [
+   {
+    "model": "show_planets",
+    "name": "Tata Surya",
+    "text": "Matahari ada di tengah. Bumi dan tujuh planet lain mengelilinginya. Bumi butuh satu tahun untuk satu putaran.",
+    "sound": "ding",
+    "radius": 1.0,
+    "at": [
+     -4.9,
+     -3.0,
+     0
+    ]
+   },
+   {
+    "model": "show_board",
+    "name": "Papan Tulis",
+    "text": "Dua apel ditambah tiga apel jadi berapa? Ayo hitung: satu, dua, tiga, empat, lima!",
+    "sound": "ding",
+    "radius": 1.3,
+    "at": [
+     -1.65,
+     -3.2,
+     0
+    ]
+   },
+   {
+    "model": "show_globe",
+    "name": "Globe",
+    "text": "Bumi itu bulat seperti Countryball! Warna biru adalah laut, dan laut lebih luas daripada daratan.",
+    "sound": "pop",
+    "radius": 0.8,
+    "at": [
+     1.65,
+     -3.2,
+     0
+    ]
+   },
+   {
+    "model": "show_microscope",
+    "name": "Mikroskop",
+    "text": "Mikroskop membuat benda yang sangat kecil terlihat besar, misalnya bagian-bagian daun.",
+    "sound": "pop",
+    "radius": 0.9,
+    "at": [
+     4.9,
+     -3.0,
+     0
+    ]
+   },
+   {
+    "model": "show_abacus",
+    "name": "Sempoa",
+    "text": "Sempoa adalah alat hitung kuno. Geser maniknya untuk menambah dan mengurangi.",
+    "sound": "pop",
+    "radius": 1.0,
+    "at": [
+     -5.7,
+     0.3,
+     60
+    ]
+   },
+   {
+    "model": "show_paint",
+    "name": "Mencampur Warna",
+    "text": "Merah dan kuning jadi jingga. Kuning dan biru jadi hijau. Merah dan biru jadi ungu.",
+    "sound": "splash",
+    "radius": 1.0,
+    "at": [
+     5.7,
+     0.3,
+     -60
+    ]
+   }
+  ],
+  "props": [
+   [
+    -3.3,
+    -0.3,
+    0.75
+   ]
+  ],
+  "desk": [
+   0,
+   -0.3,
+   0
+  ]
+ },
+ "hospital": {
+  "name": "Rumah Sakit",
+  "host": "Dokter",
+  "hat": [
+   "headband",
+   "#f4f1ea"
+  ],
+  "more": [
+   "necktie",
+   "#2f8f9a"
+  ],
+  "shows": [
+   {
+    "model": "show_xray",
+    "name": "Foto Rontgen",
+    "text": "Foto rontgen memperlihatkan tulang di dalam tubuh. Difotonya sebentar dan tidak sakit.",
+    "sound": "shutter",
+    "radius": 0.9,
+    "at": [
+     -4.9,
+     -3.0,
+     0
+    ]
+   },
+   {
+    "model": "show_stethoscope",
+    "name": "Stetoskop",
+    "text": "Dengan stetoskop, dokter mendengar detak jantung. Dug-dug, dug-dug!",
+    "sound": "drum",
+    "radius": 0.9,
+    "at": [
+     -1.65,
+     -3.2,
+     0
+    ]
+   },
+   {
+    "model": "show_scale",
+    "name": "Timbangan dan Pengukur Tinggi",
+    "text": "Alat ini mengukur berat dan tinggi. Anak-anak terus bertumbuh, jadi angkanya berubah.",
+    "sound": "ding",
+    "radius": 0.8,
+    "at": [
+     1.65,
+     -3.2,
+     0
+    ]
+   },
+   {
+    "model": "show_sink",
+    "name": "Cuci Tangan",
+    "text": "Pakai sabun, gosok sela jari sekitar 20 detik, lalu bilas. Kuman pun pergi!",
+    "sound": "splash",
+    "radius": 0.9,
+    "at": [
+     4.9,
+     -3.0,
+     0
+    ]
+   },
+   {
+    "model": "show_bed",
+    "name": "Tempat Tidur Pasien",
+    "text": "Orang sakit beristirahat di sini. Banyak istirahat dan minum air membantu tubuh pulih.",
+    "sound": "pop",
+    "radius": 1.2,
+    "at": [
+     -5.7,
+     0.3,
+     60
+    ]
+   },
+   {
+    "model": "show_firstaid",
+    "name": "Kotak P3K",
+    "text": "Isinya perban dan plester untuk luka kecil. Kalau terluka, beri tahu orang dewasa, ya.",
+    "sound": "ding",
+    "radius": 0.9,
+    "at": [
+     5.7,
+     0.3,
+     -60
+    ]
+   }
+  ],
+  "props": [
+   [
+    -5.6,
+    2.7,
+    0.95
+   ],
+   [
+    5.6,
+    2.7,
+    0.95
+   ]
+  ],
+  "desk": [
+   0,
+   0.2,
+   0
+  ]
+ },
+ "fire_station": {
+  "name": "Kantor Pemadam Kebakaran",
+  "host": "Petugas Pemadam",
+  "hat": [
+   "helmet",
+   "#e0402f"
+  ],
+  "more": [
+   "vest",
+   "#e4872e"
+  ],
+  "shows": [
+   {
+    "model": "drive_fire_truck",
+    "name": "Mobil Pemadam",
+    "text": "Mobil ini membawa air, selang, dan tangga. Kalau sirenenya berbunyi, mobil lain memberi jalan.",
+    "sound": "siren",
+    "radius": 1.9,
+    "at": [
+     -4.1,
+     -1.9,
+     30
+    ]
+   },
+   {
+    "model": "show_pole",
+    "name": "Tiang Luncur",
+    "text": "Petugas meluncur lewat tiang supaya cepat sampai di mobil. Wuss!",
+    "sound": "pop",
+    "radius": 0.8,
+    "at": [
+     0.3,
+     -3.2,
+     0
+    ]
+   },
+   {
+    "model": "show_suit",
+    "name": "Baju Tahan Panas",
+    "text": "Baju tebal dan helm melindungi petugas dari panas. Garis terangnya terlihat saat gelap.",
+    "sound": "ding",
+    "radius": 0.8,
+    "at": [
+     2.5,
+     -3.2,
+     0
+    ]
+   },
+   {
+    "model": "show_hose",
+    "name": "Selang Air",
+    "text": "Air menyembur kuat dari selang untuk memadamkan api dari jauh.",
+    "sound": "splash",
+    "radius": 0.9,
+    "at": [
+     4.9,
+     -3.0,
+     0
+    ]
+   },
+   {
+    "model": "show_alarm",
+    "name": "Alarm Kebakaran",
+    "text": "Kalau alarm berbunyi, tetap tenang, keluar lewat pintu, lalu berkumpul di luar.",
+    "sound": "bell",
+    "radius": 0.8,
+    "at": [
+     -5.9,
+     2.0,
+     60
+    ]
+   },
+   {
+    "model": "show_extinguisher",
+    "name": "Alat Pemadam Api",
+    "text": "Tabung merah ini dipakai orang dewasa untuk memadamkan api kecil. Jangan bermain api, ya.",
+    "sound": "splash",
+    "radius": 0.8,
+    "at": [
+     5.7,
+     0.3,
+     -60
+    ]
+   }
+  ],
+  "props": [],
+  "desk": [
+   0.6,
+   0.3,
+   0
+  ]
+ },
+ "police_station": {
+  "name": "Kantor Polisi",
+  "host": "Pak Polisi",
+  "hat": [
+   "cap",
+   "#2f5f9a"
+  ],
+  "more": [
+   "necktie",
+   "#1d1d22"
+  ],
+  "shows": [
+   {
+    "model": "drive_police_car",
+    "name": "Mobil Polisi",
+    "text": "Polisi berkeliling supaya semua orang aman. Lampunya menyala saat harus cepat datang menolong.",
+    "sound": "siren",
+    "radius": 1.5,
+    "at": [
+     -4.5,
+     -2.2,
+     35
+    ]
+   },
+   {
+    "model": "show_trafficlight",
+    "name": "Lampu Lalu Lintas",
+    "text": "Merah berhenti, kuning bersiap, hijau boleh jalan. Lihat kiri dan kanan dulu, ya!",
+    "sound": "ding",
+    "radius": 0.7,
+    "at": [
+     -1.0,
+     -3.4,
+     0
+    ]
+   },
+   {
+    "model": "show_crossing",
+    "name": "Zebra Cross",
+    "text": "Menyeberang jalan di garis putih ini. Gandeng tangan orang dewasa dan tunggu mobil berhenti.",
+    "sound": "horn",
+    "radius": 1.3,
+    "at": [
+     2.0,
+     -3.1,
+     0
+    ]
+   },
+   {
+    "model": "show_radio",
+    "name": "Radio Polisi",
+    "text": "Lewat radio, polisi bicara dengan temannya yang jauh. Kresek... siap, segera ke sana!",
+    "sound": "bell",
+    "radius": 0.9,
+    "at": [
+     4.9,
+     -3.0,
+     0
+    ]
+   },
+   {
+    "model": "show_cones",
+    "name": "Kerucut Jalan",
+    "text": "Kerucut oranye memberi tahu: hati-hati, ada pekerjaan di jalan. Lewat sampingnya, ya.",
+    "sound": "pop",
+    "radius": 1.0,
+    "at": [
+     -5.7,
+     0.3,
+     60
+    ]
+   },
+   {
+    "model": "show_badge",
+    "name": "Lencana",
+    "text": "Lencana menunjukkan bahwa seseorang adalah polisi. Kalau tersesat, kamu bisa minta tolong polisi.",
+    "sound": "ding",
+    "radius": 0.8,
+    "at": [
+     5.7,
+     0.3,
+     -60
+    ]
+   }
+  ],
+  "props": [],
+  "desk": [
+   0,
+   0.4,
+   0
+  ]
+ },
+ "library": {
+  "name": "Perpustakaan",
+  "host": "Pustakawan",
+  "hat": [
+   "beret",
+   "#7a4fa0"
+  ],
+  "more": [
+   "glasses",
+   "#22242a"
+  ],
+  "shows": [
+   {
+    "model": "show_tales",
+    "name": "Rak Dongeng",
+    "text": "Di sini ada cerita tentang raja, hewan, dan petualangan dari seluruh dunia.",
+    "sound": "ding",
+    "radius": 1.2,
+    "at": [
+     -3.2,
+     -3.9,
+     0
+    ]
+   },
+   {
+    "model": "show_popup",
+    "name": "Buku Raksasa",
+    "text": "Dibuka halamannya, muncullah rumah dan pohon! Buku seperti ini disebut buku pop-up.",
+    "sound": "pop",
+    "radius": 1.2,
+    "at": [
+     0,
+     -3.0,
+     0
+    ]
+   },
+   {
+    "model": "show_science",
+    "name": "Rak Sains",
+    "text": "Mengapa langit biru? Bagaimana roket terbang? Buku di rak ini membantu menjawabnya.",
+    "sound": "ding",
+    "radius": 1.2,
+    "at": [
+     3.2,
+     -3.9,
+     0
+    ]
+   },
+   {
+    "model": "show_computer",
+    "name": "Komputer Pencari",
+    "text": "Ketik judul buku, lalu komputer menunjukkan di rak mana buku itu berada.",
+    "sound": "pop",
+    "radius": 0.9,
+    "at": [
+     4.9,
+     -3.0,
+     0
+    ]
+   },
+   {
+    "model": "show_stamp",
+    "name": "Meja Pinjam",
+    "text": "Buku boleh dibawa pulang, lalu dikembalikan tepat waktu supaya teman lain bisa membaca.",
+    "sound": "drum",
+    "radius": 1.0,
+    "at": [
+     -5.7,
+     0.3,
+     60
+    ]
+   },
+   {
+    "model": "show_reading",
+    "name": "Sudut Baca",
+    "text": "Duduk yang nyaman, nyalakan lampu, dan baca dengan tenang. Satu buku, satu petualangan!",
+    "sound": "ding",
+    "radius": 1.1,
+    "at": [
+     5.7,
+     0.3,
+     -60
+    ]
+   }
+  ],
+  "props": [
+   [
+    -2.6,
+    2.6,
+    0.55
+   ],
+   [
+    -4.5,
+    2.6,
+    0.55
+   ]
+  ],
+  "desk": [
+   0,
+   0.2,
+   0
+  ]
+ },
+ "museum": {
+  "name": "Museum",
+  "host": "Pemandu Museum",
+  "hat": [
+   "explorer",
+   "#8a6a42"
+  ],
+  "more": [
+   "bowtie",
+   "#c8402f"
+  ],
+  "shows": [
+   {
+    "model": "show_flag",
+    "name": "Bendera Negara",
+    "text": "*flag",
+    "sound": "ding",
+    "radius": 1.2,
+    "at": [
+     -5.2,
+     -3.5,
+     25
+    ]
+   },
+   {
+    "model": "show_dinosaur",
+    "name": "Kerangka Dinosaurus",
+    "text": "Dinosaurus hidup jutaan tahun lalu. Kita mengenalnya dari tulang yang sudah menjadi batu, namanya fosil.",
+    "sound": "drum",
+    "radius": 1.9,
+    "at": [
+     0,
+     -3.1,
+     0
+    ]
+   },
+   {
+    "model": "show_picture",
+    "name": "Landmark Negara",
+    "text": "*landmark",
+    "sound": "ding",
+    "radius": 1.2,
+    "at": [
+     5.2,
+     -3.5,
+     -25
+    ]
+   },
+   {
+    "model": "show_vase",
+    "name": "Guci Kuno",
+    "text": "Guci tanah liat dipakai orang zaman dulu untuk menyimpan air dan biji-bijian.",
+    "sound": "pop",
+    "radius": 0.8,
+    "at": [
+     5.7,
+     0.3,
+     -60
+    ]
+   },
+   {
+    "model": "show_coins",
+    "name": "Koin Kuno",
+    "text": "Sebelum ada uang kertas, orang membayar dengan koin dari emas, perak, atau tembaga.",
+    "sound": "ding",
+    "radius": 1.0,
+    "at": [
+     -5.7,
+     0.3,
+     60
+    ]
+   },
+   {
+    "model": "show_meteorite",
+    "name": "Meteorit",
+    "text": "Batu ini datang dari luar angkasa! Saat jatuh, ia menyala dan terlihat seperti bintang jatuh.",
+    "sound": "firework",
+    "radius": 0.9,
+    "at": [
+     -2.9,
+     1.0,
+     0
+    ]
+   }
+  ],
+  "props": [],
+  "desk": [
+   0.2,
+   0.5,
+   0
+  ]
+ },
+ "greenhouse": {
+  "name": "Rumah Kaca",
+  "host": "Pak Tani",
+  "hat": [
+   "straw_hat",
+   "#e2c27a"
+  ],
+  "more": [
+   "overalls",
+   "#2f6fae"
+  ],
+  "shows": [
+   {
+    "model": "show_seeds",
+    "name": "Dari Biji Jadi Bunga",
+    "text": "Biji tumbuh jadi tunas, lalu berdaun, lalu berbunga. Semuanya butuh tanah, air, dan cahaya.",
+    "sound": "pop",
+    "radius": 1.2,
+    "at": [
+     -4.9,
+     -3.0,
+     0
+    ]
+   },
+   {
+    "model": "show_bee",
+    "name": "Lebah dan Bunga",
+    "text": "Lebah mengambil nektar untuk membuat madu. Lebah juga membawa serbuk sari dari bunga ke bunga.",
+    "sound": "ding",
+    "radius": 0.9,
+    "at": [
+     -1.65,
+     -3.2,
+     0
+    ]
+   },
+   {
+    "model": "show_tomatoes",
+    "name": "Kebun Tomat",
+    "text": "Tomat berwarna hijau dulu, lalu merah saat matang. Dimakan segar enak, dimasak juga enak!",
+    "sound": "munch",
+    "radius": 1.1,
+    "at": [
+     1.65,
+     -3.2,
+     0
+    ]
+   },
+   {
+    "model": "show_cactus",
+    "name": "Kaktus",
+    "text": "Kaktus hidup di gurun. Batangnya menyimpan air, dan durinya melindungi dari hewan.",
+    "sound": "pop",
+    "radius": 0.8,
+    "at": [
+     4.9,
+     -3.0,
+     0
+    ]
+   },
+   {
+    "model": "show_can",
+    "name": "Penyiram Tanaman",
+    "text": "Siram tanaman pada pagi atau sore hari, saat tidak terlalu panas. Secukupnya saja.",
+    "sound": "splash",
+    "radius": 0.9,
+    "at": [
+     -5.7,
+     0.3,
+     60
+    ]
+   },
+   {
+    "model": "show_compost",
+    "name": "Kompos dan Cacing",
+    "text": "Kulit buah dan daun kering berubah jadi pupuk. Cacing membantu menggemburkan tanah.",
+    "sound": "munch",
+    "radius": 1.0,
+    "at": [
+     5.7,
+     0.3,
+     -60
+    ]
+   }
+  ],
+  "props": [
+   [
+    -6,
+    2.9,
+    0.85
+   ],
+   [
+    -3.6,
+    2.9,
+    0.85
+   ],
+   [
+    6,
+    2.9,
+    0.85
+   ]
+  ],
+  "desk": [
+   0,
+   0.2,
+   0
+  ]
+ },
+ "university": {
+  "name": "Laboratorium",
+  "host": "Ilmuwan",
+  "hat": [
+   "headband",
+   "#f4f1ea"
+  ],
+  "more": [
+   "glasses",
+   "#22242a"
+  ],
+  "shows": [
+   {
+    "model": "show_volcano",
+    "name": "Gunung Berapi Mini",
+    "text": "Soda kue dan cuka bertemu, lalu berbuih seperti lava! Buih itu berisi gas. Coba bersama orang dewasa, ya.",
+    "sound": "firework",
+    "radius": 1.0,
+    "at": [
+     -4.9,
+     -3.0,
+     0
+    ]
+   },
+   {
+    "model": "show_magnet",
+    "name": "Magnet",
+    "text": "Magnet menarik besi, seperti paku dan klip kertas. Kayu dan plastik tidak tertarik.",
+    "sound": "ding",
+    "radius": 0.9,
+    "at": [
+     -1.65,
+     -3.2,
+     0
+    ]
+   },
+   {
+    "model": "show_flasks",
+    "name": "Labu Percobaan",
+    "text": "Ilmuwan menebak, mencoba, lalu mencatat hasilnya. Tebakan yang salah juga membuat kita belajar!",
+    "sound": "splash",
+    "radius": 1.0,
+    "at": [
+     1.65,
+     -3.2,
+     0
+    ]
+   },
+   {
+    "model": "show_robot",
+    "name": "Robot",
+    "text": "Robot mengikuti perintah satu per satu. Daftar perintahnya disebut program, dan kamu bisa membuatnya di Meja Belajar.",
+    "sound": "pop",
+    "radius": 0.9,
+    "at": [
+     4.9,
+     -3.0,
+     0
+    ]
+   },
+   {
+    "model": "show_circuit",
+    "name": "Rangkaian Listrik",
+    "text": "Listrik mengalir dari baterai lewat kabel ke lampu, lalu kembali lagi. Kalau kabelnya putus, lampunya mati.",
+    "sound": "ding",
+    "radius": 1.0,
+    "at": [
+     -5.7,
+     0.3,
+     60
+    ]
+   },
+   {
+    "model": "show_prism",
+    "name": "Prisma",
+    "text": "Cahaya putih ternyata berisi banyak warna. Prisma memisahkannya, seperti tetes hujan membuat pelangi.",
+    "sound": "ding",
+    "radius": 1.0,
+    "at": [
+     5.7,
+     0.3,
+     -60
+    ]
+   }
+  ],
+  "props": [
+   [
+    -6.2,
+    3.3,
+    0.3
+   ],
+   [
+    6.2,
+    3.3,
+    0.3
+   ]
+  ],
+  "desk": [
+   0,
+   0.2,
+   0
+  ]
+ },
+ "observatory": {
+  "name": "Planetarium",
+  "host": "Astronom",
+  "hat": [
+   "explorer",
+   "#4a5a9a"
+  ],
+  "more": [
+   "glasses",
+   "#22242a"
+  ],
+  "shows": [
+   {
+    "model": "show_sun",
+    "name": "Matahari",
+    "text": "Matahari adalah bintang yang paling dekat dengan kita. Jangan pernah melihat Matahari langsung, ya, nanti matamu sakit.",
+    "sound": "ding",
+    "radius": 1.0,
+    "at": [
+     -4.9,
+     -3.0,
+     0
+    ]
+   },
+   {
+    "model": "show_telescope",
+    "name": "Teleskop",
+    "text": "Teleskop membuat benda yang jauh terlihat dekat, seperti kawah di Bulan dan cincin Saturnus.",
+    "sound": "pop",
+    "radius": 0.8,
+    "at": [
+     -1.65,
+     -3.2,
+     0
+    ]
+   },
+   {
+    "model": "show_rocket",
+    "name": "Roket",
+    "text": "Roket mendorong gas ke bawah dengan sangat kuat, maka ia melesat ke atas. Tiga, dua, satu, meluncur!",
+    "sound": "firework",
+    "radius": 0.9,
+    "at": [
+     1.65,
+     -3.2,
+     0
+    ]
+   },
+   {
+    "model": "show_planets",
+    "name": "Tata Surya",
+    "text": "Matahari ada di tengah. Bumi dan tujuh planet lain mengelilinginya. Bumi butuh satu tahun untuk satu putaran.",
+    "sound": "ding",
+    "radius": 1.0,
+    "at": [
+     4.9,
+     -3.0,
+     0
+    ]
+   },
+   {
+    "model": "show_moon",
+    "name": "Wajah Bulan",
+    "text": "Bulan tidak berubah bentuk. Yang berubah adalah bagian terang yang terlihat dari Bumi: sabit, separuh, lalu purnama.",
+    "sound": "ding",
+    "radius": 1.1,
+    "at": [
+     -5.7,
+     0.3,
+     60
+    ]
+   },
+   {
+    "model": "show_rover",
+    "name": "Penjelajah Mars",
+    "text": "Robot beroda ini menjelajahi Mars, planet merah. Ia memotret batu dan mencari tanda-tanda air.",
+    "sound": "pop",
+    "radius": 1.0,
+    "at": [
+     5.7,
+     0.3,
+     -60
+    ]
+   }
+  ],
+  "props": [],
+  "desk": [
+   0,
+   0.2,
+   0
+  ]
+ },
+ "market_hall": {
+  "name": "Pasar",
+  "host": "Pedagang",
+  "hat": [
+   "straw_hat",
+   "#e2c27a"
+  ],
+  "more": [
+   "overalls",
+   "#c8402f"
+  ],
+  "shows": [
+   {
+    "model": "show_fruits",
+    "name": "Kios Buah",
+    "text": "Buah warna-warni penuh vitamin. Apel, pisang, jeruk, anggur: hari ini kamu mau yang mana?",
+    "sound": "munch",
+    "radius": 1.15,
+    "at": [
+     -4.9,
+     -3.0,
+     0
+    ]
+   },
+   {
+    "model": "show_greens",
+    "name": "Kios Sayur",
+    "text": "Wortel tumbuh di dalam tanah, selada di atas tanah, dan tomat di batangnya. Semuanya bikin badan kuat!",
+    "sound": "munch",
+    "radius": 1.15,
+    "at": [
+     -1.65,
+     -3.2,
+     0
+    ]
+   },
+   {
+    "model": "show_fishes",
+    "name": "Kios Ikan",
+    "text": "Ikan disimpan di atas es supaya tetap segar. Nelayan berangkat sangat pagi untuk menangkapnya.",
+    "sound": "splash",
+    "radius": 1.15,
+    "at": [
+     1.65,
+     -3.2,
+     0
+    ]
+   },
+   {
+    "model": "show_eatery",
+    "name": "Kios Makanan",
+    "text": "Harum sekali! Tekan sekali lagi untuk memilih makanan negara ini.",
+    "sound": "sizzle",
+    "radius": 1.15,
+    "at": [
+     4.9,
+     -3.0,
+     0
+    ],
+    "food": true
+   },
+   {
+    "model": "show_balance",
+    "name": "Timbangan Pasar",
+    "text": "Sisi yang turun lebih berat. Kalau kedua sisi sama tinggi, beratnya sama.",
+    "sound": "ding",
+    "radius": 0.9,
+    "at": [
+     -5.7,
+     0.3,
+     60
+    ]
+   },
+   {
+    "model": "show_till",
+    "name": "Kasir",
+    "text": "Hitung harganya, bayar dengan koin, lalu periksa kembaliannya. Jangan lupa bilang terima kasih!",
+    "sound": "ding",
+    "radius": 1.0,
+    "at": [
+     5.7,
+     0.3,
+     -60
+    ]
+   }
+  ],
+  "props": [
+   [
+    -5.8,
+    3.0,
+    0.45
+   ],
+   [
+    5.8,
+    3.0,
+    0.45
+   ]
+  ],
+  "desk": [
+   0,
+   0.3,
+   0
+  ]
+ }
+}

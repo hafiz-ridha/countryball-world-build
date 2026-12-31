@@ -5,7 +5,7 @@ extends Reference
 ## them. Nobody can lose, and one press always ends it.
 
 const WORDS = {"camp": "Berkemah", "festival": "Ikut festival", "bounce": "Main trampolin", "kite": "Main layang-layang", "race": "Balap sepeda",
-		"garden": "Berkebun", "clean": "Bersih-bersih bersama", "fireworks": "Nyalakan kembang api", "dress": "Pilih pakaian", "pray": "Sholat berjamaah"}
+		"garden": "Berkebun", "clean": "Bersih-bersih bersama", "fireworks": "Nyalakan kembang api", "dress": "Pilih pakaian", "pray": "Sholat berjamaah", "inside": "Lihat ke dalam"}
 ## The ball still walks about by itself during these.
 const FREE = ["kite", "clean"]
 const LOUD = ["festival", "fireworks"]
@@ -22,6 +22,9 @@ var kind = ""
 ## The inside of the mosque, while there is a prayer; two players share it.
 var hall
 var _opened_hall = false
+## The room one looks round in; two players share it as well.
+var room
+var _opened_room = false
 var _seat: int = 0
 var _own: Array = []
 
@@ -38,6 +41,8 @@ var _programs: Array = []
 var _program: int = 0
 var _done = false
 var _pull: float = 0.0
+## How the camera stood before the fireworks.
+var _view: Array = []
 ## Where in the jump on the trampoline, 0..1.
 var _hop: float = 0.0
 
@@ -85,8 +90,20 @@ func start(object, what: String):
 			_say(STAGES[_bed()[0]])
 		"fireworks":
 			_say("Mundur sedikit... siap!")
+			# The first ones go up by themselves; the button sends up more.
+			_next = 3
+			_phase = 0.8
+			if not pastimes.second:
+				var rig = world.camera_rig
+				_view = [rig.pitch, rig.distance]
+				rig.pitch = rig.MAX_PITCH
+				rig.distance = 13.0
+				rig.lift = 3.6
+				rig.yaw = _object.rotation.y
 		"pray":
 			_go_in()
+		"inside":
+			return _enter_room()
 		"festival":
 			_programs = JsonData.load_dict("res://data/living/programs.json").get(world.config["id"], [])
 			_program = 0
@@ -107,6 +124,11 @@ func stop():
 	_friends = []
 	if kind == "kite" and not pastimes.second:
 		world.camera_rig.lift = 0.0
+	if not _view.empty():
+		world.camera_rig.pitch = _view[0]
+		world.camera_rig.distance = _view[1]
+		world.camera_rig.lift = 0.0
+		_view = []
 	if kind == "festival":
 		world.life.events.release()
 	if kind == "race" and pastimes.ride != null:
@@ -119,6 +141,14 @@ func stop():
 		_opened_hall = false
 		# Whoever came along goes out as well.
 		if _other().outings.hall == was:
+			_other().stop()
+	if room != null:
+		var left = room
+		room = null
+		if _opened_room:
+			left.close()
+		_opened_room = false
+		if _other().outings.room == left:
 			_other().stop()
 	kind = ""
 
@@ -133,6 +163,7 @@ func help():
 		"clean": return U.t("Sampah terkumpul: %d dari %d   %s selesai") % [_count, _count + _litter_left(), b]
 		"garden": return U.t("%s %s   %s selesai") % [a, U.t(["tanam", "siram", "siram", "panen"][_bed()[0]]), b]
 		"fireworks": return U.t("%s luncurkan   %s selesai") % [a, b]
+		"inside": return room.help(pastimes) if room != null else ""
 		"pray": return U.t("%s   %s selesai") % [U.t(hall.words()), b] if hall != null else U.t("%s selesai") % b
 		"race":
 			var rides = GameInput.hint("{RT} gas   {LS} setir") if GameInput.using_gamepad else "W: gas   A/D: setir"
@@ -158,13 +189,19 @@ func press():
 		"garden":
 			_work()
 		"fireworks":
-			if _phase <= 0.0:
-				_phase = 0.7
-				world.life.events.launch_from(_object.global_translation)
-				Link.tell("burst", _object.global_translation)
-				_cheer(12.0)
+			_next = 0
+			if _phase <= 0.25:
+				_light_rocket()
 		"festival":
 			_press_program()
+		"inside":
+			if room != null:
+				room.press(pastimes)
+
+
+## The button that ends things. True when there was something to put away first.
+func let_go():
+	return room != null and room.shut_card(pastimes)
 
 
 func step(delta: float):
@@ -182,9 +219,15 @@ func step(delta: float):
 			_sit(Vector3(-0.62 if not pastimes.second else 0.62, 0, 2.6), 0.0, delta)
 		"fireworks":
 			_phase -= delta
+			if _next > 0 and _phase <= 0.0:
+				_next -= 1
+				_light_rocket()
 			_sit(Vector3(-0.7 if not pastimes.second else 0.7, 0, 3.4), 0.0, delta)
 		"pray":
 			_pray(delta)
+		"inside":
+			if _opened_room and room != null:
+				room.step(delta)
 		"race":
 			_race(delta)
 		"festival":
@@ -265,6 +308,13 @@ func _cheer(reach: float):
 		if brain.is_available() and brain.character.global_translation.distance_to(actor.global_translation) < reach:
 			brain.start("look", [{"act": "happy", "seconds": 2.2, "face": actor.global_translation, "say": U.pick(["Hore!", "Hebat!", "Wah!"]) if said < 2 else ""}])
 			said += 1
+
+
+func _light_rocket():
+	_phase = 0.7
+	world.life.events.launch_from(_object.global_translation)
+	Link.tell("burst", _object.global_translation)
+	_cheer(12.0)
 
 
 # --- Trampoline, kite, litter ----------------------------------------------------
@@ -432,6 +482,26 @@ func _go_in():
 	_say("Mari sholat berjamaah. Rapatkan saf dan ikuti imam.")
 	if world.player2 != null:
 		other.start(_object)
+
+
+## Into a school or a museum; with two players on one screen both go.
+func _enter_room():
+	var other = _other()
+	if world.player2 != null and other.outings.room != null:
+		room = other.outings.room
+		room.enter(pastimes)
+		return true
+	if world.player2 != null and (other.kind != "" or other.actor.simplified):
+		_say("Tunggu temanmu selesai dulu, lalu masuk bersama.")
+		return false
+	room = RoomVisit.new()
+	_opened_room = true
+	room.open(world, _object, _object.state["item"])
+	room.enter(pastimes)
+	_say(U.t("Selamat datang di %s!") % U.t(room.info["name"]))
+	if world.player2 != null:
+		other.start(_object)
+	return true
 
 
 func _pray(delta: float):

@@ -13,7 +13,7 @@ func check(fine, what):
 
 func _ready():
 	OS.vsync_enabled = false
-	SaveManager.root = "TestEdge%d" % OS.get_process_id()
+	SaveManager.root = "TestEdge%s" % (str(OS.get_process_id()) + "_" + str(OS.get_unix_time()))
 	var world = TestCountry.create()
 	add_child(world)
 	while not TestCountry.opened(world):

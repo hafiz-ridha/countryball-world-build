@@ -37,7 +37,7 @@ func _hold(action: String, on: bool, power = 1.0):
 
 func _ready():
 	OS.vsync_enabled = false
-	SaveManager.root = "TestRiding%s" % OS.get_process_id()
+	SaveManager.root = "TestRiding%s" % (str(OS.get_process_id()) + "_" + str(OS.get_unix_time()))
 	shots = "shots" in OS.get_cmdline_args()
 	seed(3)
 	world = TestCountry.create()

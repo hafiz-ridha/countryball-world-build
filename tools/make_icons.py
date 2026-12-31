@@ -1,7 +1,9 @@
 """Draws the little menu pictures (assets/icons/menu). Run: python tools/make_icons.py"""
-import json
+import json, re
 
 ICONS = {
+ "academy": "<path d=\"M2 10 13 5l11 5-11 5Z\" fill=\"#4f9fd0\"/><path d=\"M7 12.500v6c3.500 3 8.500 3 12 0v-6\" fill=\"#ffc94d\"/><path d=\"M22.500 11v7\"/><circle cx=\"22.500\" cy=\"19.500\" r=\"1.500\" fill=\"#e8674f\"/>",
+ "medal": "<path d=\"M8 3l3 8M18 3l-3 8\" stroke=\"#e8674f\" stroke-width=\"3.500\"/><circle cx=\"13\" cy=\"16\" r=\"7.500\" fill=\"#ffc94d\"/><path d=\"M13 11.500l1.400 3 3.200.400-2.400 2.200.700 3.200-2.900-1.600-2.900 1.600.700-3.200-2.400-2.200 3.200-.400Z\" fill=\"#fff8ea\" stroke-width=\"1\"/>",
  "trash": "<path d=\"M6 8h14l-1.300 14H7.300Z\" fill=\"#e8674f\"/><path d=\"M4 8h18M10 8V4.500h6V8M10.500 12v6M15.500 12v6\"/>",
  "no": "<circle cx=\"13\" cy=\"13\" r=\"10\" fill=\"#e8674f\"/><path d=\"M9 9l8 8M17 9l-8 8\" stroke=\"#fff\"/>",
  "yes": "<circle cx=\"13\" cy=\"13\" r=\"10\" fill=\"#7cc36a\"/><path d=\"M8 13.500l3.500 3.500 6.500-7.500\" stroke=\"#fff\"/>",
@@ -74,6 +76,7 @@ ICONS = {
  "bowl": "<path d=\"M3 12h20c0 6-3.500 9.500-10 9.500S3 18 3 12Z\" fill=\"#6fb7e6\"/><path d=\"M6 12c0-3 3-4 4.500-2.500C11 6.500 15 6.500 15.500 9.500 17.500 8 20 9.500 20 12\" fill=\"#7cc36a\"/>",
  "blender": "<path d=\"M7 4h12l-2 12H9Z\" fill=\"#ff9fb0\"/><path d=\"M8 16h10l2 7H6Z\" fill=\"#c9cfd4\"/><path d=\"M9 4V2h8v2M19 6h3v6h-3.500\"/><circle cx=\"13\" cy=\"20\" r=\"1.200\" fill=\"#e8674f\"/>",
  "pot": "<path d=\"M4 11h18v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z\" fill=\"#e8674f\"/><path d=\"M2 13h2M22 13h2M4 11h18\" /><path d=\"M9 8c-1-2 1-2.500 0-4.500M13 8c-1-2 1-2.500 0-4.500M17 8c-1-2 1-2.500 0-4.500\"/>",
+ "recipes": "<path d=\"M13 6c-3-2.500-7-2.500-10-1v16c3-1.500 7-1.500 10 1 3-2.500 7-2.500 10-1V5c-3-1.500-7-1.500-10 1Z\" fill=\"#fff8ea\"/><path d=\"M13 6v16\"/><path d=\"M5 11h5.500c0 3-1 4.500-2.750 4.500S5 14 5 11Z\" fill=\"#e8674f\"/><path d=\"M16 9.500h4M16 13h4M16 16.500h3\" stroke=\"#f39a3e\"/>",
  "cup": "<path d=\"M6 7h14l-2 16H8Z\" fill=\"#6fb7e6\"/><path d=\"M14 7l2-5h4M7 12h12\"/>",
  "hand": "<path d=\"M8 13V6.500a1.700 1.700 0 0 1 3.400 0V4.500a1.700 1.700 0 0 1 3.400 0v2a1.700 1.700 0 0 1 3.400 0v3a1.700 1.700 0 0 1 3 0V16c0 4-3 7-7 7s-5.500-2-7.500-5.500L4 13.500c-.5-2 2-2.500 4-.5Z\" fill=\"#ffc94d\"/>",
  "spoon": "<path d=\"M12 12 4.500 21.500\" stroke-width=\"3.200\"/><ellipse cx=\"16.500\" cy=\"8\" rx=\"4\" ry=\"5.500\" transform=\"rotate(40 16.500 8)\" fill=\"#c9cfd4\"/>",
@@ -83,8 +86,9 @@ ICONS = {
 for name, body in ICONS.items():
     open("assets/icons/menu/%s.svg" % name, "w", newline="\n").write('<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#3b2f2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">%s</svg>' % body)
 
-# The same pot, large, for cooking.
-for name in ("pot", "pan", "grill", "bowl", "blender"):
+# The same pot, large, for cooking, and the signs of the Academy.
+LEARN = sorted(set(re.findall(r'menu[:/]([a-z_]+)', open("tools/make_academy.py", encoding="utf-8").read() + open("scripts/academy/academy_screen.gd", encoding="utf-8").read())))
+for name in ["pot", "pan", "grill", "bowl", "blender", "recipes"] + LEARN:
     open("assets/icons/menu/%s_big.svg" % name, "w", newline="\n").write(open("assets/icons/menu/%s.svg" % name).read().replace('width="26" height="26"', 'width="260" height="260"'))
 
 # Large signs for the buttons on a touch screen.

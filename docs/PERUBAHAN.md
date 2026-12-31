@@ -1,3 +1,60 @@
+# Perubahan 3.2.0 → 3.3.0
+
+Dunia dari versi sebelumnya tetap terbuka.
+
+## Countryball Academy
+
+Belajar sambil bermain untuk usia 6 sampai 9 tahun, lewat menu + atau meja belajar biru di dalam gedung.
+
+- **Sembilan bidang, 56 pelajaran**: geografi, matematika, sains, bahasa, coding, budaya, kehidupan sehari-hari, kreativitas, dan karakter. Semua tersedia dalam bahasa Indonesia dan Inggris.
+- **Tujuh jenis permainan**: kuis, mengurutkan, memilah, robot dengan blok program, menggambar, bermain nada, dan misi di dalam kota.
+- **Tiga tingkat umur** yang bisa diganti kapan saja dengan L dan R.
+- **Semua soal, langkah, dan keranjang bergambar**, supaya anak yang belum lancar membaca tetap bisa ikut. Pilah sampah punya dua tong dan gambar untuk tiap sampahnya.
+- **Tidak ada hukuman.** Jawaban yang kurang tepat menjadi abu-abu dan anak mencoba lagi. Bintang dan lencana tersimpan.
+- **Misi memakai fitur kota**: membangun rumah, menanam pohon, memasang energi bersih, merancang kota, mengunjungi landmark, dan lainnya. Kotak kecil di kiri atas menunjukkan kemajuannya.
+- **Gambar terakhir anak dipajang di sekolah.**
+
+Ibu kota Palestina dan Afrika Selatan tidak ditanyakan, begitu juga benua Turki, karena jawabannya tidak tunggal.
+
+## Gedung yang bisa dimasuki
+
+Sepuluh ruangan di setiap negara: sekolah, perpustakaan, museum, rumah sakit, kantor pemadam, kantor polisi, rumah kaca, laboratorium, planetarium, dan pasar. Tiap ruangan punya enam benda untuk dilihat, satu pemandu, dan satu meja Academy.
+
+## Lahan kosong
+
+Setiap negara punya pulau datar kosong di sebelah barat, tersambung jembatan. Ada di peta sebagai "Lahan kosong". Kota yang sudah ada tidak perlu dibongkar.
+
+## Kembang api
+
+Bisa diluncurkan sendiri: dekati kembang api, tekan Pakai, lalu luncurkan satu per satu.
+
+## Memasak lebih mudah untuk anak kecil
+
+- **Isi panci terlihat.** Countryball Anda berdiri di belakang panci, wajan, alat bakar, mangkuk, atau blender. Bahan yang dipilih jatuh ke dalamnya dan terlihat besar. Di bawahnya ada lima kotak bergambar; tekan salah satunya untuk mengeluarkan isinya.
+- **Rak bahan** dibagi empat: Buah, Sayur, Lauk, dan Bumbu.
+- **Kejutan** memasukkan bahan untuk satu hidangan sekaligus.
+- **Hasil masakan mengejutkan.** Tutupnya bergetar, terbuka, lalu Countryball kaget dan mengangkat hidangannya. Hidangan tetap terlihat sampai anak menekan Ambil, dan sesudahnya diangkat tinggi-tinggi di kota.
+- **Latar lembut** berwarna pastel, tanpa garis-garis.
+- **Masak lagi** langsung mulai dengan panci kosong.
+
+- **Hidangan yang paling mendekati.** Wajan, mi, dan minyak menjadi mi goreng, bukan tumis sayur.
+- **Buku resep** di layar masak berisi bahan dan alat untuk tiap hidangan.
+- **Semua makanan dan minuman yang ada bisa dimasak**, termasuk teh dan es teh.
+
+## Controller
+
+- **B mundur satu langkah.** Dulu B di layar masak menutup seluruh tas.
+- **Menahan D-pad atau stik** menggeser pilihan terus-menerus.
+- **Pilihan tetap di barisnya** saat sampai di ujung, tidak lagi melompat ke kotak lain.
+- **Bingkai pilihan biru**, supaya terlihat juga di atas kotak oranye yang sedang aktif.
+- **Tas:** setiap tindakan menampilkan tombolnya: A ambil, ZR masak, Y ke hotbar, X favorit, ZL saring, L dan R ganti rak.
+- **Membangun:** panel hanya menampilkan alat yang bisa dipakai saat itu.
+
+## Kereta
+
+- **Kereta tidak lagi merayap di belakang warga** yang berjalan menyusuri rel. Warga itu diminta minggir, sama seperti yang berdiri di rel.
+- **Warga tetap menunggu kereta lewat** walaupun kereta sempat tertahan. Dulu mereka ikut menyeberang di depannya, sehingga penumpang di stasiun bisa menunggu lama.
+
 # Perubahan 3.1.1 → 3.2.0
 
 Dunia dari versi sebelumnya tetap terbuka. Kota yang sudah tersimpan tidak berubah: gedung baru ada di rak bangunan, sedangkan kota di dunia baru sudah memilikinya.

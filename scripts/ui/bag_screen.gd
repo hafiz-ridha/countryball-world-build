@@ -26,6 +26,10 @@ var _bar
 var _filter_button
 var _line
 var _kitchen
+## Tool and things of the pot while the recipe book is open.
+var _kept = []
+## Tabs, search and quick slots, which make room while cooking.
+var _around = []
 ## Set when it was opened to cook freely: the tool to begin with.
 var cook_with = ""
 
@@ -47,7 +51,12 @@ func _init(world, hands, place = null, only_food = false):
 func fill():
 	_tabs = HBoxContainer.new()
 	_tabs.add_constant_override("separation", 5)
-	column.add_child(_tabs)
+	var shelf_row = HBoxContainer.new()
+	shelf_row.add_constant_override("separation", 8)
+	column.add_child(shelf_row)
+	shelf_row.add_child(UiTheme.pad_sign("LB"))
+	shelf_row.add_child(_tabs)
+	shelf_row.add_child(UiTheme.pad_sign("RB"))
 	var groups = [["eat", "Makanan", "food"], ["drink", "Minuman", "cup"], ["home", "Dapur", "pot"], ["fresh", "Buah & Sayur", "apple"]] if _only_food else Inventory.GROUPS + [["favourite", "Favorit", "heart"]]
 	for entry in groups:
 		var tab = UiTheme.button(entry[1], Cb.new(self, "_show_group", [entry[0]]), true)
@@ -67,10 +76,11 @@ func fill():
 	_line.visible = not GameInput.is_console()
 	row.add_child(_line)
 	_filter_button = UiTheme.button("Saring: Semua", Cb.new(self, "_next_filter"))
+	_filter_button.text = _filter_words()
 	_filter_button.focus_mode = Control.FOCUS_NONE
 	row.add_child(_filter_button)
 	var help = UiTheme.label("", 15, Color("7a6656"))
-	help.text = GameInput.hint("{A} ambil   {Y} taruh di hotbar   {X} favorit   {LB}{RB} ganti rak") if GameInput.using_gamepad else U.t("Klik: pilih. Klik dua kali: ambil. Seret ke kotak di bawah untuk hotbar.")
+	help.text = GameInput.hint("{A} ambil   {LB}{RB} ganti rak") if GameInput.using_gamepad else U.t("Klik: pilih. Klik dua kali: ambil. Seret ke kotak di bawah untuk hotbar.")
 	help.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	help.align = Label.ALIGN_RIGHT
 	row.add_child(help)
@@ -97,6 +107,7 @@ func fill():
 	foot.add_child(_bar)
 	_bar.setup(_inventory, Color("cfe0f6") if _hands.second else Color("f3e3c6"))
 	_bar.connect("used", self, "_put_in")
+	_around = [shelf_row, row, foot]
 	_find_next_slot()
 	_show_group(_group)
 	if cook_with != "":
@@ -171,6 +182,7 @@ func _list():
 		_grid.add_child(tile)
 	if entries.empty():
 		_grid.add_child(UiTheme.label("Belum ada favorit. Pilih barang lalu tekan Favorit." if _group == "favourite" and _search == "" else "Tidak ada yang cocok.", 17))
+	UiTheme.keep_rows(_grid, true)
 	_scroll.scroll_vertical = 0
 	_pick(entries[0] if not entries.empty() else "")
 
@@ -185,6 +197,9 @@ func _focus_grid():
 
 
 func focus_first():
+	if _kitchen != null:
+		_kitchen.focus_first()
+		return
 	_focus_grid()
 
 
@@ -193,9 +208,26 @@ func _on_search(text: String):
 	_list()
 
 
+func _filter_words():
+	return "%s: %s%s" % [U.t("Saring"), U.t(Inventory.FILTERS[_filter][0]), "  " + GameInput.sign_of("LT") if GameInput.using_gamepad else ""]
+
+
+## The triggers: cook what is chosen, or filter the shelf.
+func _process(_delta: float):
+	if _kitchen != null or not GameInput.using_gamepad:
+		return
+	if Input.is_action_just_pressed("menu_filter") and _filter_button.visible:
+		_next_filter()
+	elif Input.is_action_just_pressed("menu_cook") and _world.foods.has(_picked):
+		if _world.foods.of(_picked)["needs"].empty():
+			_choose_freely()
+		else:
+			_start_cooking()
+
+
 func _next_filter():
 	_filter = (_filter + 1) % Inventory.FILTERS.size()
-	_filter_button.text = "%s: %s" % [U.t("Saring"), U.t(Inventory.FILTERS[_filter][0])]
+	_filter_button.text = _filter_words()
 	_list()
 	_focus_grid()
 
@@ -246,23 +278,28 @@ func _pick(id: String):
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_side.add_child(gap)
 	var do = "Ambil" if _world.foods.has(id) else ("Pakai" if Inventory.TOOLS.has(id) else "Bangun")
-	_side.add_child(_side_button(do, "_take"))
+	_side.add_child(_side_button(do, "_take", "A"))
 	if _world.foods.has(id):
 		# Fruit and vegetables have no recipe; they go into the pot themselves.
 		var fresh = _world.foods.of(id)["needs"].empty()
-		_side.add_child(_side_button("Masak bebas" if fresh else "Masak sendiri", "_choose_freely" if fresh else "_start_cooking"))
+		_side.add_child(_side_button("Masak bebas" if fresh else "Masak sendiri", "_choose_freely" if fresh else "_start_cooking", "RT"))
 	var row = HBoxContainer.new()
 	_side.add_child(row)
-	row.add_child(_side_button("Ke hotbar", "_put_next"))
+	row.add_child(_side_button("Ke hotbar", "_put_next", "Y"))
 	if not Inventory.TOOLS.has(id):
-		var heart = _side_button("Favorit", "_toggle_favourite")
+		var heart = _side_button("Favorit", "_toggle_favourite", "X")
 		heart.toggle_mode = true
 		heart.set_pressed_no_signal(id in _world.hud.favourites())
 		row.add_child(heart)
 
 
-func _side_button(text: String, method: String):
+## With a pad these are not walked to: that would choose other things on the way.
+## Each one shows the button that does it.
+func _side_button(text: String, method: String, sign_now: String):
 	var button = UiTheme.button(text, Cb.new(self, method))
+	if GameInput.using_gamepad:
+		button.text = U.t(text) + "  " + GameInput.sign_of(sign_now)
+		button.focus_mode = Control.FOCUS_NONE
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.rect_min_size.y = 40
 	return button
@@ -346,16 +383,36 @@ func _toggle_favourite():
 # --- Cooking: no clock and nothing that can go wrong ---------------------------
 
 ## First the tool and what goes in; the pot then says what it has become.
-func _choose_freely():
+func _choose_freely(inside = null):
 	_leave_kitchen()
 	var choice = Larder.new()
-	choice.setup(_world, cook_with if cook_with != "" else "pot", _picked.substr(10) if _picked.begins_with("food:need_") else "")
+	choice.setup(_world, cook_with if cook_with != "" else "pot", inside if inside != null else ([_picked.substr(10)] if _picked.begins_with("food:need_") else []), _hands.second)
 	choice.connect("chosen", self, "_on_chosen")
+	choice.connect("book_wanted", self, "_open_book")
 	_open_kitchen(choice)
 
 
+## The recipe book; whatever is in stays in until a recipe takes its place.
+func _open_book():
+	if not _kitchen is Larder:
+		return
+	_kept = [_kitchen.tool_now, _kitchen.inside.duplicate()]
+	_leave_kitchen()
+	var book = RecipeBook.new()
+	book.setup(_world, _kept[0])
+	book.connect("chosen", self, "_from_book")
+	_open_kitchen(book)
+	head.get_child(0).text = "Buku Resep"
+
+
+func _from_book(tool_id: String, inside: Array):
+	cook_with = tool_id
+	_choose_freely(inside)
+	_kitchen.ready_to_go()
+
+
 func _on_chosen(tool_id: String, inside: Array):
-	_picked = Foods.cook(tool_id, inside)
+	_picked = Foods.cook(tool_id, inside, _world.foods.country)
 	cook_with = tool_id
 	_start_cooking(inside)
 
@@ -363,7 +420,10 @@ func _on_chosen(tool_id: String, inside: Array):
 func _start_cooking(inside = null):
 	_leave_kitchen()
 	var kitchen = Kitchen.new()
-	kitchen.setup(_world, _picked, inside)
+	kitchen.setup(_world, _picked, inside, _hands.second)
+	if inside != null:
+		kitchen.use_tool(cook_with)
+	kitchen.connect("once_more", self, "_choose_freely", [[]])
 	kitchen.connect("ready_to_eat", self, "_on_cooked")
 	_open_kitchen(kitchen)
 
@@ -371,6 +431,10 @@ func _start_cooking(inside = null):
 func _open_kitchen(kitchen):
 	_kitchen = kitchen
 	_scroll.visible = false
+	# The whole panel is the kitchen now: nothing else to look at or to press.
+	for part in _around:
+		part.visible = false
+	head.get_child(0).text = "Masak bebas" if cook_with != "" or not kitchen is Kitchen or kitchen.free else "Masak sendiri"
 	var body = _scroll.get_parent()
 	body.add_child(_kitchen)
 	body.move_child(_kitchen, 0)
@@ -390,6 +454,10 @@ func _leave_kitchen():
 		return
 	_kitchen.queue_free()
 	_kitchen = null
+	for part in _around:
+		part.visible = true
+	head.get_child(0).text = _title
+	_line.visible = not GameInput.is_console()
 	_scroll.visible = true
 	_side.visible = true
 
@@ -397,7 +465,9 @@ func _leave_kitchen():
 func _on_cooked():
 	_world.note_activity("cook")
 	_leave_kitchen()
+	var hands = _hands
 	_take()
+	hands.marvel()
 
 
 func get_drag_data_fw(_position, tile):
@@ -422,8 +492,11 @@ func _input(event):
 	if event.is_action_pressed("pause") or event.is_action_pressed("build_cancel"):
 		get_tree().set_input_as_handled()
 		if _kitchen != null:
-			if _kitchen is Kitchen and _kitchen.free:
-				_choose_freely()
+			if _kitchen is RecipeBook:
+				_from_book(_kept[0], _kept[1])
+			elif _kitchen is Kitchen and _kitchen.free:
+				# Back with everything still in it; after the dish, an empty pot.
+				_choose_freely([] if _kitchen._done else _kitchen._needs)
 			else:
 				_on_left_kitchen()
 		else:

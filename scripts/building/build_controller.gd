@@ -469,6 +469,10 @@ func _spot():
 func _rub():
 	# Held still, it does not dig through what lies below or behind.
 	var here = _spot()
+	if _rub_kind != "" and (not U.fin(here) or not U.fin(_rub_from)):
+		if U.fin(here):
+			_rub_from = here
+		return  # towards the sky; no reckoning with endless numbers
 	if _rub_kind != "" and here.distance_to(_rub_from) < 0.4:
 		return
 	var uid = _pick(_rub_kind)
@@ -634,15 +638,15 @@ func _refresh_grid():
 
 func _build_grid():
 	var lines = []
-	var area = world.build_area
-	var x = area.position.x
-	while x <= area.end.x:
-		lines.append_array([Vector3(x, 0, area.position.y), Vector3(x, 0, area.end.y)])
-		x += WorldObjects.CELL
-	var z = area.position.y
-	while z <= area.end.y:
-		lines.append_array([Vector3(area.position.x, 0, z), Vector3(area.end.x, 0, z)])
-		z += WorldObjects.CELL
+	for area in [world.build_area, world.spare_area]:
+		var x = area.position.x
+		while x <= area.end.x:
+			lines.append_array([Vector3(x, 0, area.position.y), Vector3(x, 0, area.end.y)])
+			x += WorldObjects.CELL
+		var z = area.position.y
+		while z <= area.end.y:
+			lines.append_array([Vector3(area.position.x, 0, z), Vector3(area.end.x, 0, z)])
+			z += WorldObjects.CELL
 	var arrays = []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = PoolVector3Array(lines)

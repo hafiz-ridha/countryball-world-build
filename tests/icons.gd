@@ -40,7 +40,7 @@ func _ready():
 	var only = OS.get_cmdline_args()
 	var names = []
 	for a in only:
-		if a.length() == 2 or a == "food":
+		if a.length() == 2 or a in ["food", "learn"]:
 			names.append(a)
 	if names.empty() or "food" in names:
 		var jobs = []
@@ -52,6 +52,22 @@ func _ready():
 		for job in jobs:
 			job[1] = ModelLibrary.get_model(job[1], Color.white).mesh
 		yield(_draw("food", jobs), "completed")
+	if names.empty() or "learn" in names:
+		var catalogs = {}
+		var jobs = []
+		for id in Academy.book()["learn"]:
+			if id.begins_with("house_"):
+				var home = id.substr(6, 2)
+				if not catalogs.has(home):
+					catalogs[home] = BuildCatalog.new(JsonData.load_dict(Countries.find(home)["config"])["catalog"])
+				jobs.append([id, catalogs[home].model(id.substr(9), 0).mesh])
+			elif id.begins_with("show_") or id.begins_with("pic_"):
+				jobs.append([id, ModelLibrary.get_model(id, Color.white).mesh])
+			else:
+				if not catalogs.has("ID"):
+					catalogs["ID"] = BuildCatalog.new(JsonData.load_dict(Countries.find("ID")["config"])["catalog"])
+				jobs.append([id, catalogs["ID"].model(id, 0).mesh if catalogs["ID"].items.has(id) else _animal(id)])
+		yield(_draw("learn", jobs), "completed")
 	for country in Countries.all():
 		if not names.empty() and not (country["id"] in names):
 			continue
@@ -67,8 +83,24 @@ func _ready():
 	get_tree().quit()
 
 
+## An animal in one piece, standing the way the herds do.
+func _animal(kind: String):
+	var parts = AnimalLibrary.parts(kind)
+	var all = ArrayMesh.new()
+	var places = [[parts["body"], Vector3.ZERO], [parts["head"], parts["neck"]]]
+	for hip in parts["hips"]:
+		places.append([parts["leg"], hip])
+	for place in places:
+		var tool_now = SurfaceTool.new()
+		tool_now.begin(Mesh.PRIMITIVE_TRIANGLES)
+		tool_now.append_from(place[0], 0, Transform(Basis(Vector3.UP, 3.0 if kind == "penguin" else 2.5), Vector3.ZERO) * Transform(Basis(), place[1]))
+		tool_now.set_material(place[0].surface_get_material(0))
+		tool_now.commit(all)
+	return all
+
+
 func _draw(sheet: String, jobs: Array):
-	var small = ItemIcons.SIZE
+	var small = ItemIcons.LARGE.get(sheet, ItemIcons.SIZE)
 	var rows = int(ceil(jobs.size() / float(ItemIcons.COLUMNS)))
 	var all = Image.new()
 	all.create(int(small.x) * ItemIcons.COLUMNS, int(small.y) * rows, false, Image.FORMAT_RGBA8)

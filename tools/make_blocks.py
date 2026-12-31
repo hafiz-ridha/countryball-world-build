@@ -204,6 +204,23 @@ for row, (y, z) in enumerate(((.66, .33), (.96, -.33))):
             for j in range(3): p.blob(x, y + .13, z - .15 + j * .15, .2, .04, .06, "#6fa8c8").face([[x + .17, y + .13, z - .15 + j * .15], [x + .29, y + .15, z - .21 + j * .15], [x + .29, y + .15, z - .09 + j * .15]], [x, 0, z], "#4f8fb0")
 p.solid(-1.9, 0, -.8, 3.8, 1.1, 1.5)
 M["produce_stall"] = p
+# The tools on the cooking stage (cook_stage.gd): what goes in lies on their top. Radius about 1.
+def tool(*rings):
+    q = Pen()
+    for y, r0, r1, h, c in rings: q.cyl(0, y, 0, r0, r1, h, c, 20)
+    return q
+rim = lambda q, y, r, c, n=20: [q.beam(math.cos(a) * r, y, math.sin(a) * r, math.cos(a + math.tau / n) * r, y, math.sin(a + math.tau / n) * r, .09, c) for a in (math.tau * i / n for i in range(n))]
+p = tool((0, .92, 1.0, .62, "#e8674f"), (.62, .95, .95, .012, "#f0c860")); rim(p, .66, .99, "#c9cfd4")
+p.box(-1.18, .42, 0, .34, .1, .42, "#3b3f46").box(1.18, .42, 0, .34, .1, .42, "#3b3f46"); M["tool_pot"] = p
+p = tool((.0, .86, 1.06, .34, "#3b3f46"), (.34, 1.0, 1.0, .012, "#5b626b")); rim(p, .38, 1.05, "#2b2e33")
+p.beam(.95, .36, .3, 2.1, .52, .75, .2, "#8c5a34"); M["tool_pan"] = p
+p = tool((0, .6, 1.08, .5, "#c8402f"), (.5, 1.0, 1.0, .012, "#3a2a24")); rim(p, .54, 1.07, "#33363b")
+for i in range(12): p.blob(math.cos(i * 2.4) * .26 * (i ** .5), .52, math.sin(i * 2.4) * .26 * (i ** .5), .13, .05, .12, "#ff7a2e" if i % 3 else "#ffb03a")
+for i in range(-5, 6): p.box(i * .18, .58, 0, .035, .03, 2.0 * (1 - (i / 5.9) ** 2) ** .5, "#aeb4b8")
+M["tool_grill"] = p
+p = tool((0, .5, .55, .08, "#4f93c4"), (.08, .62, 1.06, .5, "#6fb7e6"), (.58, 1.0, 1.0, .012, "#fff8ea")); rim(p, .6, 1.05, "#ffffff"); M["tool_bowl"] = p
+q = tool((0, .8, .7, .34, "#e8674f"), (.34, .62, .62, .05, "#3b3f46")); q.blob(0, .17, .76, .14, .12, .08, "#ffd84a"); rim(q, 1.42, .74, "#ffffff"); q.beam(.74, 1.25, 0, 1.05, 1.15, 0, .1, "#3b3f46").beam(1.05, 1.15, 0, 1.0, .6, 0, .1, "#3b3f46").beam(1.0, .6, 0, .66, .5, 0, .1, "#3b3f46"); M["tool_blender"] = q
+p = tool((0, 1.04, 1.0, .06, "#c9cfd4"), (.06, 1.0, .6, .16, "#dfe4e8"), (.22, .6, .2, .07, "#eef1f3")); p.cyl(0, .28, 0, .07, .07, .08, "#3b3f46", 10).blob(0, .42, 0, .15, .1, .15, "#e8674f"); M["tool_lid"] = p
 save("data/models/blocks.json", M)
 
 ITEMS = [("block_grass", "Balok Rumput", ["#6fb04c", "#8bc34a", "#4f9a45", "#f4f7fa"]), ("block_dirt", "Balok Tanah", ["#8a6240", "#a87850", "#6b4a30"]),

@@ -64,6 +64,10 @@ func close():
 
 
 func _input(event):
+	# The engine calls this after the _input of the screen itself, which may
+	# have gone back one step already.
+	if get_tree() == null or get_tree().is_input_handled():
+		return
 	if event.is_action_pressed("pause") or event.is_action_pressed("build_cancel"):
 		get_viewport().set_input_as_handled()
 		close()

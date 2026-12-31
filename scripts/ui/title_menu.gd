@@ -104,6 +104,7 @@ func _ready():
 	if not OS.has_feature("web"):
 		_entry(_buttons, "Keluar", Cb.new(self, "_fn_title_menu3", []))
 
+	UiTheme.keep_rows(_buttons)
 	_buttons = column
 	_hint = UiTheme.label("", 14, Color("7a6656"))
 	_hint.align = Label.ALIGN_CENTER

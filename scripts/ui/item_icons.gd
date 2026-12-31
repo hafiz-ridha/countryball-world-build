@@ -6,6 +6,8 @@ extends Reference
 const FOLDER = "res://assets/icons/sheets/"
 const SIZE = Vector2(96, 72)
 const COLUMNS = 16
+## The pictures of the Academy are shown large.
+const LARGE = {"learn": Vector2(144, 108)}
 
 
 static func of(sheet: String, id: String):
@@ -22,6 +24,7 @@ static func of(sheet: String, id: String):
 		return null  # not kept, so that the next look tries again
 	var picture = AtlasTexture.new()
 	picture.atlas = atlas
-	picture.region = Rect2(Vector2(int(place) % COLUMNS, int(place) / COLUMNS) * SIZE, SIZE)
+	var size = LARGE.get(sheet, SIZE)
+	picture.region = Rect2(Vector2(int(place) % COLUMNS, int(place) / COLUMNS) * size, size)
 	St.item_icons[key] = picture
 	return picture

@@ -3,7 +3,7 @@ extends Node
 ## Time between frames in a running world: a fresh one, standing and walking.
 func _ready():
 	OS.vsync_enabled = false
-	SaveManager.root = "CpuSaves%d" % OS.get_process_id()
+	SaveManager.root = "CpuSaves%s" % (str(OS.get_process_id()) + "_" + str(OS.get_unix_time()))
 	var world = TestCountry.create()
 	world.pause_mode = PAUSE_MODE_STOP
 	add_child(world)

@@ -276,8 +276,14 @@ func _build_bay():
 
 ## Nobody walks off the map: the crest of the outer dunes is as far as it goes.
 func _close_edges():
-	for side in [-1.0, 1.0]:
-		_block(Vector3(2, 80, 268), Transform(Basis.IDENTITY, Vector3(side * 131.0 - (6.0 if side < 0.0 else 0.0), 20, MIDDLE)))
+	_block(Vector3(2, 80, 268), Transform(Basis.IDENTITY, Vector3(131.0, 20, MIDDLE)))
+	# In the west there is a gate, where the bridge to the empty land begins.
+	var gate = SpareLand.BRIDGE_Z
+	var wide = SpareLand.BRIDGE_HALF
+	var north = MIDDLE - 134.0
+	var south = MIDDLE + 134.0
+	_block(Vector3(2, 80, gate - wide - north), Transform(Basis.IDENTITY, Vector3(-137.0, 20, (gate - wide + north) * 0.5)))
+	_block(Vector3(2, 80, south - gate - wide), Transform(Basis.IDENTITY, Vector3(-137.0, 20, (south + gate + wide) * 0.5)))
 	_block(Vector3(280, 80, 2), Transform(Basis.IDENTITY, Vector3(0, 20, 82.0)))
 	_block(Vector3(280, 80, 2), Transform(Basis.IDENTITY, Vector3(0, 20, -138.0)))
 

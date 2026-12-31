@@ -9,7 +9,7 @@ var _said = ""
 
 func _ready():
 	OS.vsync_enabled = false
-	SaveManager.root = "VisitSaves" + str(OS.get_process_id())
+	SaveManager.root = "VisitSaves" + str((str(OS.get_process_id()) + "_" + str(OS.get_unix_time())))
 	U.remove("user://%s/settings.json" % SaveManager.root)
 	get_parent().call_deferred("remove_child", self)
 	get_tree().root.call_deferred("add_child", self)

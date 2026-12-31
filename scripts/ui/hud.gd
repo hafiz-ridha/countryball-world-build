@@ -60,6 +60,8 @@ var lesson = Tutorial.new()
 ## Buttons that make no sense in the world of a friend.
 var _own_only = []
 var map
+## The mission of the Academy.
+var quest
 var _lesson_button
 var _kept_last = -1
 
@@ -166,6 +168,12 @@ func open_bag(hands):
 ## What a stall, or the picnic basket, has to offer.
 func open_food(hands, place):
 	_open_bag(BagScreen.new(world, hands, place, true), hands, true)
+
+
+## Learning: everything, or what belongs to a school or a museum.
+func open_academy(hands, subjects = []):
+	if overlay == null:
+		_open_bag(AcademyScreen.new(world, subjects), hands, true)
 
 
 ## Cooking with whatever one likes, at a stove, a barbecue or anywhere.
@@ -626,7 +634,7 @@ func _refresh_build():
 	keys["area"] = "Back" if pad else "X"
 	keys["eraser"] = "" if pad else "T"
 	for id in _tools:
-		_tools[id].text = U.t(_tools[id].get_meta("words")) + (" " + GameInput.sign_of(keys[id]).replace("Tekan stik kiri", "L3").replace("Tekan stik kanan", "R3").replace("D-pad ", "") if pad else " [%s]" % keys[id])
+		_tools[id].text = U.t(_tools[id].get_meta("words")) + (" " + GameInput.sign_of(keys[id]).replace("Tekan stik kiri", "L3").replace("Tekan stik kanan", "R3").replace("D-pad ", "") if pad and keys[id] != "" else ("" if pad else " [%s]" % keys[id]))
 	if b.on_track():
 		_tools["color"].text = _tools["color"].text.replace(U.t("Warna"), U.t("Satu jalur"))
 	_tools["eraser"].set_pressed_no_signal(b.eraser)
@@ -650,6 +658,9 @@ func _refresh_build():
 	(_tools["undo"]).disabled = not world.objects.can_undo()
 	(_tools["redo"]).disabled = not world.objects.can_redo()
 	(_tools["grid"]).set_pressed_no_signal(b.snap_enabled)
+	# With a pad only what can be done now is shown, so that there is less to read.
+	for id in _tools:
+		_tools[id].visible = not pad or not _tools[id].disabled
 
 	var catalog = world.objects_catalog()
 	var place = GameInput.sign_of("A") if pad else U.t("Klik kiri")
@@ -725,6 +736,10 @@ func _build_header():
 	buttons.add_child(_button("Menu", Cb.new(self, "open_menu")))
 	_root.add_child(buttons)
 
+	quest = QuestBox.new()
+	quest.setup(world)
+	quest.rect_position = Vector2(20, 88)
+	_root.add_child(quest)
 	map = Minimap.new(world)
 	_root.add_child(map)
 
@@ -1018,7 +1033,9 @@ func _build_menu():
 	_own_only = [third[0], visit]
 	var home = _button("Kembali ke kota", Cb.new(self, "_fn_hud_town"))
 	home.icon = UiTheme.icon_for("Kembali ke kota")
-	for buttons in [first, [home, _together, visit], second, third, [_wardrobe2]]:
+	var plot = _button("Ke lahan kosong", Cb.new(self, "_fn_hud_plot"))
+	plot.icon = UiTheme.icon_for("Lahan kosong")
+	for buttons in [first, [home, plot], [_together, visit], second, third, [_wardrobe2]]:
 		var row = HBoxContainer.new()
 		column.add_child(row)
 		for button in buttons:
@@ -1036,7 +1053,7 @@ func _build_menu():
 	_lesson_button = _button("Belajar bermain", Cb.new(self, "_fn_hud16"))
 	var last_row = HBoxContainer.new()
 	column.add_child(last_row)
-	for button in [_lesson_button, _button("Kisah landmark", Cb.new(self, "tell_story"))]:
+	for button in [_button("Countryball Academy", Cb.new(self, "_fn_hud_academy")), _lesson_button, _button("Kisah landmark", Cb.new(self, "tell_story"))]:
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.rect_min_size.y = 44
 		last_row.add_child(button)
@@ -1211,9 +1228,20 @@ func _fn_hud_town():
 	world.back_to_town()
 
 
+## Room of one's own, without clearing the town.
+func _fn_hud_plot():
+	close_menu()
+	world.to_spare_land()
+
+
 func _fn_hud13():
 	close_menu()
 	world.toggle_together()
+
+
+func _fn_hud_academy():
+	close_menu()
+	open_academy(world.hands)
 
 
 func _fn_hud14():
