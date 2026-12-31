@@ -1,3 +1,12 @@
+# Perubahan 3.1.0 → 3.1.1
+
+- **Dua Switch lebih mudah saling menemukan.** Dulu hanya tamu yang memanggil, dengan satu cara. Sekarang tuan rumah juga memanggil, tamu bertanya ke tiap alamat di jaringan, alamat terakhir diingat, dan alamat bisa ditulis sendiri.
+- Sambungan dicoba sampai tiga kali.
+- Kedua layar menampilkan alamat Switch dan jumlah panggilan, supaya terlihat di mana macetnya.
+- Pintu tuan rumah lebih cepat terbuka lagi kalau tamu menghilang sebelum masuk.
+
+Kedua Switch harus memakai 3.1.1.
+
 # Perubahan 3.0.1 → 3.1.0
 
 Dunia dari 2.0, 3.0, dan 3.0.1 tetap terbuka.

@@ -3571,5 +3571,15 @@
 "Tombol Switch": "Switch buttons",
 "jalan dan rel": "roads and rails",
 "waktu dan cuaca": "time and weather",
-"turun": "get off"
+"turun": "get off",
+"Tulis alamat Switch teman": "Type your friend's Switch address",
+"Alamat Switch teman": "Your friend's Switch address",
+"Alamat itu tertulis di layar Ajak Switch lain, atau di Pengaturan Sistem > Internet > Status Koneksi pada Switch temanmu.": "It is shown on the Invite another Switch screen, or in System Settings > Internet > Connection Status on your friend's Switch.",
+"Alamat harus empat angka dengan titik, misalnya 192.168.1.23.": "The address must be four numbers with dots, such as 192.168.1.23.",
+"Alamat Switch ini: %s": "Address of this Switch: %s",
+"lihat Pengaturan Sistem > Internet > Status Koneksi": "see System Settings > Internet > Connection Status",
+"Switch ini belum tersambung ke Wi-Fi.": "This Switch is not connected to Wi-Fi yet.",
+"Panggilan terkirim: %d, terdengar: %d": "Calls sent: %d, heard: %d",
+"Menghubungi %s...": "Contacting %s...",
+"Sambungkan": "Connect"
 }

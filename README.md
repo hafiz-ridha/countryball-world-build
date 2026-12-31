@@ -45,7 +45,7 @@ git clone https://github.com/hafiz-ridha/countryball-world-build.git
 2. Jalankan `KEMAS NSP.bat`.
 3. Pasang NSP yang dihasilkan lewat DBI.
 
-NSP 3.1.0 yang sudah dikemas ada di repo ini, dan bahannya ada di `bahan NSP`.
+NSP 3.1.0 yang sudah dikemas ada di repo ini. Bahan di `bahan NSP` sudah 3.1.1, dengan perbaikan sambungan dua Switch.
 
 Jangan hapus folder `switch/godot` di kartu SD, karena simpanan dunia ada di situ. Petunjuk lengkap ada di [docs/INSTALASI.md](docs/INSTALASI.md), daftar tombol di [BACA DULU.txt](BACA%20DULU.txt).
 
@@ -61,7 +61,7 @@ Jangan hapus folder `switch/godot` di kartu SD, karena simpanan dunia ada di sit
 
 ## Yang belum
 
-- Versi 3.1.0 belum dicoba di Switch sungguhan, termasuk sambungan dua Switch.
+- Perbaikan sambungan dua Switch di 3.1.1 belum dicoba di Switch sungguhan.
 - Dua Switch belum bisa tersambung langsung tanpa Wi-Fi (ad hoc).
 - Warga, hewan, dan lalu lintas berjalan sendiri-sendiri di tiap Switch.
 - Isi budaya belum diperiksa oleh orang dari tiap negara.

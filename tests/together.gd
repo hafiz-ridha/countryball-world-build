@@ -19,6 +19,9 @@ func _ready():
 	call_deferred("_name_me")
 	# Several pairs can run at once: each has its own ports and files.
 	var pair = OS.get_environment("PAIR")
+	if OS.has_environment("WAY"):
+		for way in Link.ways:
+			Link.ways[way] = way == OS.get_environment("WAY")
 	Link.port += int(pair) * 10
 	Link.seek_port += int(pair) * 10
 	BOARD += pair

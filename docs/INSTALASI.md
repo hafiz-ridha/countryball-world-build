@@ -3,7 +3,7 @@
 ## Nintendo Switch (CFW)
 
 1. Taruh `prod.keys` dari konsol Anda sendiri di folder ini (sekali saja).
-2. Klik dua kali `KEMAS NSP.bat`. Hasilnya: `Countryball World [01004342574E0000][3.1.0].nsp`.
+2. Klik dua kali `KEMAS NSP.bat`. Hasilnya: `Countryball World [01004342574E0000][3.1.1].nsp`.
 3. Pasang berkas itu lewat DBI. Kode aplikasinya sama dengan 2.0. Kalau DBI menolak menimpa, hapus dulu versi 2.0 dari konsol.
 4. **Jangan hapus folder `switch/godot` di kartu SD.** Di situ simpanan dunia. Dunia dari 2.0 dan 3.0 dibuka langsung oleh 3.1. Kalau ingin aman, salin dulu folder itu ke komputer.
 
@@ -16,9 +16,12 @@ Permainan memakai penggambar GLES2 dan hanya GDScript. Tidak ada tambahan yang p
 
 ## Main dengan dua Switch
 
-1. Pasang versi yang sama di kedua Switch dan sambungkan ke Wi-Fi atau hotspot ponsel yang sama. Internet tidak perlu.
+1. Pasang versi yang sama di kedua Switch dan sambungkan ke Wi-Fi atau hotspot ponsel yang sama. Gamenya tidak memakai internet, tetapi Switch bisa menolak jaringan yang tidak punya internet.
 2. Tuan rumah membuka satu negara, lalu Menu > **Ajak Switch lain**.
 3. Tamu memilih **Kunjungi teman** di menu utama. Tuan rumah mengizinkan.
+4. Kalau tidak saling menemukan: lihat alamat di layar **Ajak Switch lain** milik tuan rumah, lalu di Switch tamu pilih **Tulis alamat Switch teman**.
+
+Baris kecil di bawah kedua layar itu menunjukkan jumlah panggilan yang terkirim dan terdengar. Foto baris itu kalau tetap gagal. Jaringan tamu (guest) dan "AP isolation" di router memutus perangkat satu sama lain.
 
 Dunia tersimpan di Switch tuan rumah. Sambungan langsung tanpa Wi-Fi (ad hoc) belum bisa, karena mesin Godot untuk Switch yang dipakai tidak membawa layanan `ldn`.
 
@@ -28,6 +31,7 @@ Tiap adegan di `tests/` dijalankan sendiri, misalnya `godot --no-window --fixed-
 
 | Adegan | Yang diuji |
 |---|---|
+| `link` | tiap cara menemukan dan menyambung ke Switch lain, dengan `AS_CONSOLE=1` |
 | `visit`, `journey`, `travel` | semua negara terbuka, animasi perjalanan |
 | `lively`, `friends` | warga hidup setelah pindah negara, mengajak warga, bola, foto bersama |
 | `outings`, `helm`, `riding` | kegiatan, terbang, kabin kereta dan kapal, naik hewan |

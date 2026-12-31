@@ -7,6 +7,9 @@ var _world
 var _list
 var _words
 var _asked = false
+var _state
+var _state_in: float = 0.0
+var _dialled = ""
 
 
 func _init(world = null):
@@ -22,6 +25,10 @@ func fill():
 	_list = VBoxContainer.new()
 	_list.add_constant_override("separation", 8)
 	column.add_child(_list)
+	_state = UiTheme.label("", 15)
+	_state.autowrap = true
+	_state.rect_min_size = Vector2(620, 0)
+	column.add_child(_state)
 	if _world == null:
 		Link.connect("found", self, "_show")
 		Link.connect("lost", self, "_on_lost")
@@ -77,6 +84,7 @@ func _show_host():
 func _show_guest():
 	if Link.hosts.empty():
 		_words.text = "Mencari teman... Di Switch temanmu, buka negaranya, lalu pilih Ajak Switch lain di menu."
+		_button("Tulis alamat Switch teman", "_type_address")
 		_name_button()
 		return
 	_words.text = "Mau berkunjung ke mana?"
@@ -88,6 +96,37 @@ func _show_guest():
 				place = U.t(country["name"])
 		_button("%s - %s: %s" % [entry["host"] if entry["host"] != "" else U.t("Teman"), place, entry["name"]], "_visit", [address, entry["version"]])
 	_name_button()
+
+
+func _type_address():
+	var screen = AddressScreen.new()
+	screen.connect("closed", self, "_on_address", [screen])
+	add_child(screen)
+
+
+func _on_address(screen):
+	var address = screen.address
+	screen.queue_free()
+	if address == "":
+		_show()
+		return
+	SaveManager.set_setting("friend_address", address)
+	_visit(address, Link.version())
+
+
+## What happens on the line, so that a grown-up can see where it stops.
+func _tell_state():
+	if _world != null and (_world.shared == null or _world.shared.friend != null or _world.shared.knocking):
+		_state.text = ""
+	elif _world == null and not Link.seeking:
+		_state.text = ""
+	else:
+		var words = U.t("Alamat Switch ini: %s") % (Link.own if Link.own != "" else U.t("lihat Pengaturan Sistem > Internet > Status Koneksi"))
+		if Link.calls_failed > 2 and Link.calls_sent == 0:
+			words += "\n" + U.t("Switch ini belum tersambung ke Wi-Fi.")
+		else:
+			words += "\n" + U.t("Panggilan terkirim: %d, terdengar: %d") % [Link.calls_sent, Link.calls_heard]
+		_state.text = words
 
 
 func _name_button():
@@ -141,15 +180,22 @@ func _visit(address: String, version: String):
 	for child in _list.get_children():
 		_list.remove_child(child)
 		child.queue_free()
-	_words.text = "Mengetuk pintu... tunggu temanmu mengizinkan."
+	_dialled = address
+	_words.text = U.t("Menghubungi %s...") % address
 	set_meta("knocked", false)
 
 
-func _process(_delta: float):
+func _process(delta: float):
+	_state_in -= delta
+	if _state_in <= 0.0:
+		_state_in = 0.5
+		_tell_state()
 	if _world != null or Link.role != "guest" or not Link.connected:
 		return
 	if has_meta("knocked") and not get_meta("knocked"):
 		set_meta("knocked", true)
+		SaveManager.set_setting("friend_address", _dialled)
+		_words.text = "Mengetuk pintu... tunggu temanmu mengizinkan."
 		Link.tell("hello", [Link.version(), ProfileScreen.own()])
 	var news = Link.take()
 	while not news.empty():
@@ -162,6 +208,7 @@ func _process(_delta: float):
 				if data.empty():
 					_on_lost("Tidak bisa tersambung.")
 					return
+				Link.opening = true
 				_asked = true
 				St.visiting = data
 				Countries.travel(data["country"], get_tree(), true)

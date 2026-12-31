@@ -85,6 +85,7 @@ func let_in(yes: bool):
 	if yes:
 		_coming = true
 		Link.tell("world", snapshot())
+		Link.opening = true
 	else:
 		Link.tell("no")
 		Link.drop()
