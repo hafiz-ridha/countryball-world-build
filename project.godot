@@ -154,6 +154,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://scripts/environment/finish.gd"
 }, {
+"base": "Reference",
+"class": "Flight",
+"language": "GDScript",
+"path": "res://scripts/character/flight.gd"
+}, {
 "base": "Spatial",
 "class": "FoodHands",
 "language": "GDScript",
@@ -224,6 +229,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://scripts/core/json_data.gd"
 }, {
+"base": "Reference",
+"class": "Kickabout",
+"language": "GDScript",
+"path": "res://scripts/character/kickabout.gd"
+}, {
 "base": "VBoxContainer",
 "class": "Kitchen",
 "language": "GDScript",
@@ -249,10 +259,20 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://scripts/transportation/level_crossing.gd"
 }, {
+"base": "Reference",
+"class": "LifeModels",
+"language": "GDScript",
+"path": "res://scripts/architecture/life_models.gd"
+}, {
 "base": "Spatial",
 "class": "LivingWorld",
 "language": "GDScript",
 "path": "res://scripts/living/living_world.gd"
+}, {
+"base": "Node",
+"class": "LookStudio",
+"language": "GDScript",
+"path": "res://scripts/ui/look_studio.gd"
 }, {
 "base": "Reference",
 "class": "MalaysiaModels",
@@ -273,6 +293,11 @@ _global_script_classes=[ {
 "class": "MeshKit",
 "language": "GDScript",
 "path": "res://scripts/architecture/mesh_kit.gd"
+}, {
+"base": "Control",
+"class": "Minimap",
+"language": "GDScript",
+"path": "res://scripts/ui/minimap.gd"
 }, {
 "base": "Reference",
 "class": "ModelLibrary",
@@ -303,6 +328,11 @@ _global_script_classes=[ {
 "class": "ObjectChunks",
 "language": "GDScript",
 "path": "res://scripts/building/object_chunks.gd"
+}, {
+"base": "Reference",
+"class": "Outings",
+"language": "GDScript",
+"path": "res://scripts/character/outings.gd"
 }, {
 "base": "ScreenPanel",
 "class": "PassportScreen",
@@ -339,15 +369,30 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://scripts/character/player_controller.gd"
 }, {
+"base": "ScreenPanel",
+"class": "ProfileScreen",
+"language": "GDScript",
+"path": "res://scripts/ui/profile_screen.gd"
+}, {
 "base": "Spatial",
 "class": "PublicEvents",
 "language": "GDScript",
 "path": "res://scripts/living/public_events.gd"
 }, {
+"base": "MeshInstance",
+"class": "Puddles",
+"language": "GDScript",
+"path": "res://scripts/environment/puddles.gd"
+}, {
 "base": "Reference",
 "class": "RailNetwork",
 "language": "GDScript",
 "path": "res://scripts/transportation/rail_network.gd"
+}, {
+"base": "CanvasLayer",
+"class": "ReportNote",
+"language": "GDScript",
+"path": "res://scripts/ui/report_note.gd"
 }, {
 "base": "KinematicBody",
 "class": "Ride",
@@ -358,6 +403,11 @@ _global_script_classes=[ {
 "class": "RoadNetwork",
 "language": "GDScript",
 "path": "res://scripts/transportation/road_network.gd"
+}, {
+"base": "Reference",
+"class": "Saddle",
+"language": "GDScript",
+"path": "res://scripts/character/saddle.gd"
 }, {
 "base": "Reference",
 "class": "SaudiModels",
@@ -395,6 +445,11 @@ _global_script_classes=[ {
 "path": "res://scripts/ui/settings_screen.gd"
 }, {
 "base": "Node",
+"class": "SharedWorld",
+"language": "GDScript",
+"path": "res://scripts/net/shared_world.gd"
+}, {
+"base": "Node",
 "class": "Soundscape",
 "language": "GDScript",
 "path": "res://scripts/living/soundscape.gd"
@@ -413,6 +468,11 @@ _global_script_classes=[ {
 "class": "TitleMenu",
 "language": "GDScript",
 "path": "res://scripts/ui/title_menu.gd"
+}, {
+"base": "ScreenPanel",
+"class": "TogetherScreen",
+"language": "GDScript",
+"path": "res://scripts/ui/together_screen.gd"
 }, {
 "base": "Control",
 "class": "TouchPad",
@@ -458,6 +518,11 @@ _global_script_classes=[ {
 "class": "Transit",
 "language": "GDScript",
 "path": "res://scripts/character/transit.gd"
+}, {
+"base": "Control",
+"class": "TravelPicture",
+"language": "GDScript",
+"path": "res://scripts/ui/travel_picture.gd"
 }, {
 "base": "Node",
 "class": "Tutorial",
@@ -554,6 +619,7 @@ _global_script_class_icons={
 "Expect": "",
 "FaceLibrary": "",
 "Finish": "",
+"Flight": "",
 "FoodHands": "",
 "Foods": "",
 "FountainWater": "",
@@ -568,22 +634,27 @@ _global_script_class_icons={
 "Inventory": "",
 "ItemIcons": "",
 "JsonData": "",
+"Kickabout": "",
 "Kitchen": "",
 "LandmarkManager": "",
 "LandmarkModels": "",
 "Lang": "",
 "LevelCrossing": "",
+"LifeModels": "",
 "LivingWorld": "",
+"LookStudio": "",
 "MalaysiaModels": "",
 "MalaysiaTerrain": "",
 "Meadow": "",
 "MeshKit": "",
+"Minimap": "",
 "ModelLibrary": "",
 "NavGrid": "",
 "NightLights": "",
 "NpcBrain": "",
 "NpcManager": "",
 "ObjectChunks": "",
+"Outings": "",
 "PassportScreen": "",
 "Pastimes": "",
 "PhotoMode": "",
@@ -591,10 +662,14 @@ _global_script_class_icons={
 "PlatformFiles": "",
 "PlayBall": "",
 "PlayerController": "",
+"ProfileScreen": "",
 "PublicEvents": "",
+"Puddles": "",
 "RailNetwork": "",
+"ReportNote": "",
 "Ride": "",
 "RoadNetwork": "",
+"Saddle": "",
 "SaudiModels": "",
 "SaudiTerrain": "",
 "SaveStorage": "",
@@ -602,10 +677,12 @@ _global_script_class_icons={
 "ScreenPanel": "",
 "SettingsPage": "",
 "SettingsScreen": "",
+"SharedWorld": "",
 "Soundscape": "",
 "StartScreen": "",
 "TestCountry": "",
 "TitleMenu": "",
+"TogetherScreen": "",
 "TouchPad": "",
 "TownKit": "",
 "TownLocal": "",
@@ -615,6 +692,7 @@ _global_script_class_icons={
 "TrafficManager": "",
 "Train": "",
 "Transit": "",
+"TravelPicture": "",
 "Tutorial": "",
 "U": "",
 "UiTheme": "",
@@ -639,7 +717,7 @@ config/custom_user_dir_name="Countryball World Switch"
 boot_splash/image="res://assets/branding/splash.png"
 boot_splash/bg_color=Color( 0.275, 0.675, 0.933, 1 )
 config/icon="res://assets/icon.png"
-config/version="3.0.1"
+config/version="3.1.0"
 config/use_custom_user_dir.Windows=true
 
 [audio]
@@ -651,6 +729,7 @@ driver/enable_input=false
 St="*res://scripts/compat/st.gd"
 GameInput="*res://scripts/core/game_input.gd"
 SaveManager="*res://scripts/save/save_manager.gd"
+Link="*res://scripts/net/link.gd"
 Guard="*res://scripts/core/guard.gd"
 
 [debug]

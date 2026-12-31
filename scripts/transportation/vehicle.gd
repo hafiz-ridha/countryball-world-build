@@ -118,6 +118,15 @@ func skip_parking(index: int):
 	route.resize(index)
 
 
+## Turns round on the tile it is on.
+func turn_back():
+	var here = route[0]
+	var done = along / _length_of(here)
+	route = [{"tile": here["tile"], "from": here["from"], "to": RoadNetwork.opposite(here["from"])}]
+	along = min(along, done * _length_of(route[0]) + 0.6)
+	look_now()
+
+
 ## The roads changed: forget what was seen and plan again.
 func look_now():
 	_look_in = 0

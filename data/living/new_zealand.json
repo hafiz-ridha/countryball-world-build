@@ -87,6 +87,20 @@
 	],
 	"seasons": [
 		{
+			"name": "Tahun Baru",
+			"from": [
+				12,
+				31
+			],
+			"to": [
+				1,
+				1
+			],
+			"daily": [
+				"festival"
+			]
+		},
+		{
 			"name": "Matariki",
 			"from": [
 				6,
@@ -112,20 +126,6 @@
 			],
 			"daily": [
 				"parade",
-				"festival"
-			]
-		},
-		{
-			"name": "Tahun Baru",
-			"from": [
-				12,
-				31
-			],
-			"to": [
-				1,
-				1
-			],
-			"daily": [
 				"festival"
 			]
 		}

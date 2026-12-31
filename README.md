@@ -13,8 +13,10 @@ Tidak ada pertarungan, uang, misi wajib, atau hukuman.
 - **25 negara**, masing-masing dengan kota, warga, hewan, musim, festival, dan satu landmark khas.
 - **Membangun** rumah, toko, jalan, rel, taman, dan balok. Bisa urungkan, ulangi, dan salin satu area.
 - **Kendaraan umum**: kereta dengan palang otomatis, perahu, pesawat, dan kapal pesiar ke negara lain.
-- **313 makanan dan minuman** yang bisa dimakan, dibagi, dan dimasak.
-- **Main berdua** di satu layar, mode foto, dan lemari pakaian.
+- **Mengemudi dan terbang** sendiri: mobil, kereta dari kabin, kapal kecil, pesawat, helikopter, serta naik unta dan kuda.
+- **Kegiatan** seperti bola melawan warga, berkemah, berkebun, layang-layang, balap sepeda, dan festival.
+- **316 makanan dan minuman** yang bisa dimakan, dibagi, dan dimasak.
+- **Main berdua** di satu layar, atau dengan dua Switch di Wi-Fi yang sama. Ada juga mode foto, dan lemari pakaian.
 - **Enam slot dunia** untuk tiap negara, dengan cadangan.
 
 | | |
@@ -43,7 +45,7 @@ git clone https://github.com/hafiz-ridha/countryball-world-build.git
 2. Jalankan `KEMAS NSP.bat`.
 3. Pasang NSP yang dihasilkan lewat DBI.
 
-NSP 3.0 yang ada di repo ini punya satu bug: pelabuhan dan kapal pesiar tidak terlihat di Switch. Bahan di `bahan NSP` sudah 3.0.1 yang memperbaikinya.
+NSP 3.1.0 yang sudah dikemas ada di repo ini, dan bahannya ada di `bahan NSP`.
 
 Jangan hapus folder `switch/godot` di kartu SD, karena simpanan dunia ada di situ. Petunjuk lengkap ada di [docs/INSTALASI.md](docs/INSTALASI.md), daftar tombol di [BACA DULU.txt](BACA%20DULU.txt).
 
@@ -59,5 +61,7 @@ Jangan hapus folder `switch/godot` di kartu SD, karena simpanan dunia ada di sit
 
 ## Yang belum
 
-- Cerita warga dan penjelasan panjang masih bahasa Indonesia saat bahasa Inggris dipilih.
+- Versi 3.1.0 belum dicoba di Switch sungguhan, termasuk sambungan dua Switch.
+- Dua Switch belum bisa tersambung langsung tanpa Wi-Fi (ad hoc).
+- Warga, hewan, dan lalu lintas berjalan sendiri-sendiri di tiap Switch.
 - Isi budaya belum diperiksa oleh orang dari tiap negara.

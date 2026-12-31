@@ -88,6 +88,20 @@
 	],
 	"seasons": [
 		{
+			"name": "Tahun Baru",
+			"from": [
+				12,
+				31
+			],
+			"to": [
+				1,
+				1
+			],
+			"daily": [
+				"festival"
+			]
+		},
+		{
 			"name": "Hanami",
 			"from": [
 				3,
@@ -127,20 +141,6 @@
 			],
 			"daily": [
 				"parade",
-				"festival"
-			]
-		},
-		{
-			"name": "Tahun Baru",
-			"from": [
-				12,
-				31
-			],
-			"to": [
-				1,
-				1
-			],
-			"daily": [
 				"festival"
 			]
 		}

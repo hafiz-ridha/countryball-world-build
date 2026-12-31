@@ -40,6 +40,8 @@ TOWN = [
     ("inn", "hotels", 10, 10, R, "Penginapan", {"activity": "visit", "shelter": True}),
     ("office_mid", "offices", 10, 10, R, "Kantor", {}),
     ("office_glass", "offices", 10, 12, ["#3f6f8c", "#6d6a66", "#3f7f6b"], "Menara Kaca", {}),
+    ("clothing_shop", "shops", 8, 6, B, "Toko Baju", {"activity": "shop", "fun": "dress", "light": [0, 2.6, 2.6]}),
+    ("mosque", "public", 14, 14, ["#3f8fa8", "#3f8f5b", "#d9a441", "#8a8f94"], "Masjid", {"fun": "pray"}),
     ("bank", "offices", 8, 8, R, "Bank", {"activity": "visit"}),
     ("city_hall", "public", 14, 10, R, "Balai Kota", {"activity": "visit", "light": [0, 3.0, 4.6]}),
     ("community_hall", "public", 14, 12, R, "Balai Warga", {"activity": "rest", "shelter": True}),
@@ -104,6 +106,10 @@ TILE = {"placement": "grid", "grid": 4, "grid_offset": [0, 2]}
 STONES = ["#b5afa2", "#c9a07a", "#8f8a80"]
 RING = [[x, z] for x in (-1, 0, 1) for z in (-1, 0, 1) if x or z]
 INFRA = [
+    ("rail_curve", "transport", 6, 6, ["#ffffff"], "Rel Belok", {"placement": "grid", "layer": "road", "rail": True, "bend": True}),
+    ("camping", "tourism", 12, 10, B, "Area Berkemah", {"placement": "grid", "layer": "structure", "activity": "rest", "fun": "camp", "light": [0, 1.4, 1.2]}),
+    ("night_market", "shops", 14, 10, B, "Pasar Malam", {"placement": "grid", "layer": "structure", "activity": "market", "fun": "treat", "light": [0, 3.0, 0.6]}),
+    ("festival_ground", "tourism", 16, 12, B, "Lapangan Festival", {"placement": "grid", "layer": "structure", "activity": "market", "fun": "festival", "light": [0, 3.6, -1.6]}),
     ("roundabout", "road", 12, 12, ["#55585d", "#6b6259"], "Bundaran", dict(TILE, layer="road", tile="ring", tiles=RING)),
     ("road_bridge", "road", 4, 28, ["#3f6f8c", "#c8402f", "#8a8f94", "#3f7f6a"], "Jembatan Jalan", dict(TILE, layer="bridge", tile="avenue", tiles=[[0, z] for z in range(-3, 4)],
         rise=[3.4, 4, 14], clear=8, closed=[[0, -9, 4, 10], [0, 9, 4, 10]], ramps=[[0, 1.51, 9.0, 4, 0.4, 10.56, 18.78], [0, 1.51, -9.0, 4, 0.4, 10.56, -18.78]])),
@@ -111,17 +117,23 @@ INFRA = [
     ("canal", "nature", 4, 4, STONES, "Kanal", dict(TILE, layer="water", canal=True, paint=True, closed=[[0, 0, 4, 4]])),
     ("footbridge", "road", 2, 8, ["#c8402f", "#8a5a36", "#5f7f6a"], "Jembatan Kecil", {"placement": "grid", "layer": "overhead"}),
     ("runway", "transport", 8, 16, ["#5a5e63"], "Landasan Pacu", dict(TILE, grid_offset=[0, 0], layer="road", runway=True, closed=[[0, 0, 8, 16]])),
-    ("helipad", "transport", 6, 6, ["#d9a441", "#c8402f"], "Landasan Helikopter", {"placement": "grid", "layer": "structure"}),
+    ("helipad", "transport", 6, 6, ["#d9a441", "#c8402f"], "Landasan Helikopter", {"fun": "fly", "placement": "grid", "layer": "structure"}),
     ("control_tower", "transport", 4, 4, ["#3f6f8c", "#c8402f", "#3f7f6a"], "Menara Pengawas", {"placement": "grid", "layer": "structure"}),
     ("hangar", "transport", 12, 10, ["#8a9aa3", "#c98f6a", "#5f8f7a"], "Hanggar", {"placement": "grid", "layer": "structure"}),
-    ("parked_plane", "transport", 10, 12, ["#2f6fae", "#c8402f"], "Pesawat Parkir", {"placement": "grid", "layer": "structure", "activity": "admire"}),
+    ("parked_plane", "transport", 10, 12, ["#2f6fae", "#c8402f"], "Pesawat Parkir", {"fun": "pilot", "placement": "grid", "layer": "structure", "activity": "admire"}),
     ("windsock", "transport", 2, 1, ["#e8742f"], "Kantong Angin", {"layer": "prop"}),
-    ("zebra_lights", "road", 0.6, 0.6, ["#f4f1ea"], "Lampu Penyeberangan", {"layer": "prop"}),
+    ("zebra_lights", "road", 0.6, 0.6, ["#f4f1ea"], "Lampu Penyeberangan", {"layer": "prop", "on_road": True}),
     ("toll_gate", "road", 8, 4, B, "Gerbang Tol", dict(TILE, layer="overhead", grid_offset=[0, 2])),
     ("subway_entrance", "transport", 4, 6, ["#2f6fae", "#3f8f5b", "#c8402f"], "Pintu Kereta Bawah Tanah", {"placement": "grid", "layer": "structure", "activity": "wait"}),
     ("jetty", "transport", 3, 8, ["#2f6fae", "#c8402f"], "Dermaga Kayu", {"placement": "grid", "layer": "structure"}),
 ]
 PROPS = [
+    ("trampoline", "sports", 3, 3, B, "Trampolin", {"fun": "bounce"}),
+    ("kite_stand", "sports", 2, 1.2, B, "Pondok Layang-layang", {"fun": "kite"}),
+    ("race_gate", "sports", 5.4, 1, B, "Gerbang Balap Sepeda", {"fun": "race"}),
+    ("garden_plot", "industry", 4, 4, ["#7a5236"], "Petak Kebun", {"fun": "garden", "placement": "grid"}),
+    ("clean_kit", "nature", 2.2, 1.2, ["#3f8f5b", "#2f6fae"], "Pos Bersih Pantai", {"fun": "clean"}),
+    ("firework_box", "decor", 1.5, 1, ["#c8402f", "#2f6fae"], "Kotak Kembang Api", {"fun": "fireworks"}),
     ("plaza", "road", 4, 4, ["#cfc4ad", "#b8b2a6", "#c98f6a"], "Pelataran", {"layer": "pavement", "paint": True, "placement": "grid"}),
     ("walk_long", "road", 4, 2, ["#cfc4ad", "#b8b2a6", "#c98f6a"], "Trotoar Panjang", {"layer": "pavement", "paint": True, "placement": "grid"}),
     ("twin_lamp", "utility", 1.9, 0.5, M, "Lampu Ganda", {}),
@@ -131,10 +143,14 @@ PROPS = [
     ("water_tank", "utility", 1.2, 1.2, ["#2f6fae", "#d98a2f"], "Tangki Air", {}),
     ("hydrant", "utility", 0.6, 0.6, ["#c8402f", "#d9a441"], "Hidran", {}),
     ("trash_bins", "utility", 1.6, 0.6, ["#5a9e58"], "Tempat Sampah", {}),
-    ("traffic_cone", "road", 0.6, 0.6, ["#e8742f"], "Kerucut Jalan", {}),
-    ("barrier", "road", 2.2, 0.6, ["#c8402f", "#d9a441"], "Pembatas", {}),
-    ("bollards", "road", 1.9, 0.3, M, "Tiang Pembatas", {}),
-    ("signpost", "road", 2.2, 0.3, B, "Papan Arah", {}),
+    ("traffic_cone", "road", 0.6, 0.6, ["#e8742f"], "Kerucut Jalan", {"on_road": True}),
+    ("barrier", "road", 2.2, 0.6, ["#c8402f", "#d9a441"], "Pembatas", {"on_road": True}),
+    ("bollards", "road", 1.9, 0.3, M, "Tiang Pembatas", {"on_road": True}),
+    ("signpost", "road", 2.2, 0.3, B, "Papan Arah", {"on_road": True}),
+    ("roadwork_barrier", "road", 3, 0.7, ["#e8742f", "#c8402f"], "Palang Perbaikan Jalan", {"on_road": True, "light": [0, 1.3, 0]}),
+    ("roadwork_sign", "road", 1.1, 0.7, ["#f0b429"], "Rambu Perbaikan Jalan", {"on_road": True}),
+    ("roadwork_arrow", "road", 1.9, 0.9, ["#f0b429"], "Papan Panah Jalan", {"on_road": True}),
+    ("roadwork_hole", "road", 2.4, 2.4, ["#e8742f"], "Galian Jalan", {"on_road": True}),
     ("bike_rack", "transport", 2, 1.6, ["#8a8f94"], "Parkir Sepeda", {}),
     ("mailbox", "decor", 0.8, 0.8, ["#c8402f", "#2f6fae", "#3f8f5b"], "Kotak Pos", {}),
     ("billboard", "decor", 3.6, 0.4, B, "Papan Iklan", {}),
@@ -163,7 +179,7 @@ LOCAL = {
     "indonesia": [("rumah_panggung", "homes", 10, 10, ["#8c3f2a", "#5b4636", "#3f6f6a"], "Panggung Bugis", {"activity": "visit", "shelter": True}),
         ("honai", "homes", 10, 8, ["#b8935a", "#9a7a48"], "Honai", {"activity": "visit"}),
         ("rumah_betawi", "homes", 10, 8, ["#b5532f", "#3f7f5b", "#8c3f2a"], "Rumah Betawi", {"activity": "visit", "shelter": True}),
-        ("masjid_tumpang", "public", 12, 14, ["#8c3f2a", "#3f6f5a", "#5b4636"], "Masjid Atap Tumpang", {}),
+        ("masjid_tumpang", "public", 12, 14, ["#8c3f2a", "#3f6f5a", "#5b4636"], "Masjid Atap Tumpang", {"fun": "pray"}),
         ("rumah_makan", "shops", 10, 10, ["#8c3f2a", "#3f3a36"], "Rumah Padang", {"activity": "shop", "shelter": True, "light": [0, 2.8, 3.0]}),
         ("gapura", "tourism", 6, 2, ["#b5653f", "#8f8a80"], "Gapura", {"activity": "admire", "layer": "structure"}),
         ("penjor", "decor", 0.8, 0.8, ["#e6cf6a", "#c8d06a"], "Penjor", {"activity": "admire"}),
@@ -173,7 +189,7 @@ LOCAL = {
     "malaysia": [("rumah_panjang", "homes", 18, 10, ["#8a5a36", "#6b5a45"], "Rumah Panjang", {"activity": "visit", "shelter": True}),
         ("rumah_melaka", "homes", 10, 10, ["#8c3b34", "#3f6f6a", "#a8683a"], "Rumah Melaka", {"activity": "visit", "shelter": True}),
         ("banglo", "homes", 10, 8, ["#5a5f66", "#8c3b34"], "Banglo Tanah Tinggi", {"activity": "visit"}),
-        ("masjid_kubah", "public", 12, 14, ["#3f8fa8", "#d9a441", "#3f8f5b"], "Masjid Kubah", {}),
+        ("masjid_kubah", "public", 12, 14, ["#3f8fa8", "#d9a441", "#3f8f5b"], "Masjid Kubah", {"fun": "pray"}),
         ("hawker", "shops", 14, 12, ["#c8402f", "#3f8f5b", "#d9a441"], "Pusat Penjaja", {"activity": "market", "shelter": True, "light": [0, 3.0, 3.6]}),
         ("gasing", "decor", 1.9, 1.9, ["#7a4a2a", "#c8402f", "#2f6fae"], "Gasing Raksasa", {"activity": "admire"}),
         ("pelita", "decor", 2.1, 0.4, ["#c8402f", "#d9a441"], "Pelita Buluh", {"activity": "admire"}),
@@ -200,11 +216,11 @@ TRADITIONAL = {"joglo", "limasan", "rumah_gadang", "tongkonan", "rumah_bali", "r
 PAINT = ["#e9e5da", "#c8402f", "#2f6fae", "#f2c230", "#3f8f5b", "#7a4fa0", "#e36a8a", "#2a2c32"]
 CAR = [1.7, 3.2]
 DRIVE = {
-    "indonesia": [("drive_car", "Mobil", CAR, 11, [-0.02, 0.95, 0.1], [0, 0, 0.85]), ("drive_motorcycle", "Sepeda Motor", [0.9, 2.1], 12, [0, 0.72, 0.1], [0, 0.05, 0.6]),
+    "indonesia": [("drive_taxi", "Taksi", CAR, 11, [-0.02, 0.95, 0.1], [0, 0, 0.85]), ("drive_car", "Mobil", CAR, 11, [-0.02, 0.95, 0.1], [0, 0, 0.85]), ("drive_motorcycle", "Sepeda Motor", [0.9, 2.1], 12, [0, 0.72, 0.1], [0, 0.05, 0.6]),
         ("drive_bajaj", "Bajaj", [1.4, 2.5], 8, [0, 0.62, -0.1], [0, 0, 0.7]), ("drive_truck", "Truk Kecil", [1.8, 3.3], 9, [0, 1.3, -0.8], [0, -0.3, 1.5])],
     "malaysia": [("drive_car", "Kereta", CAR, 11, [-0.02, 0.95, 0.1], [0, 0, 0.85]), ("drive_motorcycle", "Motosikal", [0.9, 2.1], 12, [0, 0.72, 0.1], [0, 0.05, 0.6]),
         ("drive_teksi", "Teksi", CAR, 10, [0, 1.0, 0.4], [0, 0, 0.7]), ("drive_truck", "Lori Kecil", [1.8, 3.3], 9, [0, 1.3, -0.8], [0, -0.3, 1.5])],
-    "saudi_arabia": [("drive_car", "Mobil", CAR, 11, [-0.02, 0.95, 0.1], [0, 0, 0.85]), ("drive_suv", "Mobil Gurun", [1.7, 3.2], 12, [0, 1.35, 0.1], [0, 0, 0.8]),
+    "saudi_arabia": [("drive_taxi", "Taksi", CAR, 11, [-0.02, 0.95, 0.1], [0, 0, 0.85]), ("drive_car", "Mobil", CAR, 11, [-0.02, 0.95, 0.1], [0, 0, 0.85]), ("drive_suv", "Mobil Gurun", [1.7, 3.2], 12, [0, 1.35, 0.1], [0, 0, 0.8]),
         ("drive_pickup", "Pikap", [1.7, 3.2], 10, [0, 1.3, -0.3], [0, -0.4, 1.3]), ("drive_motorcycle", "Sepeda Motor", [0.9, 2.1], 12, [0, 0.72, 0.1], [0, 0.05, 0.6])],
 }
 
@@ -218,6 +234,8 @@ for country, short in (("indonesia", "id"), ("malaysia", "my"), ("saudi_arabia",
         item["category"] = OLD.get(item["id"], OLD_BY.get(item["category"], item["category"]))
         if item["id"] in OLD_FUN:
             item["fun"] = OLD_FUN[item["id"]]
+        if item["id"] == "masjid_najdi":
+            item["fun"] = "pray"
         item["style"] = "tradisional" if item["id"] in TRADITIONAL else "umum"
     have = {i["id"] for i in items}
     def add(kind, category, w, d, colors, name, more, model, layer, style):
@@ -233,6 +251,8 @@ for country, short in (("indonesia", "id"), ("malaysia", "my"), ("saudi_arabia",
     for kind, category, w, d, colors, name, more in TOWN:
         if short == "sa" and kind in ("lighthouse", "ferry_terminal"):
             continue  # its world lies inland
+        if kind == "mosque":
+            continue  # these three have one of their own
         add(kind, category, w, d, colors, name, more, "%s_%s" % (short, kind), "structure", "modern")
     for kind, category, w, d, colors, name, more in PROPS:
         add(kind, category, w, d, colors, name, more, kind, "prop", "umum")

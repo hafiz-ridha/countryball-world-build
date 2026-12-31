@@ -200,6 +200,8 @@ func _is_on_runway(r: Dictionary):
 
 
 func _sail(boat: Dictionary, delta: float):
+	if boat.get("manual", false):
+		return  # a player holds the wheel
 	var curve = boat["curve"]
 	var length = curve.get_baked_length()
 	var type: Dictionary = boat["type"]

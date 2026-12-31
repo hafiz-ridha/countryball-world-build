@@ -14,6 +14,9 @@ const PARTS = {
 
 ## Countries open step by step on a console, or when a test asks for it.
 var staged = GameInput.is_console() or OS.has_environment("STAGED")
+## The same outside a journey: a journey is always in steps, so that its
+## picture can move.
+var always_staged = staged
 var off: Array = []
 ## What to tell the player about the last run, or "".
 var note = ""
@@ -32,11 +35,18 @@ var _silent = OS.has_environment("NO_DIARY")
 func _ready():
 	if _silent:
 		return
-	var kept = SaveManager.load_settings().get("guard")
-	if typeof(kept) == TYPE_DICTIONARY and kept.get("version") == version() and typeof(kept.get("off")) == TYPE_ARRAY:
-		off = kept["off"]
 	if not staged:
 		return
+	read_diary()
+
+
+## Closing the game while a country opens, with the HOME button say, looks the
+## same as a failure. So once is only told; a part is left out when the game
+## stopped at that very place twice in a row, and only until a country opened.
+func read_diary():
+	off = []
+	note = ""
+	stopped_at = ""
 	var file = File.new()
 	if file.file_exists(DIARY) and file.open(DIARY, File.READ) == OK:
 		_lines = Array(file.get_as_text().split("\n", false))
@@ -56,15 +66,19 @@ func _ready():
 		return
 	var last = _lines[at].trim_prefix("- ")
 	stopped_at = last
-	if PARTS.has(last) and not last in off:
-		off.append(last)
-		note = "Tadi game tertutup saat membuka bagian %s. Bagian itu sekarang dilewati." % PARTS[last]
-	else:
-		# Not one part, so try the plainest world.
-		off = PARTS.keys()
-		note = "Tadi game tertutup pada tahap \"%s\". Negara dibuka dengan tampilan sederhana." % last
+	var kept = SaveManager.load_settings().get("guard_stop")
+	var again = typeof(kept) == TYPE_DICTIONARY and kept.get("version") == version() and kept.get("stage") == last
+	if again and PARTS.has(last):
+		off = [last]
+		note = U.t("Bagian %s dilewati sekali ini.") % U.t(PARTS[last])
+	elif again:
+		# Not one part, so a plainer picture. What moves and lives stays.
+		for part in PARTS:
+			if not part.begins_with("gerak"):
+				off.append(part)
+		note = "Negara dibuka dengan tampilan sederhana sekali ini."
 	_write(DONE + " dengan tertutup sendiri; dilewati: " + PoolStringArray(off).join(", "))
-	SaveManager.set_setting("guard", {"version": version(), "off": off})
+	SaveManager.set_setting("guard_stop", {"version": version(), "stage": last})
 
 
 static func version():
@@ -100,16 +114,17 @@ func allows(part: String):
 	return not part in off
 
 
-## Gives every part another chance.
+## A country stands open: every part gets another chance in the next one.
 func forgive():
 	off = []
-	SaveManager.set_setting("guard", {"version": version(), "off": off})
+	if SaveManager.load_settings().get("guard_stop") != null:
+		SaveManager.set_setting("guard_stop", null)
 
 
 ## The last lines, for a photo of the screen.
 func report():
 	var from = U.maxi(_lines.size() - 7, 0)
-	return "Versi %s. Game tadi tertutup pada tahap:\n%s\n\nTolong foto layar ini." % [version(), PoolStringArray(_lines.slice(from, _lines.size() - 2)).join("\n")]
+	return U.t("Versi %s. Game tadi tertutup pada tahap:\n%s\n\nFoto layar ini kalau sering terjadi, lalu tekan tombol apa saja.") % [version(), PoolStringArray(_lines.slice(from, _lines.size() - 2)).join("\n")]
 
 
 func _write(line: String):

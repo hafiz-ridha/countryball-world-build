@@ -9,6 +9,7 @@ var animals = AnimalManager.new()
 var events = PublicEvents.new()
 var scenery = ScenicRoutes.new()
 var sounds = Soundscape.new()
+var puddles = Puddles.new()
 
 ## The player is at a holy place: no event music, crowd noise or fireworks.
 var quiet = false setget _set_quiet
@@ -38,6 +39,8 @@ func setup(world):
 	parts["lampu"].add_child(_lights)
 	parts["burung"].add_child(_birds)
 	parts["pemandangan"].add_child(scenery)
+	add_child(puddles)
+	puddles.setup(world)
 	Guard.step("hidup: cuaca")
 	weather.setup(data["weather"])
 	Guard.step("hidup: hewan")
@@ -57,6 +60,8 @@ func setup(world):
 	sounds.connect("heard", world.hud, "caption")
 	animals.connect("sound", self, "_fn_living_world0")
 	events.connect("sound", self, "_fn_living_world1")
+	weather.connect("thunder", self, "_on_thunder")
+	world.daylight.gentle_light = SaveManager.load_settings().get("calm", false) == true
 	events.connect("started", self, "_fn_living_world2", [world])
 	world.objects.connect("changed", self, "_fn_living_world3")
 
@@ -96,7 +101,8 @@ func refresh():
 
 func _process(delta: float):
 	_light_in -= delta
-	if _light_in <= 0.0 or _lights_dirty:
+	puddles.step(delta, weather.rain, _world.daylight.horizon())
+	if _light_in <= 0.0 or _lights_dirty or weather.flash > 0.0:
 		_light_in = 0.1
 		refresh()
 		_mix()
@@ -146,6 +152,11 @@ func _mix():
 
 func _number(value, fallback: float):
 	return float(value) if (typeof(value) == TYPE_REAL or typeof(value) == TYPE_INT) and U.finite(float(value)) else fallback
+
+
+func _on_thunder():
+	var ear = _world.camera_rig.global_translation
+	sounds.play_at("thunder", ear + Vector3(rand_range(-25, 25), 14, rand_range(-25, 25)), 0.0 if quiet else 0.5)
 
 
 func _fn_living_world0(sound, at):

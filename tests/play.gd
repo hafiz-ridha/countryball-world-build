@@ -65,12 +65,12 @@ func _try_pastimes():
 			continue
 		var before = world.player.global_translation
 		p.interact()
-		if item["fun"] == "eat":
+		if item["fun"] in ["eat", "dress"]:
 			yield(_wait(3), "completed")
 			var opened = world.hud.overlay != null
 			world.hud.close_overlay()
 			yield(_wait(3), "completed")
-			kinds["eat"] = true
+			kinds[item["fun"]] = true
 			check(opened and p.kind == "" and world.hud.overlay == null, "%s: %s, opens its menu" % [item_id, words])
 			continue
 		var kind = p.kind

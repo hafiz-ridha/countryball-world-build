@@ -1,130 +1,157 @@
 {
- "animals": [
-  {
-   "id": "gazelle",
-   "name": "Gazel",
-   "model": "gazelle",
-   "scale": 1.0,
-   "home": [
-    -28.5,
-    0,
-    -20
-   ],
-   "roam": 9,
-   "speed": 1.8,
-   "radius": 0.5,
-   "height": 1.5,
-   "legs": 0.62,
-   "bow": 0.6,
-   "peck": 0.006,
-   "stride": 6.2,
-   "call": "...",
-   "solid": [
-    0.5,
-    1.1,
-    1.1
-   ],
-   "shy": 3,
-   "naps": true
-  },
-  {
-   "id": "donkey",
-   "name": "Keledai",
-   "model": "donkey",
-   "scale": 1.0,
-   "home": [
-    30,
-    0,
-    -20
-   ],
-   "roam": 7,
-   "speed": 1.2,
-   "radius": 0.75,
-   "height": 1.6,
-   "legs": 0.62,
-   "bow": 1.0,
-   "peck": 0.004,
-   "stride": 6.2,
-   "call": "Hii-haw!",
-   "sound": "horse",
-   "solid": [
-    0.6,
-    1.3,
-    1.5
-   ],
-   "naps": true
-  },
-  {
-   "id": "goat",
-   "name": "Kambing",
-   "model": "goat",
-   "scale": 1.0,
-   "home": [
-    -7.5,
-    0,
-    11
-   ],
-   "roam": 8,
-   "speed": 1.5,
-   "radius": 0.6,
-   "height": 1.3,
-   "legs": 0.5,
-   "bow": 0.6,
-   "peck": 0.006,
-   "stride": 7.3,
-   "call": "Mbeee!",
-   "sound": "sheep",
-   "solid": [
-    0.5,
-    1.0,
-    1.2
-   ],
-   "naps": true
-  },
-  {
-   "id": "cat",
-   "name": "Kucing",
-   "model": "cat",
-   "scale": 1.15,
-   "home": [
-    -62,
-    0,
-    10
-   ],
-   "roam": 8,
-   "speed": 1.7,
-   "radius": 0.35,
-   "height": 0.75,
-   "legs": 0.2,
-   "bow": 0.6,
-   "peck": 0.006,
-   "stride": 14,
-   "call": "Meong!",
-   "sound": "cat",
-   "naps": true,
-   "curious": true
-  },
-  {
-   "id": "pigeon",
-   "name": "Merpati",
-   "model": "pigeon",
-   "scale": 1.4,
-   "home": [
-    62,
-    0,
-    10
-   ],
-   "roam": 10,
-   "speed": 1.4,
-   "radius": 0.25,
-   "height": 0.65,
-   "legs": 0.09,
-   "bow": 0.6,
-   "peck": 0.006,
-   "stride": 14,
-   "call": "Kukuruu.",
-   "sound": "bird",
-   "shy": 2
-  }
- ]
+  "animals": [
+    {
+      "id": "gazelle",
+      "name": "Gazel",
+      "model": "gazelle",
+      "scale": 1.0,
+      "home": [
+        -28.5,
+        0,
+        -20
+      ],
+      "roam": 9,
+      "speed": 1.8,
+      "radius": 0.5,
+      "height": 1.5,
+      "legs": 0.62,
+      "bow": 0.6,
+      "peck": 0.006,
+      "stride": 6.2,
+      "call": "...",
+      "solid": [
+        0.5,
+        1.1,
+        1.1
+      ],
+      "shy": 3,
+      "naps": true
+    },
+    {
+      "id": "donkey",
+      "name": "Keledai",
+      "model": "donkey",
+      "scale": 1.0,
+      "home": [
+        30,
+        0,
+        -20
+      ],
+      "roam": 7,
+      "speed": 1.2,
+      "radius": 0.75,
+      "height": 1.6,
+      "legs": 0.62,
+      "bow": 1.0,
+      "peck": 0.004,
+      "stride": 6.2,
+      "call": "Hii-haw!",
+      "sound": "horse",
+      "solid": [
+        0.6,
+        1.3,
+        1.5
+      ],
+      "naps": true
+    },
+    {
+      "id": "goat",
+      "name": "Kambing",
+      "model": "goat",
+      "scale": 1.0,
+      "home": [
+        -7.5,
+        0,
+        11
+      ],
+      "roam": 8,
+      "speed": 1.5,
+      "radius": 0.6,
+      "height": 1.3,
+      "legs": 0.5,
+      "bow": 0.6,
+      "peck": 0.006,
+      "stride": 7.3,
+      "call": "Mbeee!",
+      "sound": "sheep",
+      "solid": [
+        0.5,
+        1.0,
+        1.2
+      ],
+      "naps": true
+    },
+    {
+      "id": "cat",
+      "name": "Kucing",
+      "model": "cat",
+      "scale": 1.15,
+      "home": [
+        -62,
+        0,
+        10
+      ],
+      "roam": 8,
+      "speed": 1.7,
+      "radius": 0.35,
+      "height": 0.75,
+      "legs": 0.2,
+      "bow": 0.6,
+      "peck": 0.006,
+      "stride": 14,
+      "call": "Meong!",
+      "sound": "cat",
+      "naps": true,
+      "curious": true
+    },
+    {
+      "id": "pigeon",
+      "name": "Merpati",
+      "model": "pigeon",
+      "scale": 1.4,
+      "home": [
+        62,
+        0,
+        10
+      ],
+      "roam": 10,
+      "speed": 1.4,
+      "radius": 0.25,
+      "height": 0.65,
+      "legs": 0.09,
+      "bow": 0.6,
+      "peck": 0.006,
+      "stride": 14,
+      "call": "Kukuruu.",
+      "sound": "bird",
+      "shy": 2
+    },
+    {
+      "id": "horse",
+      "name": "Kuda",
+      "model": "horse",
+      "scale": 0.95,
+      "home": [
+        30.5,
+        0,
+        -9.5
+      ],
+      "roam": 7,
+      "speed": 1.3,
+      "radius": 1.05,
+      "height": 1.9,
+      "legs": 1.0,
+      "bow": 1.0,
+      "peck": 0.004,
+      "stride": 4.5,
+      "call": "Hiihii!",
+      "sound": "horse",
+      "solid": [
+        0.8,
+        1.7,
+        2.0
+      ],
+      "naps": true
+    }
+  ]
 }

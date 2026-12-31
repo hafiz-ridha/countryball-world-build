@@ -19,7 +19,10 @@ static func build(model_id: String, k, tint: Color, variant = ""):
 		"canal": _canal(k, tint, variant.to_int())
 		"footbridge": _footbridge(k, tint)
 		"runway": _runway(k, tint)
-		"helipad": _helipad(k, tint)
+		"helipad":
+			_helipad(k, tint)
+			LifeModels.helicopter(k, Vector3(0, 0.1, 0), tint)
+		"helipad_ground": _helipad(k, tint)
 		"control_tower": _control_tower(k, tint)
 		"hangar": _hangar(k, tint)
 		"parked_plane": _parked_plane(k, tint)

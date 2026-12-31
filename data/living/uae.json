@@ -88,6 +88,20 @@
 	],
 	"seasons": [
 		{
+			"name": "Tahun Baru",
+			"from": [
+				12,
+				31
+			],
+			"to": [
+				1,
+				1
+			],
+			"daily": [
+				"festival"
+			]
+		},
+		{
 			"name": "Eid Al Etihad",
 			"from": [
 				12,
@@ -114,20 +128,6 @@
 			],
 			"daily": [
 				"parade"
-			]
-		},
-		{
-			"name": "Tahun Baru",
-			"from": [
-				12,
-				31
-			],
-			"to": [
-				1,
-				1
-			],
-			"daily": [
-				"festival"
 			]
 		}
 	],

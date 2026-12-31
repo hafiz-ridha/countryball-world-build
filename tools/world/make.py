@@ -27,7 +27,7 @@ PLANTS = {"rain_tree", "jungle_tree", "hibiscus", "banana", "date_palm", "acacia
 CROSSING = {"id": "rail_crossing", "name": "Perlintasan Kereta", "category": "road", "placement": "grid", "layer": "road", "model": "rail_crossing", "footprint": [4, 4],
             "colors": ["#55585d", "#6b6259"], "grid": 4, "grid_offset": [0, 2], "tile": "railway", "rail": True, "style": "umum"}
 CAR, PAINT = [1.7, 3.2], CAT["PAINT"]
-DRIVE = {"car": ("Mobil", CAR, 11, [-.02, .95, .1], [0, 0, .85]), "motorcycle": ("Sepeda Motor", [.9, 2.1], 12, [0, .72, .1], [0, .05, .6]), "bicycle": ("Sepeda", [.7, 1.9], 8, [0, .88, .24], [0, .1, .55]),
+DRIVE = {"taxi": ("Taksi", CAR, 11, [-.02, .95, .1], [0, 0, .85]), "car": ("Mobil", CAR, 11, [-.02, .95, .1], [0, 0, .85]), "motorcycle": ("Sepeda Motor", [.9, 2.1], 12, [0, .72, .1], [0, .05, .6]), "bicycle": ("Sepeda", [.7, 1.9], 8, [0, .88, .24], [0, .1, .55]),
          "bus": ("Bus", [1.9, 5.6], 9, [0, 2.2, -1.5], [0, 0, 1.3]), "minibus": ("Minibus", [1.7, 3.8], 10, [0, 1.72, -.5], [0, 0, 1.2]), "bubble": ("Mobil Mungil", [1.5, 3.0], 10, [0, 1.2, 0], [0, 0, .75]),
          "ape": ("Bemo Tiga Roda", [1.4, 3.0], 8, [0, 1.38, -.6], [0, -.65, 1.3]), "scooter": ("Skuter", [.8, 2.0], 11, [0, .8, .2], [0, .05, .55]), "tuktuk": ("Tuktuk", [1.5, 2.6], 9, [0, .75, -.15], [0, 0, .85]),
          "kei_truck": ("Truk Kecil", [1.6, 3.2], 9, [0, 1.42, -.95], [0, -.7, 1.5]), "camper": ("Mobil Kemah", [1.8, 3.6], 9, [0, 2.0, -.6], [0, 0, 1.0]), "suv": ("Mobil Gurun", CAR, 12, [0, 1.35, .1], [0, 0, .8]),
@@ -67,7 +67,7 @@ def catalog(k, c):
     for kind, cat, w, d, colors, name, more in CAT["TOWN"]: add(kind, cat, w, d, colors, name, more, "%s_%s" % (k, kind), "structure", "modern")
     for kind, cat, w, d, colors, name, more in CAT["PROPS"]: add(kind, cat, w, d, colors, name, more, kind, "prop", "umum")
     for kind, cat, w, d, colors, name, more in CAT["INFRA"]: add(kind, cat, w, d, colors, name, more, kind, more["layer"], "umum")
-    for kind in c["drives"].split() + [x for x in ("bicycle", "bus") if x not in c["drives"].split()]:
+    for kind in c["drives"].split() + [x for x in ("bicycle", "bus", "taxi") if x not in c["drives"].split()]:
         name, size, speed, seat, second = DRIVE[kind]
         add("drive_" + kind, "transport", size[0], size[1], PAINT, name, {"drive": dict(speed=speed, width=round(size[0] - .2, 2), length=round(size[1] - .2, 2), seat=seat, second=second, **({"bell": True} if kind == "bicycle" else {}))}, "drive_" + kind, "prop", "umum")
     for i in out:

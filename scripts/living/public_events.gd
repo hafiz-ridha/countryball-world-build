@@ -17,6 +17,10 @@ var quiet = false
 ## Month and day; tests set it. Empty means the date of this device.
 var today: Array = []
 
+## What someone celebrates on a festival ground, whatever the calendar says.
+var _held = {}
+var _held_at
+
 var _events: Array = []
 var _pennants: Array = []
 var _seasons: Array = []
@@ -70,6 +74,7 @@ func has_fireworks():
 func restart():
 	current = {}
 	venue = null
+	release()
 	_bunting_key = ""
 
 
@@ -82,6 +87,12 @@ func _process(delta: float):
 			if place != null:
 				next = event
 				break
+	if not _held.empty():
+		if is_instance_valid(_held_at) and _held_at.is_inside_tree():
+			next = _held
+			place = _held_at
+		else:
+			release()
 	venue = place
 	if next.get("id") != current.get("id"):
 		var before = current
@@ -103,6 +114,29 @@ func _find_venue(kind: String):
 		if _objects.catalog.items[object.state["item"]].get("venue", "") == kind:
 			return object
 	return null
+
+
+## A celebration at this object, until `release` or until the object is gone.
+func hold(object, title: String, activity: String):
+	var music = ""
+	for event in _events:
+		if event["id"] == "festival":
+			music = event.get("music", "")
+	_held = {"id": "own " + title, "name": title, "activity": activity, "music": music, "festive": true}
+	_held_at = object
+
+
+func release():
+	_held = {}
+	_held_at = null
+
+
+## One burst above this place, high enough to be seen from below.
+func launch_from(at: Vector3):
+	_launch()
+	var burst = _bursts[posmod(_next_burst - 1, BURSTS)]
+	burst.global_translation = at + Vector3(rand_range(-5, 5), rand_range(13, 18), rand_range(-14, -8))
+	burst.restart()
 
 
 ## Bursts go off at a distance, in the part of the sky the player looks at.

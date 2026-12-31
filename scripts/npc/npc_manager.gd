@@ -13,6 +13,8 @@ const SHARED = ["sleep", "shelter", "market", "festival", "parade"]
 ## Outdoor pastimes that a shower or a public event may cut short.
 const CASUAL = ["", "sport", "wander", "rest", "nap", "admire", "photo", "visit", "play", "wait", "shop", "feed", "chat"]
 const PARADE_PACE = 0.62
+const COMPANY_SECONDS = 120.0
+const MOST_COMPANIONS = 2
 const HORN = ["Eh, ada yang lewat!", "Halo, hati-hati ya!", "Tin tin juga!", "Silakan lewat!", "Wah, keren!"]
 const CHEESE = ["Senyum!", "Satu, dua, tiga!", "Foto dulu di sini!", "Bagus sekali!"]
 
@@ -29,6 +31,8 @@ var brains: Array = []
 var nearby
 ## The second player, when there is one.
 var visitors = []
+## Residents who walk along with a player: brain -> {"who", "left", "wait"}.
+var companions = {}
 var _offers = {}
 var _data = {}
 var _player
@@ -101,24 +105,40 @@ func _wishes(brain):
 			wishes[kind] = float(wishes.get(kind, 0.0)) + float(changes[kind]["add"])
 		else:
 			wishes[kind] = float(wishes.get(kind, 0.0)) * float(changes[kind])
+	# Never the whole town asleep at once: early in the night most are still up,
+	# and later a few go for a walk under the lamps.
+	if wishes.get("sleep", 0.0) > 0.0:
+		var early = _life.clock.hour > 12.0 and _life.clock.hour < 21.5
+		if _guests("sleep", brain) * 8 >= brains.size() * (3 if early else 5):
+			wishes["sleep"] = 0.0
+			wishes["wander"] = max(float(wishes.get("wander", 0.0)), 1.0)
 	var event = _life.events.current
-	if _life.weather.is_raining():
+	if _life.weather.is_raining() and _guests("shelter", brain) * 4 < brains.size() * 3:
 		for kind in wishes:
 			if kind != "sleep":
 				wishes[kind] = float(wishes[kind]) * 0.08
 		wishes["shelter"] = 5.0
-	elif not event.empty():
+	elif not event.empty() and _guests(event["activity"], brain) * 2 < brains.size():
+		# Half of the town goes there; the other half keeps the streets alive.
 		for kind in wishes:
 			wishes[kind] = float(wishes[kind]) * 0.1 if kind != "sleep" else 0.0
 		wishes[event["activity"]] = 9.0
 	return wishes
 
 
+## How many others are at the event already.
+func _guests(activity: String, asking):
+	var count = 0
+	for brain in brains:
+		count += int(brain != asking and brain.activity == activity)
+	return count
+
+
 ## Words that describe this moment, for lines with a condition.
 func _moments():
 	if _life == null:
 		return ["sunny", "day"]
-	var result = [_life.weather.kind, _life.clock.period()]
+	var result = ["rain" if _life.weather.is_raining() else _life.weather.kind, _life.clock.period()]
 	if not _life.events.current.empty():
 		result.append(_life.events.current["id"])
 	return result
@@ -150,6 +170,9 @@ func to_save():
 ## Draws a wish first and plans only that one: planning all of them would make
 ## a handheld stumble each time a resident is done with something.
 func choose_activity(brain):
+	if companions.has(brain):
+		_walk_along(brain)
+		return
 	var likes = _wishes(brain)
 	var last = brain.get_meta("last_activity", "")
 	while not likes.empty():
@@ -212,7 +235,16 @@ func greet_nearby(who = null):
 	who = who if who != null else _player
 	nearby = resident_near(who)
 	if nearby == null:
+		nearby = companion_near(who)
+	if nearby == null:
 		return false
+	if companions.has(nearby):
+		part_with(nearby)
+		return true
+	if _is_greeted(nearby, who):
+		invite(nearby, who)
+		return true
+	nearby.set_meta("greeted_by", who)
 	var face = who.global_translation
 	var about_now = []
 	for moment in _moments():
@@ -225,12 +257,151 @@ func greet_nearby(who = null):
 	return true
 
 
+# --- Company ---------------------------------------------------------------------
+
+func _is_greeted(brain, who):
+	return brain.activity == "talk" and brain.has_meta("greeted_by") and brain.get_meta("greeted_by") == who and companions.size() < MOST_COMPANIONS
+
+
+## What the button does with the resident who is near.
+func words_for(who):
+	var brain = resident_near(who)
+	if brain == null:
+		brain = companion_near(who)
+		return U.t("Sampai jumpa, %s!") % U.t(brain.profile["name"]) if brain != null else ""
+	return U.t("Ajak %s ikut" if _is_greeted(brain, who) else "Sapa %s") % U.t(brain.profile["name"])
+
+
+func invite(brain, who):
+	companions[brain] = {"who": who, "left": COMPANY_SECONDS, "wait": 0.0}
+	brain.start("follow", [{"act": "happy", "seconds": 1.6, "face": who.global_translation, "say": U.pick(["Ayo, aku ikut!", "Asyik, jalan bareng!", "Boleh! Ke mana kita?"])}])
+
+
+func part_with(brain):
+	var who = companions[brain]["who"]
+	companions.erase(brain)
+	brain.start("talk", [{"act": "greet", "seconds": 2.2, "face": who.global_translation if is_instance_valid(who) else Vector3.ZERO, "say": U.pick(["Sampai jumpa!", "Tadi seru sekali!", "Dadah, main lagi ya!"])}])
+
+
+func companion_near(who):
+	for brain in companions:
+		if companions[brain]["who"] == who and brain.character.global_translation.distance_to(who.global_translation) < TALK_RANGE:
+			return brain
+	return null
+
+
+func _walk_along(brain):
+	var who = companions[brain]["who"]
+	if not is_instance_valid(who):
+		companions.erase(brain)
+		return
+	var there = who.global_translation
+	var here = brain.character.global_translation
+	var gap = Vector2(here.x - there.x, here.z - there.z).length()
+	if gap < 3.4:
+		brain.start("follow", [{"act": "", "seconds": 0.8, "face": there}])
+		return
+	var side = companions.keys().find(brain) * 2 - 1
+	var beside = there + there.direction_to(here).rotated(Vector3.UP, side * 0.6) * 2.1
+	beside.y = 0.0
+	var spot = nav.nearest_free(beside, 5)
+	if not U.fin(spot) or gap > 70.0:
+		part_with(brain)
+		return
+	if spot.distance_to(here) < 1.0:
+		# As near as the walls allow.
+		brain.start("follow", [{"act": "", "seconds": 0.8, "face": there}])
+		return
+	brain.start("follow", [{"walk": spot, "roll": gap > 9.0, "pace": 1.0}])
+
+
+## Keeps company in step, and ends it when the time is up.
+func _look_after_company(delta: float):
+	for brain in companions.keys():
+		var with = companions[brain]
+		with["left"] -= delta
+		with["wait"] -= delta
+		if not is_instance_valid(with["who"]) or with["left"] <= 0.0 and brain.activity == "follow":
+			if is_instance_valid(with["who"]):
+				part_with(brain)
+			else:
+				companions.erase(brain)
+		elif with["wait"] <= 0.0 and brain.activity == "follow" and brain.is_walking():
+			with["wait"] = 0.7
+			if brain._step["walk"].distance_to(with["who"].global_translation) > 4.5:
+				_walk_along(brain)
+
+
+## Everybody who is near comes to stand beside the player for a picture.
+func gather_for_photo(who, eye: Vector3):
+	var ahead = eye - who.global_translation
+	ahead.y = 0.0
+	ahead = ahead.normalized()
+	var across = ahead.cross(Vector3.UP)
+	var near = []
+	for brain in brains:
+		var gap = brain.character.global_translation.distance_to(who.global_translation)
+		if gap < 26.0 and not brain.activity in ["sleep", "match"]:
+			near.append([gap, brain])
+	near.sort_custom(self, "_fn_npc_manager6")
+	# Places beside and a little behind, the best ones first; where walls or
+	# furniture leave none, in front to the left and right.
+	var places = []
+	for back in [0.35, 1.7, -1.4, 3.0, -2.6]:
+		for aside in [1.5, -1.5, 3.0, -3.0, 0.0]:
+			if back < 0.0 and abs(aside) < 2.0 or back < 1.0 and aside == 0.0:
+				continue
+			var spot = who.global_translation + across * aside - ahead * back
+			if not nav.is_free(spot):
+				spot = nav.nearest_free(spot, 2)
+				if not U.fin(spot):
+					continue
+			# Nobody stands between the player and the camera.
+			var from_me = spot - who.global_translation
+			var alone = from_me.length() > 1.1 and (from_me.dot(ahead) < 0.4 or abs(from_me.dot(across)) > 1.2 + from_me.dot(ahead) * 0.5)
+			for other in places:
+				alone = alone and spot.distance_to(other) > 1.1
+			if alone:
+				places.append(spot)
+	var came = 0
+	var posers = [who]
+	for entry in near:
+		if came >= 4 or places.empty():
+			break
+		# The nearest of the best places, so that few cross each other's way.
+		var here = entry[1].character.global_translation
+		var spot = places[0]
+		for other in places.slice(0, U.mini(4, places.size()) - 1 - came):
+			if other.distance_to(here) < spot.distance_to(here):
+				spot = other
+		places.erase(spot)
+		posers.append(entry[1].character)
+		spot.y = 0.0
+		came += 1
+		entry[1].start("pose", [{"walk": spot}, {"act": "", "seconds": 0.4, "face": eye}, {"act": "happy", "seconds": 2.4, "face": eye, "say": U.pick(CHEESE)},
+				{"act": "greet", "seconds": 1.8, "face": eye}, {"act": "", "seconds": 5.0, "face": eye}, {"act": "happy", "seconds": 2.4, "face": eye}, {"act": "", "seconds": 6.0, "face": eye}])
+	# On the way they slip past each other instead of pushing.
+	_let_pass(posers, true)
+	get_tree().create_timer(7.0).connect("timeout", self, "_let_pass", [posers, false])
+	return came
+
+
+func _let_pass(balls: Array, on: bool):
+	for one in balls:
+		for other in balls:
+			if is_instance_valid(one) and is_instance_valid(other) and one != other:
+				if on:
+					one.add_collision_exception_with(other)
+				else:
+					one.remove_collision_exception_with(other)
+
+
 ## Whoever stands near a horn looks up, and those in front hop aside.
 func hear_horn(at: Vector3):
 	var said = 0
 	for brain in brains:
 		var here = brain.character.global_translation
-		if here.distance_to(at) > 11.0 or brain.activity in ["sleep", "chat", "parade", "festival", "look"]:
+		if here.distance_to(at) > 11.0 or brain.activity in ["sleep", "chat", "parade", "festival", "look", "match", "pose"]:
 			continue
 		var steps = [{"act": "greet", "seconds": 1.6, "face": at, "say": U.pick(HORN) if said < 2 else ""}]
 		said += 1
@@ -288,7 +459,8 @@ func avoidance(brain, direction: Vector3):
 	return push
 
 
-func _physics_process(_delta: float):
+func _physics_process(delta: float):
+	_look_after_company(delta)
 	if _nav_dirty:
 		_refresh_nav()
 		for brain in brains:
@@ -340,6 +512,8 @@ func resident_near(who):
 	var found = null
 	var best = TALK_RANGE
 	for brain in brains:
+		if companions.has(brain):
+			continue
 		var distance = brain.character.global_translation.distance_to(who.global_translation)
 		if distance < best:
 			best = distance
@@ -356,7 +530,7 @@ func _on_player_emote(emote: String):
 		return
 	var at = _player.global_translation
 	for brain in brains:
-		if brain.character.global_translation.distance_to(at) > EMOTE_RANGE:
+		if brain.character.global_translation.distance_to(at) > EMOTE_RANGE or brain.activity in ["match", "pose"]:
 			continue
 		match emote:
 			"sad":

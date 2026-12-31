@@ -10,6 +10,11 @@ const PIN_SCALE = 0.1
 const REGIONS = ["Asia", "Afrika", "Eropa", "Amerika", "Oseania"]
 const CHIP_COLUMNS = 4
 const CLICK_SLACK = 6.0
+## Seconds that the Earth stands still in front of a chosen country before it
+## turns on behind the main menu.
+const LINGER = 7.0
+## A stick that hangs a little must not hold up the way to a country.
+const DRIFT = 0.35
 
 ## The main menu opens the game; coming back from a world leads to the globe.
 
@@ -20,6 +25,7 @@ var zoom: float = 6.4
 var _longitude: float = 100.0
 var _latitude: float = 8.0
 var _turning = false
+var _linger: float = 0.0
 var _drag: float = 0.0
 var _dragging = false
 var _spin = Vector2.ZERO
@@ -78,23 +84,22 @@ func _ready():
 		_cover.connect("started", self, "_on_started")
 	if Guard.stopped_at != "":
 		_show_report()
+	if St.visit_note != "":
+		show_title(false)
+		_say(St.visit_note)
+		St.visit_note = ""
 
 
-## What the last run wrote before it closed by itself.
+## What the last run wrote before it closed by itself; any press puts it away.
 func _show_report():
-	var layer = CanvasLayer.new()
-	layer.layer = 95
-	add_child(layer)
-	var note = UiTheme.label(Guard.report(), 20)
-	note.add_stylebox_override("normal", UiTheme.box(Color("fff8ea"), 14, 16))
-	note.rect_position = Vector2(24, 24)
-	layer.add_child(note)
+	add_child(ReportNote.new())
 
 
 ## Selects a country and turns the Earth towards it.
 func choose(country: Dictionary, turn = true):
 	chosen = country
 	slot = SaveManager.last_slot(country["id"])
+	_linger = LINGER
 	if turn:
 		_turning = true
 	else:
@@ -232,16 +237,22 @@ func _process(delta: float):
 	var look = GameInput.look_vector()
 	if _title.visible:
 		look = Vector2.ZERO
-		_turn(Vector2(5.0 * delta, 0.0))
-	if look != Vector2.ZERO:
+		if not _turning:
+			_linger -= delta
+			if _linger <= 0.0:
+				_turn(Vector2(5.0 * delta, 0.0))
+	if look != Vector2.ZERO and (not _turning or look.length() > DRIFT):
 		_turn(look * delta * 60.0 * (zoom / FAR))
 	if not _title.visible:
 		_zoom(1.0 + (Input.get_action_strength("zoom_out") - Input.get_action_strength("zoom_in")) * delta * 1.2)
+	# On a long way the camera steps back a little, and comes in on arrival.
+	var back = 0.0
 	if _turning:
 		var weight = 1.0 - exp(-4.5 * delta)
+		back = min(way_left() / 90.0, 1.0) * 1.3
 		_longitude = rad2deg(lerp_angle(deg2rad(_longitude), deg2rad(chosen["longitude"]), weight))
 		_latitude = lerp(_latitude, chosen["latitude"], weight)
-		_turning = abs(wrapf(_longitude - float(chosen["longitude"]), -180, 180)) + abs(_latitude - float(chosen["latitude"])) > 0.05
+		_turning = way_left() > 0.05
 	elif not _dragging and _spin.length() > 0.2:
 		_turn(_spin * delta)
 		_spin *= exp(-2.5 * delta)
@@ -249,7 +260,7 @@ func _process(delta: float):
 	# The card covers the right of the screen, so the Earth moves to the left.
 	var view = get_viewport().get_visible_rect().size
 	var shift = clamp(440.0 / view.x, 0.0, 0.5)
-	_camera.translation.z = lerp(_camera.translation.z, zoom, 1.0 - exp(-10.0 * delta))
+	_camera.translation.z = lerp(_camera.translation.z, zoom + back, 1.0 - exp(-10.0 * delta))
 	_camera.h_offset = tan(deg2rad(_camera.fov * 0.5)) * _camera.translation.z * view.x / view.y * shift
 	_camera.v_offset = lerp(_camera.v_offset, 0.0 if _title.visible else -0.3, 1.0 - exp(-4.0 * delta))
 	for id in _pins:
@@ -264,6 +275,11 @@ func _process(delta: float):
 	if _idle > 5.0:
 		_idle = 0.0
 		(_pins[chosen["id"]]).play_emote("greet")
+
+
+## Degrees between the middle of the picture and the chosen country.
+func way_left():
+	return abs(wrapf(_longitude - float(chosen["longitude"]), -180.0, 180.0)) + abs(_latitude - float(chosen["latitude"]))
 
 
 func _turn(degrees: Vector2):

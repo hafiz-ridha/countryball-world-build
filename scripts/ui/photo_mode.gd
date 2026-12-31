@@ -3,7 +3,7 @@ extends Control
 ## Free camera, poses, filters and a picture without the interface.
 
 const FILTERS = ["Asli", "Hangat", "Sejuk", "Klasik", "Hitam-putih"]
-const POSES = [["greet", "Sapa"], ["dance", "Menari"], ["sleep", "Tidur"], ["happy", "Senang"], ["sad", "Sedih"]]
+const POSES = [["greet", "Sapa"], ["dance", "Menari"], ["sleep", "Tidur"], ["happy", "Senang"], ["sad", "Sedih"], ["laugh", "Tertawa"], ["surprised", "Kaget"]]
 
 var _world
 var _bar
@@ -53,6 +53,10 @@ func _ready():
 		button.toggle_mode = true
 		_filter_buttons.append(button)
 		filters.add_child(button)
+	if not _world.life.quiet:
+		filters.add_child(_button("Foto bersama", Cb.new(self, "gather")))
+	if _landmark() != null:
+		filters.add_child(_button("Latar landmark", Cb.new(self, "show_landmark")))
 	var actions = HBoxContainer.new()
 	actions.alignment = BoxContainer.ALIGN_CENTER
 	column.add_child(actions)
@@ -64,6 +68,39 @@ func _ready():
 	actions.add_child(_button(U.t("Ambil foto") + "  " + (GameInput.sign_of("Y") if GameInput.using_gamepad else "[Enter]"), Cb.new(self, "take")))
 	actions.add_child(_button("Selesai", Cb.new(self, "close")))
 	set_filter(0)
+
+
+## Residents nearby, and the second player, stand beside the player.
+func gather():
+	var player = _world.player
+	var eye = _world.camera_rig.camera.global_translation
+	player.face_towards(eye)
+	var came = _world.npcs.gather_for_photo(player, eye)
+	if _world.player2 != null and _world.pastimes2.kind == "" and not player.simplified:
+		var across = player.global_translation.direction_to(eye).cross(Vector3.UP).normalized()
+		_world.player2.teleport(player.global_translation - across * 1.4 + Vector3.UP * 0.2)
+		_world.player2.face_towards(eye)
+		came += 1
+	_note.text = U.t("%d teman datang untuk foto bersama. Tunggu sebentar, lalu ambil fotonya!") % came if came > 0 else U.t("Belum ada warga di dekat sini.")
+
+
+func _landmark():
+	var uid = _world.landmarks.uid
+	return _world.objects.objects[uid] if uid != 0 and _world.objects.objects.has(uid) else null
+
+
+## Turns the camera so that the landmark stands behind the player.
+func show_landmark():
+	var there = _landmark().global_translation
+	var here = _world.player.global_translation
+	var rig = _world.camera_rig
+	var gap = Vector2(there.x - here.x, there.z - here.z).length()
+	rig.yaw = atan2(here.x - there.x, here.z - there.z)
+	rig.pitch = deg2rad(4.0 if gap < 60.0 else -4.0)
+	rig.distance = 5.5
+	rig.snap_to_target()
+	_world.player.face_towards(here * 2.0 - there)
+	_note.text = "Latarnya landmark negara ini. Geser kamera kalau tertutup bangunan."
 
 
 func set_filter(kind: int):
@@ -129,8 +166,8 @@ func _input(event):
 		close()
 	else:
 		for pose in POSES:
-			if event.is_action_pressed("emote_" + pose[0]) and not _world.life.quiet:
-				_world.player.visual.play_emote(pose[0])
+			if InputMap.has_action("emote_" + pose[0]) and event.is_action_pressed("emote_" + pose[0]) and not _world.life.quiet:
+				_world.player.visual.play_emote(PlayerController.emote_after(_world.player.visual.emote, pose[0]))
 		return
 	get_viewport().set_input_as_handled()
 

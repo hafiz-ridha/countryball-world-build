@@ -19,6 +19,12 @@ var near
 var ride
 ## Trains, boats, the plane and the cruise ship.
 var transit = Transit.new()
+## Camp, kite, race, garden, festival and the like.
+var outings = Outings.new()
+## The helicopter and the plane.
+var flight = Flight.new()
+## A camel or a horse.
+var saddle = Saddle.new()
 
 var _object
 var _time: float = 0.0
@@ -27,6 +33,7 @@ var _place = Vector3.ZERO
 var _bite: float = 0.0
 var _parts = []
 var _ball
+var _game
 var _started_at = Vector3.ZERO
 var _look_in: int = 0
 var _view = []
@@ -38,6 +45,9 @@ func setup(new_world, who, is_second = false):
 	actor = who
 	second = is_second
 	transit.setup(self)
+	outings.setup(self)
+	flight.setup(self)
+	saddle.setup(self)
 	world.objects.connect("changed", self, "_on_changed")
 
 
@@ -48,7 +58,9 @@ func prompt():
 	if near == null or not is_instance_valid(near):
 		return transit.prompt()
 	var item = world.objects.catalog.items[near.state["item"]]
-	return U.t("Kemudikan %s") % U.t(item["name"]) if item.has("drive") else WORDS[item["fun"]]
+	if item.has("drive"):
+		return U.t("Kemudikan %s") % U.t(item["name"])
+	return WORDS.get(item["fun"], Outings.WORDS.get(item["fun"], Flight.WORDS.get(item["fun"], "Pakai")))
 
 
 ## Short help while something is going on.
@@ -76,18 +88,26 @@ func help():
 			return ""
 	if kind in Transit.KINDS:
 		return transit.help()
+	if Outings.WORDS.has(kind):
+		return outings.help()
+	if Flight.WORDS.has(kind):
+		return flight.help()
+	if kind == "saddle":
+		return saddle.help()
 	return U.t("%s selesai") % b
 
 
 ## True when the ball of the player is held and may not walk.
 func holds():
-	return kind != "" and kind != "ball"
+	return kind != "" and kind != "ball" and not kind in Outings.FREE
 
 
 ## The button to use something. False when there is nothing to use.
 func interact():
 	if kind != "":
-		if transit.let_off():
+		if kind == "saddle":
+			saddle.let_off()
+		elif flight.let_off() if Flight.WORDS.has(kind) else transit.let_off():
 			stop()
 		return true
 	_find()
@@ -99,8 +119,33 @@ func interact():
 	if world.objects.catalog.items[near.state["item"]].get("fun", "") == "eat":
 		world.hud.open_food(world.hands2 if second else world.hands, near)
 		return true
+	if world.objects.catalog.items[near.state["item"]].get("fun", "") == "dress":
+		world.hud.open_overlay(Wardrobe.new(world, second))
+		return true
 	start(near)
 	return true
+
+
+## Into the cabin and out again. False when this ride has none.
+func toggle_inside():
+	if Flight.WORDS.has(kind):
+		flight.look_inside(not flight.inside)
+		return true
+	return transit.toggle_inside()
+
+
+## Onto the back of this animal.
+func mount(animal):
+	stop()
+	if world.building or animal.rider != null:
+		return
+	actor.visual.stop_emote()
+	kind = "saddle"
+	_time = 0.0
+	_started_at = actor.global_translation
+	_hold(true)
+	saddle.start(animal)
+	world.note_activity("saddle")
 
 
 func start(object):
@@ -109,7 +154,7 @@ func start(object):
 	var what = "drive" if item.has("drive") else item.get("fun", "")
 	if what == "" or world.building:
 		return
-	if world.life.quiet and what in LOUD:
+	if world.life.quiet and (what in LOUD or what in Outings.LOUD):
 		_say("Di tempat ini kita menjaga ketenangan.")
 		return
 	_object = object
@@ -119,12 +164,25 @@ func start(object):
 	_started_at = actor.global_translation
 	if kind == "drive":
 		_start_drive(item)
+	elif Flight.WORDS.has(kind):
+		actor.visual.stop_emote()
+		_hold(true)
+		flight.start(object, kind)
+	elif Outings.WORDS.has(kind):
+		actor.visual.stop_emote()
+		if holds():
+			_hold(true)
+		if not outings.start(object, kind):
+			stop()
+			return
 	elif kind == "ball":
 		_ball = PlayBall.new()
 		world.add_child(_ball)
 		_ball.setup(world, object, item)
 		_ball.connect("scored", self, "_on_scored")
-		_say("Dorong bolanya ke gawang!" if object.state["item"] == "football_pitch" else "Bolanya siap, ayo main!")
+		_game = Kickabout.new()
+		_game.setup(world, _ball, object, actor)
+		_say("Ayo main melawan warga! Dorong bolanya ke gawang yang bertanda panah." if object.state["item"] == "football_pitch" else "Bolanya siap, ayo main!")
 	else:
 		_hold(true)
 		actor.visual.stop_emote()
@@ -136,7 +194,7 @@ func start(object):
 			"fish":
 				_bite = rand_range(2.5, 6.0)
 			"swim":
-				_place = Vector3(0, 0, 1.6)
+				_place = Vector3(-1.5 if second else 0.0, 0, 1.6)
 				world.life.sounds.play_at("splash", actor.global_translation, 0.6)
 			"look":
 				if not second:
@@ -159,17 +217,31 @@ func stop():
 	if was in Transit.KINDS:
 		transit.stop()
 		return
+	if was == "saddle":
+		_hold(false)
+		saddle.stop()
+		world.free_from_walls(actor)
+		return
 	for part in _parts:
 		part.queue_free()
 	if not _parts.empty() and is_instance_valid(_object):
 		world.objects.lift(_object.uid, false)
 	_parts = []
+	if _game != null:
+		_game.stop()
+		_game = null
 	if _ball != null:
 		_ball.queue_free()
 		_ball = null
 	if was == "drive":
 		_stop_drive()
+	elif Flight.WORDS.has(was):
+		flight.stop()
+	elif was in Outings.FREE:
+		outings.stop()
 	elif was != "ball":
+		if Outings.WORDS.has(was):
+			outings.stop()
 		_hold(false)
 		actor.visual.stop_emote()
 		if was == "look" and not _view.empty():
@@ -180,7 +252,7 @@ func stop():
 		if is_instance_valid(_object) and _object.is_inside_tree():
 			var size = world.objects.catalog.footprint(_object.state["item"])
 			var front = _object.global_transform.xform(Vector3(0, 0, size.y * 0.5 + 0.9))
-			if was in ["slide", "swim", "stage"]:
+			if was in ["slide", "swim", "stage", "bounce", "race", "festival"]:
 				out = front
 		out.y = max(out.y, world.terrain.height_at(out.x, out.z)) + 0.1
 		actor.teleport(out, actor.visual.rotation.y)
@@ -190,6 +262,15 @@ func stop():
 
 ## `pressed` is the jump button: ring, push, pull or beat.
 func press():
+	if Outings.WORDS.has(kind):
+		outings.press()
+		return
+	if Flight.WORDS.has(kind):
+		flight.press()
+		return
+	if kind == "saddle":
+		saddle.press()
+		return
 	match kind:
 		"sit", "picnic":
 			var hands = world.hands2 if second else world.hands
@@ -233,14 +314,22 @@ func _physics_process(delta: float):
 	_time += delta
 	if kind in Transit.KINDS:
 		transit.step(delta)
+	elif kind == "saddle":
+		saddle.step(delta)
 	elif kind != "drive" and not is_instance_valid(_object):
 		stop()
 	elif kind == "drive":
 		_drive(delta)
+	elif Outings.WORDS.has(kind):
+		outings.step(delta)
+	elif Flight.WORDS.has(kind):
+		flight.step(delta)
 	elif kind == "ball":
 		if actor.global_translation.distance_to(_object.global_translation) > 15.0:
 			_say("Bolanya disimpan lagi.")
 			stop()
+		else:
+			_game.step(delta)
 	else:
 		_animate(delta)
 
@@ -276,7 +365,7 @@ func _find():
 
 
 func uses(uid: int):
-	return kind == "drive" and ride != null and ride.uid == uid or kind != "" and is_instance_valid(_object) and _object.uid == uid and not (kind in ["ball", "swim", "sit", "picnic", "stage", "look"])
+	return kind == "drive" and ride != null and ride.uid == uid or kind != "" and is_instance_valid(_object) and _object.uid == uid and not (kind in ["ball", "swim", "sit", "picnic", "stage", "look", "camp", "festival", "kite", "clean", "pray", "fireworks", "race"])
 
 
 ## Everything but driving and the ball: where the player is at this moment.
@@ -467,15 +556,20 @@ func _set_solid(object, on: bool):
 			child.collision_layer = 2 if on else 0
 
 
-func _on_scored():
-	_say("Masuk! Hore!")
-	actor.visual.play_emote("happy")
+func _on_scored(side: float):
+	if _game != null and _game.is_match:
+		_game.goal(side)
+		if side < 0.0:
+			return
+	else:
+		_say("Masuk! Hore!")
+		actor.visual.play_emote("happy")
 	world.life.sounds.play_at("ding", actor.global_translation, 0.8)
 	world.note_activity("score")
 
 
 func _on_changed():
-	if kind != "" and kind != "drive" and not kind in Transit.KINDS and not (is_instance_valid(_object) and _object.is_inside_tree()):
+	if kind != "" and not kind in ["drive", "saddle"] and not kind in Transit.KINDS and not (is_instance_valid(_object) and _object.is_inside_tree()):
 		stop()
 
 

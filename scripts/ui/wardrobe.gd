@@ -23,6 +23,9 @@ var _chosen_own = -1
 var _asked = false
 var _view = []
 var _before = {}
+var _studio
+## Look -> the tiles that wait for its picture.
+var _asked_for = {}
 
 
 func _init(world, second = false):
@@ -153,6 +156,8 @@ func _show_tab(id: String):
 	_tab = id
 	_chosen_own = -1
 	_asked = false
+	for key in _asked_for:
+		_asked_for[key] = []
 	for old in _grid.get_children():
 		_grid.remove_child(old)
 		old.queue_free()
@@ -199,14 +204,14 @@ func _show_tab(id: String):
 		_grid.get_child(0).call_deferred("grab_focus")
 
 
-func _add(text: String, picture: String, action: String, value):
+func _add(text: String, picture, action: String, value):
 	var tile = UiTheme.tile(text, picture, TILE, Cb.new(self, action, [value]))
 	tile.set_meta("value", value)
 	_grid.add_child(tile)
 
 
 func _preset_picture(preset: Dictionary):
-	return "res://assets/icons/avatars/%s_%s.png" % [_world.config["id"], preset["id"]]
+	return AvatarLibrary.picture(_world.config["id"], preset["id"])
 
 
 func _liked():
@@ -233,11 +238,37 @@ func _like():
 	_say("Pilih dulu gaya dari Galeri. Gaya buatanmu bisa disimpan di Milikku.")
 
 
-## The picture of the first thing worn, for looks the player made.
+## Looks that the player made have their picture taken now; until it is there
+## the first thing worn stands for them.
 func _picture_for(look: Dictionary):
+	var bare = AvatarLibrary.fitting(look, _world.player.can_roll)
+	var key = _world.config["id"] + JSON.print(bare)
+	if St.look_pictures.has(key):
+		return St.look_pictures[key]
+	if _studio == null:
+		_studio = LookStudio.new()
+		add_child(_studio)
+		_studio.connect("taken", self, "_on_taken")
+	if not _asked_for.has(key):
+		_asked_for[key] = []
+		_studio.ask(key, load(_world.config["flag"]), bare)
+	_asked_for[key].append(_grid.get_child_count())
 	for entry in look["accessories"]:
 		return "res://assets/icons/avatars/item_%s.png" % entry["type"]
 	return "res://assets/icons/avatars/eyes_%s.png" % look["eyes"]
+
+
+func _on_taken(key, image):
+	var picture = ImageTexture.new()
+	picture.create_from_image(image, Texture.FLAG_FILTER)
+	if St.look_pictures.size() >= LookStudio.MAX_KEPT:
+		St.look_pictures.clear()
+	St.look_pictures[key] = picture
+	if _tab == "own":
+		for place in _asked_for[key]:
+			if place < _grid.get_child_count():
+				_grid.get_child(place).get_node("Picture").texture = picture
+	_asked_for.erase(key)
 
 
 func _use(look: Dictionary):

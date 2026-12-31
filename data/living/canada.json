@@ -88,6 +88,20 @@
 	],
 	"seasons": [
 		{
+			"name": "Tahun Baru",
+			"from": [
+				12,
+				31
+			],
+			"to": [
+				1,
+				1
+			],
+			"daily": [
+				"festival"
+			]
+		},
+		{
 			"name": "Hari Kanada",
 			"from": [
 				6,
@@ -129,20 +143,6 @@
 			],
 			"daily": [
 				"market",
-				"festival"
-			]
-		},
-		{
-			"name": "Tahun Baru",
-			"from": [
-				12,
-				31
-			],
-			"to": [
-				1,
-				1
-			],
-			"daily": [
 				"festival"
 			]
 		}

@@ -22,6 +22,16 @@ var problem = ""
 ## Dragging lays tiles; true while the button that placed the first is held.
 var district = District.new()
 var _painting = false
+## The eraser: whatever the pointer is drawn over goes, as long as it is of the
+## kind that was touched first.
+var eraser = false
+var _rub_kind = ""
+var _rub_from = Vector3.INF
+var _rubbing = ""
+## Where the pointer was the last time something was drawn or rubbed out.
+var _trail = null
+var _aim_now = null
+var _drawn = []
 var _paint_height = 0.0
 var _rotation: float = 0.0
 var _color: int = 0
@@ -74,6 +84,7 @@ func choose_item(id: String):
 	if tool_now == Tool.MOVE:
 		world.lift(selected_uid, false)
 	district.stop()
+	eraser = false
 	_select(0)
 	tool_now = Tool.PLACE
 	if id != item_id:
@@ -106,7 +117,34 @@ func paste_area():
 	emit_signal("changed")
 
 
+## Turns the eraser on or off.
+func toggle_eraser():
+	var on = not eraser
+	_leave_tool()
+	_select(0)
+	eraser = on
+	emit_signal("changed")
+
+
+## Marks the whole track that the selected piece belongs to.
+func mark_track():
+	var run = RailNetwork.run_of(selected_uid, world)
+	_leave_tool()
+	_select(0)
+	tool_now = Tool.AREA
+	district.start()
+	district.mark(run)
+	emit_signal("message", U.t("%d potong rel dipilih. Bisa dipindah, disalin, atau dihapus.") % district.uids.size(), false)
+	emit_signal("changed")
+
+
+## A piece of track is selected, so the colour button takes the whole line.
+func on_track():
+	return tool_now == Tool.SELECT and selected_uid != 0 and world.catalog.items[selected_state()["item"]].get("rail", false)
+
+
 func cancel():
+	eraser = false
 	district.stop()
 	tool_now = Tool.SELECT
 	item_id = ""
@@ -131,10 +169,15 @@ func next_color():
 		# The same button gives a marked area its name.
 		if district.step == District.Step.CHOSEN:
 			var name_now = get_parent().zones.step(district.area)
+			if get_parent().shared != null:
+				Link.tell("zones", get_parent().zones.list)
 			get_parent()._dirty = true
 			emit_signal("message", U.t("Kawasan ini sekarang: %s") % U.t(name_now) if name_now != "" else "Kawasan ini tanpa nama lagi", false)
 		return
 	if has_landmark() or world.is_landmark(item_id):
+		return
+	if on_track():
+		mark_track()
 		return
 	if tool_now == Tool.SELECT:
 		_edit_selected(Cb.new(self, "_fn_build_controller1", []))
@@ -147,6 +190,10 @@ func use_color(index: int):
 	if tool_now == Tool.PLACE:
 		_color = posmod(index, world.catalog.color_count(item_id))
 		_refresh_ghost()
+
+
+func color_now():
+	return _color
 
 
 func start_move():
@@ -199,6 +246,8 @@ func delete_selected():
 		emit_signal("message", "Landmark nasional adalah bagian tetap dari dunia ini", true)
 		return
 	if tool_now == Tool.SELECT and selected_uid != 0:
+		_rub_kind = _kind_of(selected_uid)
+		_rub_from = _spot()
 		world.edit(selected_uid, {})
 
 
@@ -271,16 +320,22 @@ func _unhandled_input(event):
 		if button.button_index == BUTTON_LEFT and button.pressed and get_parent().hud.touch_covers(button.position):
 			return
 		if button.button_index == BUTTON_LEFT and button.pressed:
-			var paints = tool_now == Tool.PLACE and world.catalog.items[item_id].get("paint", false)
-			confirm()
-			_paint_height = _ghost_state["position"][1] if not _ghost_state.empty() else 0.0
-			_painting = paints and tool_now == Tool.PLACE
+			if eraser:
+				_start_rubbing("mouse")
+			else:
+				_start_drawing()
 		return
 	if event.is_action_pressed("build_confirm"):
-		if tool_now == Tool.SELECT and selected_uid != 0 and _pick() == selected_uid:
+		if eraser:
+			_start_rubbing("build_confirm")
+		elif tool_now == Tool.PLACE:
+			_start_drawing()
+		elif tool_now == Tool.SELECT and selected_uid != 0 and _pick() == selected_uid:
 			start_move()
 		else:
 			confirm()
+	elif event.is_action_pressed("build_erase"):
+		toggle_eraser()
 	elif event.is_action_pressed("build_cancel"):
 		escape()
 	elif event.is_action_pressed("build_rotate") and tool_now == Tool.SELECT and selected_uid == 0:
@@ -301,7 +356,11 @@ func _unhandled_input(event):
 		GameInput.hold_off(["build_prev_category"])
 		duplicate_selected()
 	elif event.is_action_pressed("build_delete"):
+		var had = selected_uid
 		delete_selected()
+		if tool_now == Tool.SELECT and had != 0 and selected_uid == 0:
+			_rubbing = "build_delete"  # held down, it goes on with the next ones
+			_trail = _aim()
 	elif event.is_action_pressed("build_color"):
 		next_color()
 	elif event.is_action_pressed("build_grid"):
@@ -315,7 +374,7 @@ func escape():
 			cancel()
 		emit_signal("changed")
 		return true
-	if tool_now != Tool.SELECT:
+	if tool_now != Tool.SELECT or eraser:
 		_leave_tool()
 		return true
 	if selected_uid != 0:
@@ -337,9 +396,100 @@ func _process(_delta: float):
 		district.aim(_ground_point())
 	elif tool_now != Tool.SELECT:
 		_update_ghost()
-	_painting = _painting and tool_now == Tool.PLACE and Input.is_mouse_button_pressed(BUTTON_LEFT)
-	if _painting and _ghost.visible and problem == "":
-		world.edit(0, _ghost_state)
+	_painting = _painting and tool_now == Tool.PLACE and (Input.is_mouse_button_pressed(BUTTON_LEFT) or Input.is_action_pressed("build_confirm"))
+	if _painting:
+		_draw_on()
+	if _rubbing != "":
+		if tool_now == Tool.SELECT and (Input.is_mouse_button_pressed(BUTTON_LEFT) if _rubbing == "mouse" else Input.is_action_pressed(_rubbing)):
+			_along(Cb.new(self, "_rub"))
+		else:
+			_rubbing = ""
+
+
+## Puts something down; what is laid in rows goes on while the button is held.
+func _start_drawing():
+	var paints = tool_now == Tool.PLACE and world.catalog.items[item_id].get("paint", false)
+	var before = world.objects.size()
+	confirm()
+	_paint_height = _ghost_state["position"][1] if not _ghost_state.empty() else 0.0
+	_painting = paints and tool_now == Tool.PLACE
+	_trail = _aim()
+	_drawn = []
+	if _painting and world.objects.size() > before:
+		_drawn = [world.last_uid(), _ghost_state]
+
+
+func _draw_on():
+	_along(Cb.new(self, "_draw"))
+	_update_ghost()
+
+
+func _draw():
+	_update_ghost()
+	if not _ghost.visible:
+		return
+	if world.catalog.items[item_id].get("rail", false) and not _drawn.empty():
+		# Track runs the way the hand goes.
+		var way = JsonData.to_vec3(_ghost_state["position"]) - JsonData.to_vec3(_drawn[1]["position"])
+		if max(abs(way.x), abs(way.z)) < 1.9:
+			return
+		_rotation = 90.0 if abs(way.x) > abs(way.z) else 0.0
+		_update_ghost()
+		if _drawn.size() == 2 and fposmod(_drawn[1]["rotation"], 180.0) != _rotation:
+			var first = _drawn[1].duplicate(true)
+			first["rotation"] = _rotation
+			world.edit_many([[_drawn[0], first]], true)
+			_drawn[1] = first
+			_update_ghost()
+	if problem == "":
+		var joined = not _drawn.empty()
+		world.edit_many([[0, _ghost_state]], joined)
+		_drawn = [world.last_uid(), _ghost_state, true]
+
+
+func _start_rubbing(by: String):
+	_rubbing = by
+	_rub_kind = ""
+	_rub_from = Vector3.INF
+	_trail = _aim()
+	_rub()
+
+
+## Things of one kind are rubbed out together: track with track, else the same item.
+func _kind_of(uid: int):
+	var item = world.catalog.items[world.objects[uid].state["item"]]
+	return "rail" if item.get("rail", false) else item["id"]
+
+
+func _spot():
+	var at = _ground_point()
+	return at if at != null else Vector3.INF
+
+
+func _rub():
+	# Held still, it does not dig through what lies below or behind.
+	var here = _spot()
+	if _rub_kind != "" and here.distance_to(_rub_from) < 0.4:
+		return
+	var uid = _pick(_rub_kind)
+	if uid == 0 or uid == world.landmarks.uid:
+		return
+	var first = _rub_kind == ""
+	_rub_kind = _kind_of(uid)
+	_rub_from = here
+	world.edit_many([[uid, {}]], not first)
+
+
+## Runs something at every place the pointer has passed since the last frame.
+func _along(what):
+	var to = _aim()
+	var from = _trail if _trail != null else to
+	_trail = to
+	var steps = U.clampi(int(from.distance_to(to) / 14.0) + 1, 1, 24)
+	for i in range(1, steps + 1):
+		_aim_now = from.linear_interpolate(to, float(i) / steps)
+		what.run([])
+	_aim_now = null
 
 
 func _update_ghost():
@@ -418,6 +568,8 @@ func _select(uid: int):
 
 ## The mouse, or the screen centre when a gamepad is in use.
 func _aim():
+	if _aim_now != null:
+		return _aim_now
 	var viewport = get_viewport()
 	return viewport.get_visible_rect().size * 0.5 if not GameInput.pointing else viewport.get_mouse_position()
 
@@ -449,14 +601,30 @@ func _block_point():
 	return _ground_point()
 
 
-func _pick():
+## The object one points at, or 0. With `kind` only things of that kind count.
+## A box round a tree or a station also covers what stands beside it, so the
+## first object whose shape is really met is the one that is meant.
+func _pick(kind = ""):
 	var camera = camera_rig.camera
 	var from = camera.project_ray_origin(_aim())
-	var to = from + camera.project_ray_normal(_aim()) * 300.0
-	var hit = get_world().direct_space_state.intersect_ray(from, to, [], PlacedObject.PICK_LAYER, false, true)
-	if hit.empty():
-		return 0
-	return ((hit["collider"]).get_parent()).uid
+	var along = camera.project_ray_normal(_aim())
+	var passed = []
+	var nearest = 0
+	for i in 8:
+		var hit = get_world().direct_space_state.intersect_ray(from, from + along * 300.0, passed, PlacedObject.PICK_LAYER, false, true)
+		if hit.empty():
+			break
+		passed.append(hit["collider"])
+		var object = hit["collider"].get_parent()
+		if kind != "":
+			if _kind_of(object.uid) == kind and (object.is_flat or object.is_hit(from, along)):
+				return object.uid
+			continue
+		if nearest == 0:
+			nearest = object.uid
+		if object.is_hit(from, along):
+			return object.uid
+	return nearest
 
 
 func _refresh_grid():

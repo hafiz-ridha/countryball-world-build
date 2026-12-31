@@ -113,6 +113,25 @@ func is_inside():
 	return _inside
 
 
+## Whether a ray meets the shape itself, not only the box round it.
+func is_hit(from: Vector3, along: Vector3):
+	var back = model.global_transform.affine_inverse()
+	var a = back.xform(from)
+	var b = back.xform(from + along * 300.0)
+	if model.mesh.get_surface_count() == 0:
+		return true
+	var arrays = model.mesh.surface_get_arrays(0)
+	var points = arrays[Mesh.ARRAY_VERTEX]
+	var order = arrays[Mesh.ARRAY_INDEX]
+	if order == null or order.empty():
+		return true
+	var way = (b - a).normalized()
+	for i in range(0, order.size(), 3):
+		if Geometry.ray_intersects_triangle(a, way, points[order[i]], points[order[i + 1]], points[order[i + 2]]) != null:
+			return true
+	return false
+
+
 static func add_box(parent, bounds: AABB):
 	var box = BoxShape.new()
 	box.extents = (bounds.size) * 0.5

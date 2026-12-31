@@ -3,6 +3,10 @@ extends KinematicBody
 ## Reusable Countryball body. A controller (player now, NPC AI later) sets
 ## `move_intent` / `wants_roll` and calls `jump()`.
 
+signal fell
+signal came_back
+
+const FALL_END = -16.0
 const WALK_SPEED = 5.0
 const ROLL_SPEED = 10.0
 const JUMP_SPEED = 8.0
@@ -21,6 +25,10 @@ var can_roll = true setget _set_can_roll
 var velocity = Vector3.ZERO
 var water_level = -INF
 var respawn_point = Vector3.ZERO
+## The ground (x and z) that carries. Whoever goes past it drops off the world
+## and comes back in town. Without a size there is no end.
+var bounds = Rect2()
+var falling = false
 var speed_scale: float = 1.0
 ## Yaw to turn to while standing still; NO_TURN keeps the current one.
 var facing = NO_TURN
@@ -55,6 +63,7 @@ func face_towards(point: Vector3):
 func teleport(to: Vector3, yaw: float = 0.0):
 	global_translation = to
 	velocity = Vector3.ZERO
+	falling = false
 	visual.rotation.y = yaw
 
 
@@ -65,7 +74,10 @@ func _physics_process(delta: float):
 
 	# Countryballs float, so the sea is a place to play and never a hazard.
 	var depth = water_level - (global_translation.y + CountryballVisual.RADIUS * 0.6)
-	var floating = depth > 0.0
+	if not falling and bounds.size.x > 0.0 and not bounds.has_point(Vector2(global_translation.x, global_translation.z)):
+		falling = true
+		emit_signal("fell")
+	var floating = depth > 0.0 and not falling
 	if floating:
 		velocity.y = lerp(velocity.y, clamp(depth * 6.0, 0.0, 3.0), 1.0 - exp(-8.0 * delta))
 	else:
@@ -83,6 +95,9 @@ func _physics_process(delta: float):
 	else:
 		Guard.trace(U.t("arah gerak %s") % name, move_intent)
 		move_intent = Vector3.ZERO
+	if falling:
+		# Straight down, never back in under the ground.
+		wish = Vector3.ZERO
 	if wish.length_squared() > 1.0:
 		wish = wish.normalized()
 	if typeof(_nudge) != TYPE_VECTOR3:
@@ -120,5 +135,6 @@ func _physics_process(delta: float):
 		visual.rotation.y = lerp_angle(visual.rotation.y, facing, 1.0 - exp(-8.0 * delta))
 	visual.animate(delta, flat.length(), rolling, _air_time < COYOTE_SECONDS)
 
-	if global_translation.y < -25.0:
+	if global_translation.y < -25.0 or falling and global_translation.y < FALL_END:
 		teleport(respawn_point)
+		emit_signal("came_back")

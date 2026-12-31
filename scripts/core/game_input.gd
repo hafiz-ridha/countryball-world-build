@@ -22,7 +22,7 @@ const WORDS = {"LS": "Stik kiri", "RS": "Stik kanan", "L3": "Tekan stik kiri", "
 ## Actions that the player may put on another key or button, with their words.
 ## The keys and buttons 1-9, Escape, Start and Y have a fixed place.
 const REMAP = [["jump", "Lompat"], ["roll", "Gelinding"], ["interact", "Pakai, sapa, makan"], ["bag", "Tas"], ["hotbar_prev", "Hotbar: sebelumnya"], ["hotbar_next", "Hotbar: berikutnya"],
-		["build_toggle", "Mode bangun"], ["zoom_in", "Kamera mendekat"], ["zoom_out", "Kamera menjauh"], ["emote_greet", "Emote: sapa"], ["emote_dance", "Emote: menari"],
+		["map", "Peta"], ["build_toggle", "Mode bangun"], ["zoom_in", "Kamera mendekat"], ["zoom_out", "Kamera menjauh"], ["emote_greet", "Emote: sapa"], ["emote_dance", "Emote: menari"],
 		["emote_happy", "Emote: senang"], ["emote_sad", "Emote: sedih"], ["emote_sleep", "Emote: tidur"], ["move_forward", "Maju"], ["move_back", "Mundur"], ["move_left", "Kiri"], ["move_right", "Kanan"]]
 const KEYS_ONLY = ["build_toggle", "move_forward", "move_back", "move_left", "move_right"]
 const TOKENS = {"Jump": "jump", "Roll": "roll", "Use": "interact", "Bag": "bag", "Prev": "hotbar_prev", "Next": "hotbar_next", "Build": "build_toggle", "ZoomIn": "zoom_in", "ZoomOut": "zoom_out"}
@@ -293,6 +293,7 @@ func _map_actions():
 	_action("hotbar_prev", [KEY_BRACELEFT], [JOY_L])
 	_action("hotbar_next", [KEY_BRACERIGHT], [JOY_R])
 	_action("bag", [KEY_I], [JOY_SELECT])
+	_action("map", [KEY_M], [JOY_R3])
 	_action("interact", [KEY_F], [_pad("Use")])
 	_action("pause", [KEY_ESCAPE], [JOY_START])
 	_action("zoom_in", [KEY_EQUAL, KEY_KP_ADD], [JOY_R2], [[JOY_ANALOG_R2, 1.0]])
@@ -307,12 +308,14 @@ func _map_actions():
 	_action("build_delete", [KEY_X, KEY_DELETE], [JOY_SELECT])
 	_action("build_color", [KEY_C], [JOY_R3])
 	_action("build_grid", [KEY_G], [JOY_L3])
+	_action("build_fold", [KEY_V], [JOY_DPAD_DOWN])
+	_action("build_erase", [KEY_T], [])
 	_action("build_undo", [KEY_Z], [JOY_L2], [[JOY_ANALOG_L2, 1.0]])
 	_action("build_redo", [KEY_Y], [JOY_R2], [[JOY_ANALOG_R2, 1.0]])
 	_action("build_prev_item", [KEY_COMMA], [JOY_DPAD_LEFT])
 	_action("build_next_item", [KEY_PERIOD], [JOY_DPAD_RIGHT])
 	_action("build_prev_category", [KEY_PAGEUP], [JOY_L, JOY_DPAD_UP])
-	_action("build_next_category", [KEY_TAB, KEY_PAGEDOWN], [JOY_R, JOY_DPAD_DOWN])
+	_action("build_next_category", [KEY_TAB, KEY_PAGEDOWN], [JOY_R])
 	_action("menu_prev", [KEY_PAGEUP], [JOY_L])
 	_action("menu_next", [KEY_PAGEDOWN], [JOY_R])
 	_action("menu_delete", [KEY_DELETE], [JOY_XBOX_X])

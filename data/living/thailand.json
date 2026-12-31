@@ -87,6 +87,20 @@
 	],
 	"seasons": [
 		{
+			"name": "Tahun Baru",
+			"from": [
+				12,
+				31
+			],
+			"to": [
+				1,
+				1
+			],
+			"daily": [
+				"festival"
+			]
+		},
+		{
 			"name": "Songkran",
 			"from": [
 				4,
@@ -110,20 +124,6 @@
 			"to": [
 				11,
 				20
-			],
-			"daily": [
-				"festival"
-			]
-		},
-		{
-			"name": "Tahun Baru",
-			"from": [
-				12,
-				31
-			],
-			"to": [
-				1,
-				1
 			],
 			"daily": [
 				"festival"

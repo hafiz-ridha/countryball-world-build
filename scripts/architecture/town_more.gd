@@ -28,7 +28,7 @@ static func build(kind: String, k, s: Dictionary, tint: Color):
 		"tennis_court": _tennis_court(k, tint)
 		"mixed_use": _mixed_use(k, s, tint)
 		"courtyard_flats": _courtyard_flats(k, s, tint)
-		_: return false
+		_: return load("res://scripts/architecture/life_models.gd").build(kind, k, s, tint)
 	return true
 
 

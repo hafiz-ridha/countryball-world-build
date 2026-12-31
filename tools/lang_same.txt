@@ -1,0 +1,174 @@
+Indonesia
+Asia
+Malaysia
+Burj Khalifa
+Dubai
+Chichén Itzá
+Yucatán
+Rio de Janeiro
+CN Tower
+Toronto
+Colosseum
+Paris
+Elizabeth Tower (Big Ben)
+London
+Badaling
+Hagia Sophia
+Istanbul
+Casablanca
+Makkah
+Matterhorn
+Zermatt
+Merlion
+Marina Bay
+Monas
+Jakarta
+Honshu
+N Seoul Tower
+Seoul
+Buenos Aires
+Petronas Twin Towers
+Kuala Lumpur
+Giza
+Sky Tower Auckland
+Sky Tower
+Auckland
+New York
+Sydney Opera House
+Sydney
+Table Mountain
+Cape Town
+Wat Arun
+Bangkok
+sunny
+rain
+night
+morning
+fog
+dust
+Llama
+Mmm~
+Honk!
+Moo!
+Boing!
+Koala
+Zzz...
+Emu
+Dum dum!
+Quokka
+Kiaa!
+Pruuut.
+Grak!
+Moose
+Honk honk!
+Panda
+Kruuu!
+Ibis
+Kwaa!
+Shiba
+Piii!
+Tapir
+Xolo
+Flamingo
+Kiwi
+Kiiwi!
+Kea
+Keee-aa!
+Kwik kwik!
+Springbok
+Hop!
+Magpie
+Kak kak!
+Jindo
+Fiiit!
+Prooot!
+Mee-ow!
+Kangal
+Hmm?
+Corgi
+Yip!
+Huuu.
+Festa Junina
+Sham el-Nessim
+Fête de la Musique
+Matsuri
+Hanami
+Tanabata
+Día de Muertos
+Las Posadas
+Matariki
+Bon Odori
+Ganggangsullae
+Bal populaire
+Course en sac
+Corsa nei sacchi
+Sackhüpfen
+Square dance
+Carrera de costales
+Corrida de saco
+Carrera de embolsados
+Sack race
+Bush dance
+Sausage sizzle
+Ardah
+Kaapse Klopse
+Seollal
+Chuseok
+Alpabzug
+Loy Krathong
+Songkran
+Al-Ayyala
+Eid Al Etihad
+Thanksgiving
+Joglo
+Limasan
+Rumah Gadang
+Tongkonan
+Honai
+Warung
+Supermarket
+Hotel
+Hostel
+Bank
+Museum
+Bajaj
+Bus
+Penjor
+Bedug
+Gong
+Wau Bulan
+Bunga Manggar
+Mabkhara
+Tuktuk
+Minibus
+Colectivo
+Ute
+Kombi
+Jangada
+Felucca
+TGV
+Angkot
+Becak
+KRL
+Jukung
+Vaporetto
+LRT
+MRT
+Sampan
+Pesero
+Trajinera
+Waka
+Sedan
+Bakkie
+KTX
+Songthaew
+Dolmuş
+Dhow
+Abra
+{Use}
+{Jump}
+- %s, slot %d: %s%s
+Slot %d
+Menu
+Album
+{Roll}

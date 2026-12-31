@@ -6,7 +6,7 @@ extends Spatial
 signal emote_started(emote_name)
 
 const RADIUS = 0.6
-const EMOTE_SECONDS = {"greet": 1.8, "dance": 4.0, "sleep": INF, "happy": 2.5, "sad": 2.5, "eat": 8.0}
+const EMOTE_SECONDS = {"greet": 1.8, "dance": 4.0, "sleep": INF, "happy": 2.5, "sad": 2.5, "eat": 8.0, "laugh": 3.0, "surprised": 2.2}
 
 var emote = ""
 ## Never rolls or tilts, so the flag always stands the right way up.
@@ -149,6 +149,13 @@ func animate(delta: float, speed: float, rolling: bool, grounded: bool):
 			lift = abs(sin(_emote_time * 8.0)) * 0.45
 		"sad":
 			lean.x = -0.22
+		"laugh":
+			lift = abs(sin(_emote_time * 13.0)) * 0.13
+			lean.x = 0.16 + sin(_emote_time * 13.0) * 0.06
+		"surprised":
+			# One start, then it stands and stares.
+			lift = max(sin(min(_emote_time * 7.0, PI)), 0.0) * 0.6
+			lean.x = 0.12
 		"eat":
 			lean.x = sin(_emote_time * 10.0) * 0.07
 		"sleep":
@@ -182,6 +189,10 @@ func _update_face(delta: float):
 			_show_face("sleep")
 		"sad":
 			_show_face("sad")
+		"laugh":
+			_show_face("laugh")
+		"surprised":
+			_show_face("wow")
 		"eat":
 			_show_face("happy" if fmod(_emote_time, 0.5) < 0.25 else "open")
 		_:

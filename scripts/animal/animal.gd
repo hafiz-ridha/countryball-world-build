@@ -9,6 +9,9 @@ var type = {}
 var state = "idle"
 var home = Vector3.ZERO
 var manager
+## The ball on its back, or null; then it goes where that one wants.
+var rider
+var kneeling = false
 var _left: float = 0.5
 var _path: Array = []
 var _then = "idle"
@@ -16,6 +19,7 @@ var _stride: float = 0.0
 var _pose = {"head": 0.0, "low": 0.0}
 var _call_in: float = 5.0
 var _blocked: float = 0.0
+var _fed: float = 0.0
 var _model
 var _head
 var _legs: Array = []
@@ -64,10 +68,10 @@ func radius():
 
 
 ## The player strokes the animal.
-func pet():
+func pet(who = null):
 	_path.clear()
-	_begin("petted", 3.0)
-	_look_at(manager.player.global_translation, 1.0)
+	_begin("petted", 4.0)
+	_look_at((who if who != null else manager.player).global_translation, 1.0)
 	speak()
 
 
@@ -79,6 +83,8 @@ func speak():
 
 ## Ground was built over or a road came through: hop to open ground.
 func on_world_changed():
+	if rider != null:
+		return
 	if not manager.is_open(global_translation, type):
 		var at = manager.open_spot(global_translation, type)
 		if U.fin(at):
@@ -87,7 +93,40 @@ func on_world_changed():
 	_begin("idle", 0.5)
 
 
+## Carries a rider at this speed. Its place is set by whoever steers.
+func carry(delta: float, speed: float, eats: bool):
+	_path.clear()
+	state = "eat" if eats else "ridden"
+	_call_in -= delta
+	if _call_in <= 0.0:
+		speak()
+	_animate(delta, speed)
+
+
+## How far the back goes up and down.
+func sway():
+	return _model.translation.y + abs(sin(_stride)) * 0.09
+
+
+func let_go():
+	rider = null
+	kneeling = false
+	_begin("idle", 3.0)
+
+
+func feed():
+	_path.clear()
+	_begin("eat", 4.0)
+	_fed = 4.0
+	speak()
+
+
 func tick(delta: float):
+	_fed -= delta
+	if rider != null:
+		if is_instance_valid(rider):
+			return
+		let_go()
 	_left -= delta
 	_react()
 	var speed: float = 0.0
@@ -131,10 +170,19 @@ func _choose():
 		return
 	var roll = randf()
 	if roll < 0.55:
-		var angle = randf() * TAU
-		var goal = home + Vector3(cos(angle), 0, sin(angle)) * rand_range(1.0, type["roam"])
-		if _go("walk", goal, "eat" if randf() < 0.6 else "idle"):
-			return
+		# Around home first; when that is built over, a few steps from here.
+		var ways = 0
+		for i in 10:
+			var angle = randf() * TAU
+			var middle = home if i < 5 else global_translation
+			var goal = middle + Vector3(cos(angle), 0, sin(angle)) * rand_range(1.5, type["roam"] if i < 5 else 6.0)
+			if not manager.is_open(goal, type):
+				continue
+			ways += 1
+			if _go("walk", goal, "eat" if randf() < 0.6 else "idle"):
+				return
+			if ways >= 3:
+				break
 	if roll < 0.85:
 		_begin("eat", rand_range(4.0, 9.0))
 	elif type.get("naps", false):
@@ -200,7 +248,7 @@ func _animate(delta: float, speed: float):
 	elif state == "petted":
 		bow = 0.25 + sin(Time.get_ticks_msec() * 0.01) * 0.12
 	_pose["head"] = lerp(_pose["head"], bow, smooth)
-	_pose["low"] = lerp(_pose["low"], 1.0 if state == "sleep" else 0.0, smooth * 0.6)
+	_pose["low"] = lerp(_pose["low"], 1.0 if state == "sleep" else (0.8 if kneeling else 0.0), smooth * (1.4 if kneeling else 0.6))
 	_head.rotation.x = -float(_pose["head"])
 	_model.translation.y = -float(type["legs"]) * float(_pose["low"])
 	_stride += delta * speed * float(type["stride"])
@@ -208,7 +256,7 @@ func _animate(delta: float, speed: float):
 		var swing = sin(_stride + (PI if i in [1, 2] else 0.0)) * 0.55 if speed > 0.0 else 0.0
 		_legs[i].rotation.x = lerp(_legs[i].rotation.x, swing, smooth * 2.0 if speed > 0.0 else smooth)
 		_legs[i].visible = float(_pose["low"]) < 0.6
-	_label.text = "z Z z" if state == "sleep" else ("<3" if state == "petted" else "")
+	_label.text = "z Z z" if state == "sleep" else ("<3" if state == "petted" or _fed > 0.0 or rider != null and state == "eat" else "")
 
 
 func _part(parent, mesh, at: Vector3):

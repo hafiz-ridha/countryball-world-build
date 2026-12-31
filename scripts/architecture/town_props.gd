@@ -34,7 +34,7 @@ static func build(model_id: String, k, tint: Color):
 					k.beam(Vector3(-1.6 + i * 0.8, 0.6, 0), Vector3(-0.8 + i * 0.8, 0.6, 0), 0.04, T.DARK)
 			k.solids.append(AABB(Vector3(-0.92, 0, -0.12), Vector3(1.84, 0.75, 0.24)))
 		"traffic_cone":
-			k.box(Vector3.ZERO, Vector3(0.56, 0.06, 0.56), T.DARK)
+			k.box(Vector3.ZERO, Vector3(0.56, 0.1, 0.56), T.DARK)
 			k.cylinder(Vector3(0, 0.06, 0), 0.22, 0.14, 0.26, 10, tint)
 			k.cylinder(Vector3(0, 0.32, 0), 0.14, 0.1, 0.16, 10, T.WHITE)
 			k.cylinder(Vector3(0, 0.48, 0), 0.1, 0.04, 0.22, 10, tint)

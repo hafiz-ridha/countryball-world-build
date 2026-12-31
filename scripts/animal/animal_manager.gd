@@ -51,11 +51,11 @@ func to_save():
 
 
 func pet_nearby():
-	_find_nearby()
-	if nearby == null:
+	var animal = near_to(player)
+	if animal == null:
 		return false
-	player.face_towards(nearby.global_translation)
-	nearby.pet()
+	player.face_towards(animal.global_translation)
+	animal.pet()
 	return true
 
 
@@ -109,8 +109,8 @@ func shelter_near(animal):
 	return best
 
 
-func is_someone_at(point: Vector3, asking):
-	var bodies: Array = [player.global_translation]
+func is_someone_at(point: Vector3, asking, rider = null):
+	var bodies: Array = [player.global_translation] if rider != player else []
 	for brain in _npcs.brains:
 		bodies.append(brain.character.global_translation)
 	for body in bodies:
@@ -140,13 +140,19 @@ func _physics_process(delta: float):
 
 
 func _find_nearby():
-	nearby = null
+	nearby = near_to(player)
+
+
+## The animal within reach of this ball, that nobody rides.
+func near_to(who):
+	var found = null
 	var best = INF
 	for animal in animals:
-		var distance = animal.global_translation.distance_to(player.global_translation)
-		if distance < PET_RANGE + animal.radius() * 0.5 and distance < best:
+		var distance = animal.global_translation.distance_to(who.global_translation)
+		if animal.rider == null and distance < PET_RANGE + animal.radius() * 0.5 and distance < best:
 			best = distance
-			nearby = animal
+			found = animal
+	return found
 
 
 func _fn_animal_manager0():

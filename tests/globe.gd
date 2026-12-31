@@ -8,15 +8,15 @@ var failures: int = 0
 
 func _ready():
 	OS.vsync_enabled = false
-	SaveManager.root = "GlobeSaves"
-	St.platform_files_folder = "user://GlobeSaves/exports"
+	SaveManager.root = "GlobeSaves" + ("C" if GameInput.is_console() else "")
+	St.platform_files_folder = "user://" + SaveManager.root + "/exports"
 	for country in Countries.all():
 		for n in range(1, 4):
 			for suffix in ["", ".bak"]:
-				U.remove("user://GlobeSaves/%s/slot_%d.json%s" % [country["id"], n, suffix])
-		U.remove("user://GlobeSaves/%s/last_slot" % country["id"])
-	U.remove("user://GlobeSaves/settings.json")
-	U.remove("user://GlobeSaves/settings.json.bak")
+				U.remove("user://" + SaveManager.root + "/%s/slot_%d.json%s" % [country["id"], n, suffix])
+		U.remove("user://" + SaveManager.root + "/%s/last_slot" % country["id"])
+	U.remove("user://" + SaveManager.root + "/settings.json")
+	U.remove("user://" + SaveManager.root + "/settings.json.bak")
 	SaveManager._settings_of = ""
 	get_parent().call_deferred("remove_child", self)
 	get_tree().root.call_deferred("add_child", self)
@@ -57,7 +57,9 @@ func _run(tree):
 		var co9 = _frames(tree, 3)
 		if co9 is GDScriptFunctionState:
 			co9 = yield(co9, "completed")
-		_check(frame.encloses((page.get_parent()).get_global_rect()), "page fits the screen: %s" % (page.get_parent()).get_global_rect())
+		var box = page.get_parent().get_global_rect()
+		box.size *= globe._title._side.rect_scale
+		_check(frame.encloses(box), "page fits the screen: %s" % box)
 	globe._title._show(globe._title._buttons)
 	if "shots" in OS.get_cmdline_args():
 		var co10 = _shots(tree, globe)
@@ -149,8 +151,8 @@ func _run(tree):
 	_check(files.size() > 0 and U.read(St.platform_files_folder.plus_file(files[-1])).length() > 1000, "a backup is written to a file")
 	for file in files:
 		U.remove(St.platform_files_folder.plus_file(file))
-	U.remove("user://GlobeSaves/MY/slot_2.json")
-	U.remove("user://GlobeSaves/MY/slot_2.json.bak")
+	U.remove("user://" + SaveManager.root + "/MY/slot_2.json")
+	U.remove("user://" + SaveManager.root + "/MY/slot_2.json.bak")
 	_check(SaveManager.summary("MY", 2)["state"] == "empty", "a lost world")
 	globe.offer_backup(text)
 	_check(globe._confirm.visible and SaveManager.summary("MY", 2)["state"] == "empty", "the backup asks first")

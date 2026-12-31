@@ -87,6 +87,20 @@
 	],
 	"seasons": [
 		{
+			"name": "Tahun Baru",
+			"from": [
+				12,
+				31
+			],
+			"to": [
+				1,
+				1
+			],
+			"daily": [
+				"festival"
+			]
+		},
+		{
 			"name": "Hari Anak Nasional",
 			"from": [
 				4,
@@ -125,20 +139,6 @@
 			"to": [
 				4,
 				20
-			],
-			"daily": [
-				"festival"
-			]
-		},
-		{
-			"name": "Tahun Baru",
-			"from": [
-				12,
-				31
-			],
-			"to": [
-				1,
-				1
 			],
 			"daily": [
 				"festival"

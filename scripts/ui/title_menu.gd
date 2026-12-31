@@ -7,7 +7,8 @@ const CONTROLS = [
 	["Lompat / gelinding (tekan atau tahan)", "Spasi / Shift", "{Jump} / {Roll}"],
 	["Sapa, elus, naik, pakai", "F", "{Use}"],
 	["Mengemudi: gas / rem / klakson", "W / S / Spasi", "{RT} / {LT} / {Jump}"],
-	["Emote", "H J K L N", "{Up} {Right} {Down} {Left} {L3}"],
+	["Emote (senang 2x tertawa, sedih 2x kaget)", "H J K L N", "{Up} {Right} {Down} {Left} {L3}"],
+	["Peta: kecil, besar, tutup", "M", "{R3}"],
 	["Hotbar / tas", "1-9 / I", "{Prev} {Next} / {Bag}"],
 	["Makan, minum, beri makanan", "F", "{Use}"],
 	["Zoom", "Roda", "{LT} / {RT}"],
@@ -38,6 +39,7 @@ var _sheet
 var _logo
 var _credits
 var _screen
+var _side
 
 
 func _init(host):
@@ -55,6 +57,9 @@ func _ready():
 	side.grow_vertical = Control.GROW_DIRECTION_BOTH
 	side.add_constant_override("separation", 18)
 	add_child(side)
+	_side = side
+	side.connect("resized", self, "_fit")
+	get_viewport().connect("size_changed", self, "_fit")
 	_logo = UiTheme.logo(Vector2(500, 179))
 	side.add_child(_logo)
 
@@ -89,8 +94,10 @@ func _ready():
 	_globe = _entry(_buttons, "Pilih Negara", Cb.new(self, "_fn_title_menu0", []))
 	_entry(_buttons, "Dunia Saya", Cb.new(self, "_open", ["worlds"]))
 	_entry(_buttons, "Penampilan", Cb.new(self, "_open", ["avatar"]))
+	_entry(_buttons, "Nama pemain", Cb.new(self, "_open", ["name"]))
 	_entry(_buttons, "Paspor", Cb.new(self, "_open", ["passport"]))
 	_entry(_buttons, "Album Foto", Cb.new(self, "_open", ["album"]))
+	_entry(_buttons, "Kunjungi teman", Cb.new(self, "_open", ["visit"]))
 	_entry(_buttons, "Pengaturan", Cb.new(self, "_fn_title_menu1", []))
 	_entry(_buttons, "Kontrol", Cb.new(self, "_fn_title_menu2", []))
 	_entry(_buttons, "Tentang", Cb.new(self, "_fn_title_menu7"))
@@ -127,6 +134,12 @@ func _ready():
 	_refresh()
 
 
+## Large letters make long pages: what is higher than the screen gets smaller.
+func _fit():
+	_side.rect_pivot_offset = Vector2(_side.rect_size.x, _side.rect_size.y * 0.5)
+	_side.rect_scale = Vector2.ONE * min(1.0, (get_viewport_rect().size.y - 24.0) / max(_side.rect_size.y, 1.0))
+
+
 func open():
 	show_country()
 	GameInput.hold_off(["ui_left", "ui_right"])
@@ -156,6 +169,8 @@ func _show(page):
 	for other in _pages:
 		other.get_parent().visible = other == page
 		other.visible = other == page
+	_side.margin_top = 0.0
+	_side.margin_bottom = 0.0
 	if page == _buttons:
 		_start.grab_focus()
 		return
@@ -212,6 +227,8 @@ func _open(kind: String):
 		"worlds": _screen = WorldManager.new(_host.chosen, _host.slot)
 		"avatar": _screen = AvatarRoom.new(_host.chosen)
 		"passport": _screen = PassportScreen.new()
+		"name": _screen = ProfileScreen.new()
+		"visit": _screen = TogetherScreen.new()
 		_: _screen = AlbumScreen.new()
 	# The stage of the wardrobe fills the screen; the Earth need not be drawn.
 	_host.visible = kind != "avatar"

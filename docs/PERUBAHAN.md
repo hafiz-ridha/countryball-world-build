@@ -1,3 +1,46 @@
+# Perubahan 3.0.1 → 3.1.0
+
+Dunia dari 2.0, 3.0, dan 3.0.1 tetap terbuka.
+
+## Yang diperbaiki
+
+- Globe berputar tepat ke negara yang dipilih.
+- Warga tidak lagi diam atau hilang setelah pindah negara. Penyebabnya: setelah game sekali tertutup sendiri, pengaman mematikan gerak warga untuk seterusnya.
+- Semua 25 negara bisa dibuka. Kalau pembukaan gagal, sekarang muncul pesan dan game kembali ke globe.
+- Avatar dan pakaian tampil benar di pratinjau dan di kendaraan.
+- Catatan di atas globe bisa ditutup.
+- Rel bisa dihapus dan diubah, dengan tikungan dan penghapus.
+- Kerucut, palang, dan barang perbaikan jalan bisa ditaruh di atas jalan.
+- Bahasa Inggris sekarang lengkap, termasuk cerita warga dan penjelasan panjang.
+
+## Yang baru
+
+- **Peta** di pojok layar seperti kertas peta tua: kecil, besar, atau dilipat.
+- **Animasi perjalanan** saat pindah negara: pesawat kecil terbang dari bendera ke bendera.
+- **Dua Switch** bermain di satu dunia lewat Wi-Fi atau hotspot yang sama, dan **nama pemain**.
+- **Panel bangun** bisa dilipat, dan barang bisa diseret ke hotbar.
+- **Helikopter dan pesawat kecil** yang diterbangkan sendiri, **kabin masinis**, dan **kemudi kapal kecil**.
+- **Naik hewan**: unta dan kuda, dengan jalan, lari, dan memberi makan.
+- **Kegiatan**: bola melawan warga, trampolin, layang-layang, balap sepeda, berkebun, berkemah, bersih-bersih, kembang api, lapangan festival, pasar malam, toko pakaian, dan beribadah dengan tenang.
+- **Warga** bisa diajak ikut, diajak main bola, dan diajak foto bersama.
+- **Cuaca**: badai kecil dan genangan setelah hujan.
+- **Tepi dunia**: yang jatuh kembali ke kota.
+- **Mode foto**: pose tertawa dan kaget, foto bersama, dan latar landmark.
+- **Makanan Indonesia**: mi ayam, teh tarik, pecel lele, rawon, gudeg.
+
+## Berkas baru
+
+| Bagian | Berkas |
+|---|---|
+| Peta, perjalanan | `scripts/ui/minimap.gd`, `scripts/ui/travel_picture.gd` |
+| Dua Switch | `scripts/net/link.gd`, `scripts/net/shared_world.gd`, `scripts/ui/together_screen.gd`, `scripts/ui/profile_screen.gd` |
+| Kegiatan | `scripts/character/outings.gd`, `flight.gd`, `saddle.gd`, `kickabout.gd` |
+| Cuaca | `scripts/environment/puddles.gd` |
+| Catatan | `scripts/ui/report_note.gd` |
+| Kegiatan festival | `data/living/programs.json` |
+
+Daftar lengkap berkas ada di [BERKAS_3.1.md](BERKAS_3.1.md).
+
 # Perubahan 3.0 → 3.0.1
 
 - Pelabuhan dan kapal pesiar sekarang terlihat di Switch. Di 3.0 keduanya bisa dinaiki tetapi tidak tampak.

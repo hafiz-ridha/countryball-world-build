@@ -3,6 +3,8 @@ extends Spatial
 ## Shared root script of every country scene. The scene supplies the terrain and
 ## `config_path`; everything else comes from data.
 
+## Metres of open water past the land before a ball drops off the world.
+const EDGE_WATER = 8.0
 const AUTOSAVE_SECONDS = 60.0
 
 export var config_path = ""
@@ -36,6 +38,10 @@ var picture
 
 ## The quarters the player gave a name.
 var zones = Zones.new()
+## The other console in this world, or null; see SharedWorld.
+var shared
+## This world belongs to a friend.
+var visiting = false
 ## The second player holds the building tools.
 var second_builds = false
 
@@ -45,6 +51,11 @@ var _middle = Position3D.new()
 
 var _dirty = false
 var _built = false
+var _warned_unsaved = false
+## What grows where; see garden_at.
+var gardens = {}
+var _plants = {}
+var _beds_in: float = 0.0
 var _free_in: int = 0
 var _save_locked = false
 var _autosave_left = 30.0 if GameInput.is_console() else AUTOSAVE_SECONDS
@@ -131,6 +142,7 @@ func _open_player():
 	player.pushes_others = true
 	player.water_level = config["water_level"]
 	player.respawn_point = JsonData.to_vec3(config["spawn"])
+	_give_edge(player)
 	controller.character = player
 	controller.camera_rig = camera_rig
 	controller.npcs = npcs
@@ -187,6 +199,12 @@ func _open_life():
 
 
 func _open_saved():
+	if St.visiting.get("country", "") == config["id"] and Link.connected:
+		_open_visit(St.visiting)
+		return
+	if not St.visiting.empty():
+		hud.toast("Sambungan terputus. Ini duniamu sendiri.", true)
+	St.visiting = {}
 	open_slot(SaveManager.last_slot(config["id"]))
 
 
@@ -243,6 +261,15 @@ func motions():
 
 func _open_done():
 	_built = true
+	St.travelling_to = ""
+	St.country_open = config["id"]
+	if visiting:
+		shared = SharedWorld.new()
+		add_child(shared)
+		shared.setup(self, false)
+		St.visiting = {}
+		hud.toast("Selamat berkunjung! Kalian bisa membangun bersama.", false)
+		return
 	hud.offer_lesson()
 
 
@@ -284,7 +311,10 @@ func set_volume(value: float):
 ## Saves this world and goes to another country.
 func travel(id: String):
 	stop_pastimes()
-	if id == config["id"] or (can_save() and not save(true)):
+	if visiting:
+		hud.toast("Kamu sedang berkunjung. Pulang dulu lewat Kembali ke Globe.", false)
+		return
+	if id == config["id"] or not _may_leave():
 		return
 	Countries.travel(id, get_tree())
 
@@ -292,8 +322,18 @@ func travel(id: String):
 ## Saves this world and shows the globe.
 func leave_to_globe():
 	stop_pastimes()
-	if not can_save() or save(true):
+	if _may_leave():
 		Countries.go_to_globe(get_tree())
+
+
+## A world that cannot be written holds nobody for ever: the first time it says
+## so, the second time it lets go.
+func _may_leave():
+	if visiting or not can_save() or save(true) or _warned_unsaved:
+		return true
+	_warned_unsaved = true
+	hud.toast("Dunia ini gagal disimpan (kartu penuh?). Pilih sekali lagi untuk tetap pergi.", true)
+	return false
 
 
 ## The slots of whoever is building.
@@ -365,8 +405,72 @@ func _swap_hands():
 		controller2.set(key, kept)
 
 
+## The world of a friend. Nothing of it is written on this console.
+func _open_visit(data: Dictionary):
+	visiting = true
+	_save_locked = true
+	var own = SaveManager.load_world(config["id"], SaveManager.last_slot(config["id"]))
+	world_name = str(data.get("name", "")).substr(0, 60)
+	objects.load_shared(data["objects"], int(data.get("landmark_uid", 0)))
+	landmarks.restore(data.get("landmark"))
+	objects._next_uid = SharedWorld.GUEST_UIDS + 1
+	wear(AvatarLibrary.sanitize(own["player"] if typeof(own.get("player")) == TYPE_DICTIONARY else {}))
+	_put_on_waiting_look()
+	zones.load_from(data.get("zones"))
+	_load_gardens(data.get("gardens"))
+	npcs.load_from(data.get("npcs"))
+	traffic.reset()
+	life.load_from(data["life"] if typeof(data.get("life")) == TYPE_DICTIONARY else {})
+	objects.chunks.flush()
+	var at = JsonData.to_vec3(data.get("at"), player.respawn_point)
+	at.y = max(terrain.height_at(at.x, at.z), 0.0) + 0.2
+	player.teleport(at + Vector3(1.6, 0, 0.8))
+	camera_rig.yaw = 0.0
+	camera_rig.snap_to_target()
+	_free_player()
+	hud.refresh()
+
+
+## Lets a friend with another console find this world.
+func open_door():
+	if not Link.host({}):
+		return false
+	shared = SharedWorld.new()
+	add_child(shared)
+	shared.setup(self, true)
+	return true
+
+
+func shut_door():
+	if shared == null:
+		return
+	Link.tell("bye")
+	shared._send_home()
+	remove_child(shared)
+	shared.queue_free()
+	shared = null
+
+
+## Everybody who walks about here besides the first player.
+func gather():
+	var others = []
+	if player2 != null:
+		others.append(player2)
+	if shared != null and shared.friend != null:
+		others.append(shared.friend)
+	npcs.visitors = others
+	objects.characters = [player] + others
+	for who in others:
+		if not who in traffic.characters:
+			traffic.characters.append(who)
+	for who in traffic.characters.duplicate():
+		if who.name == "Friend" and not who in others:
+			traffic.characters.erase(who)
+
+
 ## Loads a slot, or starts a new world in it when it is empty.
 func open_slot(new_slot: int):
+	shut_door()
 	set_building(false)
 	stop_pastimes()
 	slot = new_slot
@@ -395,6 +499,7 @@ func open_slot(new_slot: int):
 	wear(AvatarLibrary.sanitize(at))
 	_put_on_waiting_look()
 	zones.load_from(data.get("zones"))
+	_load_gardens(data.get("gardens"))
 	_note("letak warga")
 	npcs.load_from(data.get("npcs"))
 	_note("jalan dan rel")
@@ -472,6 +577,10 @@ func _note(what: String):
 
 
 func save(automatic = false):
+	if visiting:
+		if not automatic:
+			hud.toast("Dunia ini tersimpan di Switch temanmu.", false)
+		return false
 	if _save_locked:
 		if not automatic:
 			hud.toast(U.t("Slot %d dikunci agar data lamanya aman") % slot, true)
@@ -487,6 +596,7 @@ func save(automatic = false):
 		"landmark": landmarks.to_save(),
 		"snap": builder.snap_enabled,
 		"zones": zones.list,
+		"gardens": gardens,
 	}
 	if _created_at != "":
 		data["created_at"] = _created_at
@@ -511,7 +621,9 @@ func _process(delta: float):
 		var to_mark = JsonData.to_vec3(landmarks.record["position"]) - player.global_translation
 		if Vector2(to_mark.x, to_mark.z).length() < 34.0:
 			guide.note("landmark")
-	_keep_quiet(landmarks.is_quiet_at(player.global_translation) or player2 != null and landmarks.is_quiet_at(player2.global_translation))
+	_keep_quiet(landmarks.is_quiet_at(player.global_translation) or player2 != null and landmarks.is_quiet_at(player2.global_translation)
+			or pastimes.kind == "pray" or pastimes2.kind == "pray")
+	_tend_gardens(delta)
 	_follow_both()
 	_autosave_left -= delta
 	if _autosave_left <= 0.0:
@@ -530,12 +642,13 @@ func _keep_quiet(on: bool):
 		controller2.quiet = on
 	if on:
 		for one in [pastimes, pastimes2]:
-			if one.kind in Pastimes.LOUD:
+			if one.kind in Pastimes.LOUD or one.kind in Outings.LOUD:
 				one.stop()
 		player.visual.stop_emote()
 		if player2 != null:
 			player2.visual.stop_emote()
-		hud.toast(landmarks.definition["quiet_text"], false)
+		if pastimes.kind != "pray" and pastimes2.kind != "pray":
+			hud.toast(landmarks.definition["quiet_text"], false)
 	hud.refresh()
 
 
@@ -585,6 +698,29 @@ func _free_player_now():
 		free_from_walls(player2)
 
 
+## A little past the land and its shallow water the world ends.
+func _give_edge(who):
+	var half = terrain.half_size + Vector2.ONE * EDGE_WATER
+	who.bounds = Rect2(-half.x, terrain.MIDDLE - half.y, half.x * 2.0, half.y * 2.0)
+	who.connect("fell", self, "_on_fell", [who])
+	who.connect("came_back", self, "_on_came_back", [who])
+
+
+func _on_fell(who):
+	who.visual.stop_emote()
+	life.sounds.play_at("bump", who.global_translation, 0.6)
+	hud.toast("Ups, itu ujung dunia!", false)
+
+
+## Back in town, dropping in from just above the square.
+func _on_came_back(who):
+	free_from_walls(who)
+	who.teleport(who.global_translation + Vector3.UP * 2.5, who.visual.rotation.y)
+	if player2 == null:
+		camera_rig.snap_to_target()
+	hud.toast("Kembali ke kota!", false)
+
+
 func free_from_walls(who):
 	if who.simplified:
 		return
@@ -595,7 +731,7 @@ func free_from_walls(who):
 			var at = origin + Vector3(cos(angle), 0, sin(angle)) * ring
 			if ring > 0:
 				at.y = terrain.height_at(at.x, at.z) + 0.1
-			if not _is_blocked(at):
+			if not _is_blocked(at) and not _is_taken(at, who):
 				if ring > 0:
 					who.teleport(at, who.visual.rotation.y)
 				return
@@ -611,7 +747,70 @@ func stop_pastimes():
 
 ## True while a player has this object to themselves.
 func pastime_uses(uid: int):
-	return pastimes.uses(uid) or pastimes2.uses(uid)
+	return pastimes.uses(uid) or pastimes2.uses(uid) or shared != null and shared.uses(uid)
+
+
+# --- Gardens ---------------------------------------------------------------------
+
+## Place of a garden bed as words, so that a save finds it again.
+func _bed_name(object):
+	return "%d %d" % [U.roundi(object.translation.x * 10.0), U.roundi(object.translation.z * 10.0)]
+
+
+## [stage, seconds until it can be tended again].
+func garden_at(object):
+	return gardens.get(_bed_name(object), [0, 0.0])
+
+
+func _load_gardens(saved):
+	gardens = {}
+	if typeof(saved) == TYPE_DICTIONARY:
+		for key in saved:
+			var bed = saved[key]
+			if typeof(key) == TYPE_STRING and typeof(bed) == TYPE_ARRAY and bed.size() == 2 and typeof(bed[0]) == TYPE_REAL and typeof(bed[1]) == TYPE_REAL:
+				gardens[key] = [U.clampi(int(bed[0]), 0, 3), clamp(bed[1], 0.0, 60.0)]
+	_beds_in = 0.0
+
+
+func grow(object, stage: int, seconds: float):
+	gardens[_bed_name(object)] = [stage, seconds]
+	Link.tell("garden", [_bed_name(object), stage, seconds])
+	_dirty = true
+	_beds_in = 0.0
+
+
+## Plants stand in the beds that were sown, and a little later they are taller.
+func _tend_gardens(delta: float):
+	for key in gardens:
+		gardens[key][1] = max(float(gardens[key][1]) - delta, 0.0)
+	_beds_in -= delta
+	if _beds_in > 0.0:
+		return
+	_beds_in = 1.0
+	var wanted = {}
+	for uid in objects.kinds_of("garden_plot"):
+		var object = objects.objects[uid]
+		var bed = garden_at(object)
+		if bed[0] > 0:
+			# While it grows, the bed still shows what was there before.
+			var shown = bed[0] - 1 if bed[1] > 0.0 and bed[0] > 1 else bed[0]
+			wanted[_bed_name(object)] = ["garden_" + ["sprout", "leaf", "ripe"][shown - 1], object]
+	for key in _plants.keys():
+		if not wanted.has(key) or wanted[key][0] != _plants[key].get_meta("model"):
+			_plants[key].queue_free()
+			_plants.erase(key)
+	for key in wanted:
+		if not _plants.has(key):
+			var plants = Spatial.new()
+			plants.set_meta("model", wanted[key][0])
+			add_child(plants)
+			plants.global_transform = wanted[key][1].global_transform
+			for i in 3:
+				var row = MeshInstance.new()
+				row.mesh = ModelLibrary.get_model(wanted[key][0], Color.white).mesh
+				row.translation = Vector3(0, 0.24, -1.1 + i * 1.1)
+				plants.add_child(row)
+			_plants[key] = plants
 
 
 func note_activity(kind: String):
@@ -622,6 +821,9 @@ func note_activity(kind: String):
 
 ## Waits for a button on another controller, or lets the second player go.
 func toggle_together():
+	if shared != null:
+		hud.toast("Dunia ini sedang dibuka untuk Switch lain.", false)
+		return
 	if player2 != null:
 		GameInput.set_second(-1)
 		_on_second_left()
@@ -641,6 +843,7 @@ func _on_second_joined():
 	player2.pushes_others = true
 	player2.water_level = player.water_level
 	player2.respawn_point = player.respawn_point
+	_give_edge(player2)
 	look2 = AvatarLibrary.fitting(AvatarLibrary.sanitize(SaveManager.load_settings().get("player2")), player.can_roll)
 	if U.same(look2, AvatarLibrary.PLAIN):
 		look2 = AvatarLibrary.fitting(AvatarLibrary.presets("all")[1], player.can_roll)
@@ -659,9 +862,7 @@ func _on_second_joined():
 	controller2.hands = hands2
 	controller2.quiet = life.quiet
 	add_child(controller2)
-	npcs.visitors = [player2]
-	traffic.characters.append(player2)
-	objects.characters = [player, player2]
+	gather()
 	_bring_second()
 	_middle.global_translation = player.global_translation
 	if camera_rig.target == player:
@@ -727,6 +928,15 @@ func _follow_both():
 		hud.toast("Pemain kedua menyusul", false)
 	_middle.global_translation = (a + b) * 0.5
 	camera_rig.least_distance = clamp(6.0 + apart * 0.85, 8.0, 24.0) if hud.overlay == null and not building else 0.0
+
+
+## The other player already stands there: two balls in one place would push
+## each other through the ground.
+func _is_taken(at: Vector3, who):
+	for other in [player, player2]:
+		if other != null and other != who and is_instance_valid(other) and not other.simplified and other.global_translation.distance_to(at) < 1.25:
+			return true
+	return false
 
 
 func _is_blocked(at: Vector3):

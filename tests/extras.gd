@@ -107,8 +107,8 @@ func _horn_and_photo():
 	if not world.landmarks.is_fixed():
 		var id = world.landmarks.id()
 		var done = false
-		for x in range(-60, 61, 4):
-			for z in range(-50, 24, 4):
+		for x in range(-60, 61, 2):
+			for z in range(-50, 24, 2):
 				if not done:
 					var state = WorldObjects.make_state(id, world.objects.snap(id, Vector3(x, 0, z), 0.0, true), 0.0, 0)
 					if world.objects.problem_with(state) == "":
@@ -116,7 +116,7 @@ func _horn_and_photo():
 						done = true
 		yield(_wait(3), "completed")
 		var plan = world.npcs._plan("photo", brain)
-		check(done and plan.has("steps"), "residents take pictures at the landmark")
+		check(done and plan.has("steps"), "residents take pictures at the landmark (stands %s, at %s)" % [done, world.objects.objects[world.landmarks.uid].translation if done else null])
 	world.npcs.flash(brain.character)
 	yield(_wait(20), "completed")
 	check(not world.npcs._flash.visible, "the flash goes out")

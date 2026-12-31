@@ -87,11 +87,14 @@ static func label(text: String, size: int = 17, color = INK):
 
 
 ## Button with a picture above its name. `picture` may be a path that is missing.
-static func tile(text: String, picture: String, size: Vector2, action):
+static func tile(text: String, picture, size: Vector2, action):
 	var result = button("", action, true)
 	result.rect_min_size = size
 	var image = TextureRect.new()
-	image.texture = load(picture) if picture != "" and ResourceLoader.exists(picture) else null
+	if typeof(picture) != TYPE_STRING:
+		image.texture = picture
+	elif picture != "" and ResourceLoader.exists(picture):
+		image.texture = load(picture)
 	image.expand = true
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	image.mouse_filter = Control.MOUSE_FILTER_IGNORE

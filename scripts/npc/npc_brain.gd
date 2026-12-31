@@ -212,7 +212,9 @@ func _walk(delta: float):
 		return
 	var direction = character.global_translation.direction_to(_path[0])
 	direction.y = 0.0
-	character.move_intent = (direction.normalized() + manager.avoidance(self, direction)).normalized()
+	# For a picture they stand close together on purpose.
+	var aside = manager.avoidance(self, direction) if activity != "pose" else Vector3.ZERO
+	character.move_intent = (direction.normalized() + aside).normalized()
 	character.wants_roll = _step.get("roll", false)
 
 	_stuck_time += delta

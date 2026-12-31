@@ -6,6 +6,10 @@ extends Reference
 
 const PLAIN = {"eyes": "round", "brows": "none", "cheeks": "none", "accessories": []}
 const MAX_OWN = 24
+## The pictures of ready looks: one sheet per country, tests/avatar_icons.tscn.
+const FOLDER = "res://assets/icons/avatars/"
+const COLUMNS = 6
+const CELL = 104
 const NAMES = ["Gaya Pasar", "Gaya Sore", "Gaya Juara", "Gaya Hujan", "Gaya Liburan", "Gaya Festival", "Gaya Santai", "Gaya Petualang",
 		"Gaya Kota", "Gaya Kampung", "Gaya Bintang", "Gaya Kakak", "Gaya Adik", "Gaya Ayah", "Gaya Ibu", "Gaya Teman"]
 
@@ -14,6 +18,23 @@ static func presets(country_id: String):
 	if St.avatar_library__presets == null:
 		St.avatar_library__presets = JsonData.load_dict("res://data/characters/avatars.json")
 	return St.avatar_library__presets.get(country_id, []) + St.avatar_library__presets.get("all", [])
+
+
+## The picture of a ready look, or null.
+static func picture(country_id: String, preset_id: String):
+	var key = country_id + " " + preset_id
+	if not St.avatar_pictures.has(key):
+		var picture = null
+		if not St.avatar_places.has(country_id):
+			var list = FOLDER + country_id + ".json"
+			St.avatar_places[country_id] = JsonData.load_dict(list).get("looks", []) if File.new().file_exists(list) else []
+		var place = St.avatar_places[country_id].find(preset_id)
+		if place >= 0:
+			picture = AtlasTexture.new()
+			picture.atlas = load(FOLDER + country_id + ".png")
+			picture.region = Rect2(Vector2(place % COLUMNS, place / COLUMNS) * CELL, Vector2.ONE * CELL)
+		St.avatar_pictures[key] = picture
+	return St.avatar_pictures[key]
 
 
 ## Keeps what is known and fills in the rest. Reads any version of a save.

@@ -17,7 +17,7 @@ static func has(list: Array, id):
 	return false
 
 
-## `state` is "open", "happy", "sleep" or "sad".
+## `state` is "open", "happy", "sleep", "sad", "laugh" or "wow".
 static func mesh(eyes: String, brows: String, cheeks: String, state: String):
 	var key = "%s %s %s %s" % [eyes, brows, cheeks, state]
 	if not St.face_library__cache.has(key):
@@ -25,10 +25,15 @@ static func mesh(eyes: String, brows: String, cheeks: String, state: String):
 		match state:
 			"happy": _arcs(k, 0.16, 1.0)
 			"sleep": _arcs(k, 0.24, -1.0)
+			"laugh": _squeezed(k)
+			"wow": _wide_open(k)
 			_: _open(k, eyes)
 		if state == "sad":
 			_brow(k, 0.36, 0.56, 0.42, 0.045)
 			_brow(k, -0.36, 0.56, 0.42, 0.045)
+		elif state == "wow":
+			_brow(k, -0.36, 0.78, 0.0, 0.05)
+			_brow(k, 0.36, 0.78, 0.0, 0.05)
 		elif state != "sleep":
 			_brows(k, brows)
 		_cheeks(k, cheeks)
@@ -174,6 +179,22 @@ static func _brow(k, yaw: float, pitch: float, tilt: float, thick: float):
 		if i > 0:
 			k.beam(previous, at, thick, INK)
 		previous = at
+
+
+## Eyes pressed together with laughter, and a tear of joy at each side.
+static func _squeezed(k):
+	for side in [-1.0, 1.0]:
+		var tip = point(side * 0.22, 0.2, 0.008)
+		k.beam(point(side * 0.52, 0.36, 0.008), tip, 0.055, INK)
+		k.beam(tip, point(side * 0.52, 0.06, 0.008), 0.055, INK)
+		_disc(k, side * 0.66, 0.08, 0.055, 0.012, Color("8fd3f5"), 1.5)
+
+
+static func _wide_open(k):
+	for side in [-1.0, 1.0]:
+		_disc(k, side * 0.38, 0.24, 0.235, 0.004, INK, 1.25)
+		_disc(k, side * 0.38, 0.24, 0.21, 0.012, Color.white, 1.28)
+		_disc(k, side * 0.38, 0.24, 0.07, 0.02, INK)
 
 
 static func _arcs(k, pitch: float, direction: float):

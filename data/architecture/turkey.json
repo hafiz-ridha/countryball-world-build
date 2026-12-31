@@ -621,6 +621,33 @@
 			"size": "besar"
 		},
 		{
+			"id": "clothing_shop",
+			"name": "Toko Baju",
+			"category": "shops",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "tr_clothing_shop",
+			"footprint": [
+				8,
+				6
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "modern",
+			"activity": "shop",
+			"fun": "dress",
+			"light": [
+				0,
+				2.6,
+				2.6
+			],
+			"size": "sedang"
+		},
+		{
 			"id": "supermarket",
 			"name": "Supermarket",
 			"category": "shops",
@@ -712,6 +739,33 @@
 			"activity": "shop",
 			"fun": "treat",
 			"size": "kecil"
+		},
+		{
+			"id": "night_market",
+			"name": "Pasar Malam",
+			"category": "shops",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "night_market",
+			"footprint": [
+				14,
+				10
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "umum",
+			"activity": "market",
+			"fun": "treat",
+			"light": [
+				0,
+				3.0,
+				0.6
+			],
+			"size": "besar"
 		},
 		{
 			"id": "hotel",
@@ -857,6 +911,27 @@
 			"style": "modern",
 			"activity": "visit",
 			"size": "sedang"
+		},
+		{
+			"id": "mosque",
+			"name": "Masjid",
+			"category": "public",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "tr_mosque",
+			"footprint": [
+				14,
+				14
+			],
+			"colors": [
+				"#3f8fa8",
+				"#3f8f5b",
+				"#d9a441",
+				"#8a8f94"
+			],
+			"style": "modern",
+			"fun": "pray",
+			"size": "besar"
 		},
 		{
 			"id": "city_hall",
@@ -1334,6 +1409,69 @@
 			"size": "besar"
 		},
 		{
+			"id": "trampoline",
+			"name": "Trampolin",
+			"category": "sports",
+			"placement": "free",
+			"layer": "prop",
+			"model": "trampoline",
+			"footprint": [
+				3,
+				3
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "umum",
+			"fun": "bounce",
+			"size": "kecil"
+		},
+		{
+			"id": "kite_stand",
+			"name": "Pondok Layang-layang",
+			"category": "sports",
+			"placement": "free",
+			"layer": "prop",
+			"model": "kite_stand",
+			"footprint": [
+				2,
+				1.2
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "umum",
+			"fun": "kite",
+			"size": "kecil"
+		},
+		{
+			"id": "race_gate",
+			"name": "Gerbang Balap Sepeda",
+			"category": "sports",
+			"placement": "free",
+			"layer": "prop",
+			"model": "race_gate",
+			"footprint": [
+				5.4,
+				1
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "umum",
+			"fun": "race",
+			"size": "kecil"
+		},
+		{
 			"id": "swing",
 			"name": "Ayunan",
 			"category": "sports",
@@ -1712,6 +1850,60 @@
 			"size": "kecil"
 		},
 		{
+			"id": "camping",
+			"name": "Area Berkemah",
+			"category": "tourism",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "camping",
+			"footprint": [
+				12,
+				10
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "umum",
+			"activity": "rest",
+			"fun": "camp",
+			"light": [
+				0,
+				1.4,
+				1.2
+			],
+			"size": "besar"
+		},
+		{
+			"id": "festival_ground",
+			"name": "Lapangan Festival",
+			"category": "tourism",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "festival_ground",
+			"footprint": [
+				16,
+				12
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae",
+				"#3f8f5b",
+				"#d9a441"
+			],
+			"style": "umum",
+			"activity": "market",
+			"fun": "festival",
+			"light": [
+				0,
+				3.6,
+				-1.6
+			],
+			"size": "besar"
+		},
+		{
 			"id": "factory",
 			"name": "Pabrik",
 			"category": "industry",
@@ -1824,6 +2016,24 @@
 			"style": "modern",
 			"activity": "admire",
 			"size": "besar"
+		},
+		{
+			"id": "garden_plot",
+			"name": "Petak Kebun",
+			"category": "industry",
+			"placement": "grid",
+			"layer": "prop",
+			"model": "garden_plot",
+			"footprint": [
+				4,
+				4
+			],
+			"colors": [
+				"#7a5236"
+			],
+			"style": "umum",
+			"fun": "garden",
+			"size": "kecil"
 		},
 		{
 			"id": "parking",
@@ -2108,6 +2318,25 @@
 			"size": "kecil"
 		},
 		{
+			"id": "rail_curve",
+			"name": "Rel Belok",
+			"category": "transport",
+			"placement": "grid",
+			"layer": "road",
+			"model": "rail_curve",
+			"footprint": [
+				6,
+				6
+			],
+			"colors": [
+				"#ffffff"
+			],
+			"style": "umum",
+			"rail": true,
+			"bend": true,
+			"size": "sedang"
+		},
+		{
 			"id": "runway",
 			"name": "Landasan Pacu",
 			"category": "transport",
@@ -2154,6 +2383,7 @@
 				"#c8402f"
 			],
 			"style": "umum",
+			"fun": "fly",
 			"size": "sedang"
 		},
 		{
@@ -2210,6 +2440,7 @@
 				"#c8402f"
 			],
 			"style": "umum",
+			"fun": "pilot",
 			"activity": "admire",
 			"size": "besar"
 		},
@@ -2421,6 +2652,45 @@
 					0,
 					0,
 					1.3
+				]
+			},
+			"size": "kecil"
+		},
+		{
+			"id": "drive_taxi",
+			"name": "Taksi",
+			"category": "transport",
+			"placement": "free",
+			"layer": "prop",
+			"model": "drive_taxi",
+			"footprint": [
+				1.7,
+				3.2
+			],
+			"colors": [
+				"#e9e5da",
+				"#c8402f",
+				"#2f6fae",
+				"#f2c230",
+				"#3f8f5b",
+				"#7a4fa0",
+				"#e36a8a",
+				"#2a2c32"
+			],
+			"style": "umum",
+			"drive": {
+				"speed": 11,
+				"width": 1.5,
+				"length": 3.0,
+				"seat": [
+					-0.02,
+					0.95,
+					0.1
+				],
+				"second": [
+					0,
+					0,
+					0.85
 				]
 			},
 			"size": "kecil"
@@ -2838,6 +3108,7 @@
 				"#e8742f"
 			],
 			"style": "umum",
+			"on_road": true,
 			"size": "kecil"
 		},
 		{
@@ -2856,6 +3127,7 @@
 				"#d9a441"
 			],
 			"style": "umum",
+			"on_road": true,
 			"size": "kecil"
 		},
 		{
@@ -2876,6 +3148,7 @@
 				"#c8402f"
 			],
 			"style": "umum",
+			"on_road": true,
 			"size": "kecil"
 		},
 		{
@@ -2896,6 +3169,85 @@
 				"#d9a441"
 			],
 			"style": "umum",
+			"on_road": true,
+			"size": "kecil"
+		},
+		{
+			"id": "roadwork_barrier",
+			"name": "Palang Perbaikan Jalan",
+			"category": "road",
+			"placement": "free",
+			"layer": "prop",
+			"model": "roadwork_barrier",
+			"footprint": [
+				3,
+				0.7
+			],
+			"colors": [
+				"#e8742f",
+				"#c8402f"
+			],
+			"style": "umum",
+			"on_road": true,
+			"light": [
+				0,
+				1.3,
+				0
+			],
+			"size": "kecil"
+		},
+		{
+			"id": "roadwork_sign",
+			"name": "Rambu Perbaikan Jalan",
+			"category": "road",
+			"placement": "free",
+			"layer": "prop",
+			"model": "roadwork_sign",
+			"footprint": [
+				1.1,
+				0.7
+			],
+			"colors": [
+				"#f0b429"
+			],
+			"style": "umum",
+			"on_road": true,
+			"size": "kecil"
+		},
+		{
+			"id": "roadwork_arrow",
+			"name": "Papan Panah Jalan",
+			"category": "road",
+			"placement": "free",
+			"layer": "prop",
+			"model": "roadwork_arrow",
+			"footprint": [
+				1.9,
+				0.9
+			],
+			"colors": [
+				"#f0b429"
+			],
+			"style": "umum",
+			"on_road": true,
+			"size": "kecil"
+		},
+		{
+			"id": "roadwork_hole",
+			"name": "Galian Jalan",
+			"category": "road",
+			"placement": "free",
+			"layer": "prop",
+			"model": "roadwork_hole",
+			"footprint": [
+				2.4,
+				2.4
+			],
+			"colors": [
+				"#e8742f"
+			],
+			"style": "umum",
+			"on_road": true,
 			"size": "kecil"
 		},
 		{
@@ -3125,6 +3477,7 @@
 				"#f4f1ea"
 			],
 			"style": "umum",
+			"on_road": true,
 			"size": "kecil"
 		},
 		{
@@ -3245,6 +3598,25 @@
 			],
 			"style": "umum",
 			"activity": "admire",
+			"size": "kecil"
+		},
+		{
+			"id": "clean_kit",
+			"name": "Pos Bersih Pantai",
+			"category": "nature",
+			"placement": "free",
+			"layer": "prop",
+			"model": "clean_kit",
+			"footprint": [
+				2.2,
+				1.2
+			],
+			"colors": [
+				"#3f8f5b",
+				"#2f6fae"
+			],
+			"style": "umum",
+			"fun": "clean",
 			"size": "kecil"
 		},
 		{
@@ -3539,6 +3911,25 @@
 			],
 			"style": "tradisional",
 			"activity": "admire",
+			"size": "kecil"
+		},
+		{
+			"id": "firework_box",
+			"name": "Kotak Kembang Api",
+			"category": "decor",
+			"placement": "free",
+			"layer": "prop",
+			"model": "firework_box",
+			"footprint": [
+				1.5,
+				1
+			],
+			"colors": [
+				"#c8402f",
+				"#2f6fae"
+			],
+			"style": "umum",
+			"fun": "fireworks",
 			"size": "kecil"
 		},
 		{

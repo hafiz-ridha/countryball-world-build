@@ -87,6 +87,20 @@
 	],
 	"seasons": [
 		{
+			"name": "Tahun Baru",
+			"from": [
+				12,
+				31
+			],
+			"to": [
+				1,
+				1
+			],
+			"daily": [
+				"festival"
+			]
+		},
+		{
 			"name": "Festival Musim Semi",
 			"from": [
 				1,
@@ -127,20 +141,6 @@
 			],
 			"daily": [
 				"parade",
-				"festival"
-			]
-		},
-		{
-			"name": "Tahun Baru",
-			"from": [
-				12,
-				31
-			],
-			"to": [
-				1,
-				1
-			],
-			"daily": [
 				"festival"
 			]
 		}

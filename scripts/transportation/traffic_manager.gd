@@ -218,11 +218,16 @@ func _refresh():
 				and behind in roads.links_of(tile):
 			vehicle.route.resize(1)
 			vehicle.look_now()
+		elif roads.tiles.has(tile) and behind in roads.links_of(tile) and here["from"] == here["to"] and roads.closed.has(next) and vehicle.along < 2.2:
+			# Road works ahead: round it goes, back where it came from.
+			vehicle.turn_back()
+		else:
+			_respawn(vehicle)
+			continue
+		if roads.tiles.has(tile):
 			if roads.is_exclusive(tile):
 				_holders[tile] = vehicle
 				vehicle.held[tile] = -1.0
-		else:
-			_respawn(vehicle)
 	while vehicles.size() < wanted:
 		if not _spawn():
 			break
@@ -259,8 +264,8 @@ func _step_crossings(delta: float, look: bool):
 			gate.closed = false
 			var track = gate.global_transform.xform(Vector3(0, 0, 1))
 			for train in trains:
-				var from = track - train.line["origin"]
-				if abs(from.dot(train.line["axis"].cross(Vector3.UP))) < 0.6 and abs(from.y) < 1.0 and train.seconds_to(from.dot(train.line["axis"])) < GATE_SECONDS:
+				var point = train.offset_of(track)
+				if point > -999.0 and train.seconds_to(point) < GATE_SECONDS:
 					gate.closed = true
 		gate.step(delta, eye, sounds)
 
@@ -448,10 +453,10 @@ func _layout_now():
 	var items = _objects.catalog.items
 	if _matters.empty():
 		for id in items:
-			_matters[id] = items[id].has("tile") or items[id].has("canal") or items[id].get("stop", false) or items[id].get("rail", false) or items[id].get("station", false)
+			_matters[id] = items[id].get("on_road", false) or items[id].has("tile") or items[id].has("canal") or items[id].get("stop", false) or items[id].get("rail", false) or items[id].get("station", false)
 	var result = 0
 	for object in _objects.objects.values():
-		if _matters[object.state["item"]]:
+		if _matters[object.state["item"]] and (not items[object.state["item"]].get("on_road", false) or roads.on_a_road(object.translation)):
 			result = (result * 31 + object.get_instance_id()) % 1000000007
 	return result
 

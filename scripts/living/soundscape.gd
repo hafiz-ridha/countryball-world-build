@@ -26,7 +26,7 @@ signal heard(text)
 
 const CAPTIONS = {"horn": "klakson", "bell": "bel sepeda", "gong": "gong", "drum": "tabuhan", "firework": "kembang api", "ding": "denting", "splash": "cipratan air", "cat": "kucing mengeong",
 		"chicken": "ayam berkokok", "cow": "sapi melenguh", "horse": "kuda meringkik", "monkey": "monyet memanggil", "camel": "unta melenguh", "tapir": "tapir bersiul", "sheep": "domba mengembik",
-		"dog": "anjing menggonggong", "elephant": "gajah berseru", "bird": "burung berkicau", "seal": "suara dari air", "crossing": "lonceng palang kereta", "ship": "peluit kapal", "train": "kereta lewat", "rain": "hujan turun", "crowd": "orang ramai", "waves": "ombak", "shutter": "suara kamera"}
+		"dog": "anjing menggonggong", "elephant": "gajah berseru", "bird": "burung berkicau", "seal": "suara dari air", "crossing": "lonceng palang kereta", "ship": "peluit kapal", "train": "kereta lewat", "rain": "hujan turun", "thunder": "guntur di kejauhan", "crowd": "orang ramai", "waves": "ombak", "shutter": "suara kamera"}
 
 var _players = {}
 var _voices: Array = []
@@ -70,8 +70,8 @@ func play_at(sound: String, at: Vector3, volume: float = 1.0):
 		return
 	voice.unit_db = linear2db(volume)
 	voice.pitch_scale = rand_range(0.93, 1.07)
-	voice.max_distance = 140.0 if sound == "firework" else 45.0
-	voice.unit_size = 30.0 if sound == "firework" else 7.0
+	voice.max_distance = 140.0 if sound in ["firework", "thunder"] else 45.0
+	voice.unit_size = 30.0 if sound in ["firework", "thunder"] else 7.0
 	voice.play()
 	if CAPTIONS.has(sound):
 		emit_signal("heard", CAPTIONS[sound])

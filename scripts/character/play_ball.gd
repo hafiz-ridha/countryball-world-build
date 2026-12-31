@@ -2,7 +2,7 @@ class_name PlayBall
 extends Spatial
 ## A ball to kick about on a court. It rolls, bounces and stays near its court.
 
-signal scored
+signal scored(side)
 
 const GRAVITY = 14.0
 
@@ -71,7 +71,7 @@ func _physics_process(delta: float):
 	var goal = court.state["item"] == "football_pitch" and abs(here.z) < 1.35 and abs(here.x) > 7.35 and here.y < 1.7
 	goal = goal or court.state["item"] == "basket_court" and Vector2(abs(here.x) - 4.5, here.z).length() < 0.75 and here.y > 1.6 and velocity.y < 0.0
 	if goal:
-		emit_signal("scored")
+		emit_signal("scored", sign(here.x))
 		_rest = 1.2
 		reset()
 		return

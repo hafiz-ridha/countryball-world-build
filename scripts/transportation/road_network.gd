@@ -22,6 +22,9 @@ const SHORTEST_GREEN = 1.2
 var tiles = {}
 ## Vector2i -> travel directions that have a bus stop at their kerb.
 var stops = {}
+## Tiles where something stands in the lane, such as road works. Nobody drives
+## there: traffic turns round or goes another way.
+var closed = {}
 ## Tiles with traffic lights -> {"approaches": travel directions, "current",
 ## "amber", "elapsed", "asked": approach -> seconds since a vehicle waited there}.
 var signals = {}
@@ -52,6 +55,7 @@ func rebuild(objects):
 	tiles.clear()
 	stops.clear()
 	signals.clear()
+	closed.clear()
 	for object in objects.objects.values():
 		var item: Dictionary = objects.catalog.items[object.state["item"]]
 		var kind: String = item.get("tile", "")
@@ -92,6 +96,48 @@ func rebuild(objects):
 						if not stops.has(tile):
 							stops[tile] = [] 
 						(stops[tile] ).append(d)
+	_close(objects)
+
+
+## Takes the tiles with something in a lane out of the network. They keep
+## their looks.
+func _close(objects):
+	for object in objects.objects.values():
+		if not objects.catalog.items[object.state["item"]].get("on_road", false):
+			continue
+		var tile = to_tile(object.translation)
+		if not tiles.has(tile):
+			continue
+		var size: Vector2 = objects.catalog.footprint(object.state["item"]) * 0.5 - Vector2(0.1, 0.1)
+		var b = object.transform.basis
+		var half = Vector2(abs(b.x.x) * size.x + abs(b.z.x) * size.y, abs(b.x.z) * size.x + abs(b.z.z) * size.y)
+		for dx in [-1, 0, 1]:
+			for dz in [-1, 0, 1]:
+				var near: Vector2 = tile + Vector2(dx, dz)
+				if tiles.has(near) and not closed.has(near) and _in_a_lane(near, object.translation - center(near), half):
+					closed[near] = true
+	for tile in closed:
+		for d in links_of(tile):
+			if not closed.has(tile + DIRS[d]):
+				links_of(tile + DIRS[d]).erase(opposite(d))
+		tiles[tile]["links"] = []
+
+
+## Does something this large reach into where wheels go? At the kerb and on the
+## line in the middle of a straight road it is in nobody's way.
+func _in_a_lane(tile: Vector2, off: Vector3, half: Vector2):
+	if abs(off.x) - half.x > 1.95 or abs(off.z) - half.y > 1.95:
+		return false
+	var links = links_of(tile)
+	if links.size() == 2 and opposite(links[0]) == links[1]:
+		var side = abs(off.x) if links[0] in [0, 2] else abs(off.z)
+		var wide = half.x if links[0] in [0, 2] else half.y
+		return side + wide > 0.27 and side - wide < 1.72
+	return abs(off.x) - half.x < 1.72 and abs(off.z) - half.y < 1.72
+
+
+func on_a_road(at: Vector3):
+	return tiles.has(to_tile(at)) or tiles.has(to_tile(at + Vector3(1.5, 0, 1.5))) or tiles.has(to_tile(at - Vector3(1.5, 0, 1.5)))
 
 
 ## A bridge, tunnel or roundabout: "tiles" lists [x, z] of its tiles from the

@@ -30,6 +30,11 @@ var _choices = {}
 var _page: int = 0
 var _pages
 var _shelf
+## The panel can be folded to a slim bar, to see more of the land.
+var folded = false
+var _fold_button
+var _open_parts = []
+var _fold_held = -1.0
 var _filter: int = 0
 var _filter_button
 var _favourites = []
@@ -52,7 +57,11 @@ var _bag_swapped = false
 var _drag = DragFrom.new()
 var _touch = TouchPad.new()
 var lesson = Tutorial.new()
+## Buttons that make no sense in the world of a friend.
+var _own_only = []
+var map
 var _lesson_button
+var _kept_last = -1
 
 const PER_PAGE = 10
 ## Two shelves of the player's own behind the categories of the country.
@@ -110,6 +119,7 @@ func refresh():
 	_build_button.icon = UiTheme.icon_for("Selesai" if on else "Bangun")
 	_build_button.text = U.t("Selesai" if on else "Bangun") + ("  " + GameInput.sign_of("Y") if pad else ("" if GameInput.touching else "  [%s]" % GameInput.key_of("build_toggle")))
 	_crosshair.visible = on and pad
+	map._name_button()
 	_hint.visible = not on
 	var quiet = world.life.quiet
 	if pad:
@@ -137,7 +147,14 @@ func open_menu():
 	_lesson_button.text = "Hentikan pelajaran" if lesson.running() else "Belajar bermain"
 	_refresh_choices()
 	_menu.visible = true
-	get_tree().paused = true
+	# With a friend here the world goes on.
+	get_tree().paused = world.shared == null
+	world.controller.enabled = world.shared == null
+	for button in _own_only:
+		button.disabled = world.visiting
+	for button in _choices:
+		button.disabled = world.visiting
+	_together.disabled = world.shared != null
 	_menu_first.grab_focus()
 
 
@@ -222,6 +239,8 @@ func caption(text: String):
 
 
 func close_menu():
+	if _menu.visible and overlay == null and not world.building:
+		world.controller.enabled = true
 	_menu.visible = false
 	get_tree().paused = false
 
@@ -272,14 +291,16 @@ func _words_for(hands, body):
 	match hands.target():
 		"pastime":
 			return hands.pastimes.prompt()
+		"friend":
+			return "Sapa temanmu"
 		"share":
 			return hands.hands.share_words()
 		"hand":
 			return hands.hands.prompt()
 		"resident":
-			return U.t("Sapa %s") % U.t(world.npcs.resident_near(hands.character).profile["name"])
+			return world.npcs.words_for(hands.character)
 		"animal":
-			return U.t("Elus %s") % U.t(world.life.animals.nearby.type["name"])
+			return hands.animal_words()
 	return ""
 
 
@@ -348,6 +369,9 @@ func _input(event):
 			get_viewport().set_input_as_handled()
 		return
 	if not world.building:
+		if event.is_action_pressed("map") and not event.is_echo():
+			map.next()
+			get_viewport().set_input_as_handled()
 		return
 	# What they do is read in _browse(); here they only stay out of the panel.
 	for action in BROWSE:
@@ -361,6 +385,7 @@ func _browse(delta: float):
 		GameInput.hold_off(BROWSE)
 		return
 	var copies = Input.is_action_pressed("build_duplicate") and world.builder.can_duplicate()
+	_read_fold(delta)
 	if GameInput.repeats("build_next_category", delta):
 		_cycle_category(1)
 	if copies:
@@ -373,7 +398,55 @@ func _browse(delta: float):
 		_cycle_item(-1)
 
 
+## The fold button: a tap folds the panel or opens it, holding it puts what is
+## in hand on the next quick slot.
+func _read_fold(delta: float):
+	if Input.is_action_just_pressed("build_fold"):
+		_fold_held = 0.0
+	if _fold_held < 0.0:
+		return
+	_fold_held += delta
+	if _fold_held > 0.5:
+		_fold_held = -1.0
+		keep_in_hotbar()
+	elif not Input.is_action_pressed("build_fold"):
+		_fold_held = -1.0
+		fold(not folded)
+
+
+func fold(on: bool):
+	folded = on
+	SaveManager.set_setting("panel_folded", on)
+	refresh()
+
+
+## Puts the thing in hand on the first free quick slot, else on the next one.
+func keep_in_hotbar():
+	var b = world.builder
+	var id = b.item_id if b.tool_now == BuildController.Tool.PLACE else ""
+	if id == "" or world.landmarks.is_landmark(id):
+		toast("Pilih barang dulu, baru simpan ke hotbar", false)
+		return
+	var inventory = world.builder_hands().inventory
+	var at = -1
+	for i in Inventory.SLOTS:
+		if inventory.slots[i] != null and inventory.slots[i]["id"] == id:
+			at = i
+	if at < 0:
+		at = inventory.slots.find(null)
+	if at < 0:
+		at = posmod(_kept_last + 1, Inventory.SLOTS)
+	_kept_last = at
+	var color = b.color_now()
+	inventory.index = -1  # so that this does not take something else in hand
+	inventory.put(at, id, color)
+	toast(U.t("%s masuk ke hotbar nomor %d") % [U.t(world.objects_catalog().items[id]["name"]), at + 1], false)
+
+
 func _cycle_category(direction: int):
+	if folded:
+		world.builder_hands().inventory.step(direction)
+		return
 	var ids = []
 	for category in world.objects_catalog().categories:
 		ids.append(category["id"])
@@ -495,6 +568,11 @@ func _show_category(id: String):
 func _refresh_build():
 	var b = world.builder
 	var pad = GameInput.using_gamepad
+	for part in _open_parts:
+		part.visible = not folded
+	_status.rect_min_size.x = 640.0 if folded else 0.0
+	_fold_button.icon = UiTheme.icon_for("Buka panel" if folded else "Kecilkan panel")
+	_fold_button.text = U.t("Buka panel" if folded else "Kecilkan panel") + " " + (GameInput.sign_of("Down").replace("D-pad ", "") if pad else "[V]")
 	var shelf = ""
 	for tab in _tabs.get_children():
 		tab.set_pressed_no_signal(tab.get_meta("id") == _category)
@@ -518,12 +596,13 @@ func _refresh_build():
 	var keys = {"rotate": "R", "color": "C", "move": "M", "duplicate": "F", "delete": "X", "undo": "Z", "redo": "Y", "grid": "G"}
 	if pad:
 		keys = {"rotate": "X", "color": "R3", "move": "A", "duplicate": "Up", "delete": "Back", "undo": "LT", "redo": "RT", "grid": "L3"}
-	if pad:
-		keys["area"] = "Back"
-	else:
-		keys["area"] = "X"
+	keys["area"] = "Back" if pad else "X"
+	keys["eraser"] = "" if pad else "T"
 	for id in _tools:
 		_tools[id].text = U.t(_tools[id].get_meta("words")) + (" " + GameInput.sign_of(keys[id]).replace("Tekan stik kiri", "L3").replace("Tekan stik kanan", "R3").replace("D-pad ", "") if pad else " [%s]" % keys[id])
+	if b.on_track():
+		_tools["color"].text = _tools["color"].text.replace(U.t("Warna"), U.t("Satu jalur"))
+	_tools["eraser"].set_pressed_no_signal(b.eraser)
 
 	var has_selection = b.tool_now == BuildController.Tool.SELECT and b.selected_uid != 0
 	var holding = b.tool_now != BuildController.Tool.SELECT
@@ -550,7 +629,11 @@ func _refresh_build():
 	var stop = GameInput.sign_of("B") if pad else "Esc"
 	match b.tool_now:
 		BuildController.Tool.SELECT:
-			if has_selection:
+			if b.eraser:
+				_status.text = U.t("Penghapus: tahan %s lalu geser di atas benda yang sama,  %s selesai") % [place, stop]
+			elif b.on_track():
+				_status.text = U.t("%s dipilih.  %s hapus, tahan untuk menghapus terus,  %s pilih satu jalur") % [U.t(catalog.items[b.selected_state()["item"]]["name"]), GameInput.sign_of("Back") if pad else "X", GameInput.sign_of("R3") if pad else "C"]
+			elif has_selection:
 				_status.text = U.t("%s dipilih") % U.t(catalog.items[b.selected_state()["item"]]["name"])
 			elif _category == LandmarkManager.CATEGORY:
 				_status.text = "%s, %s. %s" % [U.t(world.landmarks.definition["title"]), U.t(world.landmarks.definition["place"]), U.t(world.landmarks.definition["about"])]
@@ -614,6 +697,9 @@ func _build_header():
 	buttons.add_child(_build_button)
 	buttons.add_child(_button("Menu", Cb.new(self, "open_menu")))
 	_root.add_child(buttons)
+
+	map = Minimap.new(world)
+	_root.add_child(map)
 
 	_hint = Label.new()
 	_hint.add_stylebox_override("normal", UiTheme.box(U.alpha(UiTheme.CREAM, 0.85), 14, 10))
@@ -726,7 +812,8 @@ func _place_bars():
 	_bar.visible = not (world.building and world.second_builds)
 	if _bar2 != null:
 		_bar2.visible = not world.building or world.second_builds
-	var riding = world.pastimes.kind == "drive"
+	# In a cabin the instruments are where the slots would be.
+	var riding = world.pastimes.kind == "drive" or world.camera_rig.cab != null or world.pastimes.transit.driving
 	_bars.visible = not riding
 	var foot = _panel.rect_size.y + 24.0 if world.building else 12.0
 	_bars.margin_bottom = -foot
@@ -773,6 +860,8 @@ func _build_panel():
 	row.add_child(_status)
 	_filter_button = _button("", Cb.new(self, "_next_filter"))
 	row.add_child(_filter_button)
+	_fold_button = _button("Kecilkan panel", Cb.new(self, "_fn_hud17"))
+	row.add_child(_fold_button)
 	var tools = HBoxContainer.new()
 	column.add_child(tools)
 	var b = world.get_node("BuildController")
@@ -780,11 +869,11 @@ func _build_panel():
 		["rotate", "Putar", Cb.new(b, "rotate_step")], ["color", "Warna", Cb.new(b, "next_color")],
 		["move", "Pindah", Cb.new(b, "start_move")], ["duplicate", "Duplikat", Cb.new(b, "duplicate_selected")],
 		["delete", "Hapus", Cb.new(b, "delete_selected")], ["undo", "Urungkan", Cb.new(b, "undo")],
-		["redo", "Ulangi", Cb.new(b, "redo")], ["grid", "Grid", Cb.new(b, "toggle_snap")], ["area", "Area", Cb.new(b, "toggle_area")],
+		["redo", "Ulangi", Cb.new(b, "redo")], ["grid", "Grid", Cb.new(b, "toggle_snap")], ["area", "Area", Cb.new(b, "toggle_area")], ["eraser", "Penghapus", Cb.new(b, "toggle_eraser")],
 	]:
 		var action = entry[2]
 		var button = _button(entry[1], Cb.new(self, "_fn_hud2", [action]))
-		button.toggle_mode = entry[0] in ["grid", "area"]
+		button.toggle_mode = entry[0] in ["grid", "area", "eraser"]
 		button.set_meta("words", entry[1])
 		button.add_font_override("font", U.font(14))
 		_tools[entry[0]] = button
@@ -802,6 +891,8 @@ func _build_panel():
 	_pages.add_font_override("font", U.font(15))
 	shelf_row.add_child(_pages)
 	shelf_row.add_child(_button(">", Cb.new(self, "_turn_page", [1])))
+	_open_parts = [top, _filter_button, tools, shelf_row]
+	folded = SaveManager.load_settings().get("panel_folded", false) == true
 
 
 func _fill_tabs():
@@ -894,7 +985,9 @@ func _build_menu():
 	var first = [_menu_first, _button("Simpan sekarang", Cb.new(self, "_fn_hud5", [])), _button("Kembali ke Globe", Cb.new(self, "_fn_hud6", []))]
 	var second = [_button("Penampilan", Cb.new(self, "_fn_hud7", [])), _button("Mode Foto", Cb.new(self, "_fn_hud8", [])), _button("Album", Cb.new(self, "_open_screen", ["album"]))]
 	var third = [_button("Dunia lain", Cb.new(self, "_open_screen", ["worlds"])), _button("Panduan", Cb.new(self, "_open_screen", ["guide"])), _button("Pengaturan", Cb.new(self, "_open_screen", ["settings"]))]
-	for buttons in [first, second, third, [_together, _wardrobe2]]:
+	var visit = _button("Ajak Switch lain", Cb.new(self, "_open_screen", ["together"]))
+	_own_only = [third[0], visit]
+	for buttons in [first, second, third, [_together, visit], [_wardrobe2]]:
 		var row = HBoxContainer.new()
 		column.add_child(row)
 		for button in buttons:
@@ -905,6 +998,7 @@ func _build_menu():
 	countries.icon = UiTheme.icon_for("Pindah negara")
 	countries.text = U.t("Pindah negara: %d negara") % Countries.all().size()
 	countries.rect_min_size.y = 44
+	_own_only.append(countries)
 	column.add_child(countries)
 	_choice_row(column, "Waktu", "period", [["Pagi", "morning"], ["Siang", "day"], ["Sore", "afternoon"], ["Malam", "night"], ["Jeda", "hold"]])
 	_choice_row(column, "Cuaca", "weather", [["Acak", "auto"]] + U.map((JsonData.load_dict(world.config["living"])["weather"]).keys(), Cb.new(self, "_fn_hud10", [])))
@@ -1017,6 +1111,8 @@ func _open_screen(kind: String):
 			screen = GuideScreen.new(world.guide, world.config["name"])
 		"settings":
 			screen = SettingsScreen.new(world)
+		"together":
+			screen = TogetherScreen.new(world)
 		"countries":
 			screen = CountryPicker.new(world.config["id"], "Pindah negara")
 			screen.connect("chosen", self, "_on_country_chosen")
@@ -1030,6 +1126,19 @@ func _open_screen(kind: String):
 	open_overlay(screen)
 
 
+## Someone knocks: the question comes by itself. Also refreshes it when open.
+func show_knock(knocks = true):
+	if overlay is TogetherScreen:
+		overlay.refresh()
+	elif knocks:
+		if overlay != null:
+			close_overlay()
+		var screen = TogetherScreen.new(world)
+		screen.connect("closed", self, "close_overlay")
+		open_overlay(screen, true)
+	refresh()
+
+
 func _on_world_chosen(slot: int):
 	close_overlay()
 	_use_slot(slot)
@@ -1037,6 +1146,9 @@ func _on_world_chosen(slot: int):
 
 ## At the airport or the harbour: where shall we go?
 func choose_country(by: String):
+	if world.visiting:
+		toast("Kamu sedang berkunjung. Pulang dulu lewat Kembali ke Globe.", false)
+		return
 	var screen = CountryPicker.new(world.config["id"], "Naik pesawat ke mana?" if by == "plane" else "Berlayar ke mana?")
 	screen.connect("chosen", self, "_on_ticket", [by])
 	screen.connect("closed", self, "close_overlay")
@@ -1140,3 +1252,7 @@ func _fn_hud11(kind, value):
 func _fn_hud12(action):
 	action.run([])
 	refresh()
+
+
+func _fn_hud17():
+	fold(not folded)

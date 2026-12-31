@@ -61,6 +61,18 @@ func stop():
 	_frame.visible = false
 
 
+## Takes these objects as the marked ones, wherever they stand.
+func mark(chosen: Array):
+	drop()
+	uids = chosen.slice(0, LIMIT - 1) if chosen.size() > LIMIT else chosen
+	var edits = []
+	for uid in uids:
+		edits.append([uid, world.objects[uid].state])
+	_frame_round(edits)
+	area = Rect2(_frame.translation.x - _frame.scale.x * 0.5, _frame.translation.z - _frame.scale.z * 0.5, _frame.scale.x, _frame.scale.z)
+	step = Step.CHOSEN
+
+
 ## Shows the area under the pointer.
 func aim(at):
 	if at == null:

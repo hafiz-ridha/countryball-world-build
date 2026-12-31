@@ -24,6 +24,8 @@ const KEYS = [
 ]
 
 ## Whether the sun and the moon cast shadows; a setting of the player.
+## No flashes for who asked for a calm picture.
+var gentle_light = false
 var shadows = true setget _set_shadows
 
 ## 0 by day, 1 when lamps are fully lit.
@@ -122,6 +124,8 @@ func apply(hour: float, weather):
 	# The energies are meant for light that adds up linearly. This renderer
 	# works with display values, so both are converted.
 	var ambient = lerp(a[6], b[6], t) * (1.0 + cover * 0.35)
+	if weather != null and weather.flash > 0.0 and gentle_light == false:
+		ambient += smoothstep(0.0, 1.0, weather.flash) * 0.22
 	var direct = energy * (1.0 - cover * 0.62)
 	var base = pow(ambient * 0.62, 0.4545)
 	var sun_color = Color(a[3]).linear_interpolate(Color(b[3]), t)
@@ -194,6 +198,11 @@ func _part(title: String):
 		parts[title] = Spatial.new()
 		add_child(parts[title])
 	return parts[title]
+
+
+## The colour of the sky low down, for water that mirrors it.
+func horizon():
+	return _environment.background_color
 
 
 func try_rain():

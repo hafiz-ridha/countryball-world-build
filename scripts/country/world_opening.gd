@@ -1,6 +1,6 @@
 class_name WorldOpening
 extends CanvasLayer
-## Opens a country one part per turn behind a loading picture. The rest of the
+## Opens a country one part per turn behind the picture of the journey. The rest of the
 ## game is paused meanwhile. Without `Guard.staged` all is done at once.
 
 const TURN_FRAMES = 2
@@ -12,7 +12,6 @@ var _world
 var _steps: Array
 var _at: int = 0
 var _wait: int = 2
-var _bar
 var _cover
 var _watch: float = -1.0
 var _motions: Array = []
@@ -29,27 +28,12 @@ func start(world, steps: Array):
 	layer = 90
 	pause_mode = Node.PAUSE_MODE_PROCESS
 	get_tree().paused = true
-	_cover = ColorRect.new()
-	_cover.set_anchors_preset(Control.PRESET_WIDE)
-	_cover.color = Color(0.55, 0.8, 0.9)
+	_cover = TravelPicture.new()
 	_cover.theme = UiTheme.create()
+	_cover.setup(Countries.find(world.config["id"]))
+	_cover.progress = 0.46
+	St.travel_shown = max(St.travel_shown, 0.3)
 	add_child(_cover)
-	var flag = TextureRect.new()
-	flag.texture = load(world.config.get("flag_icon", world.config["flag"]))
-	flag.expand = true
-	flag.rect_position = Vector2(592, 256)
-	flag.rect_size = Vector2(96, 64)
-	_cover.add_child(flag)
-	var label = UiTheme.label(U.t("Menuju %s...") % U.t(world.config["name"]), 30)
-	label.align = Label.ALIGN_CENTER
-	label.rect_position = Vector2(340, 340)
-	label.rect_size = Vector2(600, 44)
-	_cover.add_child(label)
-	_bar = ColorRect.new()
-	_bar.color = UiTheme.INK
-	_bar.rect_position = Vector2(440, 404)
-	_bar.rect_size = Vector2(0, 12)
-	_cover.add_child(_bar)
 
 
 func _process(delta: float):
@@ -78,6 +62,7 @@ func _process(delta: float):
 			if Guard.note != "":
 				_world.hud.toast(Guard.note, true)
 				Guard.note = ""
+			Guard.forgive()
 			queue_free()
 		return
 	_wait -= 1
@@ -89,7 +74,7 @@ func _process(delta: float):
 		Guard.step(step[0])
 		_world.callv(step[1], step[2])
 		_at += 1
-		_bar.rect_size.x = 400.0 * _at / _steps.size()
+		_cover.progress = 0.46 + 0.54 * _at / _steps.size()
 		return
 	Guard.stopped_at = ""
 	_motions = _world.motions()
@@ -105,3 +90,4 @@ func _process(delta: float):
 func _exit_tree():
 	if _watch >= 0.0 and _watch <= WATCH_SECONDS:
 		Guard.finish()
+	Guard.staged = Guard.always_staged

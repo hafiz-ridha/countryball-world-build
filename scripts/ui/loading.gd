@@ -6,25 +6,21 @@ var _scene = ""
 var _parts
 var _kept: Array = []
 var _frames: int = 0
+var _failed = false
+var _picture
+var _count: int = 0
 
 
 func _ready():
 	var country = Countries.current()
+	Countries.hide_cover(get_tree())
 	theme = UiTheme.create()
-	var label = $Label
-	var flag = TextureRect.new()
-	var config = JsonData.load_dict(country["config"])
-	flag.texture = load(config.get("flag_icon", config["flag"]))
-	flag.expand = true
-	flag.set_anchors_and_margins_preset(Control.PRESET_CENTER)
-	flag.margin_left = -48
-	flag.margin_right = 48
-	flag.margin_top = -104
-	flag.margin_bottom = -40
-	add_child(flag)
-	label.text = U.t("Menuju %s...") % U.t(country["name"])
-	label.add_font_override("font", U.font(30))
+	_picture = TravelPicture.new()
+	_picture.setup(country)
+	add_child(_picture)
+	$Label.visible = false
 	_scene = country["scene"]
+	Guard.staged = true
 	Guard.begin(country["id"])
 	Guard.step("layar muat")
 
@@ -35,6 +31,8 @@ func _process(_delta: float):
 		return
 	if _parts == null:
 		_parts = Array(ResourceLoader.get_dependencies(_scene)) if Guard.staged else []
+		_count = _parts.size()
+	_picture.progress = 0.04 + 0.4 * (1.0 - _parts.size() / float(U.maxi(_count, 1)))
 	if not _parts.empty():
 		# One file per frame, so that the diary can name the one that fails.
 		var path = str(_parts.pop_front())
@@ -44,4 +42,24 @@ func _process(_delta: float):
 		return
 	set_process(false)
 	Guard.step("buka adegan")
-	get_tree().change_scene(_scene)
+	if get_tree().change_scene(_scene) != OK:
+		_give_up()
+
+
+## Never a screen that stands still: say so, and lead back to the globe.
+func _give_up():
+	Guard.finish()
+	Guard.staged = Guard.always_staged
+	St.travelling_to = ""
+	if not St.visiting.empty():
+		St.visiting = {}
+		Link.close()
+	_picture.stopped = true
+	_picture.words = U.t("%s belum bisa dibuka. Tekan tombol apa saja untuk kembali ke Globe.") % U.t(Countries.current()["name"])
+	_failed = true
+
+
+func _input(event):
+	if _failed and event.is_pressed() and not event.is_echo():
+		_failed = false
+		Countries.go_to_globe(get_tree())

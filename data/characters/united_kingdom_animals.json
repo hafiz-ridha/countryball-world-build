@@ -121,6 +121,33 @@
       "call": "Huuu.",
       "sound": "bird",
       "naps": true
+    },
+    {
+      "id": "horse",
+      "name": "Kuda",
+      "model": "horse",
+      "scale": 0.95,
+      "home": [
+        20.5,
+        0,
+        -19.5
+      ],
+      "roam": 7,
+      "speed": 1.3,
+      "radius": 1.05,
+      "height": 1.9,
+      "legs": 1.0,
+      "bow": 1.0,
+      "peck": 0.004,
+      "stride": 4.5,
+      "call": "Hiihii!",
+      "sound": "horse",
+      "solid": [
+        0.8,
+        1.7,
+        2.0
+      ],
+      "naps": true
     }
   ]
 }

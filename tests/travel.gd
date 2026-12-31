@@ -54,6 +54,23 @@ func _run(tree):
 	_check(Countries.current()["id"] == "ID", "the last country is remembered")
 	SaveManager.set_setting("country", "??")
 	_check(Countries.current()["id"] == "ID", "an unknown country falls back to the first")
+	Countries.travel("ID", tree)
+	var co3 = _arrive(tree)
+	if co3 is GDScriptFunctionState:
+		co3 = yield(co3, "completed")
+	world = co3
+	var whole = SaveManager.storage
+	SaveManager.storage = Full.new()
+	world.travel("JP")
+	for i in 20:
+		yield(tree, "idle_frame")
+	_check(is_instance_valid(world) and tree.current_scene == world, "a world that cannot be saved is not lost at once")
+	world.travel("JP")
+	co3 = _arrive(tree)
+	if co3 is GDScriptFunctionState:
+		co3 = yield(co3, "completed")
+	_check(co3 != null and co3.config["id"] == "JP", "but asking again leads on")
+	SaveManager.storage = whole
 	print("travel: %d failed" % failures)
 	tree.quit(failures)
 
@@ -78,3 +95,9 @@ func _worlds(node):
 	for child in node.get_children():
 		found += _worlds(child)
 	return found
+
+
+## Storage that takes nothing, like a full memory card.
+class Full extends SaveStorage:
+	func write(_path: String, _text: String):
+		return false

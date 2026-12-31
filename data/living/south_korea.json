@@ -88,6 +88,20 @@
 	],
 	"seasons": [
 		{
+			"name": "Tahun Baru",
+			"from": [
+				12,
+				31
+			],
+			"to": [
+				1,
+				1
+			],
+			"daily": [
+				"festival"
+			]
+		},
+		{
 			"name": "Seollal",
 			"from": [
 				1,
@@ -125,20 +139,6 @@
 			"to": [
 				10,
 				10
-			],
-			"daily": [
-				"festival"
-			]
-		},
-		{
-			"name": "Tahun Baru",
-			"from": [
-				12,
-				31
-			],
-			"to": [
-				1,
-				1
 			],
 			"daily": [
 				"festival"

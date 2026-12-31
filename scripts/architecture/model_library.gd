@@ -63,7 +63,7 @@ static func get_model(model_id: String, tint: Color, variant = ""):
 		"stage": _stage(kit, tint)
 		"market_stall": _market_stall(kit, tint)
 		_:
-			if not (load("res://scripts/architecture/infra_models.gd").build(model_id, kit, tint, variant) or load("res://scripts/architecture/indonesia_models.gd").build(model_id, kit, tint) or load("res://scripts/architecture/malaysia_models.gd").build(model_id, kit, tint) or load("res://scripts/architecture/saudi_models.gd").build(model_id, kit, tint) \
+			if not (load("res://scripts/architecture/life_models.gd").prop(model_id, kit, tint) or load("res://scripts/architecture/infra_models.gd").build(model_id, kit, tint, variant) or load("res://scripts/architecture/indonesia_models.gd").build(model_id, kit, tint) or load("res://scripts/architecture/malaysia_models.gd").build(model_id, kit, tint) or load("res://scripts/architecture/saudi_models.gd").build(model_id, kit, tint) \
 					or load("res://scripts/architecture/landmark_models.gd").build(model_id, kit) \
 					or load("res://scripts/architecture/town_models.gd").build(model_id, kit, tint) or load("res://scripts/architecture/town_local.gd").build(model_id, kit, tint) or load("res://scripts/architecture/town_props.gd").build(model_id, kit, tint) or load("res://scripts/architecture/drawn_models.gd").build(model_id, kit, tint)):
 				push_error("Unknown model: " + model_id)

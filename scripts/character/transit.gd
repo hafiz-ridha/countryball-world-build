@@ -10,6 +10,7 @@ const WORDS = {"train": "Naik kereta", "boat": "Naik perahu", "plane": "Naik pes
 ## Seconds of taking off or sailing out before the other country opens.
 const LEAVE_SECONDS = 7.0
 const REACH = 4.5
+const BOAT_SPEED = 6.5
 ## Where a passenger sits, by model of boat.
 const DECK = {"ferry": [0, 2.35, 0.4], "steamer": [0, 2.1, 0.4], "canoe": [0, 0.5, 0], "rowboat": [0, 0.5, -0.6], "sampan": [0, 0.5, -0.5], "jukung": [0, 0.45, -0.5],
 		"longtail": [0, 0.5, -0.5], "gondola": [0, 0.55, -0.9], "motorboat": [0, 0.9, -0.5], "trajinera": [0, 0.75, -1.4]}
@@ -30,6 +31,17 @@ var _time: float = 0.0
 var _to = ""
 var _off = Vector3.ZERO
 var _view = []
+## The player drives the train or steers the boat.
+var driving = false
+var inside = false
+var _cab
+var _lamps
+var _speed: float = 0.0
+var _yaw: float = 0.0
+var _turns: int = 0
+var _bumped: float = 0.0
+var _wedged: float = 0.0
+var _wedged_at = Vector3.ZERO
 
 
 func setup(new_pastimes):
@@ -45,7 +57,8 @@ func look(at: Vector3):
 		var line: Dictionary = train.line
 		for i in line["platforms"].size():
 			var from: Vector3 = at - line["platforms"][i]["track"]
-			if abs(from.dot(line["axis"])) < 6.0 and abs(from.dot(line["axis"].cross(Vector3.UP))) < 7.6:
+			var axis = line["platforms"][i].get("axis", line["axis"])
+			if abs(from.dot(axis)) < 6.0 and abs(from.dot(axis.cross(Vector3.UP))) < 7.6:
 				offer = {"kind": "train", "vehicle": train, "call": i}
 				return
 	for boat in world.life.scenery.boats:
@@ -134,6 +147,12 @@ func step(delta: float):
 			if not _is_there():
 				pastimes.stop()
 				return
+			if driving and kind == "boat":
+				_steer(delta)
+				_sit(delta)
+				return
+			if driving:
+				_drive(delta)
 			_sit(delta)
 			var here = _stop_here()
 			if here != _call:
@@ -155,16 +174,32 @@ func help():
 		"wait_train", "wait_boat":
 			return U.t("Menunggu...   %s batal") % b
 		"train", "boat":
+			if driving:
+				var pad = GameInput.using_gamepad
+				if kind == "train":
+					var off = _stop_here() >= 0 and _stop_here() < 90
+					return GameInput.hint("{RT} gas   {LT} rem   {Jump} klakson   {Up} lampu   {Roll} jadi penumpang   ") + "%s %s" % [b, U.t("turun" if off else "turun di perhentian berikutnya")] if pad \
+							else U.t("W: gas   S: rem   Spasi: klakson   H: lampu   Shift: jadi penumpang   ") + "%s: %s" % [b, U.t("turun" if off else "turun di perhentian berikutnya")]
+				return GameInput.hint("{RT} maju   {LT} mundur   {LS} belok   {Jump} klakson   {Roll} kabin   {Use} pulang") if pad \
+						else "W/S: maju, mundur   A/D: belok   Spasi: klakson   Shift: kabin   F: pulang"
 			if _stop_here() >= 0 and _stop_here() < 90:
 				return U.t("%s turun di sini") % b
 			if _wants_off:
 				return U.t("Turun di perhentian berikutnya.   %s turun sekarang") % b
-			return U.t("%s bunyikan peluit   %s turun di perhentian berikutnya") % [a, b]
+			return U.t("%s peluit   %s kemudikan   %s turun di perhentian berikutnya") % [a, GameInput.hint("{Roll}") if GameInput.using_gamepad else "Shift", b]
 	return ""
 
 
 ## The button to get off. False while the ride goes on to the next stop.
 func let_off():
+	if driving and kind == "boat":
+		if _wants_off or _flat(_vehicle["body"].global_translation, JsonData.to_vec3(_vehicle["type"]["board"])) < 9.0:
+			return true
+		_wants_off = true
+		pastimes._say("Dermaganya masih jauh. Tekan sekali lagi untuk langsung pulang.")
+		return false
+	if driving and not (_stop_here() >= 0 and _stop_here() < 90):
+		take_wheel(false)
 	if not kind in RIDES or _stop_here() >= 0 and _stop_here() < 90 or _wants_off:
 		return true
 	_wants_off = true
@@ -179,6 +214,8 @@ func whistle():
 
 func stop():
 	var out = _off
+	if driving:
+		take_wheel(false)
 	if kind == "train" and _is_there():
 		out = _vehicle.nearest_platform()["at"]
 	elif kind == "boat":
@@ -201,6 +238,187 @@ func stop():
 		world.free_from_walls(one)
 	partner = null
 	_vehicle = null
+
+
+## The roll button: into the cabin of the train and back to the seats; behind
+## the wheel of the boat, and then between the deck and the cabin.
+func toggle_inside():
+	if not kind in RIDES or not _is_there():
+		return false
+	if kind == "train":
+		take_wheel(not driving)
+	elif not driving:
+		take_wheel(true)
+	else:
+		_look_inside(not inside)
+	return true
+
+
+func take_wheel(on: bool):
+	if on == driving:
+		return
+	driving = on
+	_wants_off = false
+	var rig = world.camera_rig
+	if kind == "train":
+		if on:
+			_vehicle.take_over()
+			_turns = _vehicle.turns
+			pastimes._say("Kamu masinisnya! Pelan-pelan saja.")
+		elif is_instance_valid(_vehicle):
+			_vehicle.hand_back()
+		_look_inside(on)
+		return
+	var body = _vehicle["body"]
+	_vehicle["manual"] = on
+	if on:
+		_speed = 0.0
+		_yaw = body.global_transform.basis.get_euler().y
+		pastimes._say("Kamu kaptennya! Ke mana kita berlayar?")
+		if not pastimes.second:
+			_view = [rig.distance, rig.pitch]
+			rig.driving = true
+			rig.distance = 12.0
+			rig.pitch = deg2rad(-20.0)
+	else:
+		_look_inside(false)
+		if not pastimes.second:
+			rig.driving = false
+		# Moored again, as if it had just come in.
+		_vehicle["along"] = float(_vehicle["stops"][0])
+		_vehicle["speed"] = 0.0
+		_vehicle["wait"] = float(_vehicle["type"]["dwell"])
+
+
+func _look_inside(on: bool):
+	if on == inside or pastimes.second:
+		return
+	inside = on
+	if on:
+		_cab = world.camera_rig.make_cab("cabin_train" if kind == "train" else "cabin_boat")
+		world.add_child(_cab)
+		if kind == "train":
+			_lamps = NightLights.headlights(0.0)
+			_lamps.translation = Vector3(0, -1.95, -3.0)
+			_lamps.scale *= 1.6
+			_lamps.visible = world.daylight.night > 0.3
+			_cab.add_child(_lamps)
+		_place_cab()
+	elif _cab != null:
+		_cab.queue_free()
+		_cab = null
+		_lamps = null
+	world.camera_rig.look_out_of(_cab)
+	for one in _all():
+		one.visual.visible = not on
+
+
+func _place_cab():
+	if _cab == null:
+		return
+	if kind == "train":
+		_cab.global_transform = _vehicle.nose().translated(Vector3(0, 1.95, 0))
+		world.camera_rig.show_speed(_vehicle.speed / _vehicle.top_speed(), _vehicle.gas)
+	else:
+		var size = JsonData.to_vec3(_vehicle["type"]["size"])
+		_cab.global_transform = _vehicle["body"].global_transform * Transform(Basis.IDENTITY, Vector3(0, min(size.y, 3.0) * 0.5 + 0.9, -size.z * 0.5 - 0.1))
+		world.camera_rig.show_speed(abs(_speed) / BOAT_SPEED, 0.5 + 0.4 * sin(_time * 0.9))
+
+
+## Gas, brake and wheel: [forward, back, sideways].
+func _hands():
+	if pastimes.world.get_tree().paused or world.hud.overlay != null:
+		return [0.0, 0.0, 0.0]
+	var suffix = "_2" if pastimes.second else ""
+	var stick = GameInput.move_vector(suffix)
+	return [max(Input.get_action_strength("zoom_in" + suffix), max(-stick.y, 0.0) if abs(stick.y) > 0.35 else 0.0),
+			max(Input.get_action_strength("zoom_out" + suffix), max(stick.y, 0.0) if abs(stick.y) > 0.5 else 0.0), stick.x]
+
+
+func _drive(_delta: float):
+	var hands = _hands()
+	_vehicle.gas = hands[0]
+	_vehicle.brake = hands[1]
+	if _vehicle.turns != _turns:
+		_turns = _vehicle.turns
+		pastimes._say("Ujung rel. Kereta berbalik arah.")
+	if _lamps != null and Input.is_action_just_pressed("emote_greet"):
+		_lamps.visible = not _lamps.visible
+		pastimes._say("Lampu menyala." if _lamps.visible else "Lampu mati.")
+	_place_cab()
+
+
+func _is_water(at: Vector3):
+	var edge = world.terrain.half_size
+	return abs(at.x) < edge.x + 30.0 and abs(at.z - world.terrain.MIDDLE) < edge.y + 30.0 and world.terrain.height_at(at.x, at.z) < float(world.config["water_level"]) - 0.4
+
+
+func _steer(delta: float):
+	var hands = _hands()
+	var body = _vehicle["body"]
+	var size = JsonData.to_vec3(_vehicle["type"]["size"])
+	var wish = hands[0] * BOAT_SPEED - hands[1] * BOAT_SPEED * 0.4
+	_speed = move_toward(_speed, wish, (2.4 if abs(wish) > abs(_speed) else 1.6) * delta)
+	var turn = _yaw - hands[2] * delta * 0.9 * clamp(abs(_speed) / 2.0, 0.25, 1.0) * (-1.0 if _speed < -0.1 else 1.0)
+	var at = body.global_translation
+	at.y = float(world.config["water_level"])
+	var goal = at + Vector3(0, 0, -1).rotated(Vector3.UP, turn) * _speed * delta
+	_bumped -= delta
+	if _is_free(goal, turn, size, body):
+		at = goal
+		_yaw = turn
+	elif _is_free(goal, _yaw, size, body):
+		at = goal
+	elif _is_free(at, turn, size, body):
+		_yaw = turn
+		_bump()
+	else:
+		_bump()
+	# Nobody stays wedged between a rock and the shore.
+	if abs(wish) < 0.3 or at.distance_to(_wedged_at) > 1.2:
+		_wedged = 0.0
+		_wedged_at = at
+	_wedged += delta
+	if _wedged > 4.0:
+		_wedged = 0.0
+		var curve = _vehicle["curve"]
+		var along = curve.get_closest_offset(at)
+		at = curve.interpolate_baked(along, true)
+		var on = curve.interpolate_baked(fposmod(along + 1.0, curve.get_baked_length()), true) - at
+		at.y = float(world.config["water_level"])
+		_yaw = atan2(-on.x, -on.z)
+		_wedged_at = at
+		pastimes._say("Ombak mendorong perahumu ke tengah. Ayo lanjut!")
+	at.y += sin(_time * 1.1) * 0.07
+	body.global_transform = Transform(Basis(Vector3.UP, _yaw) * Basis(Vector3.BACK, sin(_time * 0.9) * 0.025 - hands[2] * 0.05 * clamp(_speed / BOAT_SPEED, 0.0, 1.0)), at)
+	if not pastimes.second and not inside:
+		var rig = world.camera_rig
+		if GameInput.look_vector() == Vector2.ZERO and abs(_speed) > 0.6:
+			rig.yaw = lerp_angle(rig.yaw, _yaw, 1.0 - exp(-1.8 * delta))
+	_place_cab()
+
+
+## Water under bow, stern and both sides, and nothing solid in between.
+func _is_free(at: Vector3, turn: float, size: Vector3, body):
+	var ahead = Vector3(0, 0, -1).rotated(Vector3.UP, turn)
+	var side = ahead.cross(Vector3.UP) * size.x * 0.5
+	for point in [ahead * size.z * 0.5, -ahead * size.z * 0.5, side, -side]:
+		if not _is_water(at + point):
+			return false
+	var space = world.get_world().direct_space_state
+	var way = ahead * (size.z * 0.5 + 0.4)
+	for shift in [Vector3.ZERO, side * 0.8, -side * 0.8]:
+		if not space.intersect_ray(at + shift + Vector3.UP * 0.6 - way, at + shift + Vector3.UP * 0.6 + way, [body], 2 | 16).empty():
+			return false
+	return true
+
+
+func _bump():
+	if _bumped < 0.0 and abs(_speed) > 0.5:
+		_bumped = 1.5
+		world.life.sounds.play_at("bump", _vehicle["body"].global_translation, 0.3)
+		pastimes._say("Di depan ada daratan. Putar kemudinya, ya.")
+	_speed = move_toward(_speed, 0.0, 0.3)
 
 
 func _all():

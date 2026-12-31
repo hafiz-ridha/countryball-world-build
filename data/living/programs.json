@@ -1,0 +1,352 @@
+{
+ "ID": [
+  {
+   "name": "Lomba balap karung",
+   "how": "hop"
+  },
+  {
+   "name": "Pawai kemerdekaan",
+   "how": "parade"
+  },
+  {
+   "name": "Berbagi jajanan pasar",
+   "how": "serve"
+  }
+ ],
+ "MY": [
+  {
+   "name": "Lumba lari dalam guni",
+   "how": "hop"
+  },
+  {
+   "name": "Pukul kompang",
+   "how": "beat"
+  },
+  {
+   "name": "Rumah terbuka: jamu tetamu",
+   "how": "serve"
+  }
+ ],
+ "SA": [
+  {
+   "name": "Menjamu tamu dengan kopi Arab",
+   "how": "serve"
+  },
+  {
+   "name": "Tari Ardah bersama",
+   "how": "dance"
+  },
+  {
+   "name": "Pawai Hari Nasional",
+   "how": "parade"
+  }
+ ],
+ "PS": [
+  {
+   "name": "Dabke bersama",
+   "how": "dance"
+  },
+  {
+   "name": "Berbagi hasil panen zaitun",
+   "how": "serve"
+  },
+  {
+   "name": "Lomba lompat karung",
+   "how": "hop"
+  }
+ ],
+ "JP": [
+  {
+   "name": "Undokai: lomba lompat",
+   "how": "hop"
+  },
+  {
+   "name": "Bon Odori",
+   "how": "parade"
+  },
+  {
+   "name": "Tabuh taiko",
+   "how": "beat"
+  }
+ ],
+ "KR": [
+  {
+   "name": "Ganggangsullae",
+   "how": "parade"
+  },
+  {
+   "name": "Berbagi hidangan Chuseok",
+   "how": "serve"
+  },
+  {
+   "name": "Tabuh janggu",
+   "how": "beat"
+  }
+ ],
+ "SG": [
+  {
+   "name": "Zero Point: lompat karet",
+   "how": "hop"
+  },
+  {
+   "name": "Parade Hari Nasional",
+   "how": "parade"
+  },
+  {
+   "name": "Berbagi makanan hawker",
+   "how": "serve"
+  }
+ ],
+ "TH": [
+  {
+   "name": "Ramwong bersama",
+   "how": "parade"
+  },
+  {
+   "name": "Lomba lompat karung",
+   "how": "hop"
+  },
+  {
+   "name": "Berbagi hidangan Songkran",
+   "how": "serve"
+  }
+ ],
+ "CN": [
+  {
+   "name": "Tabuh genderang Imlek",
+   "how": "beat"
+  },
+  {
+   "name": "Pawai lampion",
+   "how": "parade"
+  },
+  {
+   "name": "Berbagi hidangan reuni",
+   "how": "serve"
+  }
+ ],
+ "TR": [
+  {
+   "name": "Halay bersama",
+   "how": "dance"
+  },
+  {
+   "name": "Menyuguhkan hidangan Bayram",
+   "how": "serve"
+  },
+  {
+   "name": "Lomba lompat karung",
+   "how": "hop"
+  }
+ ],
+ "AE": [
+  {
+   "name": "Al-Ayyala bersama",
+   "how": "dance"
+  },
+  {
+   "name": "Menjamu tamu di majlis",
+   "how": "serve"
+  },
+  {
+   "name": "Pawai Hari Nasional",
+   "how": "parade"
+  }
+ ],
+ "EG": [
+  {
+   "name": "Pawai fanous",
+   "how": "parade"
+  },
+  {
+   "name": "Tabuh tabla",
+   "how": "beat"
+  },
+  {
+   "name": "Berbagi hidangan Idulfitri",
+   "how": "serve"
+  }
+ ],
+ "MA": [
+  {
+   "name": "Menjamu tamu",
+   "how": "serve"
+  },
+  {
+   "name": "Tabuh bendir",
+   "how": "beat"
+  },
+  {
+   "name": "Ahidous bersama",
+   "how": "dance"
+  }
+ ],
+ "ZA": [
+  {
+   "name": "Hentak gumboot",
+   "how": "beat"
+  },
+  {
+   "name": "Braai Hari Warisan",
+   "how": "serve"
+  },
+  {
+   "name": "Lomba lompat karung",
+   "how": "hop"
+  }
+ ],
+ "GB": [
+  {
+   "name": "Sack race di pesta desa",
+   "how": "hop"
+  },
+  {
+   "name": "Menari mengitari maypole",
+   "how": "parade"
+  },
+  {
+   "name": "Jamuan teh sore",
+   "how": "serve"
+  }
+ ],
+ "FR": [
+  {
+   "name": "Bal populaire",
+   "how": "dance"
+  },
+  {
+   "name": "Course en sac",
+   "how": "hop"
+  },
+  {
+   "name": "Berbagi hidangan kermesse",
+   "how": "serve"
+  }
+ ],
+ "IT": [
+  {
+   "name": "Corsa nei sacchi",
+   "how": "hop"
+  },
+  {
+   "name": "Tarantella bersama",
+   "how": "dance"
+  },
+  {
+   "name": "Sagra: berbagi hidangan",
+   "how": "serve"
+  }
+ ],
+ "CH": [
+  {
+   "name": "Pawai Alpabzug",
+   "how": "parade"
+  },
+  {
+   "name": "Sackhüpfen",
+   "how": "hop"
+  },
+  {
+   "name": "Makan bersama di alpen",
+   "how": "serve"
+  }
+ ],
+ "US": [
+  {
+   "name": "Sack race di county fair",
+   "how": "hop"
+  },
+  {
+   "name": "Square dance",
+   "how": "dance"
+  },
+  {
+   "name": "Parade 4 Juli",
+   "how": "parade"
+  }
+ ],
+ "CA": [
+  {
+   "name": "Parade Canada Day",
+   "how": "parade"
+  },
+  {
+   "name": "Sarapan bersama",
+   "how": "serve"
+  },
+  {
+   "name": "Square dance",
+   "how": "dance"
+  }
+ ],
+ "MX": [
+  {
+   "name": "Carrera de costales",
+   "how": "hop"
+  },
+  {
+   "name": "Pesta mariachi",
+   "how": "dance"
+  },
+  {
+   "name": "Berbagi hidangan posada",
+   "how": "serve"
+  }
+ ],
+ "BR": [
+  {
+   "name": "Corrida de saco",
+   "how": "hop"
+  },
+  {
+   "name": "Quadrilha Festa Junina",
+   "how": "dance"
+  },
+  {
+   "name": "Tabuh batucada",
+   "how": "beat"
+  }
+ ],
+ "AR": [
+  {
+   "name": "Carrera de embolsados",
+   "how": "hop"
+  },
+  {
+   "name": "Chacarera bersama",
+   "how": "dance"
+  },
+  {
+   "name": "Berbagi hidangan peña",
+   "how": "serve"
+  }
+ ],
+ "AU": [
+  {
+   "name": "Sack race",
+   "how": "hop"
+  },
+  {
+   "name": "Bush dance",
+   "how": "dance"
+  },
+  {
+   "name": "Sausage sizzle",
+   "how": "serve"
+  }
+ ],
+ "NZ": [
+  {
+   "name": "Sack race",
+   "how": "hop"
+  },
+  {
+   "name": "Drum Pasifika",
+   "how": "beat"
+  },
+  {
+   "name": "Makan bersama",
+   "how": "serve"
+  }
+ ]
+}

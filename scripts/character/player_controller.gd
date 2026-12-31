@@ -11,6 +11,8 @@ const EMOTES = ["greet", "dance", "sleep", "happy", "sad"]
 var character
 ## "_2" for the second player.
 var suffix = ""
+## The animal within reach.
+var beast
 var pastimes
 var hands
 var camera_rig
@@ -80,6 +82,8 @@ func target():
 		return ""  # a passenger
 	if pastimes != null and pastimes.kind != "":
 		return "pastime"
+	if suffix == "" and get_parent().shared != null and get_parent().shared.can_wave():
+		return "friend"
 	var resident = npcs.resident_near(character)
 	var gap = resident.character.global_translation.distance_to(character.global_translation) if resident != null else INF
 	var something = pastimes != null and pastimes.prompt() != ""
@@ -87,13 +91,14 @@ func target():
 		return "share"
 	if resident != null and not (something and gap > 1.7):
 		return "resident"
-	if suffix == "":
-		animals._find_nearby()
-		if animals.nearby != null:
-			return "animal"
+	beast = animals.near_to(character)
+	if beast != null:
+		return "animal"
 	if something:
 		return "pastime"
-	return "hand" if hands != null and hands.prompt() != "" else ""
+	if hands != null and hands.prompt() != "":
+		return "hand"
+	return "resident" if npcs.companion_near(character) != null else ""
 
 
 ## The quick slots. True when the event was for them.
@@ -113,10 +118,35 @@ func _read_slots(event):
 	return false
 
 
+## What the button does with this animal: first stroke it, then more.
+func animal_words():
+	var name_now = U.t(beast.type["name"])
+	if beast.state != "petted":
+		return U.t("Elus %s") % name_now
+	return U.t("Naik %s") % name_now if Saddle.carries(beast) else U.t("Beri makan %s") % name_now
+
+
+func _meet(animal):
+	character.face_towards(animal.global_translation)
+	if animal.state != "petted":
+		animal.pet(character)
+	elif Saddle.carries(animal) and pastimes != null:
+		pastimes.mount(animal)
+	else:
+		animal.feed()
+		_say(U.t("Nyam! %s senang sekali.") % U.t(animal.type["name"]))
+		get_parent().note_activity("feed")
+
+
 func _say(text: String):
 	var world = get_parent()
 	if world.hud != null:
 		world.hud.toast(text, false)
+
+
+## The same button twice is more of it: happy becomes a laugh, sad a start.
+static func emote_after(now: String, pressed: String):
+	return "laugh" if pressed == "happy" and now == "happy" else "surprised" if pressed == "sad" and now == "sad" else pressed
 
 
 func _unhandled_input(event):
@@ -127,7 +157,7 @@ func _unhandled_input(event):
 	if hands != null and _read_slots(event):
 		return
 	if event.is_action_pressed("jump" + suffix):
-		if pastimes != null and pastimes.holds():
+		if pastimes != null and (pastimes.holds() or pastimes.kind == "kite"):
 			pastimes.press()
 		elif not character.simplified:
 			character.jump()
@@ -136,10 +166,12 @@ func _unhandled_input(event):
 		match target():
 			"pastime":
 				pastimes.interact()
+			"friend":
+				get_parent().shared.wave()
 			"resident":
 				npcs.greet_nearby(character)
 			"animal":
-				animals.pet_nearby()
+				_meet(beast)
 			"share":
 				hands.share()
 			_:
@@ -148,11 +180,13 @@ func _unhandled_input(event):
 					hands.use()
 		return
 	if pastimes != null and pastimes.holds():
-		if pastimes.kind == "drive" and event.is_action_pressed("roll" + suffix):
+		if event.is_action_pressed("roll" + suffix) and pastimes.toggle_inside():
+			return
+		if pastimes.ride != null and event.is_action_pressed("roll" + suffix):
 			pastimes.ride.rescue()
 		return
 	if quiet:
 		return
 	for emote in EMOTES:
 		if event.is_action_pressed("emote_" + emote + suffix):
-			character.visual.play_emote(emote)
+			character.visual.play_emote(emote_after(character.visual.emote, emote))

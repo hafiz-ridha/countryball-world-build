@@ -6,6 +6,8 @@ extends Spatial
 ## Place, move, rotate, recolour, duplicate and delete are all that one operation.
 
 signal changed
+## What was changed here, as [uid, state], for the other console.
+signal took(ops)
 
 const CELL = 2.0
 const HISTORY_LIMIT = 100
@@ -103,7 +105,7 @@ func problem_with(state: Dictionary, ignore_uid: int = 0, ignored: Dictionary = 
 			continue
 		if Vector2(apart.x, apart.z).length() > own_reach + objects[uid].reach:
 			continue
-		if _overlap(corners, _corners(other)) and (_layers_conflict(layer, _layer(other)) or _blocks_ramp(state, other) or _blocks_ramp(other, state)):
+		if _overlap(corners, _corners(other)) and (_layers_conflict(layer, _layer(other)) and not _stands_on_road(state["item"], other["item"]) or _blocks_ramp(state, other) or _blocks_ramp(other, state)):
 			return U.t("Terhalang %s") % U.t(catalog.items[other["item"]]["name"])
 	if layer == "structure" or layer == "prop":
 		var here = PoolVector2Array(corners)
@@ -115,6 +117,15 @@ func problem_with(state: Dictionary, ignore_uid: int = 0, ignored: Dictionary = 
 			if Geometry.is_point_in_polygon(at, here) or _distance_to_edges(at, corners) < CountryballVisual.RADIUS:
 				return "Ada Countryball di sini"
 	return ""
+
+
+## Every placed thing of this kind.
+func kinds_of(item: String):
+	var result = []
+	for uid in objects:
+		if objects[uid].state["item"] == item:
+			result.append(uid)
+	return result
 
 
 ## Uids of everything that could come within `reach` of a place.
@@ -171,7 +182,8 @@ func edit(uid: int, after: Dictionary):
 
 
 ## Applies several validated edits, each [uid, state], as one step to undo.
-func edit_many(edits: Array):
+## `joined` adds them to the last step, for a brush that is drawn along.
+func edit_many(edits: Array, joined = false):
 	var step = []
 	var uids = []
 	for change in edits:
@@ -182,7 +194,10 @@ func edit_many(edits: Array):
 		var before: Dictionary = (objects[uid]).state if objects.has(uid) else {}
 		step.append({"uid": uid, "before": before, "after": change[1]})
 		uids.append(uid)
-	_undo.append(step)
+	if joined and not _undo.empty():
+		_undo[-1].append_array(step)
+	else:
+		_undo.append(step)
 	if _undo.size() > HISTORY_LIMIT:
 		_undo.pop_front()
 	_redo.clear()
@@ -191,11 +206,39 @@ func edit_many(edits: Array):
 	return uids
 
 
+## The object that was made last.
+func last_uid():
+	return _next_uid - 1
+
+
 ## A driven vehicle that was parked somewhere else: not a step to undo.
 func move_quietly(uid: int, state: Dictionary):
 	if objects.has(uid):
 		_apply(uid, state)
+		emit_signal("took", [[uid, state]])
 		emit_signal("changed")
+
+
+## Changes that the other console made; they are not a step to undo here.
+func take_from_afar(ops: Array):
+	for op in ops:
+		if objects.has(op[0]):
+			_apply(op[0], {})
+	for op in ops:
+		_apply(op[0], op[1])
+	emit_signal("changed")
+
+
+## The world of a friend: every object keeps the number it has there.
+func load_shared(entries: Array, first_free: int):
+	load_from([])
+	for entry in entries:
+		if typeof(entry) == TYPE_ARRAY and entry.size() == 2 and typeof(entry[0]) == TYPE_INT and entry[0] > 0:
+			var state = _sanitize(entry[1])
+			if not state.empty():
+				_apply(entry[0], state)
+	_next_uid = first_free
+	emit_signal("changed")
 
 
 func undo():
@@ -312,8 +355,14 @@ func _take(step: Array, key: String):
 	for change in step:
 		if objects.has(change["uid"]) and not is_landmark(objects[change["uid"]].state["item"]):
 			_apply(change["uid"], {})
-	for change in step:
+	# A joined step may name one object twice; backwards it ends as it began.
+	for i in step.size():
+		var change = step[i if key == "after" else step.size() - 1 - i]
 		_apply(change["uid"], change[key])
+	var ops = []
+	for change in step:
+		ops.append([change["uid"], objects[change["uid"]].state if objects.has(change["uid"]) else {}])
+	emit_signal("took", ops)
 
 
 func _apply(uid: int, state: Dictionary):
@@ -360,6 +409,16 @@ func _layers_conflict(a: String, b: String):
 	if a in OVER or b in OVER:
 		return not (a in UNDER or b in UNDER)
 	return not ((a == "prop" and b == "pavement") or (a == "pavement" and b == "prop"))
+
+
+## Cones, fences and signs of road works belong on the road itself. Not on
+## rails or a runway, where nothing could go round them.
+func _stands_on_road(a: String, b: String):
+	for pair in [[a, b], [b, a]]:
+		var under = catalog.items[pair[1]]
+		if catalog.items[pair[0]].get("on_road", false) and under["layer"] == "road" and under["category"] == "road" and under.get("tile", "") != "railway":
+			return true
+	return false
 
 
 ## A bridge only leaves room below its level part.
