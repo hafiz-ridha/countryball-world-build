@@ -24,6 +24,7 @@ func _ready():
 	yield(_boats(), "completed")
 	yield(_abroad("plane"), "completed")
 	yield(_abroad("ship"), "completed")
+	check(world.harbour == null or world.harbour.is_visible_in_tree(), "the harbour and the cruise ship can be seen")
 	_drives()
 	print("%s transport: %d checks, %d failed" % [world.config["id"], checks, failures])
 	SaveManager.root = "Saves"

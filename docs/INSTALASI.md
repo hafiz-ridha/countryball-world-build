@@ -3,7 +3,7 @@
 ## Nintendo Switch (CFW)
 
 1. Taruh `prod.keys` dari konsol Anda sendiri di folder ini (sekali saja).
-2. Klik dua kali `KEMAS NSP.bat`. Hasilnya: `Countryball World [01004342574E0000][3.0].nsp`.
+2. Klik dua kali `KEMAS NSP.bat`. Hasilnya: `Countryball World [01004342574E0000][3.0.1].nsp`.
 3. Pasang berkas itu lewat DBI. Kode aplikasinya sama dengan 2.0. Kalau DBI menolak menimpa, hapus dulu versi 2.0 dari konsol.
 4. **Jangan hapus folder `switch/godot` di kartu SD.** Di situ simpanan dunia. Dunia dari 2.0 dibuka langsung oleh 3.0. Kalau ingin aman, salin dulu folder itu ke komputer.
 

@@ -1,8 +1,8 @@
-Countryball World 3.0 untuk Nintendo Switch
+Countryball World 3.0.1 untuk Nintendo Switch
 
 MEMASANG
 1. Klik dua kali "KEMAS NSP.bat" (memakai prod.keys milik Anda di folder ini).
-2. Pasang "Countryball World [01004342574E0000][3.0].nsp" lewat DBI. Kode aplikasinya sama dengan 2.0. Kalau DBI menolak, hapus dulu versi 2.0 dari konsol.
+2. Pasang "Countryball World [01004342574E0000][3.0.1].nsp" lewat DBI. Kode aplikasinya sama dengan 2.0. Kalau DBI menolak, hapus dulu versi 2.0 dari konsol.
 3. JANGAN hapus folder switch/godot di kartu SD: di situ simpanan dunia. Dunia dari 2.0 tetap terbuka di 3.0.
 Petunjuk lengkap: docs/INSTALASI.md. Daftar perubahan: docs/PERUBAHAN.md.
 

@@ -1,3 +1,7 @@
+# Perubahan 3.0 → 3.0.1
+
+- Pelabuhan dan kapal pesiar sekarang terlihat di Switch. Di 3.0 keduanya bisa dinaiki tetapi tidak tampak.
+
 # Perubahan 2.0 → 3.0
 
 Dunia dari 2.0 tetap terbuka di 3.0. Permainan tetap santai: tidak ada lapar, uang, misi wajib, atau hukuman.

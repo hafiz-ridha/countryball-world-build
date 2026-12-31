@@ -90,7 +90,7 @@ func _ready():
 			["susun objek", "_open_saved", []]]
 	if Guard.staged:
 		steps += [["tampilkan tanah", "_show", [terrain]], ["tampilkan cahaya", "_show", [daylight]], ["langit", "_show_part", ["langit"]],
-				["laut", "_show_part", ["laut"]], ["sungai", "_show_river", []], ["awan", "_show_part", ["awan"]],
+				["laut", "_show_part", ["laut"]], ["sungai", "_show_river", []], ["pelabuhan", "_show_harbour", []], ["awan", "_show_part", ["awan"]],
 				["tampilkan objek", "_show", [objects]], ["bayangan", "_show_shadows", []],
 				["tampilkan pemain", "_show", [player]], ["tampilkan warga", "_show", [npcs]], ["tampilkan kendaraan", "_show", [traffic]],
 				["tampilkan hewan", "_show", [life]], ["lampu", "_show_life", ["lampu"]], ["pemandangan", "_show_life", ["pemandangan"]],
@@ -206,6 +206,11 @@ func _show_life(part: String):
 func _show_river():
 	if terrain.river_node != null:
 		terrain.river_node.visible = Guard.allows("sungai")
+
+
+func _show_harbour():
+	if harbour != null:
+		harbour.visible = true
 
 
 func _show_shadows():

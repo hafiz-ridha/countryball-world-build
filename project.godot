@@ -639,7 +639,7 @@ config/custom_user_dir_name="Countryball World Switch"
 boot_splash/image="res://assets/branding/splash.png"
 boot_splash/bg_color=Color( 0.275, 0.675, 0.933, 1 )
 config/icon="res://assets/icon.png"
-config/version="3.0"
+config/version="3.0.1"
 config/use_custom_user_dir.Windows=true
 
 [audio]
