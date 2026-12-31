@@ -17,7 +17,7 @@ func _ready():
 	seed(4)
 	world = TestCountry.create()
 	add_child(world)
-	while not world._built:
+	while not TestCountry.opened(world):
 		yield(get_tree(), "idle_frame")
 	yield(_wait(20), "completed")
 	yield(_trains(), "completed")

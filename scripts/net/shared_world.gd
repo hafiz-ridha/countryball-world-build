@@ -167,6 +167,10 @@ func _hear(kind: String, data):
 				friend.visual.play_emote("greet")
 				world.hud.toast(U.t("%s menyapa!") % friend_name, false)
 				world.life.sounds.play_at("ding", friend.global_translation, 0.5)
+		"push":
+			if friend != null and typeof(data) == TYPE_VECTOR3 and U.fin(data) and not world.pastimes.holds():
+				world.player.be_bumped(Vector3(data.x, 0, data.z).normalized(), 1.0, friend)
+				world.life.sounds.play_at("bump", world.player.global_translation, 0.5)
 		"no":
 			Link.close()
 			_leave("Belum boleh berkunjung sekarang.")
@@ -366,6 +370,11 @@ func wave():
 	world.player.visual.play_emote("greet")
 	Link.tell("wave")
 	return true
+
+
+## My ball rolled into the other: over there it is sent on its way.
+func push(way: Vector3):
+	Link.tell("push", way)
 
 
 func can_wave():

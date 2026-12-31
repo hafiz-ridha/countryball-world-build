@@ -7,7 +7,7 @@ func _ready():
 	SaveManager.root = "TestRoom%s" % OS.get_process_id()
 	var world = TestCountry.create()
 	add_child(world)
-	while not world._built:
+	while not TestCountry.opened(world):
 		yield(get_tree(), "idle_frame")
 	var spots = []
 	if not world.landmarks.is_fixed():

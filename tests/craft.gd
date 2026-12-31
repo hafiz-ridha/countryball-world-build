@@ -87,7 +87,7 @@ func _ready():
 	shots = "shots" in OS.get_cmdline_args()
 	world = TestCountry.create()
 	add_child(world)
-	while not world._built:
+	while not TestCountry.opened(world):
 		yield(get_tree(), "idle_frame")
 	yield(_wait(20), "completed")
 	yield(_town_track(), "completed")
@@ -182,6 +182,11 @@ func _ring():
 		if i == 1500:
 			yield(_shot("ring"), "completed")
 			last = train._cars[0].global_translation
+	if travelled < 130.0:
+		print("   waits for ", train._blocker, " player ", world.player, " vehicles ", world.traffic.vehicles, " waited ", train._waited)
+		for brain in world.npcs.brains:
+			if brain.character == train._blocker:
+				print("   ", brain.profile["id"], " ", brain.activity, " at ", brain.character.global_translation, " walking ", brain.is_walking(), " steps ", brain._steps, " train ", train.position_now())
 	check(travelled > 130.0, "it goes all the way round (%.0f m)" % travelled)
 	check(worst < 0.5, "without a jump (%.2f m)" % worst)
 	check(off < 0.6, "and stays on the track (%.2f m)" % off)
@@ -198,15 +203,23 @@ func _ring():
 	while p.kind != "train" and waited < 60 * 60:
 		waited += 1
 		yield(get_tree(), "physics_frame")
+	if p.kind != "train":
+		print("   waits for ", train._blocker, " at ", train._blocker.global_translation if train._blocker != null else null, " train ", train.position_now(), " here ", train.here, " dwell ", train._dwell, " asked ", train._asked_to_leave, " kind '", p.kind, "' near ", p.near, " player at ", world.player.global_translation, " platform ", lines[0]["platforms"][0]["at"])
 	check(p.kind == "train", "one can get in")
 	yield(_wait(600), "completed")
 	yield(_shot("ride"), "completed")
 	p.interact()
 	waited = 0
+	var held = []
 	while p.kind == "train" and waited < 60 * 60:
 		waited += 1
 		yield(get_tree(), "physics_frame")
-	check(p.kind == "", "and out at the next stop")
+		if waited % 120 == 0:
+			held.append([waited / 60, stepify(train.along, 0.1), train.here, stepify(train._dwell, 0.1), train._asked_to_leave, train._blocker.name if train._blocker != null else ""])
+	if p.kind != "":
+		print("   second, along, at stop, dwell, asked, held by: ", held)
+		print("   waits for ", train._blocker, " at ", train._blocker.global_translation if train._blocker != null else null, " train ", train.position_now(), " player ", world.player, " asked ", train._asked_to_leave)
+	check(p.kind == "", "and out at the next stop (%s, waited %d, asked %s, at stop %s)" % [p.kind, waited, p.transit.get("_asked"), train.here])
 	# Without one piece it is no ring any more.
 	world.objects.edit(_uid_at(Vector3(-1, 0, 13)), {})
 	yield(_wait(10), "completed")

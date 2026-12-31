@@ -42,6 +42,16 @@ static func lamp_material(state: String):
 	return St.vehicle_library__lamp_materials[state]
 
 
+## A bright lamp of any colour, for the roof of a rescue vehicle.
+static func flash_material(color: String):
+	if not St.vehicle_library__lamp_materials.has(color):
+		var material = SpatialMaterial.new()
+		material.flags_unshaded = true
+		material.albedo_color = Color(color)
+		St.vehicle_library__lamp_materials[color] = material
+	return St.vehicle_library__lamp_materials[color]
+
+
 ## A small Countryball: flag sphere plus eyes.
 static func _rider(flag, radius: float):
 	var root = Spatial.new()
@@ -114,6 +124,11 @@ static func shape(k, model: String, color: Color):
 		"lrt_car": _rail_car(k, color, false, Color("d0355a"), false)
 		"mrt_cab": _rail_car(k, color, true, Color("1f8a55"), false)
 		"mrt_car": _rail_car(k, color, false, Color("1f8a55"), false)
+		"police_car": _police_car(k, Color("f4f4f0"), color)
+		"police_car_full": _police_car(k, color, Color("f4f4f0"))
+		"ambulance": _ambulance(k, Color("f7f7f4"), color)
+		"ambulance_full": _ambulance(k, color, Color("2f8f5b"))
+		"fire_truck": _fire_truck(k, color)
 		"locomotive": _locomotive(k, color)
 		"coach": _rail_car(k, color, false, Color("e2762b"))
 		_:
@@ -222,6 +237,114 @@ static func _car(k, c: Color, taxi: bool):
 	k.box(Vector3(0, 0.26, -1.52), Vector3(1.3, 0.14, 0.08), METAL)
 	_lights(k, 0.5, 0.48, -1.51, 1.51)
 	_wheels(k, 0.64, [-0.95, 0.95], 0.29)
+
+
+const BLUE = Color("2f6fd0")
+
+
+## A blue shield with a star, flat against a side of a car.
+static func _shield(k, x: float, y: float, z: float, r: float):
+	var side = sign(x)
+	var points = []
+	for p in [[-0.8, 0.8], [0.8, 0.8], [0.8, -0.1], [0.0, -1.0], [-0.8, -0.1]]:
+		points.append(Vector3(x, y + p[1] * r, z + p[0] * r))
+	k.face(points, Vector3(x - side, y, z), Color("f2c230"))
+	points = []
+	for i in 5:
+		points.append(Vector3(x + side * 0.012, y + sin(TAU * i / 5.0 + PI * 0.5) * r * 0.45, z + cos(TAU * i / 5.0 + PI * 0.5) * r * 0.45))
+	k.face(points, Vector3(x - side, y, z), Color.white)
+
+
+## A red heart: the sign of care in this game.
+static func _heart(k, x: float, y: float, z: float, r: float):
+	var side = sign(x)
+	var points = []
+	for p in [[0.0, -1.0], [0.95, 0.1], [0.85, 0.65], [0.45, 0.85], [0.0, 0.5], [-0.45, 0.85], [-0.85, 0.65], [-0.95, 0.1]]:
+		points.append(Vector3(x, y + p[1] * r, z + p[0] * r))
+	# Two halves, because the outline turns inwards at the top.
+	k.face([points[0], points[1], points[2], points[3], points[4]], Vector3(x - side, y, z), RED)
+	k.face([points[4], points[5], points[6], points[7], points[0]], Vector3(x - side, y, z), RED)
+
+
+static func _light_bar(k, y: float, z: float, wide: float):
+	k.box(Vector3(0, y, z), Vector3(wide, 0.07, 0.24), Color("3a3f46"))
+	for side in [-1.0, 1.0]:
+		k.box(Vector3(side * wide * 0.3, y + 0.07, z), Vector3(wide * 0.36, 0.13, 0.2), MeshKit.lamp(BLUE if side < 0.0 else RED))
+	k.box(Vector3(0, y + 0.07, z), Vector3(wide * 0.2, 0.1, 0.18), Color("e8e8e4"))
+
+
+## Patrol car: `c` is the paint, `band` the broad stripe and the doors.
+static func _police_car(k, c: Color, band: Color):
+	_car(k, c, false)
+	for side in [-0.705, 0.705]:
+		k.box(Vector3(side, 0.32, 0.22), Vector3(0.03, 0.36, 1.44), band)
+		k.box(Vector3(side, 0.5, -0.98), Vector3(0.03, 0.12, 0.92), band)
+		k.box(Vector3(side, 0.5, 1.2), Vector3(0.03, 0.12, 0.5), band)
+		_shield(k, side * 1.03, 0.51, 0.2, 0.15)
+	k.box(Vector3(0, 0.712, -1.05), Vector3(0.8, 0.02, 0.5), band)
+	_light_bar(k, 1.31, 0.2, 0.95)
+
+
+## Van with a low cab and a high room for the patient behind it.
+static func _ambulance(k, c: Color, band: Color):
+	k.box(Vector3(0, 0.28, 0), Vector3(1.46, 0.6, 3.4), c)
+	k.frustum(Vector3(0, 0.88, -1.02), Vector2(1.4, 1.24), Vector2(1.24, 0.8), 0.62, GLASS)
+	k.box(Vector3(0, 1.48, -0.98), Vector3(1.28, 0.07, 0.84), c)
+	for side in [-1.0, 1.0]:
+		k.beam(Vector3(side * 0.67, 0.88, -1.6), Vector3(side * 0.6, 1.5, -1.38), 0.08, c)
+	k.box(Vector3(0, 0.88, 0.62), Vector3(1.5, 1.14, 2.16), c)
+	k.box(Vector3(0, 2.02, 0.62), Vector3(1.42, 0.06, 2.08), c.darkened(0.06))
+	for side in [-0.755, 0.755]:
+		k.box(Vector3(side, 0.92, 0.62), Vector3(0.02, 0.2, 2.16), band)
+		for i in 5:
+			k.box(Vector3(side * 1.004, 0.66, -0.3 + i * 0.45), Vector3(0.02, 0.18, 0.22), band)
+		_heart(k, side * 1.03, 1.52, 0.7, 0.27)
+		k.box(Vector3(side * 0.985, 1.36, -0.24), Vector3(0.03, 0.42, 0.34), MeshKit.window(GLASS))
+	for side in [-0.735, 0.735]:
+		k.box(Vector3(side, 0.62, -1.05), Vector3(0.02, 0.2, 1.16), band)
+	# Doors at the back.
+	k.box(Vector3(0, 0.5, 1.71), Vector3(0.04, 1.4, 0.03), Color("8a9096"))
+	for side in [-0.34, 0.34]:
+		k.box(Vector3(side, 1.4, 1.71), Vector3(0.44, 0.38, 0.03), GLASS)
+	k.box(Vector3(0, 0.28, -1.72), Vector3(1.3, 0.14, 0.08), METAL)
+	_lights(k, 0.52, 0.56, -1.71, 1.72)
+	_light_bar(k, 1.54, -0.98, 1.0)
+	_wheels(k, 0.67, [-1.08, 1.02], 0.31)
+
+
+## Fire engine with a ladder on its back and hoses at the sides.
+static func _fire_truck(k, c: Color):
+	k.box(Vector3(0, 0.34, 0), Vector3(1.4, 0.2, 3.8), TYRE)
+	k.box(Vector3(0, 0.46, -1.3), Vector3(1.56, 0.66, 1.2), c)
+	k.frustum(Vector3(0, 1.12, -1.28), Vector2(1.52, 1.14), Vector2(1.44, 0.94), 0.6, GLASS)
+	for side in [-1.0, 1.0]:
+		k.beam(Vector3(side * 0.73, 1.12, -1.82), Vector3(side * 0.69, 1.74, -1.72), 0.09, c)
+		k.beam(Vector3(side * 0.73, 1.12, -0.74), Vector3(side * 0.69, 1.74, -0.82), 0.09, c)
+	k.box(Vector3(0, 1.72, -1.28), Vector3(1.52, 0.08, 1.02), c)
+	k.box(Vector3(0, 0.54, 0.62), Vector3(1.56, 1.12, 2.5), c)
+	k.box(Vector3(0, 0.62, 0), Vector3(1.6, 0.14, 3.72), Color("f4f4f0"))
+	for side in [-0.785, 0.785]:
+		# Shutters, a hose on its reel and a dial.
+		for z in [0.0, 1.3]:
+			k.box(Vector3(side, 0.84, z), Vector3(0.03, 0.66, 0.62), Color("c9ced2"))
+			for i in 4:
+				k.box(Vector3(side * 1.01, 0.9 + i * 0.16, z), Vector3(0.03, 0.02, 0.6), Color("8a9096"))
+		k.xf = Transform(Basis(Vector3.BACK, PI * 0.5), Vector3(side * 1.03, 1.18, 0.66))
+		k.cylinder(Vector3(0, -0.04, 0), 0.27, 0.27, 0.08, 12, Color("e8c84a"))
+		k.cylinder(Vector3(0, -0.05, 0), 0.11, 0.11, 0.1, 8, TYRE)
+		k.xf = Transform.IDENTITY
+	# The ladder, resting on the roof of the cab.
+	for side in [-0.24, 0.24]:
+		k.beam(Vector3(side, 1.78, 1.8), Vector3(side, 2.02, -1.7), 0.07, METAL)
+	for i in 9:
+		var t = i / 8.0
+		k.beam(Vector3(-0.24, lerp(1.8, 2.0, t), lerp(1.7, -1.6, t)), Vector3(0.24, lerp(1.8, 2.0, t), lerp(1.7, -1.6, t)), 0.05, METAL)
+	k.box(Vector3(0, 1.66, 1.4), Vector3(0.6, 0.12, 0.3), TYRE)
+	for side in [-1.0, 1.0]:
+		k.box(Vector3(side * 0.52, 1.76, -1.28), Vector3(0.34, 0.16, 0.24), MeshKit.lamp(BLUE if side < 0.0 else RED))
+	k.box(Vector3(0, 0.36, -1.92), Vector3(1.5, 0.18, 0.1), METAL)
+	_lights(k, 0.58, 0.62, -1.91, 1.89)
+	_wheels(k, 0.7, [-1.2, 1.12], 0.36)
 
 
 static func _motorcycle(k, c: Color):

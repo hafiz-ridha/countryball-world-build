@@ -14,7 +14,7 @@ func _ready():
 	world = TestCountry.create()
 	world.pause_mode = PAUSE_MODE_STOP
 	add_child(world)
-	while not world._built or get_tree().paused:
+	while not TestCountry.opened(world):
 		yield(get_tree(), "idle_frame")
 	world.life.clock.set_time(1, 9.5)
 	world.life.clock.running = false

@@ -335,6 +335,136 @@
    "eyes": "dot",
    "brows": "thick",
    "cheeks": "none"
+  },
+  {
+   "id": "polisi",
+   "name": "Javier",
+   "spawn": [
+    -64.0,
+    0,
+    -57.0
+   ],
+   "speed": 0.7,
+   "accessories": [
+    {
+     "type": "police_cap",
+     "color": "#23395d"
+    },
+    {
+     "type": "police_uniform",
+     "color": "#2f4f7a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3,
+    "shop": 1,
+    "visit": 2,
+    "wander": 4,
+    "nap": 0,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 0.6
+   },
+   "lines": [
+    "Hola! Aku Javier, polisi di sini.",
+    "Mobilku punya lampu biru. Coba bunyikan sirenenya!",
+    "Helm dulu, baru naik sepeda!",
+    "Kalau tersesat, bilang saja padaku. Aku antar pulang."
+   ],
+   "eyes": "big",
+   "brows": "thick",
+   "cheeks": "freckles"
+  },
+  {
+   "id": "medis",
+   "name": "Dokter Lucía",
+   "spawn": [
+    31.0,
+    0,
+    -57.0
+   ],
+   "speed": 0.65,
+   "accessories": [
+    {
+     "type": "lab_coat",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "stethoscope",
+     "color": "#26272c"
+    },
+    {
+     "type": "first_aid",
+     "color": "#f4f1ea"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3,
+    "shop": 1,
+    "visit": 2,
+    "wander": 4,
+    "nap": 0,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 0.6
+   },
+   "lines": [
+    "Hola! Aku Dokter Lucía, dokter ambulans di sini.",
+    "Minum air yang banyak dan tidur yang cukup, ya!",
+    "Kalau ambulans lewat, kita beri jalan dulu.",
+    "Lututmu lecet? Sini, aku bersihkan pelan-pelan."
+   ],
+   "eyes": "wide",
+   "brows": "curious",
+   "cheeks": "none"
+  },
+  {
+   "id": "damkar",
+   "name": "Emilio",
+   "spawn": [
+    -68.0,
+    0,
+    -37.5
+   ],
+   "speed": 0.75,
+   "accessories": [
+    {
+     "type": "fire_helmet",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "fire_coat",
+     "color": "#c9a45a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3,
+    "shop": 1,
+    "visit": 2,
+    "wander": 4,
+    "nap": 0,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 0.6
+   },
+   "lines": [
+    "Hola! Aku Emilio, pemadam kebakaran di sini.",
+    "Helmku kuat dan jaketku tahan panas.",
+    "Truk kami membawa tangga panjang dan selang air.",
+    "Jangan bermain api, ya. Panggil orang dewasa."
+   ],
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "none"
   }
  ],
  "chat": [

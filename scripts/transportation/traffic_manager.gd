@@ -22,6 +22,11 @@ var crossings = {}
 
 var _objects
 var _types: Array = []
+## Police car, ambulance and fire engine: one of them is about at a time, and
+## another takes its turn while nobody looks.
+var _rescue_types: Array = []
+var _rescue_turn = 0
+var _rescue_time: float = 0.0
 var _train_types: Array = []
 var _flag
 var _holders = {}
@@ -40,7 +45,9 @@ func setup(config: Dictionary, objects, player, residents):
 	_objects = objects
 	npcs = residents
 	var data = JsonData.load_dict(config["transportation"])
-	_types = data["road"]
+	for type in data["road"]:
+		(_rescue_types if type.has("flash") else _types).append(type)
+	_rescue_turn = randi() % U.maxi(_rescue_types.size(), 1)
 	_train_types = data["rail"]
 	_flag = load(config["flag"])
 	characters = [player]
@@ -87,6 +94,34 @@ func _physics_process(delta: float):
 			if OS.has_environment("TRAFFIC_DEBUG"):
 				_describe(vehicle)
 			_respawn(vehicle)
+	_change_rescue(delta * 6.0)
+
+
+const RESCUE_SECONDS = 70.0
+const OUT_OF_SIGHT = 34.0
+
+
+func _rescue_vehicle():
+	for vehicle in vehicles:
+		if vehicle.type.has("flash"):
+			return vehicle
+	return null
+
+
+func _change_rescue(delta: float):
+	_rescue_time += delta
+	if _rescue_time < RESCUE_SECONDS or _rescue_types.size() < 2:
+		return
+	var vehicle = _rescue_vehicle()
+	if vehicle == null:
+		return
+	for i in U.mini(characters.size(), 1):
+		if vehicle.global_translation.distance_to(characters[i].global_translation) < OUT_OF_SIGHT:
+			return
+	_rescue_time = 0.0
+	_rescue_turn = (_rescue_turn + 1) % _rescue_types.size()
+	_remove(vehicle)
+	_spawn()
 
 
 ## Next piece of route when entering `tile` travelling in direction `from`.
@@ -290,6 +325,13 @@ func gate_between(from: Vector3, to: Vector3):
 	return abs(a) > 1.3 and abs(b) < abs(a)
 
 
+func train_between(from: Vector3, to: Vector3):
+	for train in trains:
+		if train.is_coming_at(from, to):
+			return true
+	return false
+
+
 func _refresh_trains():
 	# Every train begins and ends at a station.
 	var lines = U.slice(U.filter(RailNetwork.find_lines(_objects), Cb.new(self, "_has_station", [])), 0, MAX_TRAINS)
@@ -304,6 +346,7 @@ func _refresh_trains():
 			add_child(found)
 			found.setup(lines[i], _train_types[i % _train_types.size()], _flag)
 			found.characters = characters
+			found.npcs = npcs
 			found.vehicles = vehicles
 		keep.append(found)
 	for train in trains:
@@ -343,6 +386,13 @@ func _spawn():
 	others.shuffle()
 	order.append_array(others)
 	order = U.filter(order, Cb.new(self, "_fits", []))
+	if vehicles.size() >= 2 and not _rescue_types.empty() and _rescue_vehicle() == null and _fits(_rescue_types[_rescue_turn]):
+		var helper = Vehicle.new()
+		add_child(helper)
+		helper.setup(_rescue_types[_rescue_turn], self, _flag)
+		vehicles.append(helper)
+		if _respawn(helper):
+			return true
 	for round_number in _types.size() + 1:
 		for type in order:
 			if int(counts.get(type["id"], 0)) != round_number:

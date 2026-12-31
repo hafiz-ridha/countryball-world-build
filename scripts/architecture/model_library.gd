@@ -30,14 +30,15 @@ static func get_model(model_id: String, tint: Color, variant = ""):
 		return model
 	var kit = MeshKit.new()
 	match model_id:
+		"prayer_hall": PrayerHall.draw(kit, tint)
 		"joglo": _joglo(kit, tint)
 		"limasan": _limasan(kit, tint)
 		"warung": _warung(kit, tint)
 		"avenue": _avenue(kit, tint, _mask(variant), false)
 		"avenue_cross": _avenue(kit, tint, _mask(variant), true)
-		"drive_car", "drive_taxi", "drive_teksi", "drive_motorcycle", "drive_bajaj", "drive_suv", "drive_pickup", "drive_truck", "drive_becak", "drive_bicycle", "drive_bus", "drive_bubble", "drive_ape", "drive_scooter", "drive_tuktuk", "drive_minibus", "drive_kei_truck", "drive_camper", "drive_black_cab", "drive_food_truck":
+		"drive_car", "drive_taxi", "drive_teksi", "drive_motorcycle", "drive_bajaj", "drive_suv", "drive_pickup", "drive_truck", "drive_becak", "drive_bicycle", "drive_bus", "drive_bubble", "drive_ape", "drive_scooter", "drive_tuktuk", "drive_minibus", "drive_kei_truck", "drive_camper", "drive_black_cab", "drive_food_truck", "drive_police_car", "drive_police_car_full", "drive_ambulance", "drive_ambulance_full", "drive_fire_truck":
 			load("res://scripts/transportation/vehicle_library.gd").shape(kit, model_id.substr(6), tint)
-			var bulk = {"motorcycle": Vector3(0.6, 1.0, 1.7), "becak": Vector3(1.1, 1.2, 2.6), "bajaj": Vector3(1.1, 1.6, 2.2), "bicycle": Vector3(0.4, 1.0, 1.6), "scooter": Vector3(0.5, 1.0, 1.6), "bus": Vector3(1.66, 2.2, 5.3), "minibus": Vector3(1.46, 1.7, 3.5), "ape": Vector3(1.1, 1.4, 2.4), "tuktuk": Vector3(1.2, 1.6, 2.2)}.get(model_id.substr(6), Vector3(1.4, 1.3, 2.9))
+			var bulk = {"motorcycle": Vector3(0.6, 1.0, 1.7), "becak": Vector3(1.1, 1.2, 2.6), "bajaj": Vector3(1.1, 1.6, 2.2), "bicycle": Vector3(0.4, 1.0, 1.6), "scooter": Vector3(0.5, 1.0, 1.6), "bus": Vector3(1.66, 2.2, 5.3), "minibus": Vector3(1.46, 1.7, 3.5), "ape": Vector3(1.1, 1.4, 2.4), "tuktuk": Vector3(1.2, 1.6, 2.2), "ambulance": Vector3(1.5, 2.0, 3.4), "ambulance_full": Vector3(1.5, 2.0, 3.4), "fire_truck": Vector3(1.6, 1.9, 3.8)}.get(model_id.substr(6), Vector3(1.4, 1.3, 2.9))
 			kit.solids.append(AABB(Vector3(-bulk.x * 0.5, 0, -bulk.z * 0.5), bulk))
 		"parking": _parking(kit, tint, _mask(variant))
 		"bus_stop": _bus_stop(kit, tint)
@@ -50,6 +51,7 @@ static func get_model(model_id: String, tint: Color, variant = ""):
 		"walk_long": _paving(kit, tint, 4, 2)
 		"rail": _rail(kit)
 		"coconut_palm": _coconut_palm(kit, tint)
+		"oil_palm": _oil_palm(kit, tint)
 		"banyan": _banyan(kit, tint)
 		"banana": _banana(kit, tint)
 		"rock": _rock(kit, tint)
@@ -369,6 +371,45 @@ static func _coconut_palm(k, leaf: Color):
 		var a = TAU * i / 4.0
 		k.blob(crown + Vector3(cos(a) * 0.24, -0.18, sin(a) * 0.24), Vector3.ONE * 0.17, Color("8a9a3c"))
 	k.solids.append(AABB(Vector3(-0.2, 0, -0.2), Vector3(0.5, 3.0, 0.4)))
+
+
+## Oil palm: a stout trunk with the stubs of old leaves, a full round crown and
+## heavy bunches of orange fruit where the leaves begin.
+static func _oil_palm(k, leaf: Color):
+	leaf = MeshKit.foliage(leaf)
+	var tall = 2.7
+	for i in 5:
+		var y = tall * i / 5.0
+		k.cylinder(Vector3(0, y, 0), 0.4 - i * 0.012, 0.33 - i * 0.012, tall / 5.0, 8, Color("6f5a43") if i % 2 == 0 else Color("5f4c39"))
+	for i in 15:
+		var a = i * 2.4
+		var y = 0.35 + i * 0.15
+		var out = Vector3(cos(a), 0, sin(a))
+		k.beam(out * 0.3 + Vector3.UP * y, out * 0.52 + Vector3.UP * (y + 0.2), 0.1, Color("8a7350") if i % 2 == 0 else Color("6c7a45"))
+	var crown = Vector3(0, tall, 0)
+	k.blob(crown, Vector3(0.42, 0.36, 0.42), Color("6c7a45"))
+	for ring in 3:
+		var count = [9, 7, 5][ring]
+		var reach: float = [2.35, 2.0, 1.25][ring]
+		var rise: float = [0.55, 1.15, 1.6][ring]
+		for i in count:
+			var a = TAU * (i + 0.5 * ring) / count
+			var dir = Vector3(cos(a), 0, sin(a))
+			var side = Vector3(-dir.z, 0, dir.x)
+			var mid = crown + dir * reach * 0.5 + Vector3.UP * rise
+			var tip = crown + dir * reach + Vector3.UP * (rise * 0.55 - 0.75 + ring * 0.35)
+			var shade = leaf.darkened(0.2 - ring * 0.1) if i % 2 == 0 else leaf.darkened(0.12 - ring * 0.06)
+			for s in [-1.0, 1.0]:
+				var edge = mid + side * s * 0.42 - Vector3.UP * 0.2
+				for inside in [crown - Vector3.UP * 6.0, crown + Vector3.UP * 9.0]:
+					k.face([crown, mid, edge], inside, shade)
+					k.face([mid, tip, edge], inside, shade)
+	for i in 5:
+		var a = TAU * i / 5.0 + 0.4
+		var at = crown + Vector3(cos(a) * 0.46, -0.22, sin(a) * 0.46)
+		k.blob(at, Vector3(0.23, 0.28, 0.23), Color("d8572a") if i % 2 == 0 else Color("8f2f22"), 0.16, i)
+		k.blob(at + Vector3(cos(a) * 0.08, 0.16, sin(a) * 0.08), Vector3(0.13, 0.12, 0.13), Color("f0962e"), 0.1, i + 7)
+	k.solids.append(AABB(Vector3(-0.38, 0, -0.38), Vector3(0.76, tall, 0.76)))
 
 
 static func _banyan(k, leaf: Color):

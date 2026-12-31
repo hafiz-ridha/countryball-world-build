@@ -55,6 +55,9 @@ var _landmark
 var _slot_note
 var _enter
 var _remove
+var _new
+## The question what a new world begins with.
+var _box
 var _to_delete = false
 var _note
 var _confirm
@@ -167,7 +170,7 @@ func _on_started():
 
 
 func _is_busy():
-	return _cover != null or _worlds != null or _title._screen != null or _confirm.visible
+	return _cover != null or _worlds != null or _box != null or _title._screen != null or _confirm.visible
 
 
 func show_title(on: bool):
@@ -180,6 +183,49 @@ func show_title(on: bool):
 		choose(chosen)
 		_let_go()
 		GameInput.hold_off(["ui_left", "ui_right", "ui_up", "ui_down"])
+
+
+## The way in from the card. A first visit starts at once with the whole town;
+## another empty place asks what the new world should begin with.
+func go_in():
+	if SaveManager.summary(chosen["id"], slot)["state"] == "empty" and _has_worlds():
+		_ask_layout()
+	else:
+		enter()
+
+
+func _has_worlds():
+	for n in range(1, SaveManager.SLOT_COUNT + 1):
+		if SaveManager.summary(chosen["id"], n)["state"] != "empty":
+			return true
+	return false
+
+
+## The first empty place of this country, ready to be filled.
+func new_world():
+	if _is_busy():
+		return
+	var free = slot if SaveManager.summary(chosen["id"], slot)["state"] == "empty" else SaveManager.first_empty(chosen["id"])
+	if free == 0:
+		_say("Semua slot terisi. Pilih satu dunia, lalu tekan Hapus.")
+		return
+	_use_slot(free)
+	_ask_layout()
+
+
+func _ask_layout():
+	_box = ChoiceBox.new(U.t("Dunia baru di slot %d. Mau mulai dari mana?") % slot, WorldManager.layouts_and_no())
+	_box.connect("picked", self, "_on_layout")
+	_root.get_parent().add_child(_box)
+
+
+func _on_layout(layout: String):
+	_box = null
+	_let_go()
+	GameInput.hold_off(["ui_left", "ui_right", "ui_up", "ui_down"])
+	if layout != "":
+		St.new_world_layout = layout
+		enter()
 
 
 func enter():
@@ -293,7 +339,7 @@ func _zoom(factor: float):
 
 
 func _unhandled_input(event):
-	if _worlds != null or _title._screen != null or _confirm.visible or _title.visible:
+	if _worlds != null or _box != null or _title._screen != null or _confirm.visible or _title.visible:
 		return
 	if event is InputEventMouseButton:
 		var button = event
@@ -322,7 +368,7 @@ func _unhandled_input(event):
 
 
 func _input(event):
-	if _worlds != null or _title._screen != null:
+	if _worlds != null or _box != null or _title._screen != null:
 		return
 	if _confirm.visible and (event.is_action_pressed("pause") or event.is_action_pressed("build_cancel")):
 		_close_confirm()
@@ -333,7 +379,7 @@ func _input(event):
 	elif not _title.visible and not _confirm.visible:
 		if event.is_action_pressed("ui_accept"):
 			get_viewport().set_input_as_handled()
-			enter()
+			go_in()
 		elif event.is_action_pressed("menu_delete"):
 			get_viewport().set_input_as_handled()
 			_ask_delete()
@@ -508,7 +554,7 @@ func _build_card():
 		slots.add_child(button)
 	_slot_note = _text(384, 14)
 	column.add_child(_slot_note)
-	_enter = UiTheme.button("", Cb.new(self, "enter"))
+	_enter = UiTheme.button("", Cb.new(self, "go_in"))
 	_enter.add_font_override("font", U.font(22))
 	for state in ["normal", "hover"]:
 		_enter.add_stylebox_override(state, UiTheme.box(UiTheme.ACCENT if state == "normal" else UiTheme.ACCENT.lightened(0.15), 14, 11))
@@ -516,9 +562,14 @@ func _build_card():
 		_enter.add_color_override(state, UiTheme.CREAM)
 	_enter.focus_mode = Control.FOCUS_NONE
 	column.add_child(_enter)
-	_remove = UiTheme.button("Hapus dunia ini", Cb.new(self, "_ask_delete"))
-	_remove.focus_mode = Control.FOCUS_NONE
-	column.add_child(_remove)
+	var deeds = HBoxContainer.new()
+	column.add_child(deeds)
+	_new = UiTheme.button("Dunia baru", Cb.new(self, "new_world"))
+	_remove = UiTheme.button("Hapus", Cb.new(self, "_ask_delete"))
+	for button in [_new, _remove]:
+		button.focus_mode = Control.FOCUS_NONE
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		deeds.add_child(button)
 
 
 func _build_bottom():
@@ -615,12 +666,15 @@ func _refresh():
 		(_chips[id]).set_pressed_no_signal(id == chosen["id"])
 	for i in _slots.size():
 		_slots[i].set_pressed_no_signal(i + 1 == slot)
+		_slots[i].icon = preload("res://assets/icons/menu/plus.svg") if SaveManager.summary(chosen["id"], i + 1)["state"] == "empty" else preload("res://assets/icons/menu/world.svg")
 	var saved = SaveManager.summary(chosen["id"], slot)
 	_remove.disabled = saved["state"] == "empty"
 	_landmark.text = "%s\n%s\n%s" % [landmark["title"], landmark["place"], landmark["about"]]
 	match saved["state"]:
 		"empty":
 			_slot_note.text = "Slot kosong. Dunia baru akan dimulai."
+			if _has_worlds():
+				_enter.text = U.t("Dunia baru di slot %d") % slot
 		"unreadable":
 			_slot_note.text = "Slot ini tidak terbaca oleh versi ini. Isinya tidak akan ditimpa."
 		_:

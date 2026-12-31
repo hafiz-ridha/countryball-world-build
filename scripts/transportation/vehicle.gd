@@ -42,6 +42,8 @@ func setup(new_type: Dictionary, manager, flag):
 	collision_mask = 0
 	VehicleLibrary.dress(self, type, flag)
 	add_child(NightLights.headlights(length))
+	if type.has("flash"):
+		add_child(Flasher.new().setup(type["flash"], type["flash_colors"]))
 	var box = BoxShape.new()
 	box.extents = (Vector3(width, type["height"], length)) * 0.5
 	var shape = CollisionShape.new()

@@ -1,8 +1,8 @@
-"""Writes data/food/menus.json and data/models/food.json from food_a .. food_d.
+"""Writes data/food/menus.json and data/models/food.json from food_a .. food_e.
 Run in the project folder: python tools/world/food.py"""
 import json, sys
 sys.path.insert(0, "tools/world")
-import food_a, food_b, food_c, food_d
+import food_a, food_b, food_c, food_d, food_e
 from food_kit import F, LEAF, WHITE, STEEL
 from draw import save
 
@@ -36,6 +36,15 @@ ING = {
  "honey": ("Madu", jar("#f0a020", "#d9a441", "#fff3c0")), "sugar": ("Gula", F().bowl("#ffb8c8", "#ffffff", .2, .13).mound("#ffffff", .15, .07)), "maple": ("Sirup Mapel", F().bottle("#a8541a", "#fdf6e4", "#c8402f", .34, .09, "#c8402f")), "chocolate": ("Cokelat", F().slab([("#6b3a22", .04)], .34, .22).push(0, .04, 0).box(-.1, 0, 0, .08, .02, .18, "#7a4a2e").box(0, 0, 0, .08, .02, .18, "#7a4a2e").box(.1, 0, 0, .08, .02, .18, "#7a4a2e").pop()), "coffee": ("Biji Kopi", F().balls(["#4a2616", "#5b3020"], [(-.1, .02), (.08, .05), (.02, -.09), (-.03, .12)], .07, .6)), "tea": ("Daun Teh", F().bowl("#d9b06a", "#4a6a34", .2, .09).bits(["#3f5a2a", "#5f8a3a"], 18, .13, .05, .04)), "matcha": ("Bubuk Matcha", F().bowl("#33363b", "#8bb83a", .2, .1).mound("#8bc040", .14, .08)),
  "water": ("Air", jug("#a8dcf4")), "ice": ("Es Batu", F().push(-.08, 0, 0, yaw=15).box(0, 0, 0, .15, .14, .15, "#dff4fc").pop().push(.1, 0, .05, yaw=-20).box(0, 0, 0, .14, .13, .14, "#c8ecfa").pop().push(0, .13, .02, yaw=40).box(0, 0, 0, .13, .12, .13, "#f0fafe").pop()), "oil": ("Minyak", F().bottle("#e8c83a", "#ffffff", "#4f9a45", .38, .08, "#8bc34a")), "spice": ("Rempah", F().bowl("#b8743a", "#e08a1e", .16, .08).mound("#e8941e", .11, .08).push(.2, 0, .05).beam(-.05, .03, .06, .06, .04, -.06, .035, "#8c4a22").pop()), "mustard": ("Mustar", F().bottle("#ffd020", "#ffffff", "#e0b010", .34, .08)), "rose": ("Sirup Mawar", F().bottle("#e0305a", "#ffd8e0", "#ffffff", .34, .075)), "flower": ("Bunga", F()), "cane": ("Tebu", F().beam(-.22, .04, -.05, .22, .05, -.03, .065, "#a8bc5a").beam(-.22, .04, .05, .22, .05, .06, .065, "#8ca044").beam(-.2, .1, 0, .2, .1, .02, .06, "#b8cc6a"))}
 import math
+ING.update({
+ "strawberry": ("Stroberi", F().blob(-.07, .08, 0, .085, .09, .085, "#e0203a").blob(.09, .07, .05, .075, .08, .075, "#f0304a").greens(-.07, 0, 4, "#4f9a45", .04).bits(["#ffe48a"], 12, .13, .014, .1)),
+ "dragonfruit": ("Buah Naga", F().blob(-.05, .12, 0, .16, .12, .12, "#e0407a").blob(-.05, .13, .06, .12, .09, .07, "#fdf6fa").bits(["#33201a"], 9, .06, .018, .1, 1, -.05, .1).beam(.06, .18, 0, .2, .26, 0, .04, "#8bc34a").beam(.08, .12, .02, .22, .14, .05, .035, "#8bc34a").beam(-.08, .22, 0, -.02, .3, 0, .035, "#8bc34a")),
+ "durian": ("Durian", F().blob(0, .15, 0, .19, .15, .15, "#8ca044", .35, 4).cyl(0, .28, 0, .025, .025, .08, "#6b5a34", 6)),
+ "guava": ("Jambu Biji", F().blob(-.07, .1, 0, .12, .1, .12, "#a8c860").blob(.12, .08, .05, .1, .07, .1, "#a8c860").blob(.12, .11, .06, .085, .05, .085, "#f07a7a").bits(["#fbeec0"], 7, .05, .016, .14, 1, .12, .06)),
+ "melon": ("Melon", F().blob(-.03, .15, 0, .18, .15, .18, "#a8cc78", .03).wedge([("#8bc060", .03), ("#d8f0b0", .1)], .26, .9, .02, .12)),
+ "green_bean": ("Buncis", F().beam(-.2, .04, -.07, .18, .05, -.04, .04, "#4f9a45").beam(-.18, .04, .05, .2, .04, .06, .04, "#6fb04c").beam(-.16, .08, -.01, .17, .08, .02, .04, "#5faa4a").beam(-.12, .1, .06, .13, .11, -.06, .035, "#4f9a45")),
+ "radish": ("Lobak", root("#fbf7f0")),
+ "squid": ("Cumi", F().loaf("#f0b8b0", .28, .07, None, -.05, 0).beam(.08, .05, 0, .24, .03, -.09, .03, "#e8a098").beam(.08, .05, 0, .27, .03, 0, .03, "#f0b8b0").beam(.08, .05, 0, .24, .03, .09, .03, "#e8a098").box(.06, .07, .05, .02, .02, .012, "#33201a"))})
 f = ING["flower"][1]
 for i in range(6): a = i * math.tau / 6; f.blob(math.cos(a) * .1, .05, math.sin(a) * .1, .075, .025, .05, "#e0305a" if i % 2 else "#f05a7a")
 f.blob(0, .07, 0, .045, .035, .045, "#ffd84a")
@@ -45,13 +54,18 @@ for i, d in food_a.FOOD.items():
     models["food_" + i] = d["pen"]
     bad += [(i, n) for n in d["needs"] if n not in ING]
     foods[i] = {"name": d["name"], "about": d["about"], "needs": d["needs"], "drink": d["drink"]}
-used = {n for d in foods.values() for n in d["needs"]}
+    if "tool" in d: foods[i]["tool"] = d["tool"]
+used = {n for d in foods.values() for n in d["needs"]} | set(food_e.FRESH) | set(food_e.MORE)
+for n, (about, _) in food_e.FRESH.items(): foods["need_" + n] = {"name": ING[n][0], "about": about, "needs": [], "drink": False}
+soft = list(food_e.FRESH) + food_e.SWEET
+cook = {"home": list(food_e.HOME), "fresh": ["need_" + n for n in food_e.FRESH], "also": food_e.ALSO, "any": food_e.ANY,
+        "goes_in": {t: list(food_e.FRESH) + food_e.MORE for t in ("pot", "pan", "grill")} | {"bowl": soft + ["peanut", "oil", "cheese", "egg", "onion"], "blender": [n for n in soft if n not in ("potato", "corn", "cabbage", "broccoli", "eggplant", "mushroom", "green_bean", "radish", "zucchini", "pepper", "durian")]}}
 for n in used:
     if n in ING: models["need_" + n] = ING[n][1]
 assert not bad, bad
 save("data/models/food.json", models)
-json.dump({"foods": foods, "needs": {n: ING[n][0] for n in sorted(used)}, "menus": food_a.MENU}, open("data/food/menus.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, separators=(",", ":"))
-json.dump({**{d["name"]: d["en"] for d in food_a.FOOD.values()}}, open("tools/world/food_en.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=0)
+json.dump({"foods": foods, "needs": {n: ING[n][0] for n in sorted(used)}, "menus": food_a.MENU, "cook": cook}, open("data/food/menus.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, separators=(",", ":"))
+json.dump({**{d["name"]: d["en"] for d in food_a.FOOD.values()}, **food_e.ABOUT, **dict(food_e.FRESH.values()), **{ING[n][0]: e for n, e in {"strawberry": "Strawberry", "dragonfruit": "Dragon fruit", "durian": "Durian", "guava": "Guava", "melon": "Melon", "green_bean": "Green beans", "radish": "Radish", "squid": "Squid"}.items()}}, open("tools/world/food_en.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=0)
 for c, l in food_a.MENU.items():
     miss = [i for i in l if i not in foods]
     if miss or len(l) != len(set(l)): print("MISSING", c, miss)

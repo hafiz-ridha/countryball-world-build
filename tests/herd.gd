@@ -8,7 +8,7 @@ func _ready():
 	SaveManager.root = "TestHerd%s" % OS.get_process_id()
 	var world = TestCountry.create()
 	add_child(world)
-	while not world._built:
+	while not TestCountry.opened(world):
 		yield(get_tree(), "idle_frame")
 	world.life.weather.automatic = false
 	var failures = 0

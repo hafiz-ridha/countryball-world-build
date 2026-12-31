@@ -509,7 +509,7 @@ func _test_residents():
 	var npcs = world.npcs
 	npcs.load_from(null)
 	world.player.teleport(Vector3(30, 0.1, 20))
-	check(npcs.brains.size() >= 2 and npcs.brains.size() <= 8, "resident count is within the PRD target")
+	check(npcs.brains.size() >= 2 and npcs.brains.size() <= 11, "eight residents and three helpers at most")
 
 	# Two and a half simulated minutes of village life.
 	seed(7)

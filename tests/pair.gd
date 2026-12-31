@@ -26,7 +26,7 @@ func _ready():
 	seed(3)
 	world = TestCountry.create()
 	add_child(world)
-	while not world._built:
+	while not TestCountry.opened(world):
 		yield(get_tree(), "idle_frame")
 	world.life.weather.automatic = false
 	GameInput.set_second(1)
@@ -39,7 +39,7 @@ func _ready():
 			continue
 		var item = world.objects_catalog().items[object.state["item"]]
 		var kind = "drive" if item.has("drive") else item.get("fun", "")
-		if kind in ["", "eat", "dress"] or done.has(kind):
+		if kind in ["", "eat", "dress", "cook"] or done.has(kind):
 			continue
 		done[kind] = true
 		var size = world.objects.catalog.footprint(object.state["item"])
@@ -56,6 +56,16 @@ func _ready():
 				world.hud.close_overlay()
 			yield(_wait(16), "completed")
 		check(world.pastimes2.kind in [kind, ""], "%s: goes on" % kind)
+		if kind == "pray":
+			# They share the picture, so both go into the mosque.
+			var side = world.player.global_translation - two.global_translation
+			check(world.pastimes.kind == "pray" and world.pastimes.outings.hall == world.pastimes2.outings.hall and world.pastimes.outings.hall != null, "pray: both are inside")
+			check(abs(side.length() - Congregation.SPACE) < 0.01 and abs(side.z) < 0.01, "pray: side by side in one row %s" % side)
+			world.pastimes2.stop()
+			yield(_wait(30), "completed")
+			check(world.pastimes.kind == "" and world.pastimes2.kind == "" and not two.simplified and not world.player.simplified, "pray: both are outside again")
+			check(two.global_translation.distance_to(seen) < 6.0 and world.player.global_translation.distance_to(seen) < 8.0 and world.camera_rig.cab == null, "pray: where they came from")
+			continue
 		check(world.pastimes.kind == "" and (not world.player.simplified or kind in ["fly", "pilot"]), "%s: the first one stays free" % kind)
 		if kind in ["sit", "picnic", "swim", "camp", "festival", "bounce", "ball", "pray", "clean", "kite"]:
 			world.pastimes.start(object)

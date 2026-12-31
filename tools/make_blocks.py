@@ -49,7 +49,11 @@ for r in range(4):
         x = -.33 + i * .34 + (.17 if r % 2 else 0)
         w = .3
         if x > .4: x, w = .43, .13
-        for q in (1, -1): p.box(x * q, .03 + r * .25, .5 * q, w, .2, .03, "t" if (r + i) % 2 else "t-0.08"); p.box(.5 * q, .03 + r * .25, x * q, .03, .2, w, "t+0.05" if (r + i) % 2 else "t-0.05")
+        # Only the fronts: a wall has many of these, and nobody sees the rest.
+        a, b, h = x - w / 2, x + w / 2, .03 + r * .25
+        for q in (1, -1):
+            p.face([[a * q, h, .505 * q], [b * q, h, .505 * q], [b * q, h + .2, .505 * q], [a * q, h + .2, .505 * q]], [0, .5, 0], "t" if (r + i) % 2 else "t-0.08")
+            p.face([[.505 * q, h, a * q], [.505 * q, h, b * q], [.505 * q, h + .2, b * q], [.505 * q, h + .2, a * q]], [0, .5, 0], "t+0.05" if (r + i) % 2 else "t-0.05")
 M["block_brick"] = p
 p = Pen().box(0, .04, 0, .94, .92, .94, "Wt", True)
 for x in (-.46, .46):
@@ -164,6 +168,42 @@ p.push(0, 0, .16, pitch=12).box(0, .1, 0, .8, 1.15, .05, "t").box(0, .2, .035, .
 for i, c in enumerate(["#ffd84a", "#ff8a6a", "#a8dc70"]): p.push(0, 0, .16, pitch=12).cyl(-.18, .85 - i * .26, .06, .03, .08, .07, c, 8).box(.12, .88 - i * .26, .045, .3, .03, .01, "#f6f2e8").pop()
 p.solid(0, 0, 0, .8, 1.2, .5)
 M["menu_board"] = p
+p = Pen()  # barbecue, 2 x 2
+p.cyl(0, .62, 0, .34, .52, .26, "t", 12).cyl(0, .865, 0, .47, .47, .02, "#33231c", 12)
+for i in range(9): p.blob(((i * 5) % 9 - 4) * .085, .89, ((i * 7) % 9 - 4) * .08, .06, .035, .055, "#ff7a2e" if i % 3 else "#4a4340")
+for i in range(-5, 6): p.box(i * .085, .93, 0, .018, .015, 1.0 * (1 - (i / 6.2) ** 2) ** .5, "#aeb4b8")
+for x, z in ((-.3, .22), (.3, .22), (0, -.34)): p.beam(x * .8, .66, z * .8, x * 1.35, 0, z * 1.35, .05, "#33363b")
+p.blob(-.16, .97, .08, .13, .045, .07, "#c8783a").beam(-.04, .97, .08, .08, .965, .1, .03, "#f7ecd2").blob(.16, .965, -.14, .15, .04, .065, "#9a5a2e").push(-.24, .975, -.18, yaw=24).box(0, 0, 0, .28, .05, .06, "#f0b83a").pop()
+p.box(.74, .8, 0, .42, .04, .6, "#b9804f").beam(.6, .8, .22, .5, .68, .1, .035, "#33363b").beam(.6, .8, -.22, .5, .68, -.1, .035, "#33363b").beam(.9, .8, .24, .9, 0, .24, .045, "#7a4a2a").beam(.9, .8, -.24, .9, 0, -.24, .045, "#7a4a2a")
+p.cyl(.72, .84, -.12, .05, .05, .16, "#c8402f", 8).cyl(.86, .84, -.1, .045, .045, .14, "#f6c84a", 8).beam(.66, .85, .16, .94, .86, .1, .02, "#aeb4b8")
+p.solid(-.5, 0, -.5, 1.45, .95, 1.0)
+M["cook_grill"] = p
+p = Pen()  # stove with a big pot and a pan, 2 x 1
+p.box(0, 0, 0, 1.8, .82, .8, "t", True).box(0, .82, 0, 1.9, .06, .88, "#c4c6c4").box(-.42, .14, .405, .7, .5, .02, "#33363b").box(-.42, .24, .42, .5, .26, .01, "#f0a04a").box(-.42, .56, .43, .5, .03, .03, "#f6f2e8")
+for i in range(4): p.push(.2 + i * .19, .66, .41, pitch=90).cyl(0, 0, 0, .05, .05, .04, "#f6f2e8", 8).pop()
+p.box(.48, .14, .405, .72, .4, .02, "#e8e0d0").box(.48, .36, .425, .2, .03, .03, "#33363b")
+for x in (-.42, .44): p.cyl(x, .88, 0, .3, .3, .02, "#33363b", 12).ring(x, .905, 0, .2, .03, "#6fb7e6", 10)
+p.cyl(-.42, .92, 0, .28, .3, .34, "#e8674f", 14).cyl(-.42, 1.26, 0, .31, .31, .03, "#c9cfd4", 14).cyl(-.42, 1.285, 0, .27, .27, .012, "#f0c860", 14).box(-.76, 1.12, 0, .1, .05, .14, "#33363b").box(-.08, 1.12, 0, .1, .05, .14, "#33363b")
+for x, z, c in ((-.5, .06, "#ff8a2e"), (-.34, -.08, "#6fb04c"), (-.4, .12, "#f6e8c8"), (-.54, -.09, "#e0402c")): p.box(x, 1.29, z, .08, .04, .07, c)
+p.cyl(.44, .92, 0, .24, .3, .08, "#33363b", 14).cyl(.44, .985, 0, .26, .26, .012, "#e8b050", 14).beam(.72, .97, .1, 1.02, 1.03, .26, .05, "#7a4a2a").blob(.4, 1.01, .04, .1, .03, .09, "#ffffff").blob(.4, 1.03, .04, .045, .03, .045, "#ffb52e")
+M["cook_stove"] = p
+p = Pen()  # stall with fruit, vegetables and fish on ice, 4 x 2
+for x in (-1.75, 1.75):
+    for z in (-.75, .75): p.box(x, 0, z, .1, 2.3 if z < 0 else 2.0, .1, "#b9804f")
+for i in range(8): p.face([[-2 + i * .5, 2.36, -.95], [-1.5 + i * .5, 2.36, -.95], [-1.5 + i * .5, 1.96, 1.05], [-2 + i * .5, 1.96, 1.05]], [0, 0, 0], "t" if i % 2 else "#f6f2e8")
+for i in range(8): p.box(-1.75 + i * .5, 1.8, 1.04, .5, .18, .03, "t" if i % 2 else "#f6f2e8")
+p.box(0, 0, .1, 3.6, .62, 1.1, "#d8b07a", True).box(0, .62, -.35, 3.6, .3, .5, "#c89a60")
+WARES = [["#d8301e", "#ff8a1e", "#ffd84a", "#6fb04c", "#5b3370"], ["#ff8a2e", "#e0402c", "#a8d070", "#ffc83a", None]]
+for row, (y, z) in enumerate(((.66, .33), (.96, -.33))):
+    for i, c in enumerate(WARES[row]):
+        x = -1.42 + i * .71
+        p.box(x, y - .02, z, .64, .12, .5, "#8c5a34" if c else "#dff4fc")
+        if c:
+            for j in range(9): p.blob(x - .2 + (j % 3) * .2, y + .13 + (.03 if j == 4 else 0), z - .15 + (j // 3) * .15, .095, .085, .08, c)
+        else:
+            for j in range(3): p.blob(x, y + .13, z - .15 + j * .15, .2, .04, .06, "#6fa8c8").face([[x + .17, y + .13, z - .15 + j * .15], [x + .29, y + .15, z - .21 + j * .15], [x + .29, y + .15, z - .09 + j * .15]], [x, 0, z], "#4f8fb0")
+p.solid(-1.9, 0, -.8, 3.8, 1.1, 1.5)
+M["produce_stall"] = p
 save("data/models/blocks.json", M)
 
 ITEMS = [("block_grass", "Balok Rumput", ["#6fb04c", "#8bc34a", "#4f9a45", "#f4f7fa"]), ("block_dirt", "Balok Tanah", ["#8a6240", "#a87850", "#6b4a30"]),
@@ -176,11 +216,14 @@ ITEMS = [("block_grass", "Balok Rumput", ["#6fb04c", "#8bc34a", "#4f9a45", "#f4f
 FOOD = [("food_truck", "Truk Makanan", "shops", [5, 3], ["#e0502e", "#2f8f9a", "#ffb02e", "#ff8fae"], "sedang"), ("coffee_stand", "Kedai Kopi", "shops", [3, 3], ["#8c5a34", "#3f8f5b", "#c8402f"], "kecil"),
     ("juice_bar", "Kedai Jus", "shops", [3, 3], ["#ff9a3e", "#6fb04c", "#ff7f9a"], "kecil"), ("food_court", "Pujasera", "shops", [12, 10], ["#b5532f", "#3f6f8c", "#5b8a4a"], "besar"),
     ("serving_counter", "Meja Saji", "shops", [4, 1], ["#b9804f", "#c8402f", "#3f8f5b"], "kecil"), ("dining_set", "Meja Makan", "decor", [3, 3], ["#b9804f", "#f4f1ea", "#c8402f", "#2f8f9a"], "kecil"),
+    ("cook_grill", "Alat Bakar", "decor", [2, 2], ["#c8402f", "#33363b", "#2f6fae", "#3f8f5b"], "kecil"), ("cook_stove", "Kompor dan Panci", "decor", [2, 1], ["#f4f1ea", "#6fb7e6", "#f2b8c6", "#a8dc70"], "kecil"),
+    ("produce_stall", "Lapak Buah dan Sayur", "shops", [4, 2], ["#4f9a45", "#e0502e", "#ffb02e", "#2f8f9a"], "kecil"),
     ("menu_board", "Papan Menu", "decor", [1, 1], ["#b9804f", "#c8402f", "#3f8f5b"], "kecil")]
 PLACES = []
 for i, n, k, f, c, size in FOOD:
     e = {"id": i, "name": n, "category": k, "placement": "free", "layer": "structure" if f[0] > 4 else "prop", "model": i, "footprint": f, "colors": c, "style": "modern", "size": size}
     if i == "dining_set": e.update(activity="rest", fun="picnic")
+    elif i.startswith("cook_"): e.update(fun="cook")
     elif i != "menu_board": e.update(activity="market" if i == "food_court" else "shop", fun="eat")
     if i == "food_court": e.update(shelter=True)
     PLACES.append(e)

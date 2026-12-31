@@ -1,3 +1,42 @@
+# Perubahan 3.1.1 → 3.2.0
+
+Dunia dari versi sebelumnya tetap terbuka. Kota yang sudah tersimpan tidak berubah: gedung baru ada di rak bangunan, sedangkan kota di dunia baru sudah memilikinya.
+
+## Yang diperbaiki
+
+- **Rak bangunan tidak lagi kosong sendiri.** Penyebabnya: tombol X mengganti saringan tanpa pemberitahuan saat tangan kosong, dan saringan itu ikut terbawa ke rak lain dan ke tas. Sekarang saringan kembali ke "Semua" tiap mulai membangun, namanya muncul saat diganti, dan rak yang tidak punya barang untuk saringan itu menampilkan semuanya.
+- **Balok yang ditumpuk berdekatan tidak lagi memberatkan game.** Dulu semua balok di satu petak digabung menjadi satu model tanpa batas. 1.444 balok bata menjadi 1,7 juta titik dan membekukan PC selama 22 detik; di Switch, ini kemungkinan besar yang menutup game. Sekarang gabungannya dipecah kecil dan dikerjakan sedikit demi sedikit, balok yang tertutup dari semua sisi tidak digambar, dan balok bata jauh lebih ringan.
+- **Kereta tidak lagi menunggu terus** kalau ada warga berdiri di rel. Warga itu melompat ke pinggir.
+
+## Yang baru
+
+- **Kembali ke kota** di menu, untuk yang terjepit. Pemain turun dari kendaraan dan berdiri lagi di alun-alun.
+- **Slot dunia lebih mudah.** Slot kosong bertanda tambah: tekan A, lalu pilih kota lengkap, desa kecil, atau lahan kosong. Slot terisi: tekan A untuk Buka, Hapus, atau Ganti dunia baru. Hapus bertanya dulu dengan tombol besar. "Dunia baru" mencari slot kosong sendiri.
+- **Polisi, ambulans, dan pemadam kebakaran di 25 negara**: kantor polisi, rumah sakit, dan kantor pemadam; mobil polisi, ambulans, dan truk pemadam yang bisa dikemudikan, dengan sirene dan lampu; serta tiga petugas berseragam dengan nama dan cerita sendiri. Mereka penolong yang ramah. Tidak ada kejahatan atau kebakaran di game ini.
+- **Delapan pakaian baru** di lemari: seragam polisi, medis, dan pemadam, topi dan helmnya, stetoskop, dan kotak P3K.
+- **Mendorong saat menggelinding.** Countryball yang tertabrak terpental ringan, tertawa, lalu melanjutkan kegiatannya. Berlaku juga untuk pemain kedua dan teman di Switch lain. Countryball Arab Saudi terdorong sambil melompat dan tetap tegak.
+- **Sholat berjamaah di dalam masjid.** Imam di depan, dua saf lurus di belakangnya, dua rakaat dengan nama tiap gerakan, tanpa suara. Selesai sendiri, atau kapan saja dengan satu tombol. Kalau pemain kedua sedang sibuk, ibadah dilakukan di depan masjid seperti dulu.
+- **Masak bebas.** Pilih panci, wajan, alat bakar, mangkuk, atau blender, lalu masukkan sampai lima bahan. Permainan mencari hidangan yang paling cocok, dan tidak pernah gagal.
+- **36 buah dan sayur** yang bisa dipegang, dimakan, diberikan ke teman, atau dimasak, plus ikan, ayam, udang, cumi, telur, dan bahan lain untuk dapur.
+- **58 hidangan rumahan** yang sama di semua negara: ayam goreng, ikan bakar, aneka sup, jagung bakar, rujak, jus, dan lainnya. Ada di rak Dapur di tas.
+- **Alat Bakar, Kompor dan Panci, serta Lapak Buah dan Sayur** bisa dibangun, dan sudah berdiri di kota pada dunia baru.
+- **Warga menunggu kereta lewat** sebelum menyeberang rel, dan yang berdiri di rel lebih cepat menyingkir.
+- **Kisah landmark di 25 negara.** Dekati landmark lalu tekan tombol Pakai, atau pilih "Kisah landmark" di menu. Kamera terbang mengelilinginya, dengan empat halaman sejarah singkat dan satu pertanyaan ringan. Tersedia dalam bahasa Indonesia dan Inggris.
+- **Pohon sawit** di Indonesia, Malaysia, Singapura, Thailand, Brasil, dan Meksiko.
+
+Warna mobil dan seragam disederhanakan. Tandanya hati, bukan palang merah atau bulan sabit merah, karena lambang itu dilindungi.
+
+## Berkas baru
+
+| Bagian | Berkas |
+|---|---|
+| Pertanyaan bertombol besar | `scripts/ui/choice_box.gd` |
+| Lampu kendaraan darurat | `scripts/transportation/flasher.gd` |
+| Ruang dalam masjid | `scripts/architecture/prayer_hall.gd`, `indoors.shader`, `scripts/character/congregation.gd` |
+| Dapur | `scripts/food/larder.gd`, `kitchen.gd`, `foods.gd`, `tools/world/food_e.py`, `tools/make_cooking.py` |
+| Kisah landmark | `scripts/ui/landmark_story.gd`, `tools/make_stories.py`, `data/history/stories.json` |
+| Isi tiap negara | `tools/make_rescue.py`, `tools/world/rescue_en.json` |
+
 # Perubahan 3.1.0 → 3.1.1
 
 - **Dua Switch lebih mudah saling menemukan.** Dulu hanya tamu yang memanggil, dengan satu cara. Sekarang tuan rumah juga memanggil, tamu bertanya ke tiap alamat di jaringan, alamat terakhir diingat, dan alamat bisa ditulis sendiri.

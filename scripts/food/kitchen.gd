@@ -4,9 +4,10 @@ extends VBoxContainer
 ## burns and nothing can go wrong.
 
 signal ready_to_eat
-signal left
 
 const STIRS = 3
+## The tools: name, picture, and what one does with them.
+const TOOLS = {"pot": ["Panci", "pot", "Aduk"], "pan": ["Wajan", "pan", "Balik"], "grill": ["Alat Bakar", "grill", "Balik"], "bowl": ["Mangkuk", "bowl", "Aduk"], "blender": ["Blender", "blender", "Putar"]}
 
 var _world
 var _dish = ""
@@ -22,19 +23,25 @@ var _take
 var _time: float = 0.0
 var _shake: float = 0.0
 var _done = false
+var _tool = "pot"
+## Cooked without a recipe: everything goes in by itself, and the dish is a
+## surprise.
+var free = false
 
 
-func setup(world, dish: String):
+func setup(world, dish: String, inside = null):
 	_world = world
 	_dish = dish
-	_needs = world.foods.of(dish)["needs"]
+	free = inside != null
+	_needs = inside if free else world.foods.of(dish)["needs"]
+	_tool = Foods.tool_of(dish)
 
 
 func _ready():
 	rect_min_size = Vector2(1138, 366)
 	add_constant_override("separation", 10)
 	var name_now = UiTheme.label("", 22)
-	name_now.text = U.t("Memasak %s") % U.t(_world.foods.of(_dish)["name"])
+	name_now.text = U.t("Masak bebas") if free else U.t("Memasak %s") % U.t(_world.foods.of(_dish)["name"])
 	name_now.align = Label.ALIGN_CENTER
 	add_child(name_now)
 	var stage = Control.new()
@@ -42,7 +49,7 @@ func _ready():
 	stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(stage)
 	_pot = TextureRect.new()
-	_pot.texture = preload("res://assets/icons/menu/pot_big.svg")
+	_pot.texture = load("res://assets/icons/menu/%s_big.svg" % TOOLS[_tool][1])
 	_pot.expand = true
 	_pot.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_pot.rect_size = Vector2(220, 165)
@@ -64,7 +71,7 @@ func _ready():
 		tile.toggle_mode = false
 		tile.set_meta("need", need)
 		_grid.add_child(tile)
-	_stir = UiTheme.button("Aduk", Cb.new(self, "_on_stir"))
+	_stir = UiTheme.button(TOOLS[_tool][2], Cb.new(self, "_on_stir"))
 	_stir.rect_min_size = Vector2(190, 84)
 	_stir.visible = false
 	_grid.add_child(_stir)
@@ -73,6 +80,9 @@ func _ready():
 	_take.visible = false
 	_grid.add_child(_take)
 	_grid.get_child(0).grab_focus()
+	if free:
+		for need in _needs:
+			_put(need)
 
 
 func _put(need: String):
@@ -90,7 +100,7 @@ func _put(need: String):
 	var piece = TextureRect.new()
 	piece.texture = ItemIcons.of("food", "need_" + need)
 	piece.rect_position = Vector2(520, -70)
-	piece.set_meta("fall", 0.0)
+	piece.set_meta("fall", -0.45 * (_inside.size() - 1) if free else 0.0)
 	_pieces.add_child(piece)
 	_sound("stir")
 	if next != null:
@@ -101,7 +111,7 @@ func _put(need: String):
 				tile.visible = false
 		_stir.visible = true
 		_stir.grab_focus()
-		_words.text = "Sekarang aduk!"
+		_words.text = "Sekarang aduk!" if TOOLS[_tool][2] == "Aduk" else "Sekarang tekan tombolnya!"
 
 
 func _on_stir():
@@ -111,7 +121,7 @@ func _on_stir():
 	_shake = 0.5
 	_sound("sizzle" if _stirred == STIRS else "stir")
 	if _stirred < STIRS:
-		_words.text = ["Aduk lagi!", "Hampir matang!"][U.mini(_stirred - 1, 1)]
+		_words.text = ["Aduk lagi!" if TOOLS[_tool][2] == "Aduk" else "Sekali lagi!", "Hampir jadi!" if _tool in ["bowl", "blender"] else "Hampir matang!"][U.mini(_stirred - 1, 1)]
 		return
 	_done = true
 	_stir.visible = false
@@ -136,6 +146,7 @@ func _process(delta: float):
 	for piece in _pieces.get_children():
 		var fall = piece.get_meta("fall") + delta * 2.4
 		piece.set_meta("fall", fall)
+		piece.visible = fall >= 0.0
 		piece.rect_position = Vector2(520, -70 + 110 * min(fall, 1.0) * min(fall, 1.0))
 		piece.rect_rotation = fall * 60.0
 		if fall >= 1.0:

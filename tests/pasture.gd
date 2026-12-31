@@ -7,7 +7,7 @@ func _ready():
 	SaveManager.root = "PastureSaves"
 	var world = TestCountry.create()
 	add_child(world)
-	while not world._built or get_tree().paused:
+	while not TestCountry.opened(world):
 		yield(get_tree(), "idle_frame")
 	world.life.clock.set_time(1, 11.0)
 	for i in 10:

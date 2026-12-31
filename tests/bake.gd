@@ -37,6 +37,7 @@ func _ready():
 		world.free()
 	for name in JsonData.load_dict("res://data/models/food.json"):
 		ModelLibrary.get_model(name, Color.white)
+	ModelLibrary.get_model("prayer_hall", Color.white)
 	print("%d files" % U.files_at(Baked.FOLDER).size())
 	get_tree().quit()
 

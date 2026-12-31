@@ -10,6 +10,9 @@ const SIZE = 20.0
 const REST = 1.2
 ## Models lower than this are small things, not drawn from afar.
 const SMALL = 3.2
+## Corners in one surface. A wall of blocks close together used to become a
+## single mesh of more than a million, which a handheld cannot hold.
+const WIDEST = 20000
 
 ## How far small things are drawn; a setting for the quality of the picture.
 var small_range = 48.0 if GameInput.is_console() else 75.0
@@ -29,6 +32,9 @@ class Chunk:
 	var apart = {}
 	var stale = true
 	var joined = false
+	## Surfaces still to be made, [kind, objects], and the meshes they go to.
+	var work = null
+	var meshes = {}
 	var middle = Vector3.ZERO
 
 
@@ -61,6 +67,7 @@ func remove(object):
 func touch(object):
 	_since = 0.0
 	object.chunk.stale = true
+	object.chunk.work = null
 	_open(object.chunk)
 
 
@@ -78,8 +85,8 @@ func set_apart(object, on: bool):
 ## Joins everything at once, while the loading screen is up.
 func flush():
 	for chunk in _chunks.values():
-		if chunk.stale:
-			_join(chunk)
+		while chunk.stale:
+			_join_on(chunk)
 		if chunk.apart.empty():
 			_close(chunk)
 
@@ -97,16 +104,18 @@ func _process(delta: float):
 			all[i].small.visible = all[i].joined and away < small_range + eye.y
 	if _since < REST:
 		return
-	# One at a time: joining takes a moment on a handheld.
+	# One surface at a time: joining takes a moment on a handheld.
 	for _i in all.size():
-		_turn = (_turn + 1) % all.size()
+		_turn = _turn % all.size()
 		var chunk = all[_turn]
 		if chunk.apart.empty() and not chunk.joined:
 			if chunk.stale:
-				_join(chunk)
-				_close(chunk)
+				_join_on(chunk)
+				if not chunk.stale:
+					_close(chunk)
 				return
 			_close(chunk)
+		_turn += 1
 
 
 func _key(object):
@@ -140,22 +149,67 @@ func _close(chunk):
 			object.model.visible = false
 
 
-func _join(chunk):
-	var big = []
-	var small = []
-	var flat = []
+## Makes the next surface of a square; the last one ends the work.
+func _join_on(chunk):
+	if chunk.work == null:
+		chunk.meshes = {}
+		chunk.work = _parts(chunk)
+	if not chunk.work.empty():
+		var part = chunk.work.pop_back()
+		if not chunk.meshes.has(part[0]):
+			chunk.meshes[part[0]] = ArrayMesh.new()
+		_add_joined(chunk.meshes[part[0]], part[1])
+	if chunk.work.empty():
+		chunk.big.mesh = chunk.meshes.get("big")
+		chunk.small.mesh = chunk.meshes.get("small")
+		chunk.flat.mesh = chunk.meshes.get("flat")
+		chunk.meshes = {}
+		chunk.work = null
+		chunk.stale = false
+
+
+## The objects of a square in groups that are small enough for one surface.
+static func _parts(chunk):
+	var result = []
+	var open = {}
+	var blocks = _block_places(chunk)
 	for object in chunk.objects.values():
-		if not object.always_alone:
-			(flat if object.is_flat else small if object.is_small else big).append(object)
-	chunk.big.mesh = _joined(big)
-	chunk.small.mesh = _joined(small)
-	chunk.flat.mesh = _joined(flat)
-	chunk.stale = false
+		if object.always_alone or _is_walled_in(object, blocks):
+			continue
+		var kind = "flat" if object.is_flat else "small" if object.is_small else "big"
+		var count = _arrays(object.model.mesh)[0].size()
+		if not open.has(kind) or open[kind][2] + count > WIDEST:
+			open[kind] = [kind, [], 0]
+			result.append(open[kind])
+		open[kind][1].append(object)
+		open[kind][2] += count
+	return result
 
 
-static func _joined(objects: Array):
-	if objects.empty():
-		return null
+## Where whole blocks stand: nobody can look through those.
+static func _block_places(chunk):
+	var places = {}
+	for object in chunk.objects.values():
+		if object.is_whole_block:
+			places[_cell(object)] = true
+	return places
+
+
+static func _cell(object):
+	return Vector3(floor(object.translation.x), round(object.translation.y), floor(object.translation.z))
+
+
+static func _is_walled_in(object, blocks: Dictionary):
+	if not object.is_whole_block:
+		return false
+	var at = _cell(object)
+	for side in [Vector3.UP, Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK]:
+		if not blocks.has(at + side):
+			return false
+	return blocks.has(at + Vector3.DOWN) or at.y < 0.5
+
+
+static func _add_joined(mesh, objects: Array):
 	var vertices = PoolVector3Array()
 	var normals = PoolVector3Array()
 	var colors = PoolColorArray()
@@ -175,10 +229,8 @@ static func _joined(objects: Array):
 	arrays[Mesh.ARRAY_NORMAL] = normals
 	arrays[Mesh.ARRAY_COLOR] = colors
 	arrays[Mesh.ARRAY_INDEX] = order
-	var mesh = ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	mesh.surface_set_material(0, MeshKit.shared_material())
-	return mesh
+	mesh.surface_set_material(mesh.get_surface_count() - 1, MeshKit.shared_material())
 
 
 ## Reading a mesh back is slow, so it is done once for every model.

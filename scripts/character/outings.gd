@@ -5,7 +5,7 @@ extends Reference
 ## them. Nobody can lose, and one press always ends it.
 
 const WORDS = {"camp": "Berkemah", "festival": "Ikut festival", "bounce": "Main trampolin", "kite": "Main layang-layang", "race": "Balap sepeda",
-		"garden": "Berkebun", "clean": "Bersih-bersih bersama", "fireworks": "Nyalakan kembang api", "dress": "Pilih pakaian", "pray": "Beribadah dengan tenang"}
+		"garden": "Berkebun", "clean": "Bersih-bersih bersama", "fireworks": "Nyalakan kembang api", "dress": "Pilih pakaian", "pray": "Sholat berjamaah"}
 ## The ball still walks about by itself during these.
 const FREE = ["kite", "clean"]
 const LOUD = ["festival", "fireworks"]
@@ -18,6 +18,12 @@ var world
 var pastimes
 var actor
 var kind = ""
+
+## The inside of the mosque, while there is a prayer; two players share it.
+var hall
+var _opened_hall = false
+var _seat: int = 0
+var _own: Array = []
 
 var _object
 var _time: float = 0.0
@@ -80,7 +86,7 @@ func start(object, what: String):
 		"fireworks":
 			_say("Mundur sedikit... siap!")
 		"pray":
-			_say("Mari beribadah dengan tenang.")
+			_go_in()
 		"festival":
 			_programs = JsonData.load_dict("res://data/living/programs.json").get(world.config["id"], [])
 			_program = 0
@@ -105,6 +111,15 @@ func stop():
 		world.life.events.release()
 	if kind == "race" and pastimes.ride != null:
 		_leave_bicycle()
+	if hall != null:
+		var was = hall
+		hall = null
+		if _opened_hall:
+			was.close()
+		_opened_hall = false
+		# Whoever came along goes out as well.
+		if _other().outings.hall == was:
+			_other().stop()
 	kind = ""
 
 
@@ -118,7 +133,7 @@ func help():
 		"clean": return U.t("Sampah terkumpul: %d dari %d   %s selesai") % [_count, _count + _litter_left(), b]
 		"garden": return U.t("%s %s   %s selesai") % [a, U.t(["tanam", "siram", "siram", "panen"][_bed()[0]]), b]
 		"fireworks": return U.t("%s luncurkan   %s selesai") % [a, b]
-		"pray": return U.t("%s selesai") % b
+		"pray": return U.t("%s   %s selesai") % [U.t(hall.words()), b] if hall != null else U.t("%s selesai") % b
 		"race":
 			var rides = GameInput.hint("{RT} gas   {LS} setir") if GameInput.using_gamepad else "W: gas   A/D: setir"
 			return U.t("Bendera %d dari %d   %s   %s selesai") % [min(_next, _far.size()), _far.size(), rides, b]
@@ -169,7 +184,7 @@ func step(delta: float):
 			_phase -= delta
 			_sit(Vector3(-0.7 if not pastimes.second else 0.7, 0, 3.4), 0.0, delta)
 		"pray":
-			_bow(delta)
+			_pray(delta)
 		"race":
 			_race(delta)
 		"festival":
@@ -391,6 +406,47 @@ static func qibla(longitude: float, latitude: float):
 	var a = deg2rad(latitude)
 	var b = deg2rad(21.42)
 	return -atan2(sin(there), cos(a) * tan(b) - sin(a) * cos(there))
+
+
+func _other():
+	return world.pastimes if pastimes.second else world.pastimes2
+
+
+## Into the mosque, to a place in the last row. With two players on one screen
+## both go, as they share the picture; when the other is busy, the prayer is
+## held in front of the door.
+func _go_in():
+	_seat = 1 if pastimes.second or world.visiting else 0
+	var other = _other()
+	if world.player2 != null and other.outings.hall != null:
+		hall = other.outings.hall
+		other.outings._own.append({"visual": actor.visual, "pose": Vector3.ZERO})
+		return
+	if world.player2 != null and (other.kind != "" or other.actor.simplified):
+		_say("Mari beribadah dengan tenang.")
+		return
+	hall = Congregation.new()
+	_opened_hall = true
+	_own = [{"visual": actor.visual, "pose": Vector3.ZERO}]
+	hall.open(world, _object, [0, 1] if world.player2 != null else [_seat])
+	_say("Mari sholat berjamaah. Rapatkan saf dan ikuti imam.")
+	if world.player2 != null:
+		other.start(_object)
+
+
+func _pray(delta: float):
+	if hall == null:
+		_bow(delta)
+		return
+	actor.global_translation = hall.seat(_seat)
+	if not _opened_hall:
+		return
+	if world.shared != null and world.shared.friend != null:
+		hall.leave_free(1 - _seat, world.shared.friend.global_translation.y < Congregation.DEPTH * 0.5)
+	hall.step(delta, _own)
+	if hall.finished:
+		_say("Sholat berjamaah selesai.")
+		pastimes.stop()
 
 
 ## Standing, bowing and kneeling, calmly and without a sound. The ball that may

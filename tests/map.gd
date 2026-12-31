@@ -34,7 +34,7 @@ func _ready():
 	SaveManager.root = "TestMap%d" % OS.get_process_id()
 	world = TestCountry.create()
 	add_child(world)
-	while not world._built:
+	while not TestCountry.opened(world):
 		yield(get_tree(), "idle_frame")
 	var map = world.hud.map
 	map.set_state("small", false)

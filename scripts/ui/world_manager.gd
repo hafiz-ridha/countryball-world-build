@@ -1,6 +1,7 @@
 class_name WorldManager
 extends ScreenPanel
-## All worlds of one country: open, name, copy and delete them.
+## All worlds of one country: open, name, copy, delete and fill them. A on a
+## world shows what can be done with it; A on an empty place starts a new one.
 
 const LAYOUTS = [["town", "Kota lengkap"], ["village", "Desa kecil"], ["empty", "Lahan kosong"]]
 
@@ -16,7 +17,10 @@ var _rows = []
 var _picture
 var _about
 var _actions
-var _asked = false
+var _new
+var _box
+## True while a button on the right is in hand.
+var _in_deeds = false
 
 
 func _init(country: Dictionary, slot: int, playing = 0):
@@ -33,11 +37,15 @@ func fill():
 	var list = VBoxContainer.new()
 	list.rect_min_size.x = 520
 	both.add_child(list)
+	_new = UiTheme.button("Dunia baru", Cb.new(self, "_new_world"))
+	_new.align = Button.ALIGN_LEFT
+	_new.rect_min_size.y = 50
+	list.add_child(_new)
 	for i in SaveManager.SLOT_COUNT:
 		var row = UiTheme.button("", Cb.new(self, "_press", [i + 1]), true)
 		row.align = Button.ALIGN_LEFT
 		row.clip_text = true
-		row.rect_min_size.y = 58
+		row.rect_min_size.y = 52
 		row.connect("focus_entered", self, "_select", [i + 1])
 		_rows.append(row)
 		list.add_child(row)
@@ -56,12 +64,13 @@ func fill():
 	_actions = GridContainer.new()
 	_actions.columns = 2
 	side.add_child(_actions)
-	var line = GameInput.hint("{Up}{Down} dunia   {A} buka   {Y} ganti nama   {X} hapus" if GameInput.using_gamepad else "Del: hapus   M: ganti nama")
+	var line = GameInput.hint("{Up}{Down} dunia   {A} pilih   {Y} ganti nama   {X} hapus" if GameInput.using_gamepad else "Del: hapus   M: ganti nama")
 	if _playing == 0:
 		line += GameInput.hint("   {LB}{RB} negara lain" if GameInput.using_gamepad else "   PgUp/PgDn: negara lain")
 	column.add_child(UiTheme.label(line, 16))
+	var at = _playing if _playing > 0 else U.clampi(_slot, 1, SaveManager.SLOT_COUNT)
 	_slot = 0
-	_select(U.maxi(_playing, 1))
+	_select(at)
 
 
 func focus_first():
@@ -73,22 +82,76 @@ func _select(slot: int):
 		_mark()
 		return
 	_slot = slot
-	_asked = false
 	_refresh()
 
 
-## A press on a row: the mouse only selects, a controller opens at once.
+## A press on a row: an empty place asks for a new world, a world shows what
+## can be done with it, with the most usual in hand.
 func _press(slot: int):
 	_select(slot)
-	if not GameInput.using_gamepad or slot == _playing:
+	if slot == _playing:
+		if SaveManager.summary(_country["id"], slot)["state"] == "empty":
+			return
+	elif SaveManager.summary(_country["id"], slot)["state"] == "empty":
+		_ask_layout()
 		return
-	if SaveManager.summary(_country["id"], slot)["state"] == "empty":
+	if _actions.get_child_count() > 0:
 		_actions.get_child(0).grab_focus()
-	elif _actions.get_child_count() > 0:
-		_open()
+
+
+## A question over this screen; the answer goes to `method`.
+func _ask(words: String, options: Array, first: int, method: String):
+	if _box != null:
+		return
+	_box = ChoiceBox.new(words, options, first)
+	_box.connect("picked", self, "_answered", [method])
+	add_child(_box)
+
+
+func _answered(value, method: String):
+	_box = null
+	focus_first()
+	call(method, value)
+
+
+## The first empty place, ready to be filled.
+func _new_world():
+	var free = SaveManager.first_empty(_country["id"], _playing)
+	if free == 0:
+		say("Semua slot terisi. Pilih satu dunia, lalu tekan Hapus.")
+		return
+	_select(free)
+	_ask_layout()
+
+
+func _ask_layout():
+	_ask(U.t("Dunia baru di slot %d. Mau mulai dari mana?") % _slot, layouts_and_no(), 0, "_begin_if")
+
+
+static func layouts_and_no():
+	var result = []
+	for layout in LAYOUTS:
+		result.append([layout[1], layout[0]])
+	return result + [["Batal", ""]]
+
+
+func _begin_if(layout: String):
+	if layout != "":
+		_begin(layout)
+
+
+func _process(_delta: float):
+	# B in the list of deeds goes back to the worlds first.
+	_in_deeds = _box == null and get_focus_owner() != null and get_focus_owner().get_parent() == _actions
 
 
 func _input(event):
+	if _box != null:
+		return
+	if _in_deeds and GameInput.using_gamepad and event.is_action_pressed("build_cancel"):
+		get_viewport().set_input_as_handled()
+		focus_first()
+		return
 	for entry in [["menu_prev", -1], ["menu_next", 1]]:
 		if _playing == 0 and event.is_action_pressed(entry[0]):
 			get_viewport().set_input_as_handled()
@@ -98,7 +161,7 @@ func _input(event):
 	if event.is_action_pressed("menu_delete"):
 		get_viewport().set_input_as_handled()
 		if state == "empty" or state == "unreadable" or _slot == _playing:
-			say("Dunia yang sedang dimainkan tidak bisa dihapus." if _slot == _playing else "Tidak ada yang dihapus di slot ini.")
+			say("Dunia ini sedang dimainkan. Buka dunia lain dulu, lalu hapus yang ini." if _slot == _playing else "Tidak ada yang dihapus di slot ini.")
 		else:
 			_remove()
 	elif event.is_action_pressed("menu_more"):
@@ -113,7 +176,6 @@ func _other_country(by: int):
 	head.get_child(0).text = U.t("Dunia %s") % U.t(_country["name"])
 	emit_signal("country_changed", _country)
 	say("")
-	_asked = false
 	_refresh()
 	focus_first()
 
@@ -130,11 +192,14 @@ func _refresh():
 		var here = "  (sedang dimainkan)" if i + 1 == _playing else ""
 		match saved["state"]:
 			"empty":
-				_rows[i].text = U.t("%d.  Kosong%s") % [i + 1, here]
+				_rows[i].text = U.t("%d.  Kosong%s") % [i + 1, U.t(here) if here != "" else U.t(" - tekan untuk dunia baru")]
+				_rows[i].icon = preload("res://assets/icons/menu/plus.svg")
 			"unreadable":
 				_rows[i].text = U.t("%d.  Tidak terbaca") % (i + 1)
+				_rows[i].icon = preload("res://assets/icons/menu/no.svg")
 			_:
-				_rows[i].text = "%d.  %s%s" % [i + 1, saved["name"], here]
+				_rows[i].text = "%d.  %s%s" % [i + 1, saved["name"], U.t(here) if here != "" else ""]
+				_rows[i].icon = preload("res://assets/icons/menu/world.svg")
 	_mark()
 	var saved = SaveManager.summary(id, _slot)
 	var state = saved["state"]
@@ -159,11 +224,11 @@ func _refresh():
 		_about.text = U.t("%d objek, dimainkan %d menit\nDisimpan: %s") % [saved["objects"], saved["minutes"], saved["saved_at"]]
 		if _slot != _playing:
 			_add("Buka", "_open")
+			_add("Hapus", "_remove")
+			_add("Ganti dunia baru", "_again")
 		_add("Ganti nama", "_rename")
 		_add("Salin", "_copy")
 		if _slot != _playing:
-			_add("Hapus", "_remove")
-			_add("Mulai ulang", "_again")
 			for kept in SaveManager.backups(id, _slot):
 				_add(U.t("Kembali ke %s") % str(kept["saved_at"]).left(16) if str(kept["saved_at"]) != "Tersimpan" else U.t("Kembali ke cadangan %d") % kept["index"], "_use_backup", [kept["index"]])
 
@@ -206,26 +271,28 @@ func _copy():
 
 
 func _remove():
-	if not _asked:
-		_asked = true
-		var saved = SaveManager.summary(_country["id"], _slot)
-		say(U.t("Hapus %s dengan %d objek? Tekan Hapus sekali lagi untuk menghapusnya.") % [U.t(saved["name"]), saved["objects"]])
+	var saved = SaveManager.summary(_country["id"], _slot)
+	_ask(U.t("Hapus %s dengan %d objek? Dunia yang terakhir dihapus masih bisa dikembalikan.") % [U.t(saved["name"]), saved["objects"]], [["Batal", ""], ["Ya, hapus", "yes"]], 0, "_remove_if")
+
+
+func _remove_if(answer: String):
+	if answer == "":
 		return
-	_asked = false
-	say("Dihapus. Yang terakhir dihapus masih bisa dikembalikan dari slot kosong." if SaveManager.delete_world(_country["id"], _slot) else "Gagal menghapus")
+	say("Dihapus. Slot ini siap untuk dunia baru." if SaveManager.delete_world(_country["id"], _slot) else "Gagal menghapus")
 	_refresh()
 	focus_first()
 
 
-## The town as it was in the beginning. The present one can be brought back.
+## Another world in this place. The present one can be brought back.
 func _again():
-	if not _asked:
-		_asked = true
-		say("Mulai ulang dari kota awal? Tekan sekali lagi. Dunia yang sekarang masih bisa dikembalikan dari slot kosong.")
+	_ask(U.t("Ganti isi slot %d dengan dunia baru? Yang sekarang masih bisa dikembalikan dari slot kosong.") % _slot, layouts_and_no(), LAYOUTS.size(), "_replace_if")
+
+
+func _replace_if(layout: String):
+	if layout == "":
 		return
-	_asked = false
 	if SaveManager.delete_world(_country["id"], _slot):
-		_begin("town")
+		_begin(layout)
 	else:
 		say("Gagal memulai ulang")
 

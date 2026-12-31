@@ -16,6 +16,8 @@ var chunk
 var always_alone = false
 var is_small = false
 var is_flat = false
+## Fills its whole cell, so that nothing behind it can be seen.
+var is_whole_block = false
 
 var _inside = false
 var _water
@@ -74,6 +76,8 @@ func setup(object_uid: int, new_state: Dictionary, catalog):
 	always_alone = is_landmark
 	is_small = look.mesh.get_aabb().end.y < ObjectChunks.SMALL and catalog.items[state["item"]]["layer"] == "prop"
 	is_flat = look.mesh.get_aabb().end.y < 0.5 and catalog.items[state["item"]]["layer"] in ["road", "pavement"]
+	is_whole_block = catalog.is_stack(state["item"]) and state["item"] != "block_glass" and look.solids.size() == 1 and \
+			min(look.solids[0].size.x, min(look.solids[0].size.y, look.solids[0].size.z)) > 0.99
 	if is_flat:
 		model.cast_shadow = GeometryInstance.SHADOW_CASTING_SETTING_OFF
 	reach = catalog.footprint(state["item"]).length() * 0.5

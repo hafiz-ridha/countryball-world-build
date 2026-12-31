@@ -84,10 +84,20 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://scripts/compat/cb.gd"
 }, {
+"base": "Control",
+"class": "ChoiceBox",
+"language": "GDScript",
+"path": "res://scripts/ui/choice_box.gd"
+}, {
 "base": "Reference",
 "class": "ClothingLibrary",
 "language": "GDScript",
 "path": "res://scripts/character/clothing_library.gd"
+}, {
+"base": "Reference",
+"class": "Congregation",
+"language": "GDScript",
+"path": "res://scripts/character/congregation.gd"
 }, {
 "base": "Reference",
 "class": "Countries",
@@ -158,6 +168,11 @@ _global_script_classes=[ {
 "class": "Finish",
 "language": "GDScript",
 "path": "res://scripts/environment/finish.gd"
+}, {
+"base": "Spatial",
+"class": "Flasher",
+"language": "GDScript",
+"path": "res://scripts/transportation/flasher.gd"
 }, {
 "base": "Reference",
 "class": "Flight",
@@ -254,10 +269,20 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://scripts/architecture/landmark_models.gd"
 }, {
+"base": "Control",
+"class": "LandmarkStory",
+"language": "GDScript",
+"path": "res://scripts/ui/landmark_story.gd"
+}, {
 "base": "Reference",
 "class": "Lang",
 "language": "GDScript",
 "path": "res://scripts/core/lang.gd"
+}, {
+"base": "VBoxContainer",
+"class": "Larder",
+"language": "GDScript",
+"path": "res://scripts/food/larder.gd"
 }, {
 "base": "Spatial",
 "class": "LevelCrossing",
@@ -373,6 +398,11 @@ _global_script_classes=[ {
 "class": "PlayerController",
 "language": "GDScript",
 "path": "res://scripts/character/player_controller.gd"
+}, {
+"base": "Reference",
+"class": "PrayerHall",
+"language": "GDScript",
+"path": "res://scripts/architecture/prayer_hall.gd"
 }, {
 "base": "ScreenPanel",
 "class": "ProfileScreen",
@@ -610,7 +640,9 @@ _global_script_class_icons={
 "BuildController": "",
 "CameraRig": "",
 "Cb": "",
+"ChoiceBox": "",
 "ClothingLibrary": "",
+"Congregation": "",
 "Countries": "",
 "CountryGuide": "",
 "CountryPicker": "",
@@ -625,6 +657,7 @@ _global_script_class_icons={
 "Expect": "",
 "FaceLibrary": "",
 "Finish": "",
+"Flasher": "",
 "Flight": "",
 "FoodHands": "",
 "Foods": "",
@@ -644,7 +677,9 @@ _global_script_class_icons={
 "Kitchen": "",
 "LandmarkManager": "",
 "LandmarkModels": "",
+"LandmarkStory": "",
 "Lang": "",
+"Larder": "",
 "LevelCrossing": "",
 "LifeModels": "",
 "LivingWorld": "",
@@ -668,6 +703,7 @@ _global_script_class_icons={
 "PlatformFiles": "",
 "PlayBall": "",
 "PlayerController": "",
+"PrayerHall": "",
 "ProfileScreen": "",
 "PublicEvents": "",
 "Puddles": "",
@@ -723,7 +759,7 @@ config/custom_user_dir_name="Countryball World Switch"
 boot_splash/image="res://assets/branding/splash.png"
 boot_splash/bg_color=Color( 0.275, 0.675, 0.933, 1 )
 config/icon="res://assets/icon.png"
-config/version="3.1.1"
+config/version="3.2.0"
 config/use_custom_user_dir.Windows=true
 
 [audio]

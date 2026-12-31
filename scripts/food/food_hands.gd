@@ -92,6 +92,8 @@ func use():
 			empty()
 		"tool:photo":
 			world.hud.open_overlay(PhotoMode.new(world))
+		"tool:cook":
+			world.hud.open_cooking(self, "pot")
 		"tool:guide":
 			world.hud._open_screen("guide")
 		"tool:build":

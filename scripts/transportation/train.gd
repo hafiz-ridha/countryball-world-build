@@ -20,6 +20,13 @@ var visited = {}
 var characters: Array = []
 ## Vehicles, which may still be on a level crossing.
 var vehicles: Array = []
+## The residents, who are asked to leave the track.
+var npcs
+## Who stands in the way, and for how long the train has waited for them.
+var _blocker
+var _waited: float = 0.0
+## How often they were asked already.
+var _asked_to_leave: int = 0
 ## The call where it stands, or -1 on the way.
 var here: int = -1
 
@@ -267,12 +274,41 @@ func drive(delta: float):
 			heading = -heading
 		_target += heading
 		return
+	_blocker = null
 	var gap = min(left, _gap_to_characters())
+	_waited = _waited + delta if _blocker != null and speed < 0.1 else 0.0
+	if speed > 0.5:
+		_asked_to_leave = 0
+	if _waited > 1.8 and npcs != null:
+		_waited = 0.4
+		_asked_to_leave += 1
+		npcs.leave_the_track(_blocker, axis_at(offset_near(_blocker.global_translation)).cross(Vector3.UP), _asked_to_leave > 2)
 	speed = min(min(speed + ACCELERATION * delta, _type["speed"]), sqrt(2.0 * BRAKING * max(gap, 0.0)))
 	along += min(speed * delta, left) * heading
 	if is_ring():
 		along = fposmod(along, line["length"])
 	_update_cars()
+
+
+## Someone beside the track who is about to step onto it while this train comes:
+## better to let it pass. Not when it is held up anyway, by a player perhaps.
+func is_coming_at(from: Vector3, to: Vector3):
+	var place = position_now()
+	if _dwell > 1.0 or driver or _asked_to_leave > 3 or Vector2(place.x - from.x, place.z - from.z).length() > 14.0 or _beside(from) < 1.9:
+		return false
+	for i in 5:
+		if _beside(from.move_toward(to, 0.5 + i * 0.5)) < 1.9:
+			return true
+	return false
+
+
+func _beside(place: Vector3):
+	var near = at(offset_near(place))
+	return Vector2(near.x - place.x, near.z - place.z).length()
+
+
+func offset_near(place: Vector3):
+	return line["curve"].get_closest_offset(place) if line.has("curve") else clamp((place - line["origin"]).dot(line["axis"]), 0.0, line["length"])
 
 
 func _gap_to_characters():
@@ -284,6 +320,8 @@ func _gap_to_characters():
 		var offset: Vector3 = character.global_translation - line["origin"]
 		var ahead = (offset.dot(axis) - along) * heading - length * 0.5
 		if ahead > -0.5 and abs(offset.dot(axis.cross(Vector3.UP))) < 1.7 and abs(offset.y) < 2.0:
+			if ahead - 1.2 < gap:
+				_blocker = character
 			gap = min(gap, ahead - 1.2)
 	for vehicle in vehicles:
 		var offset: Vector3 = vehicle.global_translation - line["origin"]
@@ -301,7 +339,7 @@ func _gap_on_bends():
 		for one in group[0]:
 			var place = one.global_translation
 			if abs(place.x - nose.x) < 26.0 and abs(place.z - nose.z) < 26.0 and abs(place.y - nose.y) < 2.0:
-				things.append([place, group[1]])
+				things.append([place, group[1], one if group[0] == characters else null])
 	if things.empty():
 		return INF
 	for i in 16:
@@ -309,6 +347,7 @@ func _gap_on_bends():
 		var point = at(along + (length * 0.5 + gap) * heading)
 		for thing in things:
 			if Vector2(thing[0].x - point.x, thing[0].z - point.z).length() < thing[1]:
+				_blocker = thing[2]
 				return max(gap - 1.4, 0.0)
 	return INF
 

@@ -20,6 +20,9 @@ const CHOICES = [
 	["hanbok", "Hanbok", "#e36a8a", "outfit"], ["tangzhuang", "Tangzhuang", "#b52a2a", "outfit"], ["thai_silk", "Sutra Thailand", "#d9a441", "outfit"],
 	["poncho", "Ponco", "#c8402f", "outfit"], ["kilt", "Kilt", "#3f6f5a", "outfit"], ["dashiki", "Dashiki", "#e4872e", "outfit"],
 	["safari", "Baju Safari", "#c2a878", "outfit"], ["gaucho", "Baju Gaucho", "#3a3f4a", "outfit"], ["edelweiss", "Baju Alpen", "#6f9ac4", "outfit"],
+	["police_uniform", "Seragam Polisi", "#2f4f8a", "outfit"], ["fire_coat", "Jaket Pemadam", "#c8402f", "outfit"], ["medic_uniform", "Seragam Medis", "#3f9a94", "outfit"],
+	["police_cap", "Topi Polisi", "#23395d", "head"], ["fire_helmet", "Helm Pemadam", "#c8402f", "head"], ["medic_cap", "Topi Medis", "#f4f1ea", "head"],
+	["stethoscope", "Stetoskop", "#26272c", "neck"], ["first_aid", "Kotak P3K", "#f4f1ea", "side"],
 	["beret", "Baret", "#c8402f", "head"], ["sombrero", "Sombrero", "#d9b86a", "head"], ["fez", "Tarbus", "#a82f2f", "head"],
 	["cowboy", "Topi Koboi", "#a8764a", "head"], ["bowler", "Topi Bowler", "#26272c", "head"], ["top_hat", "Topi Tinggi", "#26272c", "head"],
 	["kufiya", "Kufiyah", "#26272c", "head"], ["nemes", "Penutup Kepala Firaun", "#2f6fae", "head"], ["turban", "Serban", "#e4872e", "head"],
@@ -171,6 +174,64 @@ static func build(type: String, k, c: Color):
 			v_neck(k, c.lightened(0.1), 0.34, -0.3, -0.74, 0.08)
 			collar(k, DARK, -0.36, 1.1, 0.035)
 			k.blob(at(0.2, -0.62, 1.12), Vector3(0.05, 0.05, 0.03), Color("a9b4ba"))
+		"police_uniform":
+			wrap(k, full, [shade(c)])
+			sleeves(k, c, c.darkened(0.25), -0.5, 0.18)
+			collar(k, c.lightened(0.16), -0.3, 1.075, 0.07)
+			k.beam(at(0.0, -0.36, 1.08), at(0.0, -0.8, 1.08), 0.06, c.darkened(0.45))
+			for side in [-1.0, 1.0]:
+				patch(k, side * 0.36 - 0.12, side * 0.36 + 0.12, -0.74, -0.56, 1.065, c.lightened(0.1))
+				k.box(at(side * PI * 0.42, -0.3, 1.13), Vector3(0.2, 0.05, 0.16), GOLD)
+			k.blob(at(0.36, -0.5, 1.09), Vector3(0.055, 0.06, 0.03), GOLD)
+			collar(k, DARK, -0.92, 1.07, 0.07)
+			k.box(at(0.0, -0.92, 1.1) - Vector3(0, 0.04, 0), Vector3(0.12, 0.08, 0.03), GOLD)
+		"fire_coat":
+			wrap(k, [-0.32, -0.58, -0.68, -0.86, -0.96, -1.22], [[c], [Color("e6e24a")], [c], [Color("e6e24a")], [c]], 1.055, 0.03)
+			sleeves(k, c, Color("e6e24a"), -0.5, 0.21)
+			collar(k, DARK, -0.29, 1.09, 0.1)
+			for side in [-1.0, 1.0]:
+				k.beam(at(side * 0.1, -0.36, 1.1), at(side * 0.1, -1.1, 1.12), 0.03, DARK)
+				k.box(at(side * 0.1, -0.5, 1.12) - Vector3(0, 0.02, 0), Vector3(0.09, 0.05, 0.03), Color("c9ced2"))
+		"medic_uniform":
+			wrap(k, full, [shade(c)])
+			sleeves(k, c, WHITE, -0.5, 0.18)
+			v_neck(k, WHITE, 0.3, -0.3, -0.6, 0.06)
+			patch(k, 0.22, 0.52, -0.8, -0.6, 1.065, c.lightened(0.14))
+			for side in [-1.0, 1.0]:
+				k.blob(at(0.37 + side * 0.03, -0.665, 1.085), Vector3(0.036, 0.036, 0.02), RED)
+			k.blob(at(0.37, -0.71, 1.085), Vector3(0.036, 0.036, 0.02), RED)
+			collar(k, WHITE, -0.93, 1.06, 0.045)
+		"police_cap":
+			k.cylinder(Vector3(0, 0.36, 0), 0.47, 0.47, 0.12, 18, DARK)
+			k.cylinder(Vector3(0, 0.48, 0), 0.47, 0.58, 0.12, 18, c)
+			k.cylinder(Vector3(0, 0.6, 0), 0.58, 0.5, 0.06, 18, c.lightened(0.08))
+			k.box(Vector3(0, 0.35, -0.55), Vector3(0.52, 0.045, 0.28), DARK)
+			k.blob(Vector3(0, 0.5, -0.53), Vector3(0.075, 0.085, 0.04), GOLD)
+			k.beam(Vector3(-0.22, 0.4, -0.44), Vector3(0.22, 0.4, -0.44), 0.03, GOLD)
+		"fire_helmet":
+			k.cylinder(Vector3(0, 0.33, 0.05), 0.64, 0.58, 0.05, 20, c.darkened(0.15))
+			k.cylinder(Vector3(0, 0.38, 0), 0.52, 0.44, 0.2, 18, c)
+			k.cylinder(Vector3(0, 0.58, 0), 0.44, 0.17, 0.14, 18, c.lightened(0.06))
+			k.box(Vector3(0, 0.6, 0.02), Vector3(0.09, 0.16, 0.76), Color("e6e24a"))
+			k.box(Vector3(0, 0.36, -0.52), Vector3(0.3, 0.32, 0.07), GOLD)
+			k.blob(Vector3(0, 0.51, -0.56), Vector3(0.07, 0.1, 0.03), RED)
+		"medic_cap":
+			k.cylinder(Vector3(0, 0.37, 0), 0.45, 0.4, 0.2, 18, c)
+			k.cylinder(Vector3(0, 0.57, 0), 0.4, 0.3, 0.05, 18, c.darkened(0.06))
+			for side in [-1.0, 1.0]:
+				k.blob(Vector3(side * 0.045, 0.5, -0.44), Vector3(0.06, 0.06, 0.03), RED)
+			k.blob(Vector3(0, 0.44, -0.445), Vector3(0.06, 0.06, 0.03), RED)
+		"stethoscope":
+			collar(k, c, -0.36, 1.1, 0.04)
+			k.beam(at(0.26, -0.4, 1.11), at(0.3, -0.78, 1.12), 0.04, c)
+			k.blob(at(0.3, -0.82, 1.13), Vector3(0.075, 0.075, 0.03), Color("c9ced2"))
+		"first_aid":
+			k.box(Vector3(0.78, -0.42, -0.02), Vector3(0.2, 0.3, 0.44), c)
+			k.box(Vector3(0.78, -0.1, -0.02), Vector3(0.06, 0.05, 0.2), DARK)
+			k.box(Vector3(0.78, -0.3, -0.02), Vector3(0.21, 0.03, 0.45), c.darkened(0.15))
+			for side in [-1.0, 1.0]:
+				k.blob(Vector3(0.885, -0.27, -0.02 + side * 0.045), Vector3(0.02, 0.06, 0.06), RED)
+			k.blob(Vector3(0.885, -0.33, -0.02), Vector3(0.02, 0.06, 0.06), RED)
 		"batik":
 			wrap(k, full, [[c, c.lightened(0.18), GOLD.darkened(0.15), c.lightened(0.18)], [GOLD.darkened(0.15), c, c.lightened(0.18), c]])
 			sleeves(k, c, GOLD)

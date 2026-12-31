@@ -331,6 +331,140 @@
    "eyes": "dot",
    "brows": "thick",
    "cheeks": "none"
+  },
+  {
+   "id": "polisi",
+   "name": "Rafael",
+   "spawn": [
+    -30.0,
+    0,
+    5.0
+   ],
+   "speed": 0.7,
+   "accessories": [
+    {
+     "type": "police_cap",
+     "color": "#23395d"
+    },
+    {
+     "type": "police_uniform",
+     "color": "#6d7f96"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3,
+    "shop": 1,
+    "visit": 2,
+    "wander": 4,
+    "nap": 0,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 0.6
+   },
+   "lines": [
+    "Olá! Aku Rafael, polisi di sini.",
+    "Tugasku menjaga supaya semua orang merasa aman.",
+    "Hafalkan nama orang tuamu dan alamat rumahmu, ya.",
+    "Menyeberang di zebra cross, ya. Lihat kanan dan kiri dulu."
+   ],
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none"
+  },
+  {
+   "id": "medis",
+   "name": "Dokter Ana",
+   "spawn": [
+    -30.0,
+    0,
+    -57.0
+   ],
+   "speed": 0.65,
+   "accessories": [
+    {
+     "type": "medic_uniform",
+     "color": "#3f9a94"
+    },
+    {
+     "type": "stethoscope",
+     "color": "#26272c"
+    },
+    {
+     "type": "first_aid",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "medic_cap",
+     "color": "#f4f1ea"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3,
+    "shop": 1,
+    "visit": 2,
+    "wander": 4,
+    "nap": 0,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 0.6
+   },
+   "lines": [
+    "Olá! Aku Dokter Ana, dokter ambulans di sini.",
+    "Di rumah sakit, semua orang saling menolong.",
+    "Cuci tangan sebelum makan, supaya kuman pergi.",
+    "Ambulans mengantar orang sakit dengan cepat dan nyaman."
+   ],
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "stripes"
+  },
+  {
+   "id": "damkar",
+   "name": "Thiago",
+   "spawn": [
+    -52.0,
+    0,
+    -57.5
+   ],
+   "speed": 0.75,
+   "accessories": [
+    {
+     "type": "fire_helmet",
+     "color": "#c8402f"
+    },
+    {
+     "type": "fire_coat",
+     "color": "#c8402f"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3,
+    "shop": 1,
+    "visit": 2,
+    "wander": 4,
+    "nap": 0,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 0.6
+   },
+   "lines": [
+    "Olá! Aku Thiago, pemadam kebakaran di sini.",
+    "Kalau ada asap, merunduk dan keluar pelan-pelan.",
+    "Kami juga menolong kucing yang tidak bisa turun dari pohon.",
+    "Setiap pagi kami mencuci truk sampai mengilap."
+   ],
+   "eyes": "sparkle",
+   "brows": "soft",
+   "cheeks": "blush"
   }
  ],
  "chat": [

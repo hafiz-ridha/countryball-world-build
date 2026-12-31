@@ -98,7 +98,9 @@ func target():
 		return "pastime"
 	if hands != null and hands.prompt() != "":
 		return "hand"
-	return "resident" if npcs.companion_near(character) != null else ""
+	if npcs.companion_near(character) != null:
+		return "resident"
+	return "landmark" if suffix == "" and get_parent().near_landmark(character.global_translation) and LandmarkStory.can_tell(get_parent()) else ""
 
 
 ## The quick slots. True when the event was for them.
@@ -174,6 +176,8 @@ func _unhandled_input(event):
 				_meet(beast)
 			"share":
 				hands.share()
+			"landmark":
+				get_parent().hud.tell_story()
 			_:
 				# Also stops a meal, which has no words of its own.
 				if hands != null and not character.simplified:

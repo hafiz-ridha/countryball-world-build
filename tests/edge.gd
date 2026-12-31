@@ -16,7 +16,7 @@ func _ready():
 	SaveManager.root = "TestEdge%d" % OS.get_process_id()
 	var world = TestCountry.create()
 	add_child(world)
-	while not world._built:
+	while not TestCountry.opened(world):
 		yield(get_tree(), "idle_frame")
 	var player = world.player
 	world.controller.enabled = false

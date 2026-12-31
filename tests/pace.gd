@@ -11,7 +11,7 @@ func _ready():
 	seed(3)
 	world = TestCountry.create()
 	add_child(world)
-	while not world._built:
+	while not TestCountry.opened(world):
 		yield(get_tree(), "idle_frame")
 	world.life.weather.automatic = false
 	for i in 200:

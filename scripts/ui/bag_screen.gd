@@ -26,6 +26,8 @@ var _bar
 var _filter_button
 var _line
 var _kitchen
+## Set when it was opened to cook freely: the tool to begin with.
+var cook_with = ""
 
 
 func _init(world, hands, place = null, only_food = false):
@@ -37,7 +39,7 @@ func _init(world, hands, place = null, only_food = false):
 	_title = "Tas"
 	if only_food:
 		_title = world.objects_catalog().items[place.state["item"]]["name"] if place != null else "Makanan & Minuman"
-		_group = "eat"
+		_group = "fresh" if place != null and place.state["item"] == "produce_stall" else "eat"
 	else:
 		_group = St.bag_group if St.bag_group != "" else "blocks"
 
@@ -46,13 +48,15 @@ func fill():
 	_tabs = HBoxContainer.new()
 	_tabs.add_constant_override("separation", 5)
 	column.add_child(_tabs)
-	var groups = [["eat", "Makanan", "food"], ["drink", "Minuman", "cup"]] if _only_food else Inventory.GROUPS + [["favourite", "Favorit", "heart"]]
+	var groups = [["eat", "Makanan", "food"], ["drink", "Minuman", "cup"], ["home", "Dapur", "pot"], ["fresh", "Buah & Sayur", "apple"]] if _only_food else Inventory.GROUPS + [["favourite", "Favorit", "heart"]]
 	for entry in groups:
 		var tab = UiTheme.button(entry[1], Cb.new(self, "_show_group", [entry[0]]), true)
 		tab.icon = load("res://assets/icons/menu/%s.svg" % entry[2])
 		tab.focus_mode = Control.FOCUS_NONE
 		tab.add_font_override("font", U.font(14 if not _only_food else 18))
 		tab.set_meta("group", entry[0])
+		tab.set_meta("words", entry[1])
+		tab.hint_tooltip = U.t(entry[1])
 		_tabs.add_child(tab)
 	var row = HBoxContainer.new()
 	column.add_child(row)
@@ -95,6 +99,8 @@ func fill():
 	_bar.connect("used", self, "_put_in")
 	_find_next_slot()
 	_show_group(_group)
+	if cook_with != "":
+		_choose_freely()
 
 
 func _find_next_slot():
@@ -116,16 +122,19 @@ func _entries():
 				all.append(id)
 		_:
 			all = _inventory.group(_group)
-	var filter = Inventory.FILTERS[_filter]
 	var result = []
-	var catalog = _world.objects_catalog()
+	# Groups without the filter button are never filtered.
+	if _filters(_group):
+		all = Inventory.filtered(_world.objects_catalog(), all, _filter)
 	for id in all:
-		if filter[1] != "" and catalog.items.has(id) and catalog.items[id].get(filter[1]) != filter[2]:
-			continue
 		if _search != "" and not (_search in U.t(_inventory.name_of(id)).to_lower() or _search in _inventory.name_of(id).to_lower()):
 			continue
 		result.append(id)
 	return result
+
+
+func _filters(group: String):
+	return not (group in ["eat", "drink", "food", "home", "fresh", "tools", "blocks", "special", "favourite"])
 
 
 func _show_group(group: String):
@@ -135,7 +144,11 @@ func _show_group(group: String):
 		St.bag_group = group
 	for tab in _tabs.get_children():
 		tab.set_pressed_no_signal(tab.get_meta("group") == group)
-	_filter_button.visible = not (group in ["eat", "drink", "food", "tools", "blocks", "special"])
+		# So many shelves only fit when the others show just their picture.
+		if not _only_food:
+			tab.text = tab.get_meta("words") if tab.get_meta("group") == group else ""
+			tab.rect_min_size.x = 0 if tab.get_meta("group") == group else 62
+	_filter_button.visible = _filters(group)
 	_list()
 	_focus_grid()
 
@@ -157,7 +170,7 @@ func _list():
 		tile.set_drag_forwarding(self)
 		_grid.add_child(tile)
 	if entries.empty():
-		_grid.add_child(UiTheme.label("Tidak ada yang cocok.", 17))
+		_grid.add_child(UiTheme.label("Belum ada favorit. Pilih barang lalu tekan Favorit." if _group == "favourite" and _search == "" else "Tidak ada yang cocok.", 17))
 	_scroll.scroll_vertical = 0
 	_pick(entries[0] if not entries.empty() else "")
 
@@ -235,7 +248,9 @@ func _pick(id: String):
 	var do = "Ambil" if _world.foods.has(id) else ("Pakai" if Inventory.TOOLS.has(id) else "Bangun")
 	_side.add_child(_side_button(do, "_take"))
 	if _world.foods.has(id):
-		_side.add_child(_side_button("Masak sendiri", "_start_cooking"))
+		# Fruit and vegetables have no recipe; they go into the pot themselves.
+		var fresh = _world.foods.of(id)["needs"].empty()
+		_side.add_child(_side_button("Masak bebas" if fresh else "Masak sendiri", "_choose_freely" if fresh else "_start_cooking"))
 	var row = HBoxContainer.new()
 	_side.add_child(row)
 	row.add_child(_side_button("Ke hotbar", "_put_next"))
@@ -330,12 +345,31 @@ func _toggle_favourite():
 
 # --- Cooking: no clock and nothing that can go wrong ---------------------------
 
-func _start_cooking():
+## First the tool and what goes in; the pot then says what it has become.
+func _choose_freely():
 	_leave_kitchen()
-	_kitchen = Kitchen.new()
-	_kitchen.setup(_world, _picked)
-	_kitchen.connect("ready_to_eat", self, "_on_cooked")
-	_kitchen.connect("left", self, "_on_left_kitchen")
+	var choice = Larder.new()
+	choice.setup(_world, cook_with if cook_with != "" else "pot", _picked.substr(10) if _picked.begins_with("food:need_") else "")
+	choice.connect("chosen", self, "_on_chosen")
+	_open_kitchen(choice)
+
+
+func _on_chosen(tool_id: String, inside: Array):
+	_picked = Foods.cook(tool_id, inside)
+	cook_with = tool_id
+	_start_cooking(inside)
+
+
+func _start_cooking(inside = null):
+	_leave_kitchen()
+	var kitchen = Kitchen.new()
+	kitchen.setup(_world, _picked, inside)
+	kitchen.connect("ready_to_eat", self, "_on_cooked")
+	_open_kitchen(kitchen)
+
+
+func _open_kitchen(kitchen):
+	_kitchen = kitchen
 	_scroll.visible = false
 	var body = _scroll.get_parent()
 	body.add_child(_kitchen)
@@ -345,6 +379,9 @@ func _start_cooking():
 
 func _on_left_kitchen():
 	_leave_kitchen()
+	if cook_with != "":
+		close()
+		return
 	_focus_grid()
 
 
@@ -385,7 +422,10 @@ func _input(event):
 	if event.is_action_pressed("pause") or event.is_action_pressed("build_cancel"):
 		get_tree().set_input_as_handled()
 		if _kitchen != null:
-			_on_left_kitchen()
+			if _kitchen is Kitchen and _kitchen.free:
+				_choose_freely()
+			else:
+				_on_left_kitchen()
 		else:
 			close()
 		return

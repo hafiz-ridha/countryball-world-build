@@ -21,6 +21,7 @@ save("kick", .18, lambda t: sin(150 - 420 * t, t) * math.exp(-22 * t) + noise(.4
 save("bump", .3, lambda t: sin(95 - 90 * t, t) * math.exp(-14 * t) + noise(.2) * math.exp(-25 * t) * .8)
 save("ding", .9, lambda t: sum(sin(f, t) * a * math.exp(-d * t) for f, a, d in ((1047, 1, 5), (1568, .6, 6), (2093, .3, 9))))
 save("horn", .5, lambda t: sum(sin(f * h, t) / h for f in (392, 494) for h in (1, 3, 5)) * min(1, t * 30) * (1 if t < .42 else (0.5 - t) / .08))
+save("siren", 1.9, lambda t: sum(sin(f * h, t) / h ** 1.6 for f in ((587, 440)[int(t / .475) % 2],) for h in (1, 2, 3)) * min(1, (t % .475) * 40, (.475 - t % .475) * 40) * min(1, (1.9 - t) * 3), .45)
 save("engine", .46, lambda t: (sin(62, t) + .6 * sin(124, t) + .35 * sin(186, t) + noise(.15) * .5) * math.sin(math.pi * t / .46) ** .6, .5)
 save("pop", .12, lambda t: sin(520 + 1400 * t, t) * math.exp(-26 * t), .6)
 save("shutter", .16, lambda t: noise(.9) * (math.exp(-60 * t) + (math.exp(-70 * (t - .08)) if t > .08 else 0)), .6)

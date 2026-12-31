@@ -7,7 +7,7 @@ func _ready():
 	SaveManager.root = "ShownSaves"
 	var world = TestCountry.create()
 	add_child(world)
-	while not world._built or get_tree().paused:
+	while not TestCountry.opened(world):
 		yield(get_tree(), "idle_frame")
 	print("harbour ", _count(world.harbour) if world.harbour != null else 0)
 	get_tree().quit()

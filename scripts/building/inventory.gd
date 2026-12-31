@@ -8,10 +8,10 @@ signal changed
 
 const SLOTS = 9
 const FILTERS = [["Semua", "", ""], ["Kecil", "size", "kecil"], ["Sedang", "size", "sedang"], ["Besar", "size", "besar"], ["Tradisional", "style", "tradisional"], ["Modern", "style", "modern"]]
-const TOOLS = {"tool:hand": ["Tangan", "wave"], "tool:build": ["Palu", "build"], "tool:area": ["Penanda Area", "area"], "tool:photo": ["Kamera", "cam"], "tool:guide": ["Buku Panduan", "book"]}
+const TOOLS = {"tool:hand": ["Tangan", "wave"], "tool:build": ["Palu", "build"], "tool:area": ["Penanda Area", "area"], "tool:cook": ["Masak Bebas", "pot"], "tool:photo": ["Kamera", "cam"], "tool:guide": ["Buku Panduan", "book"]}
 ## What the shelves of the catalogue are called in the bag.
 const GROUPS = [["blocks", "Balok", "grid"], ["buildings", "Bangunan", "city"], ["roads", "Jalan & Fasilitas", "land"], ["decor", "Perabot & Hiasan", "ribbon"], ["nature", "Alam", "village"],
-		["vehicles", "Kendaraan", "train"], ["food", "Makanan & Minuman", "food"], ["tools", "Alat", "gear"], ["special", "Istimewa", "star"]]
+		["vehicles", "Kendaraan", "train"], ["food", "Makanan & Minuman", "food"], ["home", "Dapur", "pot"], ["fresh", "Buah & Sayur", "apple"], ["tools", "Alat", "gear"], ["special", "Istimewa", "star"]]
 const OF_SHELF = {"blocks": "blocks", "transport": "roads", "utility": "roads", "road": "roads", "nature": "nature", "decor": "decor", "landmark": "special"}
 
 var slots = []
@@ -122,6 +122,19 @@ func picture_of(id: String):
 	return ItemIcons.of(_country, id)
 
 
+## The ids that a filter leaves. Where nothing fits it leaves them all: a shelf
+## that holds something never looks empty.
+static func filtered(catalog, ids: Array, which: int):
+	var filter = FILTERS[which]
+	if filter[1] == "":
+		return ids
+	var result = []
+	for id in ids:
+		if catalog.items.has(id) and catalog.items[id].get(filter[1]) == filter[2]:
+			result.append(id)
+	return result if not result.empty() else ids
+
+
 ## Everything of one group, in the order of the catalogue.
 func group(name: String):
 	match name:
@@ -129,6 +142,10 @@ func group(name: String):
 			return TOOLS.keys()
 		"food":
 			return _foods.ids()
+		"home":
+			return ["tool:cook"] + Foods.home_ids()
+		"fresh":
+			return Foods.fresh_ids()
 	var result = []
 	for item in _catalog.items.values():
 		if group_of(item) == name:
@@ -146,7 +163,7 @@ static func group_of(item: Dictionary):
 func about(id: String):
 	if TOOLS.has(id):
 		return {"tool:hand": "Tangan kosong untuk menyapa dan bermain.", "tool:build": "Membuka mode bangun.", "tool:area": "Menandai area untuk memindah atau menyalin banyak benda.",
-				"tool:photo": "Membuka mode foto.", "tool:guide": "Membuka panduan negara ini."}[id]
+				"tool:cook": "Pilih alat dan bahan sendiri. Apa pun yang dicampur, hasilnya selalu enak!", "tool:photo": "Membuka mode foto.", "tool:guide": "Membuka panduan negara ini."}[id]
 	if _foods.has(id):
 		return _foods.of(id).get("about", "")
 	var item = _catalog.items[id]

@@ -168,6 +168,13 @@ func open_food(hands, place):
 	_open_bag(BagScreen.new(world, hands, place, true), hands, true)
 
 
+## Cooking with whatever one likes, at a stove, a barbecue or anywhere.
+func open_cooking(hands, tool_id: String):
+	var screen = BagScreen.new(world, hands, null, true)
+	screen.cook_with = tool_id
+	_open_bag(screen, hands, true)
+
+
 func _open_bag(screen, hands, stay = false):
 	if overlay != null:
 		return
@@ -301,6 +308,8 @@ func _words_for(hands, body):
 			return world.npcs.words_for(hands.character)
 		"animal":
 			return hands.animal_words()
+		"landmark":
+			return U.t("Kisah %s") % U.t(world.landmarks.definition["name"])
 	return ""
 
 
@@ -417,6 +426,8 @@ func _read_fold(delta: float):
 func fold(on: bool):
 	folded = on
 	SaveManager.set_setting("panel_folded", on)
+	if on and world.building:
+		toast(U.t("Rak dilipat. Tekan %s untuk membukanya.") % (GameInput.sign_of("Down") if GameInput.using_gamepad else "V"), false)
 	refresh()
 
 
@@ -486,22 +497,37 @@ func _list(id: String):
 			if catalog.items.has(item_id):
 				own.append(catalog.items[item_id])
 		return own
-	var list = catalog.in_category(id)
-	var filter = Inventory.FILTERS[_filter]
-	if filter[1] == "" or id == LandmarkManager.CATEGORY:
-		return list
+	var ids = []
+	for item in catalog.in_category(id):
+		ids.append(item["id"])
 	var result = []
-	for item in list:
-		if item.get(filter[1]) == filter[2]:
-			result.append(item)
+	for item_id in Inventory.filtered(catalog, ids, _filter):
+		result.append(catalog.items[item_id])
 	return result
 
 
 func _next_filter():
-	_filter = (_filter + 1) % Inventory.FILTERS.size()
+	_use_filter((_filter + 1) % Inventory.FILTERS.size())
+	toast(U.t("Saring: %s%s") % [U.t(Inventory.FILTERS[_filter][0]), ""], false)
+
+
+func _use_filter(which: int):
+	_filter = which
 	_page = 0
 	_fill_items()
 	refresh()
+
+
+## The name of the shelf, and how much of it the filter shows.
+func _shelf_words(words: String):
+	words = U.t(words)
+	if _category in ["hotbar", "favourite", "recent", LandmarkManager.CATEGORY]:
+		return words
+	var all = world.objects_catalog().in_category(_category).size()
+	var shown = _list(_category).size()
+	if shown < all:
+		return U.t("%s: %d dari %d") % [words, shown, all]
+	return "%s: %d" % [words, all]
 
 
 func _turn_page(step: int):
@@ -578,9 +604,10 @@ func _refresh_build():
 		tab.set_pressed_no_signal(tab.get_meta("id") == _category)
 		if tab.get_meta("id") == _category:
 			shelf = tab.get_meta("words")
-	_shelf.text = shelf
+	_shelf.text = _shelf_words(shelf)
 	_pages.text = "%d/%d" % [_page + 1, U.maxi(U.ceili(_list(_category).size() / float(PER_PAGE)), 1)]
 	_filter_button.text = U.t("Saring: %s%s") % [U.t(Inventory.FILTERS[_filter][0]), " " + GameInput.sign_of("X") if pad and b.tool_now == BuildController.Tool.SELECT and b.selected_uid == 0 else ""]
+	_filter_button.set_pressed_no_signal(_filter > 0)
 	for button in _items.get_children():
 		if not button.has_meta("id"):
 			continue  # the words on an empty shelf
@@ -859,6 +886,7 @@ func _build_panel():
 	_status.autowrap = true
 	row.add_child(_status)
 	_filter_button = _button("", Cb.new(self, "_next_filter"))
+	_filter_button.toggle_mode = true
 	row.add_child(_filter_button)
 	_fold_button = _button("Kecilkan panel", Cb.new(self, "_fn_hud17"))
 	row.add_child(_fold_button)
@@ -943,7 +971,8 @@ func _fill_items():
 	var list = _list(_category)
 	_page = U.clampi(_page, 0, U.maxi(U.ceili(list.size() / float(PER_PAGE)) - 1, 0))
 	if list.empty():
-		_items.add_child(UiTheme.label("Rak ini kosong. Ganti saringan, atau tandai barang sebagai favorit saat menaruhnya.", 16))
+		_items.add_child(UiTheme.label({"favourite": "Belum ada favorit. Tandai barang sebagai favorit saat menaruhnya.", "recent": "Belum ada barang yang dipakai. Ambil barang dari rak lain dulu.",
+				"hotbar": "Belum ada barang bangunan di hotbar."}.get(_category, "Rak ini kosong."), 16))
 	for i in range(_page * PER_PAGE, U.mini((_page + 1) * PER_PAGE, list.size())):
 		var item = list[i]
 		var id: String = item["id"]
@@ -987,7 +1016,9 @@ func _build_menu():
 	var third = [_button("Dunia lain", Cb.new(self, "_open_screen", ["worlds"])), _button("Panduan", Cb.new(self, "_open_screen", ["guide"])), _button("Pengaturan", Cb.new(self, "_open_screen", ["settings"]))]
 	var visit = _button("Ajak Switch lain", Cb.new(self, "_open_screen", ["together"]))
 	_own_only = [third[0], visit]
-	for buttons in [first, second, third, [_together, visit], [_wardrobe2]]:
+	var home = _button("Kembali ke kota", Cb.new(self, "_fn_hud_town"))
+	home.icon = UiTheme.icon_for("Kembali ke kota")
+	for buttons in [first, [home, _together, visit], second, third, [_wardrobe2]]:
 		var row = HBoxContainer.new()
 		column.add_child(row)
 		for button in buttons:
@@ -1003,7 +1034,12 @@ func _build_menu():
 	_choice_row(column, "Waktu", "period", [["Pagi", "morning"], ["Siang", "day"], ["Sore", "afternoon"], ["Malam", "night"], ["Jeda", "hold"]])
 	_choice_row(column, "Cuaca", "weather", [["Acak", "auto"]] + U.map((JsonData.load_dict(world.config["living"])["weather"]).keys(), Cb.new(self, "_fn_hud10", [])))
 	_lesson_button = _button("Belajar bermain", Cb.new(self, "_fn_hud16"))
-	column.add_child(_lesson_button)
+	var last_row = HBoxContainer.new()
+	column.add_child(last_row)
+	for button in [_lesson_button, _button("Kisah landmark", Cb.new(self, "tell_story"))]:
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.rect_min_size.y = 44
+		last_row.add_child(button)
 	var note = Label.new()
 	note.text = "Pindah dunia atau negara menyimpan dunia yang sedang dibuka lebih dulu."
 	note.add_font_override("font", U.font(14))
@@ -1169,6 +1205,12 @@ func _on_world_renamed(name_now: String):
 	world.world_name = name_now
 
 
+## For whoever is stuck somewhere.
+func _fn_hud_town():
+	close_menu()
+	world.back_to_town()
+
+
 func _fn_hud13():
 	close_menu()
 	world.toggle_together()
@@ -1176,6 +1218,15 @@ func _fn_hud13():
 
 func _fn_hud14():
 	open_overlay(Wardrobe.new(world, true))
+
+
+## The history of the landmark; see LandmarkStory.
+func tell_story():
+	if not LandmarkStory.can_tell(world):
+		close_menu()
+		toast("Tempatkan landmark negara ini dulu, lalu baca kisahnya.", false)
+		return
+	open_overlay(LandmarkStory.new(world))
 
 
 func _fn_hud16():

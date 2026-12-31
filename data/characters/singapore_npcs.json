@@ -331,6 +331,136 @@
    "eyes": "dot",
    "brows": "thick",
    "cheeks": "none"
+  },
+  {
+   "id": "polisi",
+   "name": "Sersan Goh",
+   "spawn": [
+    -40.0,
+    0,
+    5.0
+   ],
+   "speed": 0.7,
+   "accessories": [
+    {
+     "type": "police_cap",
+     "color": "#23395d"
+    },
+    {
+     "type": "police_uniform",
+     "color": "#23395d"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3,
+    "shop": 1,
+    "visit": 2,
+    "wander": 4,
+    "nap": 0,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 0.6
+   },
+   "lines": [
+    "Hello! Aku Sersan Goh, polisi di sini.",
+    "Kalau tersesat, bilang saja padaku. Aku antar pulang.",
+    "Mobilku punya lampu biru. Coba bunyikan sirenenya!",
+    "Helm dulu, baru naik sepeda!"
+   ],
+   "eyes": "round",
+   "brows": "brave",
+   "cheeks": "none"
+  },
+  {
+   "id": "medis",
+   "name": "Dokter Anjali",
+   "spawn": [
+    -15.0,
+    0,
+    -37.0
+   ],
+   "speed": 0.65,
+   "accessories": [
+    {
+     "type": "lab_coat",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "stethoscope",
+     "color": "#26272c"
+    },
+    {
+     "type": "first_aid",
+     "color": "#f4f1ea"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3,
+    "shop": 1,
+    "visit": 2,
+    "wander": 4,
+    "nap": 0,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 0.6
+   },
+   "lines": [
+    "Hello! Aku Dokter Anjali, dokter ambulans di sini.",
+    "Lututmu lecet? Sini, aku bersihkan pelan-pelan.",
+    "Minum air yang banyak dan tidur yang cukup, ya!",
+    "Kalau ambulans lewat, kita beri jalan dulu."
+   ],
+   "eyes": "big",
+   "brows": "thick",
+   "cheeks": "freckles"
+  },
+  {
+   "id": "damkar",
+   "name": "Farid",
+   "spawn": [
+    30.0,
+    0,
+    -57.0
+   ],
+   "speed": 0.75,
+   "accessories": [
+    {
+     "type": "fire_helmet",
+     "color": "#c8402f"
+    },
+    {
+     "type": "fire_coat",
+     "color": "#c8402f"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3,
+    "shop": 1,
+    "visit": 2,
+    "wander": 4,
+    "nap": 0,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 0.6
+   },
+   "lines": [
+    "Hello! Aku Farid, pemadam kebakaran di sini.",
+    "Jangan bermain api, ya. Panggil orang dewasa.",
+    "Helmku kuat dan jaketku tahan panas.",
+    "Truk kami membawa tangga panjang dan selang air."
+   ],
+   "eyes": "wide",
+   "brows": "curious",
+   "cheeks": "none"
   }
  ],
  "chat": [

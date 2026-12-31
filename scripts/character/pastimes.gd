@@ -5,7 +5,7 @@ extends Node
 
 const FISH = ["ikan mas", "ikan nila", "ikan koi oranye", "ikan lele berkumis", "udang kecil", "ikan mujair", "daun teratai", "sepatu bot tua"]
 const WORDS = {"sit": "Duduk", "picnic": "Piknik", "swing": "Main ayunan", "slide": "Main perosotan", "seesaw": "Main jungkat-jungkit", "swim": "Berenang",
-		"fish": "Memancing", "look": "Lihat pemandangan", "board": "Baca papan", "drum": "Tabuh", "eat": "Pilih makanan", "stage": "Tampil di panggung", "ball": "Main bola"}
+		"fish": "Memancing", "look": "Lihat pemandangan", "board": "Baca papan", "drum": "Tabuh", "eat": "Pilih makanan", "cook": "Masak", "stage": "Tampil di panggung", "ball": "Main bola"}
 ## Noise and shows stay away from holy ground.
 const LOUD = ["drum", "stage", "ball"]
 const SEATS = {"bench": [0, 0.48, 0.08], "wakaf": [0, 0.55, 0.9], "majlis": [0, 0.31, -1.4], "picnic_garden": [0.2, 0.07, 2.4], "picnic_table": [0, 0.45, 0.85], "parasol_table": [0.95, 0, 0.2], "dining_set": [0, 0.1, 1.02]}
@@ -102,6 +102,11 @@ func holds():
 	return kind != "" and kind != "ball" and not kind in Outings.FREE
 
 
+## Where the player stands in the land, also while inside a mosque.
+func outside():
+	return _started_at if kind == "pray" and outings.hall != null else actor.global_translation
+
+
 ## The button to use something. False when there is nothing to use.
 func interact():
 	if kind != "":
@@ -118,6 +123,9 @@ func interact():
 		return true
 	if world.objects.catalog.items[near.state["item"]].get("fun", "") == "eat":
 		world.hud.open_food(world.hands2 if second else world.hands, near)
+		return true
+	if world.objects.catalog.items[near.state["item"]].get("fun", "") == "cook":
+		world.hud.open_cooking(world.hands2 if second else world.hands, "grill" if near.state["item"] == "cook_grill" else "pot")
 		return true
 	if world.objects.catalog.items[near.state["item"]].get("fun", "") == "dress":
 		world.hud.open_overlay(Wardrobe.new(world, second))
@@ -281,7 +289,7 @@ func press():
 		"train", "boat":
 			transit.whistle()
 		"drive":
-			world.life.sounds.play_at("bell" if ride.info.get("bell", false) else "horn", ride.global_translation, 0.7)
+			world.life.sounds.play_at(ride.horn(), ride.global_translation, 0.7)
 			world.npcs.hear_horn(ride.global_translation)
 		"swing", "seesaw":
 			_phase = min(_phase + 0.25, 1.0)

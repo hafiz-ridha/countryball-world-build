@@ -1,0 +1,1652 @@
+{
+ "ID": {
+  "pages": [
+   {
+    "when": [
+     "1945",
+     "1945"
+    ],
+    "text": [
+     "Indonesia merdeka pada 17 Agustus 1945. Monas dibangun supaya kita selalu ingat perjuangan para pahlawan.",
+     "Indonesia became independent on 17 August 1945. Monas was built so that we always remember the heroes who worked for it."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "1961",
+     "1961"
+    ],
+    "text": [
+     "Tugu ini mulai dibangun pada 17 Agustus 1961, saat Soekarno menjadi presiden. Baru pada tahun 1975 semua orang boleh masuk.",
+     "Building began on 17 August 1961, when Soekarno was president. It opened to everyone in 1975."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Bentuknya",
+     "Its shape"
+    ],
+    "text": [
+     "Tugu yang tinggi dan cawan di bawahnya mirip alu dan lesung, alat untuk menumbuk padi zaman dulu.",
+     "The tall column and the cup below look like a pestle and mortar, used to pound rice long ago."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Puncaknya",
+     "The top"
+    ],
+    "text": [
+     "Di puncaknya ada lidah api berlapis emas. Artinya semangat yang tidak pernah padam.",
+     "At the top is a flame covered in gold. It stands for a spirit that never goes out."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Apa yang ada di puncak Monas?",
+   "What is at the top of Monas?"
+  ],
+  "answers": [
+   [
+    "Lidah api emas",
+    "A golden flame"
+   ],
+   [
+    "Jam besar",
+    "A big clock"
+   ],
+   [
+    "Patung ikan",
+    "A fish statue"
+   ]
+  ]
+ },
+ "MY": {
+  "pages": [
+   {
+    "when": [
+     "Dahulu",
+     "Long ago"
+    ],
+    "text": [
+     "Sebelum ada menara, tempat ini adalah lapangan pacuan kuda di Kuala Lumpur.",
+     "Before the towers, this place was a horse racing track in Kuala Lumpur."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "1998",
+     "1998"
+    ],
+    "text": [
+     "Kedua menara selesai dan menjadi gedung tertinggi di dunia sampai tahun 2004.",
+     "The two towers were finished and were the tallest buildings in the world until 2004."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Bentuknya",
+     "Its shape"
+    ],
+    "text": [
+     "Kalau dilihat dari atas, lantainya berbentuk bintang bersudut delapan, seperti pola hias Islam.",
+     "Seen from above, each floor is a star with eight points, like patterns in Islamic art."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Jembatan langit",
+     "The sky bridge"
+    ],
+    "text": [
+     "Jembatan di lantai 41 dan 42 menghubungkan kedua menara. Tingginya 170 meter dari tanah!",
+     "The bridge on floors 41 and 42 joins both towers. It hangs 170 metres above the ground!"
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Apa yang menghubungkan kedua menara?",
+   "What joins the two towers?"
+  ],
+  "answers": [
+   [
+    "Jembatan langit",
+    "A sky bridge"
+   ],
+   [
+    "Perosotan",
+    "A slide"
+   ],
+   [
+    "Tangga tali",
+    "A rope ladder"
+   ]
+  ]
+ },
+ "SA": {
+  "pages": [
+   {
+    "when": [
+     "Dahulu",
+     "Long ago"
+    ],
+    "text": [
+     "Umat Islam meyakini Ka'bah dibangun oleh Nabi Ibrahim bersama putranya, Nabi Ismail.",
+     "Muslims believe that the Prophet Ibrahim built the Kaaba together with his son Ismail."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Kiblat",
+     "The qibla"
+    ],
+    "text": [
+     "Umat Islam di seluruh dunia menghadap ke Ka'bah saat sholat. Arah itu disebut kiblat.",
+     "Muslims all over the world face the Kaaba when they pray. That direction is called the qibla."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Kiswah",
+     "The kiswah"
+    ],
+    "text": [
+     "Kain hitamnya bernama kiswah, disulam dengan benang emas dan perak. Kain itu diganti setiap tahun.",
+     "The black cloth is called the kiswah, sewn with gold and silver thread. It is replaced every year."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Tawaf",
+     "Tawaf"
+    ],
+    "text": [
+     "Jamaah haji dan umrah berjalan mengelilingi Ka'bah tujuh kali. Namanya tawaf.",
+     "Pilgrims walk around the Kaaba seven times. This is called tawaf."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Berapa kali jamaah mengelilingi Ka'bah saat tawaf?",
+   "How many times do pilgrims walk around the Kaaba?"
+  ],
+  "answers": [
+   [
+    "Tujuh kali",
+    "Seven times"
+   ],
+   [
+    "Dua kali",
+    "Twice"
+   ],
+   [
+    "Seratus kali",
+    "A hundred times"
+   ]
+  ]
+ },
+ "PS": {
+  "pages": [
+   {
+    "when": [
+     "Abad ke-7",
+     "7th century"
+    ],
+    "text": [
+     "Kubah ini selesai sekitar tahun 691, pada masa Khalifah Abdul Malik. Umurnya lebih dari 1.300 tahun.",
+     "It was finished around the year 691, under Caliph Abd al-Malik. It is more than 1,300 years old."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Batu di dalamnya",
+     "The rock inside"
+    ],
+    "text": [
+     "Di dalamnya ada batu besar yang dihormati. Umat Islam mengaitkan tempat ini dengan perjalanan Isra Mikraj Nabi Muhammad.",
+     "Inside lies a large, honoured rock. Muslims connect this place with the Night Journey of the Prophet Muhammad."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Ubinnya",
+     "The tiles"
+    ],
+    "text": [
+     "Dindingnya berbentuk segi delapan. Ubin birunya dipasang pada abad ke-16, masa Sultan Sulaiman.",
+     "The walls have eight sides. Blue tiles were added in the 16th century, under Sultan Suleiman."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Kota tua",
+     "The old city"
+    ],
+    "text": [
+     "Bangunan ini berdiri di kota tua Yerusalem, kota yang suci bagi umat Islam, Kristen, dan Yahudi.",
+     "It stands in the old city of Jerusalem, holy to Muslims, Christians and Jews."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Berapa sisi dinding Kubah Shakhrah?",
+   "How many sides do the walls have?"
+  ],
+  "answers": [
+   [
+    "Delapan",
+    "Eight"
+   ],
+   [
+    "Tiga",
+    "Three"
+   ],
+   [
+    "Dua puluh",
+    "Twenty"
+   ]
+  ]
+ },
+ "JP": {
+  "pages": [
+   {
+    "when": [
+     "Gunung api",
+     "A volcano"
+    ],
+    "text": [
+     "Gunung Fuji adalah gunung berapi. Letusan terakhirnya pada tahun 1707, sudah lebih dari 300 tahun lalu.",
+     "Mount Fuji is a volcano. It last erupted in 1707, more than 300 years ago."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Dahulu",
+     "Long ago"
+    ],
+    "text": [
+     "Sejak dulu orang Jepang menghormati gunung ini dan mendakinya sebagai perjalanan suci.",
+     "Since long ago people in Japan have honoured the mountain and climbed it as a sacred journey."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Seni",
+     "Art"
+    ],
+    "text": [
+     "Pelukis Hokusai membuat gambar Gunung Fuji dari banyak tempat sekitar tahun 1830. Gambarnya terkenal di seluruh dunia.",
+     "The artist Hokusai drew Mount Fuji from many places around 1830. His pictures are famous all over the world."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "2013",
+     "2013"
+    ],
+    "text": [
+     "Gunung Fuji menjadi Warisan Dunia UNESCO. Pada musim panas banyak orang mendaki untuk melihat matahari terbit.",
+     "Mount Fuji became a UNESCO World Heritage Site. In summer many people climb it to see the sunrise."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Gunung Fuji itu gunung apa?",
+   "What kind of mountain is Mount Fuji?"
+  ],
+  "answers": [
+   [
+    "Gunung berapi",
+    "A volcano"
+   ],
+   [
+    "Gunung pasir",
+    "A sand dune"
+   ],
+   [
+    "Gunung es di laut",
+    "An iceberg"
+   ]
+  ]
+ },
+ "KR": {
+  "pages": [
+   {
+    "when": [
+     "Dahulu",
+     "Long ago"
+    ],
+    "text": [
+     "Di Gunung Namsan dulu ada menara api. Asap dan nyala api dipakai untuk mengirim pesan ke tempat jauh.",
+     "Beacon towers once stood on Namsan mountain. Smoke and fire carried messages to places far away."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "1971",
+     "1971"
+    ],
+    "text": [
+     "Menara ini selesai dibangun untuk memancarkan siaran radio dan televisi.",
+     "The tower was finished. It was built to send out radio and television."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "1980",
+     "1980"
+    ],
+    "text": [
+     "Menara dibuka untuk umum. Dari atas terlihat seluruh kota Seoul.",
+     "The tower opened to visitors. From the top one can see the whole city of Seoul."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Gembok",
+     "The locks"
+    ],
+    "text": [
+     "Pengunjung memasang gembok berwarna-warni di pagarnya sebagai tanda sayang dan persahabatan.",
+     "Visitors hang colourful locks on the fences as a sign of love and friendship."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Dulu pesan dikirim dari Namsan dengan apa?",
+   "How were messages sent from Namsan long ago?"
+  ],
+  "answers": [
+   [
+    "Api dan asap",
+    "Fire and smoke"
+   ],
+   [
+    "Telepon",
+    "Telephone"
+   ],
+   [
+    "Balon",
+    "Balloons"
+   ]
+  ]
+ },
+ "SG": {
+  "pages": [
+   {
+    "when": [
+     "Dahulu",
+     "Long ago"
+    ],
+    "text": [
+     "Singapura dulu desa nelayan bernama Temasek. Karena itu tubuh Merlion berbentuk ikan.",
+     "Singapore was once a fishing village called Temasek. That is why the Merlion has the body of a fish."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Namanya",
+     "The name"
+    ],
+    "text": [
+     "Nama Singapura berarti Kota Singa. Karena itu kepalanya kepala singa.",
+     "The name Singapura means Lion City. That is why it has the head of a lion."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "1972",
+     "1972"
+    ],
+    "text": [
+     "Patung ini diresmikan di mulut Sungai Singapura. Pembuatnya bernama Lim Nang Seng.",
+     "The statue was unveiled at the mouth of the Singapore River. It was made by Lim Nang Seng."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "2002",
+     "2002"
+    ],
+    "text": [
+     "Patungnya dipindahkan ke tempat sekarang, supaya bisa kembali memandang teluk.",
+     "The statue moved to where it is now, so that it can look out over the bay again."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Apa arti nama Singapura?",
+   "What does the name Singapura mean?"
+  ],
+  "answers": [
+   [
+    "Kota Singa",
+    "Lion City"
+   ],
+   [
+    "Kota Ikan",
+    "Fish City"
+   ],
+   [
+    "Kota Hujan",
+    "Rain City"
+   ]
+  ]
+ },
+ "TH": {
+  "pages": [
+   {
+    "when": [
+     "1768",
+     "1768"
+    ],
+    "text": [
+     "Menurut cerita, Raja Taksin tiba di kuil ini tepat saat fajar. Arun berarti fajar.",
+     "The story says that King Taksin arrived at this temple just at dawn. Arun means dawn."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Abad ke-19",
+     "19th century"
+    ],
+    "text": [
+     "Menara tengahnya, yang disebut prang, ditinggikan pada masa Raja Rama II dan Rama III.",
+     "The tower in the middle, called a prang, was made taller under King Rama II and King Rama III."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Hiasannya",
+     "The decoration"
+    ],
+    "text": [
+     "Dindingnya dihiasi kerang dan pecahan porselen berwarna. Dulu porselen itu dibawa kapal dari Tiongkok.",
+     "The walls are covered with shells and pieces of coloured porcelain, which ships once brought from China."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Hari ini",
+     "Today"
+    ],
+    "text": [
+     "Wat Arun masih menjadi tempat ibadah umat Buddha. Pengunjung berpakaian sopan dan bersikap tenang.",
+     "Wat Arun is still a place of worship for Buddhists. Visitors dress politely and stay calm."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Apa arti kata Arun?",
+   "What does the word Arun mean?"
+  ],
+  "answers": [
+   [
+    "Fajar",
+    "Dawn"
+   ],
+   [
+    "Sungai",
+    "River"
+   ],
+   [
+    "Gajah",
+    "Elephant"
+   ]
+  ]
+ },
+ "CN": {
+  "pages": [
+   {
+    "when": [
+     "Dahulu",
+     "Long ago"
+    ],
+    "text": [
+     "Lebih dari 2.200 tahun lalu, Kaisar Qin menyambung beberapa tembok lama menjadi satu.",
+     "More than 2,200 years ago the Qin emperor joined several old walls into one."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Dinasti Ming",
+     "Ming dynasty"
+    ],
+    "text": [
+     "Bagian yang paling sering kita lihat dibangun pada masa Dinasti Ming, antara tahun 1368 dan 1644.",
+     "The parts we see most often were built under the Ming dynasty, between 1368 and 1644."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Menara jaga",
+     "Watchtowers"
+    ],
+    "text": [
+     "Penjaga mengirim pesan dari menara ke menara dengan asap di siang hari dan api di malam hari.",
+     "Guards sent messages from tower to tower, with smoke by day and fire by night."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Panjangnya",
+     "Its length"
+    ],
+    "text": [
+     "Kalau semua bagiannya dijumlahkan, panjangnya lebih dari 21.000 kilometer!",
+     "All its parts together are more than 21,000 kilometres long!"
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Bagaimana penjaga mengirim pesan di siang hari?",
+   "How did the guards send messages by day?"
+  ],
+  "answers": [
+   [
+    "Dengan asap",
+    "With smoke"
+   ],
+   [
+    "Dengan surat elektronik",
+    "By e-mail"
+   ],
+   [
+    "Dengan kapal",
+    "By ship"
+   ]
+  ]
+ },
+ "TR": {
+  "pages": [
+   {
+    "when": [
+     "537",
+     "537"
+    ],
+    "text": [
+     "Hagia Sophia selesai pada masa Kaisar Yustinianus sebagai gereja. Pembangunannya kurang dari enam tahun.",
+     "Hagia Sophia was finished under Emperor Justinian as a church. It took less than six years to build."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "1453",
+     "1453"
+    ],
+    "text": [
+     "Setelah kota ini menjadi milik Kesultanan Utsmaniyah, bangunannya menjadi masjid dan menaranya ditambahkan.",
+     "When the city became Ottoman, the building became a mosque, and minarets were added."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "1935",
+     "1935"
+    ],
+    "text": [
+     "Bangunan ini dibuka sebagai museum. Sejak tahun 2020 dipakai lagi sebagai masjid.",
+     "It opened as a museum. Since 2020 it has been a mosque again."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Kubahnya",
+     "The dome"
+    ],
+    "text": [
+     "Kubahnya selebar sekitar 31 meter. Jendela di sekelilingnya membuat kubah itu seperti melayang.",
+     "The dome is about 31 metres wide. The windows around it make it look as if it floats."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Apa yang membuat kubahnya seperti melayang?",
+   "What makes the dome look as if it floats?"
+  ],
+  "answers": [
+   [
+    "Jendela di sekelilingnya",
+    "The windows around it"
+   ],
+   [
+    "Balon",
+    "Balloons"
+   ],
+   [
+    "Air",
+    "Water"
+   ]
+  ]
+ },
+ "AE": {
+  "pages": [
+   {
+    "when": [
+     "Dahulu",
+     "Long ago"
+    ],
+    "text": [
+     "Dubai dulu kota kecil tempat nelayan dan penyelam mutiara tinggal di tepi gurun.",
+     "Dubai was once a small town of fishers and pearl divers at the edge of the desert."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "2004",
+     "2004"
+    ],
+    "text": [
+     "Menara ini mulai dibangun. Ribuan pekerja dari banyak negara membangunnya bersama.",
+     "Building began. Thousands of workers from many countries built it together."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "2010",
+     "2010"
+    ],
+    "text": [
+     "Burj Khalifa dibuka. Tingginya 828 meter, bangunan tertinggi di dunia.",
+     "Burj Khalifa opened. It is 828 metres high, the tallest building in the world."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Bentuknya",
+     "Its shape"
+    ],
+    "text": [
+     "Kalau dilihat dari atas, bentuknya seperti bunga dengan tiga kelopak. Bentuk itu membuatnya kuat melawan angin.",
+     "From above it looks like a flower with three petals. That shape keeps it steady in the wind."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Bentuk Burj Khalifa dari atas mirip apa?",
+   "What does it look like from above?"
+  ],
+  "answers": [
+   [
+    "Bunga",
+    "A flower"
+   ],
+   [
+    "Mobil",
+    "A car"
+   ],
+   [
+    "Bulan",
+    "The moon"
+   ]
+  ]
+ },
+ "EG": {
+  "pages": [
+   {
+    "when": [
+     "Dahulu",
+     "Long ago"
+    ],
+    "text": [
+     "Piramida Agung dibangun sekitar 4.500 tahun lalu sebagai makam Raja Khufu.",
+     "The Great Pyramid was built about 4,500 years ago as the tomb of King Khufu."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Batunya",
+     "The stones"
+    ],
+    "text": [
+     "Piramida ini tersusun dari lebih dari dua juta balok batu. Para pekerja menariknya dengan kereta luncur.",
+     "It is made of more than two million blocks of stone. Workers pulled them on sledges."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Sphinx",
+     "The Sphinx"
+    ],
+    "text": [
+     "Sphinx bertubuh singa dan berwajah manusia. Patung ini dipahat dari satu bukit batu.",
+     "The Sphinx has the body of a lion and the face of a person. It was carved from one hill of rock."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Hari ini",
+     "Today"
+    ],
+    "text": [
+     "Dari Tujuh Keajaiban Dunia Kuno, hanya Piramida Agung yang masih berdiri.",
+     "Of the Seven Wonders of the Ancient World, only the Great Pyramid still stands."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Sphinx bertubuh hewan apa?",
+   "Which animal's body does the Sphinx have?"
+  ],
+  "answers": [
+   [
+    "Singa",
+    "A lion"
+   ],
+   [
+    "Unta",
+    "A camel"
+   ],
+   [
+    "Burung",
+    "A bird"
+   ]
+  ]
+ },
+ "MA": {
+  "pages": [
+   {
+    "when": [
+     "1986",
+     "1986"
+    ],
+    "text": [
+     "Masjid ini mulai dibangun atas gagasan Raja Hassan II, di tepi Samudra Atlantik.",
+     "Building began on the idea of King Hassan II, at the edge of the Atlantic Ocean."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Para perajin",
+     "The craftspeople"
+    ],
+    "text": [
+     "Ribuan perajin Maroko mengukir kayu, memahat gips, dan menyusun ubin kecil yang disebut zellij.",
+     "Thousands of Moroccan craftspeople carved wood and plaster and laid small tiles called zellij."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "1993",
+     "1993"
+    ],
+    "text": [
+     "Masjid selesai. Menaranya setinggi sekitar 200 meter dan berbentuk persegi, seperti menara tua di Maroko.",
+     "The mosque was finished. Its minaret is about 200 metres high and square, like the old ones of Morocco."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Atapnya",
+     "The roof"
+    ],
+    "text": [
+     "Atap ruang sholatnya bisa dibuka, sehingga jamaah bisa melihat langit.",
+     "The roof of the prayer hall can open, so that people can see the sky."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Masjid ini berdiri di tepi apa?",
+   "What does this mosque stand beside?"
+  ],
+  "answers": [
+   [
+    "Samudra Atlantik",
+    "The Atlantic Ocean"
+   ],
+   [
+    "Gurun salju",
+    "A snowy desert"
+   ],
+   [
+    "Danau kecil",
+    "A small lake"
+   ]
+  ]
+ },
+ "ZA": {
+  "pages": [
+   {
+    "when": [
+     "Dahulu",
+     "Long ago"
+    ],
+    "text": [
+     "Batu gunung ini terbentuk ratusan juta tahun lalu, jauh sebelum ada manusia.",
+     "The rock of this mountain formed hundreds of millions of years ago, long before there were people."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Namanya",
+     "The name"
+    ],
+    "text": [
+     "Orang Khoikhoi, penduduk awal di sini, menyebutnya Hoerikwaggo, artinya gunung di laut.",
+     "The Khoikhoi, who lived here early on, called it Hoerikwaggo, the mountain in the sea."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "1929",
+     "1929"
+    ],
+    "text": [
+     "Kereta gantung mulai membawa orang ke puncak. Dulu mereka harus berjalan kaki.",
+     "The cable car began to carry people to the top. Before that they had to walk."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Awannya",
+     "The cloud"
+    ],
+    "text": [
+     "Kadang awan putih menutup puncaknya yang datar. Orang menyebutnya taplak meja!",
+     "Sometimes a white cloud covers the flat top. People call it the tablecloth!"
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Awan di puncaknya disebut apa?",
+   "What do people call the cloud on top?"
+  ],
+  "answers": [
+   [
+    "Taplak meja",
+    "The tablecloth"
+   ],
+   [
+    "Selimut",
+    "The blanket"
+   ],
+   [
+    "Topi",
+    "The hat"
+   ]
+  ]
+ },
+ "GB": {
+  "pages": [
+   {
+    "when": [
+     "1834",
+     "1834"
+    ],
+    "text": [
+     "Istana Westminster yang lama terbakar. Istana baru lalu dibangun, lengkap dengan menara jam.",
+     "The old Palace of Westminster burned down. A new one was built, with a clock tower."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "1859",
+     "1859"
+    ],
+    "text": [
+     "Jam besarnya mulai berdetak dan loncengnya berbunyi untuk pertama kali.",
+     "The great clock began to tick, and its bell rang for the first time."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Big Ben",
+     "Big Ben"
+    ],
+    "text": [
+     "Big Ben adalah nama lonceng besarnya. Beratnya lebih dari 13 ton, seberat dua gajah lebih.",
+     "Big Ben is the name of the great bell. It weighs more than 13 tonnes, more than two elephants."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "2012",
+     "2012"
+    ],
+    "text": [
+     "Menaranya diberi nama Elizabeth Tower untuk menghormati Ratu Elizabeth II.",
+     "The tower was named Elizabeth Tower in honour of Queen Elizabeth II."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Big Ben sebenarnya nama apa?",
+   "What is Big Ben really the name of?"
+  ],
+  "answers": [
+   [
+    "Loncengnya",
+    "The bell"
+   ],
+   [
+    "Jendelanya",
+    "The window"
+   ],
+   [
+    "Jalannya",
+    "The street"
+   ]
+  ]
+ },
+ "FR": {
+  "pages": [
+   {
+    "when": [
+     "1887",
+     "1887"
+    ],
+    "text": [
+     "Menara ini mulai dibangun oleh perusahaan Gustave Eiffel untuk Pameran Dunia di Paris.",
+     "Gustave Eiffel's company began to build the tower for the World's Fair in Paris."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "1889",
+     "1889"
+    ],
+    "text": [
+     "Menara selesai hanya dalam dua tahun lebih. Selama 41 tahun menjadi bangunan tertinggi di dunia.",
+     "It was finished in just over two years. For 41 years it was the tallest structure in the world."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Diselamatkan radio",
+     "Saved by radio"
+    ],
+    "text": [
+     "Menara ini tadinya hanya boleh berdiri 20 tahun. Karena berguna untuk mengirim siaran radio, menara ini tidak dibongkar.",
+     "It was meant to stand for only 20 years. It was so useful for sending radio that it was kept."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Musim panas",
+     "In summer"
+    ],
+    "text": [
+     "Besi memuai saat panas. Pada musim panas menara ini bisa bertambah tinggi beberapa sentimeter!",
+     "Iron grows a little when it is warm. In summer the tower can be a few centimetres taller!"
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Mengapa Menara Eiffel tidak dibongkar?",
+   "Why was the Eiffel Tower kept?"
+  ],
+  "answers": [
+   [
+    "Berguna untuk radio",
+    "It was useful for radio"
+   ],
+   [
+    "Terlalu berat",
+    "It was too heavy"
+   ],
+   [
+    "Dipakai burung",
+    "Birds lived in it"
+   ]
+  ]
+ },
+ "IT": {
+  "pages": [
+   {
+    "when": [
+     "Tahun 80",
+     "The year 80"
+    ],
+    "text": [
+     "Colosseum dibuka sekitar tahun 80, pada masa Kaisar Titus. Umurnya hampir 2.000 tahun.",
+     "The Colosseum opened around the year 80, under Emperor Titus. It is almost 2,000 years old."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Penontonnya",
+     "The audience"
+    ],
+    "text": [
+     "Sekitar 50.000 orang bisa duduk di sini untuk menonton pertunjukan, seperti stadion sekarang.",
+     "About 50,000 people could sit here to watch shows, like in a stadium today."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Atap kain",
+     "A roof of cloth"
+    ],
+    "text": [
+     "Saat matahari terik, kain lebar ditarik di atas penonton supaya teduh.",
+     "When the sun was hot, wide cloths were pulled over the seats to give shade."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Hari ini",
+     "Today"
+    ],
+    "text": [
+     "Gempa meruntuhkan sebagian dindingnya. Sekarang Colosseum dijaga sebagai Warisan Dunia.",
+     "Earthquakes broke part of the walls. Today the Colosseum is protected as World Heritage."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Untuk apa kain lebar di atas penonton?",
+   "What were the wide cloths for?"
+  ],
+  "answers": [
+   [
+    "Supaya teduh",
+    "To give shade"
+   ],
+   [
+    "Untuk layar kapal",
+    "To sail a ship"
+   ],
+   [
+    "Untuk selimut",
+    "To make blankets"
+   ]
+  ]
+ },
+ "CH": {
+  "pages": [
+   {
+    "when": [
+     "Dahulu",
+     "Long ago"
+    ],
+    "text": [
+     "Gunung ini terbentuk ketika lempeng Afrika dan Eropa saling mendorong selama jutaan tahun.",
+     "This mountain rose while the plates of Africa and Europe pushed against each other for millions of years."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Es",
+     "Ice"
+    ],
+    "text": [
+     "Gletser mengikis sisi-sisinya sampai bentuknya runcing seperti piramida.",
+     "Glaciers wore away its sides until it became pointed like a pyramid."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "1865",
+     "1865"
+    ],
+    "text": [
+     "Untuk pertama kalinya, pendaki berhasil mencapai puncak Matterhorn.",
+     "Climbers reached the top of the Matterhorn for the first time."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "1898",
+     "1898"
+    ],
+    "text": [
+     "Kereta gunung Gornergrat mulai berjalan, sehingga semua orang bisa menikmati pemandangannya.",
+     "The Gornergrat mountain railway opened, so that everyone could enjoy the view."
+    ],
+    "old": true
+   }
+  ],
+  "question": [
+   "Apa yang membuat gunung ini runcing?",
+   "What made this mountain so pointed?"
+  ],
+  "answers": [
+   [
+    "Gletser",
+    "Glaciers"
+   ],
+   [
+    "Tukang batu",
+    "Stonemasons"
+   ],
+   [
+    "Hujan pasir",
+    "Sandstorms"
+   ]
+  ]
+ },
+ "US": {
+  "pages": [
+   {
+    "when": [
+     "Hadiah",
+     "A gift"
+    ],
+    "text": [
+     "Patung ini hadiah persahabatan dari rakyat Prancis. Pemahatnya Frederic Auguste Bartholdi.",
+     "The statue is a gift of friendship from the people of France. Its sculptor was Frederic Auguste Bartholdi."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "1885",
+     "1885"
+    ],
+    "text": [
+     "Patungnya dikirim dengan kapal dalam 350 potongan, lalu disusun kembali seperti teka-teki.",
+     "It came by ship in 350 pieces and was put together again like a puzzle."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "1886",
+     "1886"
+    ],
+    "text": [
+     "Patung Liberty diresmikan di New York. Kerangka besinya dirancang Gustave Eiffel, pembuat Menara Eiffel.",
+     "The Statue of Liberty was opened in New York. Its iron frame was designed by Gustave Eiffel, who built the Eiffel Tower."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Warnanya",
+     "Its colour"
+    ],
+    "text": [
+     "Dulu warnanya cokelat tembaga. Udara dan hujan perlahan mengubahnya menjadi hijau.",
+     "It used to be brown like a copper coin. Air and rain slowly turned it green."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Patung Liberty hadiah dari negara mana?",
+   "Which country gave the Statue of Liberty?"
+  ],
+  "answers": [
+   [
+    "Prancis",
+    "France"
+   ],
+   [
+    "Jepang",
+    "Japan"
+   ],
+   [
+    "Mesir",
+    "Egypt"
+   ]
+  ]
+ },
+ "CA": {
+  "pages": [
+   {
+    "when": [
+     "1973",
+     "1973"
+    ],
+    "text": [
+     "Perusahaan kereta api CN mulai membangun menara ini supaya siaran televisi dan radio lebih jelas.",
+     "The railway company CN began to build the tower to make television and radio clearer."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "1975",
+     "1975"
+    ],
+    "text": [
+     "Helikopter besar bernama Olga mengangkat potongan antena ke puncaknya.",
+     "A large helicopter called Olga lifted the pieces of the antenna to the top."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "1976",
+     "1976"
+    ],
+    "text": [
+     "CN Tower dibuka. Selama lebih dari 30 tahun menjadi menara tertinggi di dunia.",
+     "The CN Tower opened. For more than 30 years it was the tallest tower in the world."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Lantai kaca",
+     "The glass floor"
+    ],
+    "text": [
+     "Sejak tahun 1994 ada lantai kaca. Pengunjung bisa melihat tanah jauh di bawah kakinya!",
+     "Since 1994 it has a glass floor. Visitors can see the ground far below their feet!"
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Apa yang mengangkat antena ke puncak?",
+   "What lifted the antenna to the top?"
+  ],
+  "answers": [
+   [
+    "Helikopter",
+    "A helicopter"
+   ],
+   [
+    "Kuda",
+    "A horse"
+   ],
+   [
+    "Perahu",
+    "A boat"
+   ]
+  ]
+ },
+ "MX": {
+  "pages": [
+   {
+    "when": [
+     "Dahulu",
+     "Long ago"
+    ],
+    "text": [
+     "Chichén Itzá adalah kota besar bangsa Maya, sekitar seribu tahun lalu.",
+     "Chichén Itzá was a great city of the Maya, about a thousand years ago."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Kalender batu",
+     "A stone calendar"
+    ],
+    "text": [
+     "Jumlah anak tangganya 365, sama dengan jumlah hari dalam setahun. Bangsa Maya pandai mengamati langit.",
+     "It has 365 steps, as many as the days in a year. The Maya were very good at watching the sky."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Bayangan ular",
+     "The snake of shadow"
+    ],
+    "text": [
+     "Dua kali setahun, bayangan di tangganya tampak seperti ular yang merayap turun.",
+     "Twice a year the shadow on its stairs looks like a snake crawling down."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "1988",
+     "1988"
+    ],
+    "text": [
+     "Chichén Itzá menjadi Warisan Dunia UNESCO. Orang Maya masih tinggal di Meksiko sampai sekarang.",
+     "Chichén Itzá became a UNESCO World Heritage Site. Maya people still live in Mexico today."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Berapa jumlah anak tangganya?",
+   "How many steps does it have?"
+  ],
+  "answers": [
+   [
+    "365",
+    "365"
+   ],
+   [
+    "10",
+    "10"
+   ],
+   [
+    "99",
+    "99"
+   ]
+  ]
+ },
+ "BR": {
+  "pages": [
+   {
+    "when": [
+     "1922",
+     "1922"
+    ],
+    "text": [
+     "Patung ini mulai dibangun di puncak Gunung Corcovado, 710 meter di atas laut.",
+     "Work on the statue began on top of Corcovado mountain, 710 metres above the sea."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "1931",
+     "1931"
+    ],
+    "text": [
+     "Patungnya diresmikan. Perancangnya Heitor da Silva Costa, dan pemahatnya Paul Landowski.",
+     "The statue was opened. Heitor da Silva Costa designed it, and Paul Landowski was the sculptor."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "Kulitnya",
+     "Its skin"
+    ],
+    "text": [
+     "Permukaannya dilapisi ribuan potongan kecil batu sabun yang ditempel dengan tangan.",
+     "It is covered with thousands of small pieces of soapstone, stuck on by hand."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Tangannya",
+     "Its arms"
+    ],
+    "text": [
+     "Kedua lengannya terbuka selebar 28 meter. Bagi banyak orang, itu tanda damai dan sambutan.",
+     "Its open arms are 28 metres wide. For many people they are a sign of peace and welcome."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Patung ini berdiri di puncak apa?",
+   "What does the statue stand on?"
+  ],
+  "answers": [
+   [
+    "Gunung Corcovado",
+    "Corcovado mountain"
+   ],
+   [
+    "Kapal",
+    "A ship"
+   ],
+   [
+    "Gedung",
+    "A building"
+   ]
+  ]
+ },
+ "AR": {
+  "pages": [
+   {
+    "when": [
+     "1536",
+     "1536"
+    ],
+    "text": [
+     "Kota Buenos Aires pertama kali didirikan di tepi Sungai La Plata.",
+     "The city of Buenos Aires was first founded, beside the river La Plata."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "1936",
+     "1936"
+    ],
+    "text": [
+     "Obelisk ini dibangun untuk merayakan 400 tahun berdirinya kota.",
+     "The Obelisk was built to celebrate the city's 400th birthday."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "31 hari",
+     "31 days"
+    ],
+    "text": [
+     "Pembangunannya sangat cepat, hanya sekitar satu bulan! Perancangnya Alberto Prebisch.",
+     "It was built very fast, in only about a month! Its architect was Alberto Prebisch."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Hari ini",
+     "Today"
+    ],
+    "text": [
+     "Obelisk menjadi tempat berkumpul. Orang datang ke sini saat tim sepak bola Argentina menang.",
+     "The Obelisk is a meeting place. People come here when the Argentine football team wins."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Berapa lama Obelisk dibangun?",
+   "How long did it take to build?"
+  ],
+  "answers": [
+   [
+    "Sekitar satu bulan",
+    "About a month"
+   ],
+   [
+    "Seratus tahun",
+    "A hundred years"
+   ],
+   [
+    "Satu hari",
+    "One day"
+   ]
+  ]
+ },
+ "AU": {
+  "pages": [
+   {
+    "when": [
+     "Dahulu",
+     "Long ago"
+    ],
+    "text": [
+     "Tanjung ini tanah orang Gadigal. Mereka berkumpul di sini ribuan tahun sebelum ada gedung.",
+     "This point is Gadigal land. People gathered here for thousands of years before there was a building."
+    ],
+    "old": true
+   },
+   {
+    "when": [
+     "1957",
+     "1957"
+    ],
+    "text": [
+     "Arsitek Denmark, Jorn Utzon, memenangkan lomba gambar untuk gedung ini.",
+     "The Danish architect Jorn Utzon won the competition to design it."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "1973",
+     "1973"
+    ],
+    "text": [
+     "Gedung dibuka setelah 14 tahun dibangun. Ratu Elizabeth II datang meresmikannya.",
+     "It opened after 14 years of building. Queen Elizabeth II came to open it."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Atapnya",
+     "The roof"
+    ],
+    "text": [
+     "Atapnya mirip layar kapal, dilapisi lebih dari satu juta ubin putih dan krem.",
+     "The roof looks like the sails of a ship. It has more than a million white and cream tiles."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Atap gedung ini mirip apa?",
+   "What does the roof look like?"
+  ],
+  "answers": [
+   [
+    "Layar kapal",
+    "Sails of a ship"
+   ],
+   [
+    "Payung",
+    "An umbrella"
+   ],
+   [
+    "Kue",
+    "A cake"
+   ]
+  ]
+ },
+ "NZ": {
+  "pages": [
+   {
+    "when": [
+     "Namanya",
+     "The name"
+    ],
+    "text": [
+     "Dalam bahasa Maori, Auckland disebut Tamaki Makaurau, tanah yang disukai banyak orang.",
+     "In Maori, Auckland is called Tamaki Makaurau, a land desired by many."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "1994",
+     "1994"
+    ],
+    "text": [
+     "Menara mulai dibangun. Kakinya ditanam dalam ke tanah supaya kuat saat gempa dan angin kencang.",
+     "Building began. Its feet go deep into the ground, to stay strong in earthquakes and storms."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "1997",
+     "1997"
+    ],
+    "text": [
+     "Sky Tower dibuka. Tingginya 328 meter.",
+     "The Sky Tower opened. It is 328 metres high."
+    ],
+    "old": false
+   },
+   {
+    "when": [
+     "Lampunya",
+     "Its lights"
+    ],
+    "text": [
+     "Pada malam hari warna lampunya berganti untuk merayakan hari-hari istimewa.",
+     "At night its lights change colour to celebrate special days."
+    ],
+    "old": false
+   }
+  ],
+  "question": [
+   "Mengapa kakinya ditanam dalam?",
+   "Why do its feet go so deep?"
+  ],
+  "answers": [
+   [
+    "Supaya kuat saat gempa",
+    "To stay strong in earthquakes"
+   ],
+   [
+    "Untuk mencari air",
+    "To look for water"
+   ],
+   [
+    "Untuk parkir",
+    "To park cars"
+   ]
+  ]
+ }
+}

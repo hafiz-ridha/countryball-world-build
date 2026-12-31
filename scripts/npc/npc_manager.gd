@@ -67,6 +67,7 @@ func setup(config: Dictionary, world_objects, player, camera_rig):
 		var brain = NpcBrain.new()
 		add_child(brain)
 		brain.setup(profile, body, self)
+		body.connect("bumped", self, "_on_bumped", [brain])
 		brains.append(brain)
 	objects.connect("changed", self, "_fn_npc_manager0")
 	player.visual.connect("emote_started", self, "_on_player_emote")
@@ -428,9 +429,53 @@ func clear_the_road(character, vehicle):
 				brain.start("wander", [{"walk": aside}])
 
 
-## A closed gate between here and there.
+const BUMPED = ["Wiiih!", "Hihi, seru!", "Waduh, meluncur!", "Lagi, lagi!", "Hop! Aku minggir."]
+
+
+## Rolled into: off it goes, laughs, and carries on with its day.
+func _on_bumped(by, brain):
+	if by == null:
+		return
+	if randf() < 0.6:
+		brain.say(U.pick(BUMPED), 1.8)
+	if brain.is_walking():
+		if brain.activity != "wander":
+			return
+	elif not (brain.is_available() or brain.activity in ["look", "copy"]):
+		return
+	brain.start("look", [{"act": "", "seconds": 0.8}, {"act": "laugh", "seconds": 1.6, "face": by.global_translation}])
+
+
+## A train waits for someone who stands on the rails: off to the nearer side.
+## Whoever is still there after two hops is caught on something and is set down
+## beside the track.
+func leave_the_track(character, side: Vector3, at_once = false):
+	for brain in brains:
+		if brain.character != character:
+			continue
+		var here = character.global_translation
+		for way in [side, -side]:
+			for far in [3.0, 5.0]:
+				var aside = nav.nearest_free(here + way * far, 3, true)
+				if U.fin(aside) and abs((aside - here).dot(side)) > 2.0:
+					if character.simplified or at_once:
+						brain.interrupt()
+						character.global_translation = Vector3(aside.x, here.y, aside.z)
+					else:
+						# A hop, so that nothing on the way can hold it up.
+						brain.start("wander", [{"walk": aside}, {"act": "", "seconds": 3.0, "face": here}])
+						character.be_bumped(way, 0.7)
+					return
+		if at_once:
+			# No free place is known here; three steps aside will do.
+			brain.interrupt()
+			character.global_translation = here + side * 3.0 + Vector3.UP * 0.3
+		return
+
+
+## A closed gate or a coming train between here and there.
 func gate_ahead(from: Vector3, to: Vector3):
-	return traffic != null and traffic.gate_between(from, to)
+	return traffic != null and (traffic.gate_between(from, to) or traffic.train_between(from, to))
 
 
 ## Sideways push that lets characters pass each other.

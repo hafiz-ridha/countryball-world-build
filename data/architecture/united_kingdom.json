@@ -1007,7 +1007,7 @@
 		},
 		{
 			"id": "fire_station",
-			"name": "Pemadam Kebakaran",
+			"name": "Kantor Pemadam Kebakaran",
 			"category": "public",
 			"placement": "grid",
 			"layer": "structure",
@@ -1023,7 +1023,8 @@
 				"#d9a441"
 			],
 			"style": "modern",
-			"size": "besar"
+			"size": "besar",
+			"activity": "visit"
 		},
 		{
 			"id": "police_post",
@@ -1048,6 +1049,31 @@
 				2.8
 			],
 			"size": "sedang"
+		},
+		{
+			"id": "police_station",
+			"name": "Kantor Polisi",
+			"category": "public",
+			"placement": "grid",
+			"layer": "structure",
+			"model": "gb_police_station",
+			"footprint": [
+				12,
+				10
+			],
+			"colors": [
+				"#5a5f66",
+				"#7a4a3a",
+				"#4a5a52"
+			],
+			"style": "modern",
+			"activity": "visit",
+			"light": [
+				-1.6,
+				2.6,
+				3.0
+			],
+			"size": "besar"
 		},
 		{
 			"id": "library",
@@ -2676,6 +2702,159 @@
 					0,
 					0,
 					0.85
+				]
+			},
+			"size": "kecil"
+		},
+		{
+			"id": "drive_police_car",
+			"name": "Mobil Polisi",
+			"category": "transport",
+			"placement": "free",
+			"layer": "prop",
+			"model": "drive_police_car",
+			"footprint": [
+				1.7,
+				3.2
+			],
+			"colors": [
+				"#2f6fd0",
+				"#2f5fb0",
+				"#c8402f",
+				"#2f8f5b"
+			],
+			"style": "umum",
+			"drive": {
+				"speed": 12,
+				"width": 1.5,
+				"length": 3.0,
+				"seat": [
+					-0.02,
+					0.95,
+					0.1
+				],
+				"second": [
+					0,
+					0,
+					0.85
+				],
+				"flash": [
+					[
+						-0.29,
+						1.52,
+						0.2
+					],
+					[
+						0.29,
+						1.52,
+						0.2
+					]
+				],
+				"flash_colors": [
+					"#4f9fff",
+					"#ff5a4a"
+				]
+			},
+			"size": "kecil"
+		},
+		{
+			"id": "drive_ambulance",
+			"name": "Ambulans",
+			"category": "transport",
+			"placement": "free",
+			"layer": "prop",
+			"model": "drive_ambulance_full",
+			"footprint": [
+				1.8,
+				3.6
+			],
+			"colors": [
+				"#e8d23a",
+				"#2f5fb0",
+				"#c8402f",
+				"#2f8f5b"
+			],
+			"style": "umum",
+			"drive": {
+				"speed": 11,
+				"width": 1.6,
+				"length": 3.4,
+				"seat": [
+					-0.34,
+					1.32,
+					-0.98
+				],
+				"second": [
+					0.68,
+					0,
+					0
+				],
+				"flash": [
+					[
+						-0.3,
+						1.74,
+						-0.98
+					],
+					[
+						0.3,
+						1.74,
+						-0.98
+					]
+				],
+				"flash_colors": [
+					"#4f9fff",
+					"#ff5a4a"
+				]
+			},
+			"size": "kecil"
+		},
+		{
+			"id": "drive_fire_truck",
+			"name": "Mobil Pemadam Kebakaran",
+			"category": "transport",
+			"placement": "free",
+			"layer": "prop",
+			"model": "drive_fire_truck",
+			"footprint": [
+				1.9,
+				4.2
+			],
+			"colors": [
+				"#c8402f",
+				"#2f5fb0",
+				"#2f8f5b",
+				"#e8c832"
+			],
+			"style": "umum",
+			"drive": {
+				"speed": 10,
+				"width": 1.7,
+				"length": 4.0,
+				"seat": [
+					-0.36,
+					1.5,
+					-1.28
+				],
+				"second": [
+					0.72,
+					0,
+					0
+				],
+				"flash": [
+					[
+						-0.52,
+						1.96,
+						-1.28
+					],
+					[
+						0.52,
+						1.96,
+						-1.28
+					]
+				],
+				"flash_colors": [
+					"#4f9fff",
+					"#ff5a4a"
 				]
 			},
 			"size": "kecil"

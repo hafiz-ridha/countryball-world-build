@@ -118,6 +118,14 @@ func next_name(country_id: String, slot: int):
 	return U.t("Dunia %d") % slot
 
 
+## The first slot without a world, 0 when all are taken.
+func first_empty(country_id: String, except = 0):
+	for slot in range(1, SLOT_COUNT + 1):
+		if slot != except and storage.read(_path(country_id, slot)) == "" and load_world(country_id, slot).empty():
+			return slot
+	return 0
+
+
 ## Copies a world to the first empty slot. Returns that slot, 0 when none is free.
 func duplicate_world(country_id: String, slot: int):
 	var data = load_world(country_id, slot)

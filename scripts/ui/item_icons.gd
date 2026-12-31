@@ -17,8 +17,11 @@ static func of(sheet: String, id: String):
 	var place = St.icon_places[sheet].get(id)
 	if place == null:
 		return null
+	var atlas = load(FOLDER + sheet + ".png")
+	if atlas == null:
+		return null  # not kept, so that the next look tries again
 	var picture = AtlasTexture.new()
-	picture.atlas = load(FOLDER + sheet + ".png")
+	picture.atlas = atlas
 	picture.region = Rect2(Vector2(int(place) % COLUMNS, int(place) / COLUMNS) * SIZE, SIZE)
 	St.item_icons[key] = picture
 	return picture

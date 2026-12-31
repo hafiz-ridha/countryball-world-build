@@ -60,8 +60,15 @@ func _place(item: String, x: float, z: float):
 func _use(object, words: String):
 	p.stop()
 	var size = world.objects.catalog.footprint(object.state["item"])
+	# A resident who happens to stand on that spot would push the player off it.
+	for brain in world.npcs.brains:
+		if brain.character.global_translation.distance_to(object.global_translation) < size.y * 0.5 + 4.0:
+			brain.interrupt()
+			brain.character.teleport(world.player.respawn_point + Vector3(-1 - brain.character.get_index() * 0.01, 0.3, 14))
 	world.player.teleport(object.global_transform.xform(Vector3(0, 0.1, size.y * 0.5 + 0.9)))
 	yield(_wait(14), "completed")
+	if p.prompt() != U.t(words):
+		print("   no prompt: kind '", p.kind, "' near ", p.near, " player ", world.player.global_translation, " object ", object.global_translation, " simplified ", world.player.simplified, " enabled ", world.controller.enabled, " overlay ", world.hud.overlay)
 	check(p.prompt() == U.t(words), "it says %s (%s)" % [words, p.prompt()])
 	p.interact()
 	yield(_wait(3), "completed")
@@ -74,7 +81,7 @@ func _ready():
 	seed(3)
 	world = TestCountry.create()
 	add_child(world)
-	while not world._built:
+	while not TestCountry.opened(world):
 		yield(get_tree(), "idle_frame")
 	p = world.pastimes
 	world.life.weather.automatic = false
@@ -82,7 +89,7 @@ func _ready():
 	yield(_wait(10), "completed")
 	var town = world.objects.kinds_of("helipad")
 	check(town.size() >= 2, "a helicopter stands near the middle of the town")
-	if not "b" in OS.get_cmdline_args():
+	if not "b" in OS.get_cmdline_args() and not "c" in OS.get_cmdline_args():
 		yield(_fly_from(world.objects.objects[town[-1]]), "completed")
 		var planes = world.objects.kinds_of("parked_plane")
 		check(not planes.empty(), "and a plane at the airport")
@@ -91,10 +98,13 @@ func _ready():
 	if not "a" in OS.get_cmdline_args():
 		world.objects.load_from([])
 		yield(_wait(5), "completed")
-		yield(_play(), "completed")
-		yield(_festival(), "completed")
-		yield(_race(), "completed")
-		yield(_pray(), "completed")
+		# "c" is only the prayer, which takes its time; "b" leaves it out.
+		if not "c" in OS.get_cmdline_args():
+			yield(_play(), "completed")
+			yield(_festival(), "completed")
+			yield(_race(), "completed")
+		if not "b" in OS.get_cmdline_args():
+			yield(_pray(), "completed")
 	print("%s outings: %d checks, %d failed" % [world.config["id"], checks, failures])
 	SaveManager.root = "Saves"
 	get_tree().quit(failures)
@@ -332,13 +342,39 @@ func _pray():
 	for id in ["masjid_tumpang", "masjid_kubah", "masjid_najdi"]:
 		if world.objects.catalog.items.has(id):
 			mosque = id
-	yield(_use(_place(mosque, 0, 0), "Beribadah dengan tenang"), "completed")
-	check(p.kind == "pray", "the mosque offers a quiet moment")
+	yield(_use(_place(mosque, 0, 0), "Sholat berjamaah"), "completed")
+	check(p.kind == "pray" and p.outings.hall != null, "the mosque is open for prayer")
+	var out = p._started_at
+	var hall = p.outings.hall
+	check(world.player.global_translation.y < -150.0 and world.camera_rig.cab != null, "inside, seen from the back of the hall")
+	check(hall._balls.size() == 10, "an imam and nine others (%d)" % hall._balls.size())
+	var straight = true
+	for ball in hall._balls:
+		straight = straight and (abs(ball.translation.z + 5.4) < 0.01 or abs(ball.translation.z + 3.2) < 0.01 or abs(ball.translation.z + 1.2) < 0.01)
+	check(straight and abs(world.player.global_translation.z - hall.hall.global_translation.z - Congregation.ROWS[1]) < 0.01, "in straight rows")
+	check(p.outside() == out, "a save keeps the place in the land")
 	yield(_wait(280), "completed")
 	yield(_shot("pray"), "completed")
 	check(world.life.quiet, "it is quiet around")
-	var spin = world.player.visual._spin.rotation
-	check(world.player.can_roll or abs(spin.x) + abs(spin.z) < 0.001, "the ball that may not tip stands upright")
+	var seen = {}
+	var tipped = 0.0
+	var turns = 0
+	for i in 60 * 80:
+		if p.kind != "pray" or p.outings.hall == null:
+			break
+		seen[p.outings.hall.words()] = true
+		var lean = world.player.visual._spin.rotation
+		tipped = max(tipped, abs(lean.x) + abs(lean.z))
+		if i == 60 * 12:
+			yield(_shot("pray_sujud"), "completed")
+		turns = i
+		yield(get_tree(), "physics_frame")
+	check(seen.size() == 8, "all movements %s" % [seen.keys()])
+	check(world.player.can_roll and tipped > 1.0 or not world.player.can_roll and tipped < 0.001, "the ball that may not tip stands upright (%.2f)" % tipped)
+	check(p.kind == "" and turns > 60 * 40, "it ends by itself after %d s" % (turns / 60))
+	yield(_wait(20), "completed")
+	check(world.player.global_translation.distance_to(out) < 6.0 and world.camera_rig.cab == null and not world.player.simplified, "and one stands outside again")
+	yield(_use(world.objects.objects[world.last_uid()] if world.has_method("last_uid") else world.objects.objects[world.objects.last_uid()], "Sholat berjamaah"), "completed")
 	p.interact()
 	yield(_wait(20), "completed")
 	check(p.kind == "" and not world.life.quiet, "and then the world has its sounds back")

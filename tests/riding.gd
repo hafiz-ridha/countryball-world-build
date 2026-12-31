@@ -42,7 +42,7 @@ func _ready():
 	seed(3)
 	world = TestCountry.create()
 	add_child(world)
-	while not world._built:
+	while not TestCountry.opened(world):
 		yield(get_tree(), "idle_frame")
 	p = world.pastimes
 	world.life.weather.automatic = false

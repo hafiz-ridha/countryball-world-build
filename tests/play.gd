@@ -23,7 +23,7 @@ func _ready():
 	world = TestCountry.create()
 	world.pause_mode = PAUSE_MODE_STOP
 	add_child(world)
-	while not world._built or get_tree().paused:
+	while not TestCountry.opened(world):
 		yield(get_tree(), "idle_frame")
 	yield(_wait(30), "completed")
 	var parts = OS.get_cmdline_args()
@@ -65,7 +65,7 @@ func _try_pastimes():
 			continue
 		var before = world.player.global_translation
 		p.interact()
-		if item["fun"] in ["eat", "dress"]:
+		if item["fun"] in ["eat", "dress", "cook"]:
 			yield(_wait(3), "completed")
 			var opened = world.hud.overlay != null
 			world.hud.close_overlay()
@@ -83,11 +83,16 @@ func _try_pastimes():
 				if world.hud.overlay != null:
 					# Sitting down, the jump button opens the food menu.
 					world.hud.close_overlay()
-			least = min(least, world.player.global_translation.y)
-		var there = world.player.global_translation.distance_to(before) < 14.0
+			# The prayer hall lies far below the town; the way back is what counts.
+			if p.outings.hall == null:
+				least = min(least, world.player.global_translation.y)
+		var inside = p.outings.hall != null
+		var there = inside or world.player.global_translation.distance_to(before) < 14.0
 		p.stop()
 		yield(_wait(40), "completed")
 		var y = world.player.global_translation.y
+		if kind == "pray":
+			check(inside and p.outings.hall == null and world.player.global_translation.distance_to(before) < 8.0, "%s: inside to pray, then where one came from" % item_id)
 		check(kind != "" and there and least > -1.2 and world.objects.objects[uid].visible and not world.player.simplified and not world._is_blocked(world.player.global_translation)
 				and abs(y - world.terrain.height_at(world.player.global_translation.x, world.player.global_translation.z)) < 1.2,
 				"%s: %s, and back on the ground (%s, y %.2f)" % [item_id, words, kind, y])

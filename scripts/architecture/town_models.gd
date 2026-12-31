@@ -49,6 +49,7 @@ static func _build(kind: String, k, s: Dictionary, tint: Color):
 		"hospital": _hospital(k, s, tint)
 		"fire_station": _fire_station(k, s, tint)
 		"police_post": _police_post(k, s, tint)
+		"police_station": _police_station(k, s, tint)
 		"city_hall": _city_hall(k, s, tint)
 		"community_hall": _community_hall(k, s, tint)
 		"post_office": _post_office(k, s, tint)
@@ -578,6 +579,33 @@ static func _police_post(k, s, tint):
 	k.box(Vector3(2.6, 3.4, -0.5), Vector3(0.1, 3.6, 0.1), T.DARK)
 	T.hedge(k, -2.6, 2.4, 1.4, 0.4)
 	T.hedge(k, 2.6, 2.4, 1.4, 0.4)
+
+
+## Two storeys of offices with a garage for the patrol car beside them.
+static func _police_station(k, s, tint):
+	var wall = Color("f4f4ee")
+	T.wing(k, Vector3(-1.6, 0, -1.2), Vector3(7.6, 6.0, 5.6), wall, 2, "tall")
+	k.box(Vector3(-1.6, 2.86, -1.2), Vector3(7.7, 0.34, 5.7), T.BLUE)
+	T.roof(k, s, Vector3(-1.6, 6.0, -1.2), 8.2, 6.2, 1.4, tint)
+	# The entrance under its porch, with the shield above.
+	k.box(Vector3(-1.6, 2.9, 2.2), Vector3(3.6, 0.22, 1.7), T.BLUE)
+	T.columns(k, 2.8, -3.0, -0.2, 2, 0.0, 2.9, T.WHITE, 0.12)
+	T.door(k, -1.6, 1.62, T.BLUE.darkened(0.3), true)
+	T.sign_board(k, -1.6, 3.7, 1.72, 1.7, 1.6, T.BLUE, "shield")
+	# Garage.
+	T.wing(k, Vector3(3.9, 0, -1.4), Vector3(3.2, 3.3, 5.2), wall.darkened(0.05), 1, "sash", [0])
+	k.box(Vector3(3.9, 3.3, -1.4), Vector3(3.4, 0.24, 5.4), T.BLUE)
+	k.box(Vector3(3.9, 0, 1.24), Vector3(2.6, 2.5, 0.08), T.WHITE)
+	for y in 5:
+		k.box(Vector3(3.9, 0.08 + y * 0.48, 1.28), Vector3(2.36, 0.4, 0.08), Color("c9ced2") if y != 3 else MeshKit.window(T.GLASS))
+	k.box(Vector3(3.9, 0, 3.0), Vector3(3.0, 0.04, 3.2), Color("8d9094"))
+	for x in [-3.6, 0.4]:
+		k.cylinder(Vector3(x, 0, 3.4), 0.06, 0.06, 2.2, 6, T.DARK)
+		k.blob(Vector3(x, 2.35, 3.4), Vector3(0.2, 0.2, 0.2), MeshKit.lamp(Color("7fc4ff")))
+	k.cylinder(Vector3(3.9, 3.5, -2.8), 0.05, 0.04, 3.4, 6, T.DARK)
+	for y in 3:
+		k.box(Vector3(3.9, 5.4 + y * 0.5, -2.8), Vector3(1.0 - y * 0.25, 0.05, 0.05), T.DARK)
+	T.hedge(k, -4.6, 3.4, 1.6, 0.5)
 
 
 static func _city_hall(k, s, tint):

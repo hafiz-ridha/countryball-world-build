@@ -68,6 +68,11 @@ ICONS = {
  "brush": "<path d=\"M12 14 20 3l3 3-8 11\" fill=\"#ffc94d\"/><path d=\"M12 13c-5-1-5 4-9 8 6 2 12 0 12-5Z\" fill=\"#b48be0\"/>",
  "people": "<circle cx=\"8\" cy=\"14\" r=\"6\" fill=\"#e8674f\"/><circle cx=\"18.500\" cy=\"15.500\" r=\"5\" fill=\"#6fb7e6\"/><circle cx=\"6.500\" cy=\"13\" r=\".8\" fill=\"#3b2f2a\"/><circle cx=\"10\" cy=\"13\" r=\".8\" fill=\"#3b2f2a\"/><circle cx=\"17\" cy=\"14.500\" r=\".8\" fill=\"#3b2f2a\"/><circle cx=\"20\" cy=\"14.500\" r=\".8\" fill=\"#3b2f2a\"/>",
  "one": "<circle cx=\"13\" cy=\"13\" r=\"10\" fill=\"#e8674f\"/><circle cx=\"9.500\" cy=\"11\" r=\"1.300\" fill=\"#3b2f2a\"/><circle cx=\"16.500\" cy=\"11\" r=\"1.300\" fill=\"#3b2f2a\"/><path d=\"M9 16.500c2 2.500 6 2.500 8 0\"/>",
+ "apple": "<path d=\"M13 8c-3-2.500-9-1-9 5.500S9 23 13 21.500c4 1.500 9-1.500 9-8S16 5.500 13 8Z\" fill=\"#e8674f\"/><path d=\"M13 8c0-2 .5-3.500 2-5\"/><path d=\"M15 5.500c2-2 4.500-2 5.500-1.500-1 2-3 2.800-5.500 1.500Z\" fill=\"#7cc36a\"/>",
+ "pan": "<path d=\"M2 11h16c0 5-2.500 8-8 8s-8-3-8-8Z\" fill=\"#5b626b\"/><path d=\"M18 12l7-2.500\" stroke-width=\"3.200\"/><path d=\"M7 8c-1-2 1-2.500 0-4.500M12 8c-1-2 1-2.500 0-4.500\"/>",
+ "grill": "<path d=\"M4 10h18c0 5-3.500 7.500-9 7.500S4 15 4 10Z\" fill=\"#e8674f\"/><path d=\"M3 10h20M9 17l-3 7M17 17l3 7M13 17.500V22\"/><path d=\"M8 7.500c-1.500-2 1-2.500 0-4.500M13 7.500c-1.500-2 1-2.500 0-4.500M18 7.500c-1.500-2 1-2.500 0-4.500\" stroke=\"#f39a3e\"/>",
+ "bowl": "<path d=\"M3 12h20c0 6-3.500 9.500-10 9.500S3 18 3 12Z\" fill=\"#6fb7e6\"/><path d=\"M6 12c0-3 3-4 4.500-2.500C11 6.500 15 6.500 15.500 9.500 17.500 8 20 9.500 20 12\" fill=\"#7cc36a\"/>",
+ "blender": "<path d=\"M7 4h12l-2 12H9Z\" fill=\"#ff9fb0\"/><path d=\"M8 16h10l2 7H6Z\" fill=\"#c9cfd4\"/><path d=\"M9 4V2h8v2M19 6h3v6h-3.500\"/><circle cx=\"13\" cy=\"20\" r=\"1.200\" fill=\"#e8674f\"/>",
  "pot": "<path d=\"M4 11h18v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z\" fill=\"#e8674f\"/><path d=\"M2 13h2M22 13h2M4 11h18\" /><path d=\"M9 8c-1-2 1-2.500 0-4.500M13 8c-1-2 1-2.500 0-4.500M17 8c-1-2 1-2.500 0-4.500\"/>",
  "cup": "<path d=\"M6 7h14l-2 16H8Z\" fill=\"#6fb7e6\"/><path d=\"M14 7l2-5h4M7 12h12\"/>",
  "hand": "<path d=\"M8 13V6.500a1.700 1.700 0 0 1 3.400 0V4.500a1.700 1.700 0 0 1 3.400 0v2a1.700 1.700 0 0 1 3.400 0v3a1.700 1.700 0 0 1 3 0V16c0 4-3 7-7 7s-5.500-2-7.500-5.500L4 13.500c-.5-2 2-2.500 4-.5Z\" fill=\"#ffc94d\"/>",
@@ -79,7 +84,8 @@ for name, body in ICONS.items():
     open("assets/icons/menu/%s.svg" % name, "w", newline="\n").write('<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#3b2f2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">%s</svg>' % body)
 
 # The same pot, large, for cooking.
-open("assets/icons/menu/pot_big.svg", "w", newline="\n").write(open("assets/icons/menu/pot.svg").read().replace('width="26" height="26"', 'width="260" height="260"'))
+for name in ("pot", "pan", "grill", "bowl", "blender"):
+    open("assets/icons/menu/%s_big.svg" % name, "w", newline="\n").write(open("assets/icons/menu/%s.svg" % name).read().replace('width="26" height="26"', 'width="260" height="260"'))
 
 # Large signs for the buttons on a touch screen.
 SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 26 26" fill="none" stroke="#3b2f2a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">%s</svg>'

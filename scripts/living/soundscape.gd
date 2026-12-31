@@ -24,7 +24,7 @@ var levels_of = {}
 ## Tells which sound was heard, for the words on the screen.
 signal heard(text)
 
-const CAPTIONS = {"horn": "klakson", "bell": "bel sepeda", "gong": "gong", "drum": "tabuhan", "firework": "kembang api", "ding": "denting", "splash": "cipratan air", "cat": "kucing mengeong",
+const CAPTIONS = {"horn": "klakson", "siren": "sirene", "bell": "bel sepeda", "gong": "gong", "drum": "tabuhan", "firework": "kembang api", "ding": "denting", "splash": "cipratan air", "cat": "kucing mengeong",
 		"chicken": "ayam berkokok", "cow": "sapi melenguh", "horse": "kuda meringkik", "monkey": "monyet memanggil", "camel": "unta melenguh", "tapir": "tapir bersiul", "sheep": "domba mengembik",
 		"dog": "anjing menggonggong", "elephant": "gajah berseru", "bird": "burung berkicau", "seal": "suara dari air", "crossing": "lonceng palang kereta", "ship": "peluit kapal", "train": "kereta lewat", "rain": "hujan turun", "thunder": "guntur di kejauhan", "crowd": "orang ramai", "waves": "ombak", "shutter": "suara kamera"}
 

@@ -45,7 +45,8 @@ func _ready():
 	if names.empty() or "food" in names:
 		var jobs = []
 		for dish in Foods.book()["foods"]:
-			jobs.append([dish, "food_" + dish])
+			if not dish.begins_with("need_"):
+				jobs.append([dish, "food_" + dish])
 		for need in Foods.book()["needs"]:
 			jobs.append(["need_" + need, "need_" + need])
 		for job in jobs:

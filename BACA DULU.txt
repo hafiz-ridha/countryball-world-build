@@ -1,8 +1,8 @@
-Countryball World 3.1.1 untuk Nintendo Switch
+Countryball World 3.2.0 untuk Nintendo Switch
 
 MEMASANG
 1. Klik dua kali "KEMAS NSP.bat" (memakai prod.keys milik Anda di folder ini).
-2. Pasang "Countryball World [01004342574E0000][3.1.1].nsp" lewat DBI. Kode aplikasinya sama dengan 2.0. Kalau DBI menolak, hapus dulu versi 2.0 dari konsol.
+2. Pasang "Countryball World [01004342574E0000][3.2.0].nsp" lewat DBI. Kode aplikasinya sama dengan 2.0. Kalau DBI menolak, hapus dulu versi 2.0 dari konsol.
 3. JANGAN hapus folder switch/godot di kartu SD: di situ simpanan dunia. Dunia dari 2.0 dan 3.0 tetap terbuka.
 Petunjuk lengkap: docs/INSTALASI.md. Daftar perubahan: docs/PERUBAHAN.md.
 
@@ -19,6 +19,9 @@ Kereta      : ZR gas, ZL rem, A klakson, atas lampu, X jadi penumpang atau masin
 Kapal kecil : ZR maju, ZL mundur, stik kiri belok, A klakson, X kabin, B pulang
 Tas         : A ambil, Y taruh di hotbar, X favorit, L R ganti rak, B tutup
 Makan       : pegang makanan, B makan atau berikan ke teman. Masak sendiri di tempat makan, atau dari tas.
+Landmark    : dekati lalu tekan B untuk membaca kisahnya, atau + lalu "Kisah landmark"
+Masjid      : dekati lalu tekan B untuk sholat berjamaah, B lagi untuk selesai
+Masak bebas : dari tas (rak Dapur), kompor, atau alat bakar. A pilih bahan, L R ganti alat, X masak
 Main berdua : + lalu "Main berdua", kemudian tekan tombol di kontroler kedua
 Dua Switch  : pasang versi yang sama, sambungkan ke Wi-Fi atau hotspot yang sama. Tuan rumah: buka negara, + lalu "Ajak Switch lain". Tamu: "Kunjungi teman" di menu utama. Tidak ketemu? Tamu memilih "Tulis alamat Switch teman" dan menulis alamat yang tampil di layar tuan rumah.
 Nama pemain : menu utama, "Nama pemain"

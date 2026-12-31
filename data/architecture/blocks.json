@@ -515,6 +515,70 @@
    "fun": "picnic"
   },
   {
+   "id": "cook_grill",
+   "name": "Alat Bakar",
+   "category": "decor",
+   "placement": "free",
+   "layer": "prop",
+   "model": "cook_grill",
+   "footprint": [
+    2,
+    2
+   ],
+   "colors": [
+    "#c8402f",
+    "#33363b",
+    "#2f6fae",
+    "#3f8f5b"
+   ],
+   "style": "modern",
+   "size": "kecil",
+   "fun": "cook"
+  },
+  {
+   "id": "cook_stove",
+   "name": "Kompor dan Panci",
+   "category": "decor",
+   "placement": "free",
+   "layer": "prop",
+   "model": "cook_stove",
+   "footprint": [
+    2,
+    1
+   ],
+   "colors": [
+    "#f4f1ea",
+    "#6fb7e6",
+    "#f2b8c6",
+    "#a8dc70"
+   ],
+   "style": "modern",
+   "size": "kecil",
+   "fun": "cook"
+  },
+  {
+   "id": "produce_stall",
+   "name": "Lapak Buah dan Sayur",
+   "category": "shops",
+   "placement": "free",
+   "layer": "prop",
+   "model": "produce_stall",
+   "footprint": [
+    4,
+    2
+   ],
+   "colors": [
+    "#4f9a45",
+    "#e0502e",
+    "#ffb02e",
+    "#2f8f9a"
+   ],
+   "style": "modern",
+   "size": "kecil",
+   "activity": "shop",
+   "fun": "eat"
+  },
+  {
    "id": "menu_board",
    "name": "Papan Menu",
    "category": "decor",

@@ -18,7 +18,7 @@ const CELL = 1.25
 const PAINT_USEC = 3500
 const STATES = ["small", "large", "folded"]
 ## What a child may want to find; the first one of each kind is shown.
-const PLACES = ["station", "airport_terminal", "ferry_terminal", "subway_entrance", "helipad", "stadium", "football_pitch", "mosque", "masjid", "school", "library", "museum", "playground", "hospital",
+const PLACES = ["station", "airport_terminal", "ferry_terminal", "subway_entrance", "helipad", "stadium", "football_pitch", "mosque", "masjid", "school", "library", "museum", "playground", "hospital", "police_station", "fire_station",
 		"mall", "market_hall", "night_market", "restaurant", "fishing_pond", "camping", "festival_ground", "ferris_wheel", "trampoline", "kite_stand", "garden_plot", "race_gate"]
 const PAPER = Color("efdfb6")
 const SEA = Color("bfd3c6")

@@ -28,3 +28,14 @@ static func create(country_id = id()):
 		if country["id"] == country_id:
 			return (load(country["scene"])).instance()
 	return null
+
+
+## Has the country opened all the way? On a console its parts begin to move one
+## after the other.
+static func opened(world):
+	if not world._built or world.get_tree().paused:
+		return false
+	for child in world.get_children():
+		if child is WorldOpening and not (child._motions.empty() and child._at >= child._steps.size()):
+			return false
+	return true

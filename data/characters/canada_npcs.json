@@ -335,6 +335,140 @@
    "eyes": "dot",
    "brows": "thick",
    "cheeks": "none"
+  },
+  {
+   "id": "polisi",
+   "name": "Connor",
+   "spawn": [
+    -30.0,
+    0,
+    5.0
+   ],
+   "speed": 0.7,
+   "accessories": [
+    {
+     "type": "police_cap",
+     "color": "#23395d"
+    },
+    {
+     "type": "police_uniform",
+     "color": "#2b3a5a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3,
+    "shop": 1,
+    "visit": 2,
+    "wander": 4,
+    "nap": 0,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 0.6
+   },
+   "lines": [
+    "Hello! Aku Connor, polisi di sini.",
+    "Menyeberang di zebra cross, ya. Lihat kanan dan kiri dulu.",
+    "Tugasku menjaga supaya semua orang merasa aman.",
+    "Hafalkan nama orang tuamu dan alamat rumahmu, ya."
+   ],
+   "eyes": "sparkle",
+   "brows": "soft",
+   "cheeks": "blush"
+  },
+  {
+   "id": "medis",
+   "name": "Dokter Émilie",
+   "spawn": [
+    42.0,
+    0,
+    -37.0
+   ],
+   "speed": 0.65,
+   "accessories": [
+    {
+     "type": "medic_uniform",
+     "color": "#3f9a94"
+    },
+    {
+     "type": "stethoscope",
+     "color": "#26272c"
+    },
+    {
+     "type": "first_aid",
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "medic_cap",
+     "color": "#f4f1ea"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3,
+    "shop": 1,
+    "visit": 2,
+    "wander": 4,
+    "nap": 0,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 0.6
+   },
+   "lines": [
+    "Hello! Aku Dokter Émilie, dokter ambulans di sini.",
+    "Ambulans mengantar orang sakit dengan cepat dan nyaman.",
+    "Di rumah sakit, semua orang saling menolong.",
+    "Cuci tangan sebelum makan, supaya kuman pergi."
+   ],
+   "eyes": "tall",
+   "brows": "soft",
+   "cheeks": "none"
+  },
+  {
+   "id": "damkar",
+   "name": "Jordan",
+   "spawn": [
+    -36.0,
+    0,
+    -57.5
+   ],
+   "speed": 0.75,
+   "accessories": [
+    {
+     "type": "fire_helmet",
+     "color": "#e8c832"
+    },
+    {
+     "type": "fire_coat",
+     "color": "#3a3f4a"
+    }
+   ],
+   "likes": {
+    "rest": 1,
+    "chat": 3,
+    "shop": 1,
+    "visit": 2,
+    "wander": 4,
+    "nap": 0,
+    "play": 1,
+    "admire": 1,
+    "wait": 1,
+    "feed": 1,
+    "sport": 0.6
+   },
+   "lines": [
+    "Hello! Aku Jordan, pemadam kebakaran di sini.",
+    "Setiap pagi kami mencuci truk sampai mengilap.",
+    "Kalau ada asap, merunduk dan keluar pelan-pelan.",
+    "Kami juga menolong kucing yang tidak bisa turun dari pohon."
+   ],
+   "eyes": "dot",
+   "brows": "thick",
+   "cheeks": "stripes"
   }
  ],
  "chat": [

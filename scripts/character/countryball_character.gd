@@ -5,12 +5,20 @@ extends KinematicBody
 
 signal fell
 signal came_back
+## Bumped by someone who rolls: who did it.
+signal bumped(by)
+## Rolled into someone.
+signal bumps(other, way)
 
 const FALL_END = -16.0
 const WALK_SPEED = 5.0
 const ROLL_SPEED = 10.0
 const JUMP_SPEED = 8.0
 const GRAVITY = 21.0
+## How a rolling Countryball sends another on its way.
+const PUSH_SPEED = 9.0
+const PUSH_HOP = 4.2
+const PUSH_REST = 0.45
 const COYOTE_SECONDS = 0.12
 ## No yaw to turn to. Never write NAN in this project: the engine of the console
 ## does not recognise it, and a script that holds it gets NAN in place of its
@@ -40,6 +48,8 @@ var simplified = false
 var pushes_others = false
 
 var _nudge = Vector3.ZERO
+## Seconds until it can be bumped again, and while it tumbles along.
+var _bumped: float = 0.0
 var _air_time: float = 0.0
 
 onready var visual = $Visual
@@ -67,6 +77,35 @@ func teleport(to: Vector3, yaw: float = 0.0):
 	visual.rotation.y = yaw
 
 
+## Rolling into someone sends them off with a little hop. Nobody is hurt.
+func _bump(other, how: Vector3):
+	if other._bumped > 0.0:
+		return true
+	if how.length() < WALK_SPEED * 0.6:
+		how = move_intent * WALK_SPEED  # against them already: a softer push
+	var away = other.global_translation - global_translation
+	away.y = 0.0
+	if away.length() < 0.01:
+		away = how
+	if away.normalized().dot(how.normalized()) < 0.2:
+		return false  # only brushed past
+	other.be_bumped((how.normalized() * 1.2 + away.normalized()).normalized(), clamp(how.length() / ROLL_SPEED, 0.6, 1.2), self)
+	emit_signal("bumps", other, how.normalized())
+	return true
+
+
+func be_bumped(way: Vector3, strength: float, by = null):
+	if simplified or falling or _bumped > 0.0:
+		return
+	_bumped = PUSH_REST
+	_nudge = way * PUSH_SPEED * strength
+	velocity.x = _nudge.x
+	velocity.z = _nudge.z
+	velocity.y = max(velocity.y, PUSH_HOP * max(strength, 0.85))
+	_air_time = INF
+	emit_signal("bumped", by)
+
+
 func _physics_process(delta: float):
 	if simplified:
 		velocity = Vector3.ZERO
@@ -83,7 +122,8 @@ func _physics_process(delta: float):
 	else:
 		velocity.y -= GRAVITY * delta
 
-	var rolling = wants_roll and can_roll
+	_bumped = max(_bumped - delta, 0.0)
+	var rolling = (wants_roll or _bumped > 0.0) and can_roll
 	var top_speed = (ROLL_SPEED if rolling else WALK_SPEED) * speed_scale
 	if floating:
 		top_speed *= 0.5
@@ -112,10 +152,13 @@ func _physics_process(delta: float):
 
 	# The snap keeps it on slopes; without it a jump can begin.
 	var snap = Vector3.DOWN * 0.3 if velocity.y <= 0.0 and not floating and _air_time < COYOTE_SECONDS else Vector3.ZERO
+	var before = flat
 	velocity = move_and_slide_with_snap(velocity, snap, Vector3.UP, false, 4, 0.87)
 	if pushes_others and move_intent != Vector3.ZERO:
 		for i in get_slide_count():
 			var other = get_slide_collision(i).collider
+			if other != null and other.has_method("be_bumped") and wants_roll and _bump(other, before):
+				continue
 			if other != null and other.has_method("face_towards"):
 				# Slightly sideways too, so it rolls off instead of being herded.
 				var away = global_translation.direction_to(other.global_translation)

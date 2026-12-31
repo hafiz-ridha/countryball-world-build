@@ -18,6 +18,9 @@ var speed: float = 0.0
 var gas: float = 0.0
 var brake: float = 0.0
 var steer: float = 0.0
+## The lamps on the roof of a rescue vehicle, and how long they still blink.
+var _flasher
+var _flashes: float = 0.0
 ## What traffic and residents give way to: nose, middle and tail.
 var marks = []
 var _yaw: float = 0.0
@@ -40,6 +43,10 @@ func setup(new_world, object, item: Dictionary, who):
 	model.mesh = object.model.mesh
 	add_child(model)
 	add_child(NightLights.headlights(info["length"]))
+	if info.has("flash"):
+		_flasher = Flasher.new().setup(info["flash"], info["flash_colors"])
+		add_child(_flasher)
+		_flasher.shine(false)
 	var box = BoxShape.new()
 	box.extents = Vector3(float(info["width"]) * 0.5, 0.4, float(info["length"]) * 0.5)
 	var shape = CollisionShape.new()
@@ -56,6 +63,15 @@ func setup(new_world, object, item: Dictionary, who):
 	rotation.y = _yaw
 
 
+## The horn of this vehicle; a rescue vehicle also blinks for a while.
+func horn():
+	if _flasher != null:
+		_flashes = 6.0
+		_flasher.shine(true)
+		return "siren"
+	return "bell" if info.get("bell", false) else "horn"
+
+
 ## Where the ball of a player sits.
 func seat(second = false):
 	var at = JsonData.to_vec3(info["seat"])
@@ -70,6 +86,10 @@ func yaw():
 
 func _physics_process(delta: float):
 	_bumped -= delta
+	if _flashes > 0.0:
+		_flashes -= delta
+		if _flashes <= 0.0:
+			_flasher.shine(false)
 	_look_for_wedge(delta)
 	var top: float = info["speed"]
 	var wish = gas - brake

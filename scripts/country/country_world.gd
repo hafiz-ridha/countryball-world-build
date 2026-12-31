@@ -143,6 +143,7 @@ func _open_player():
 	player.water_level = config["water_level"]
 	player.respawn_point = JsonData.to_vec3(config["spawn"])
 	_give_edge(player)
+	player.connect("bumps", self, "_on_bumps", [player])
 	controller.character = player
 	controller.camera_rig = camera_rig
 	controller.npcs = npcs
@@ -165,6 +166,10 @@ func _open_player():
 
 func _open_npcs():
 	npcs.setup(config, objects, player, camera_rig)
+	# Who is pushed over the edge comes back in town, like the player.
+	for brain in npcs.brains:
+		brain.character.bounds = player.bounds
+		brain.character.respawn_point = player.respawn_point
 
 
 func _open_traffic():
@@ -373,6 +378,9 @@ func set_building(on: bool):
 	controller.enabled = not on
 	camera_rig.set_free_mode(on)
 	builder.set_active(on)
+	if on:
+		# A filter of last time would hide things without a word.
+		hud._use_filter(0)
 	if not on:
 		if second_builds:
 			_swap_hands()
@@ -590,7 +598,7 @@ func save(automatic = false):
 		"name": world_name,
 		"played": _played,
 		"objects": [],
-		"player": {"position": JsonData.from_vec3(player.global_translation), "yaw": player.visual.rotation.y,
+		"player": {"position": JsonData.from_vec3(pastimes.outside()), "yaw": player.visual.rotation.y,
 				"accessories": outfit["accessories"], "eyes": outfit["eyes"], "brows": outfit["brows"], "cheeks": outfit["cheeks"]},
 		"npcs": npcs.to_save(),
 		"landmark": landmarks.to_save(),
@@ -621,6 +629,9 @@ func _process(delta: float):
 		var to_mark = JsonData.to_vec3(landmarks.record["position"]) - player.global_translation
 		if Vector2(to_mark.x, to_mark.z).length() < 34.0:
 			guide.note("landmark")
+		if hud.overlay == null and near_landmark(player.global_translation):
+			var once = "story_" + config["id"]
+			hud.tip(once, U.t("Ini %s! Kisahnya bisa kamu baca di sini.") % U.t(landmarks.definition["name"]))
 	_keep_quiet(landmarks.is_quiet_at(player.global_translation) or player2 != null and landmarks.is_quiet_at(player2.global_translation)
 			or pastimes.kind == "pray" or pastimes2.kind == "pray")
 	_tend_gardens(delta)
@@ -630,6 +641,15 @@ func _process(delta: float):
 		_autosave_left = 30.0 if GameInput.is_console() else AUTOSAVE_SECONDS
 		if _dirty:
 			save(true)
+
+
+## Close enough to hear its story.
+func near_landmark(at: Vector3):
+	if not landmarks.is_placed():
+		return false
+	var middle = JsonData.to_vec3(landmarks.record["position"])
+	var reach = 30.0 if landmarks.is_fixed() else objects.catalog.footprint(landmarks.id()).length() * 0.5 + 5.0
+	return Vector2(middle.x - at.x, middle.z - at.z).length() < reach
 
 
 ## On the ground of a holy place there are no emotes, music or fireworks.
@@ -706,6 +726,13 @@ func _give_edge(who):
 	who.connect("came_back", self, "_on_came_back", [who])
 
 
+## Rolling into another Countryball sends it hopping off.
+func _on_bumps(other, way: Vector3, _who):
+	life.sounds.play_at("bump", other.global_translation, 0.5)
+	if shared != null and other == shared.friend:
+		shared.push(way)
+
+
 func _on_fell(who):
 	who.visual.stop_emote()
 	life.sounds.play_at("bump", who.global_translation, 0.6)
@@ -718,6 +745,26 @@ func _on_came_back(who):
 	who.teleport(who.global_translation + Vector3.UP * 2.5, who.visual.rotation.y)
 	if player2 == null:
 		camera_rig.snap_to_target()
+	hud.toast("Kembali ke kota!", false)
+
+
+## Out of any corner, vehicle or roof: the players stand on the square again.
+func back_to_town():
+	stop_pastimes()
+	set_building(false)
+	for who in [player, player2]:
+		if who == null:
+			continue
+		who.simplified = false
+		who.get_node("Shape").disabled = false
+		who.visual.stop_emote()
+		who.respawn_point = JsonData.to_vec3(config["spawn"])
+		who.teleport(who.respawn_point + (Vector3.ZERO if who == player else Vector3(1.6, 0, 0)))
+		free_from_walls(who)
+		who.teleport(who.global_translation + Vector3.UP * 1.5, who.visual.rotation.y)
+	camera_rig.snap_to_target()
+	_free_player()
+	life.sounds.play_at("pop", player.global_translation, 0.7)
 	hud.toast("Kembali ke kota!", false)
 
 
@@ -844,6 +891,7 @@ func _on_second_joined():
 	player2.water_level = player.water_level
 	player2.respawn_point = player.respawn_point
 	_give_edge(player2)
+	player2.connect("bumps", self, "_on_bumps", [player2])
 	look2 = AvatarLibrary.fitting(AvatarLibrary.sanitize(SaveManager.load_settings().get("player2")), player.can_roll)
 	if U.same(look2, AvatarLibrary.PLAIN):
 		look2 = AvatarLibrary.fitting(AvatarLibrary.presets("all")[1], player.can_roll)
