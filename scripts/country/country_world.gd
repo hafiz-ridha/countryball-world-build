@@ -50,10 +50,16 @@ var _played: float = 0.0
 var _middle = Position3D.new()
 
 var _dirty = false
+## Frames since saving little by little began, or -1.
+var _gentle: int = -1
 var _built = false
 var _warned_unsaved = false
 ## What grows where; see garden_at.
 var gardens = {}
+## What stands on the tables and what was thrown away.
+var tables = FoodTables.new()
+## Who was asked to eat along.
+var company = TableCompany.new()
 var _plants = {}
 var _beds_in: float = 0.0
 var _free_in: int = 0
@@ -207,6 +213,10 @@ func _open_life():
 	GameInput.connect("first_left", self, "_on_first_left")
 	objects.connect("changed", self, "_fn_country_world1")
 	add_child(meadow)
+	add_child(tables)
+	tables.setup(self)
+	add_child(company)
+	company.setup(self)
 	meadow.setup(self)
 	meadow.use_level(Finish.level())
 
@@ -438,6 +448,7 @@ func _open_visit(data: Dictionary):
 	_put_on_waiting_look()
 	zones.load_from(data.get("zones"))
 	_load_gardens(data.get("gardens"))
+	tables.load_shared(data.get("tables"))
 	npcs.load_from(data.get("npcs"))
 	traffic.reset()
 	life.load_from(data["life"] if typeof(data.get("life")) == TYPE_DICTIONARY else {})
@@ -490,6 +501,8 @@ func gather():
 
 ## Loads a slot, or starts a new world in it when it is empty.
 func open_slot(new_slot: int):
+	SaveManager.storage.finish()
+	_gentle = -1
 	shut_door()
 	set_building(false)
 	stop_pastimes()
@@ -520,6 +533,7 @@ func open_slot(new_slot: int):
 	_put_on_waiting_look()
 	zones.load_from(data.get("zones"))
 	_load_gardens(data.get("gardens"))
+	tables.load_from(data.get("tables"))
 	_note("letak warga")
 	npcs.load_from(data.get("npcs"))
 	_note("jalan dan rel")
@@ -605,6 +619,60 @@ func save(automatic = false):
 		if not automatic:
 			hud.toast(U.t("Slot %d dikunci agar data lamanya aman") % slot, true)
 		return false
+	_gentle = -1
+	var ok = SaveManager.save_world(config["id"], slot, _record(), objects.to_text())
+	_after_saving(ok)
+	hud.toast(("Tersimpan otomatis" if automatic else U.t("Tersimpan di slot %d") % slot) if ok else "Gagal menyimpan!", not ok)
+	return ok
+
+
+func _after_saving(ok: bool):
+	if ok:
+		_dirty = false
+		if picture != null:
+			SaveManager.keep_picture(config["id"], slot, picture)
+			picture = null
+		if _created_at == "":
+			_created_at = Time.get_datetime_string_from_system(false, true)
+
+
+## Saving by itself while one plays: a little in every frame, so that the
+## picture never stops. Somebody who builds without a pause is saved at once.
+func _save_gently():
+	if visiting or _save_locked:
+		_gentle = -1
+		return
+	if _gentle == 0:
+		objects.begin_text()
+	elif _gentle > 300:
+		save(true)
+		return
+	_gentle += 1
+	var text = objects.step_text(60)
+	if text == null:
+		return
+	if text == "":
+		objects.begin_text()
+		return
+	_gentle = -1
+	_dirty = false
+	SaveManager.save_world_gently(config["id"], slot, _record(), text, Cb.new(self, "_on_saved", [slot]))
+
+
+func _on_saved(ok: bool, where: int):
+	if where != slot:
+		return
+	if ok:
+		var since = _dirty
+		_after_saving(true)
+		_dirty = since
+	else:
+		_dirty = true
+	hud.toast("Tersimpan otomatis" if ok else "Gagal menyimpan!", not ok)
+
+
+## Everything about this world except its objects.
+func _record():
 	var data = {
 		"world_id": config["world_id"],
 		"name": world_name,
@@ -617,20 +685,12 @@ func save(automatic = false):
 		"snap": builder.snap_enabled,
 		"zones": zones.list,
 		"gardens": gardens,
+		"tables": tables.to_save(),
 	}
 	if _created_at != "":
 		data["created_at"] = _created_at
 	data.merge(life.to_save())
-	var ok = SaveManager.save_world(config["id"], slot, data, objects.to_text())
-	if ok:
-		_dirty = false
-		if picture != null:
-			SaveManager.keep_picture(config["id"], slot, picture)
-			picture = null
-		if _created_at == "":
-			_created_at = Time.get_datetime_string_from_system(false, true)
-	hud.toast(("Tersimpan otomatis" if automatic else U.t("Tersimpan di slot %d") % slot) if ok else "Gagal menyimpan!", not ok)
-	return ok
+	return data
 
 
 func _process(delta: float):
@@ -651,8 +711,10 @@ func _process(delta: float):
 	_autosave_left -= delta
 	if _autosave_left <= 0.0:
 		_autosave_left = 30.0 if GameInput.is_console() else AUTOSAVE_SECONDS
-		if _dirty:
-			save(true)
+		if _dirty and _gentle < 0:
+			_gentle = 0
+	if _gentle >= 0:
+		_save_gently()
 
 
 ## Close enough to hear its story.

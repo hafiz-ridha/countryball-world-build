@@ -67,7 +67,7 @@ def goes_in(tool, those):
     those = set(those) | {n for d, t in {**food_e.HOME, **food_e.ALSO}.items() if t == tool for n in foods[d]["needs"]}
     return [n for n in every if n in those]
 cook = {"shelves": shelves, "home": list(food_e.HOME), "fresh": ["need_" + n for n in food_e.FRESH], "also": food_e.ALSO, "any": food_e.ANY, "key": food_e.KEY, "common": food_e.COMMON, "mostly": food_e.MOSTLY,
-        "goes_in": {t: every for t in ("pot", "pan", "grill")} | {"bowl": goes_in("bowl", soft + ["peanut", "oil", "cheese", "egg", "onion"]), "blender": goes_in("blender", [n for n in soft if n not in ("potato", "corn", "cabbage", "broccoli", "eggplant", "mushroom", "green_bean", "radish", "zucchini", "pepper", "durian")] + food_e.DRINKS)}}
+        "goes_in": {t: every for t in ("pot", "pan", "grill", "oven")} | {"bowl": goes_in("bowl", soft + ["peanut", "oil", "cheese", "egg", "onion"]), "blender": goes_in("blender", [n for n in soft if n not in ("potato", "corn", "cabbage", "broccoli", "eggplant", "mushroom", "green_bean", "radish", "zucchini", "pepper", "durian")] + food_e.DRINKS)}}
 none = [d for d in foods if d not in food_e.HOME and d not in food_e.ALSO and not d.startswith("need_")]
 assert not none, none
 assert used <= set(every), used - set(every)

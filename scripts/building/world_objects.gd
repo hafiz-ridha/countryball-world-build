@@ -40,6 +40,8 @@ var _bins = {}
 var _blocks: int = 0
 var _longest_reach: float = 0.0
 var _by_camera = {}
+## The text that is being put together, or null.
+var _writing = null
 
 
 func _init():
@@ -282,6 +284,36 @@ func to_text():
 	return "[" + ",".join(result) + "]"
 
 
+## `to_text` over several frames: begin, then step until it gives the text. An
+## edit in between makes it "", and one has to begin again.
+func begin_text():
+	_writing = {"all": objects.values(), "at": 0, "parts": []}
+
+
+func step_text(many: int):
+	if _writing == null:
+		return ""
+	var all = _writing["all"]
+	var from = _writing["at"]
+	var to = U.mini(from + many, all.size())
+	var part = PoolStringArray()
+	for i in range(from, to):
+		var object = all[i]
+		if is_landmark(object.state["item"]):
+			continue
+		if object.text == "":
+			object.text = JSON.print(object.state)
+		part.append(object.text)
+	if part.size() > 0:
+		_writing["parts"].append(part.join(","))
+	_writing["at"] = to
+	if to < all.size():
+		return null
+	var result = "[" + PoolStringArray(_writing["parts"]).join(",") + "]"
+	_writing = null
+	return result
+
+
 ## Replaces the whole world. Entries that are malformed or unknown to this
 ## version are skipped; returns how many were skipped.
 func load_from(entries: Array):
@@ -368,6 +400,7 @@ func _take(step: Array, key: String):
 
 
 func _apply(uid: int, state: Dictionary):
+	_writing = null
 	if objects.has(uid):
 		var old = objects[uid]
 		if is_landmark(old.state["item"]):

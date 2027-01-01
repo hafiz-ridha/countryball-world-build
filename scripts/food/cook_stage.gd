@@ -13,8 +13,8 @@ const HOME = Vector3(0, 0.42, -1.5)
 const PLACES = [Vector3(-0.42, 0, 0.3), Vector3(0.42, 0, 0.3), Vector3(0, 0, -0.35), Vector3(-0.62, 0, -0.32), Vector3(0.62, 0, -0.32)]
 ## In a blender things lie on top of each other.
 const STACK = [Vector3(-0.27, 0, 0.12), Vector3(0.27, 0, 0.12), Vector3(0, 0.36, 0.16), Vector3(-0.27, 0.68, 0.1), Vector3(0.27, 0.68, 0.1)]
-const TOPS = {"pot": 0.62, "pan": 0.35, "grill": 0.6, "bowl": 0.58, "blender": 0.4}
-const LID_TOPS = {"pot": 0.68, "pan": 0.42, "grill": 0.6, "bowl": 0.64, "blender": 1.44}
+const TOPS = {"pot": 0.62, "pan": 0.35, "grill": 0.6, "oven": 0.59, "bowl": 0.58, "blender": 0.4}
+const LID_TOPS = {"pot": 0.68, "pan": 0.42, "grill": 0.6, "oven": 0.58, "bowl": 0.64, "blender": 1.44}
 ## Soft colours, easy on the eyes: a pale sky, a glow in it, a light table.
 const SKY = Color("c5e4ec")
 const GLOW = Color("f1faf7")
@@ -223,6 +223,7 @@ func stir():
 ## The lid goes on, it rattles, and off it jumps with the dish.
 func cover(dish: String):
 	_dish.mesh = Foods.mesh(dish)
+	_lid.mesh = ModelLibrary.get_model("tool_hood" if tool_now == "oven" else "tool_lid", Color.white).mesh
 	_covered = 0.0
 	_drum = 0
 	_lid.visible = true

@@ -283,6 +283,12 @@ func _try_together():
 	yield(_wait(30), "completed")
 	var two = world.player2
 	check(two != null and two.global_translation.distance_to(world.player.global_translation) < 6.0, "a second player joins")
+	# Nobody in between: a passer-by nudges whoever stands there.
+	for brain in world.npcs.brains:
+		if brain.character.global_translation.distance_to(world.player.global_translation) < 9.0:
+			brain.start("test", [{"act": "", "seconds": 20.0}])
+			brain.character.teleport(Vector3(brain.character.get_index() * 1.5 - 20.0, 0.3, 72))
+	yield(_wait(5), "completed")
 	var at = two.global_translation
 	var mine = world.player.global_translation
 	var e = InputEventJoypadMotion.new()

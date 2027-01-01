@@ -21,7 +21,7 @@ for e in R("data/countries/index.json")["countries"]:
                 if (x - w / 2) % 2 or (z - h / 2) % 2 or b[3] > 28 or any(hit(b, s) for s in solid): continue
                 spots.append((abs(x) + abs(z + 12), b))
         b = min(spots)[1]; keep.append((b[0] - .5, b[1] - .5, b[2] + .5, b[3] + .5))
-    for item in ("produce_stall", "cook_grill", "cook_stove"):
+    for item in ("produce_stall", "cook_grill", "cook_stove", "food_table", "cook_oven"):
         if any(o["item"] == item for o in objects): continue
         best = None
         for x2 in range(-60, 61):

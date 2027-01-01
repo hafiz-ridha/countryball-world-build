@@ -21,6 +21,7 @@ var animals
 var quiet = false
 ## Rolling stays on after a tap.
 var rolling = false
+var _asks = false
 var _held: float = -1.0
 var enabled = true setget _set_enabled
 
@@ -59,6 +60,10 @@ func _physics_process(delta: float):
 
 
 func _read_roll(delta: float):
+	# At a table this button asks a friend to come; then nobody rolls off.
+	if _asks or Input.is_action_just_pressed("roll" + suffix) and get_parent().company.table_of(character) != 0:
+		_asks = Input.is_action_pressed("roll" + suffix)
+		return false
 	if Input.is_action_pressed("roll" + suffix):
 		if _held < 0.0:
 			_held = 0.0
@@ -87,6 +92,11 @@ func target():
 	var resident = npcs.resident_near(character)
 	var gap = resident.character.global_translation.distance_to(character.global_translation) if resident != null else INF
 	var something = pastimes != null and pastimes.prompt() != ""
+	if hands != null:
+		var place = hands.place_near()
+		# A friend who stands nearer than the table is offered the dish.
+		if place != null and (resident == null or place["gap"] < gap - 1.0):
+			return "place"
 	if hands != null and not something and hands.guest() != null:
 		return "share"
 	if resident != null and not (something and gap > 1.7):
@@ -176,12 +186,16 @@ func _unhandled_input(event):
 				_meet(beast)
 			"share":
 				hands.share()
+			"place":
+				hands.use_place()
 			"landmark":
 				get_parent().hud.tell_story()
 			_:
 				# Also stops a meal, which has no words of its own.
 				if hands != null and not character.simplified:
 					hands.use()
+		return
+	if event.is_action_pressed("roll" + suffix) and get_parent().company.invite(character):
 		return
 	if pastimes != null and pastimes.holds():
 		if event.is_action_pressed("roll" + suffix) and pastimes.toggle_inside():

@@ -25,6 +25,8 @@ var _side
 var _bar
 var _filter_button
 var _line
+## The recipe that was taken from the book, or "".
+var _wish = ""
 var _kitchen
 ## Tool and things of the pot while the recipe book is open.
 var _kept = []
@@ -273,7 +275,7 @@ func _pick(id: String):
 	about.rect_min_size.x = 300
 	_side.add_child(about)
 	if _world.foods.has(id):
-		_side.add_child(_needs(_world.foods.of(id)["needs"], Vector2(66, 58)))
+		_side.add_child(_needs(_world.foods.of(id)["needs"], Vector2(66, 58), Foods.tool_of(id)))
 	var gap = Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_side.add_child(gap)
@@ -305,9 +307,21 @@ func _side_button(text: String, method: String, sign_now: String):
 	return button
 
 
-func _needs(list: Array, size: Vector2):
+## The tool first, then what goes in: the same things in another tool used to
+## become another dish.
+func _needs(list: Array, size: Vector2, tool_id: String = ""):
 	var grid = GridContainer.new()
 	grid.columns = 4
+	if not list.empty() and tool_id != "":
+		var tool_tile = UiTheme.tile(Kitchen.TOOLS[tool_id][0], load("res://assets/icons/menu/%s_big.svg" % Kitchen.TOOLS[tool_id][1]), size, Cb.new(self, "_nothing"))
+		tool_tile.get_node("Picture").margin_bottom = -18
+		tool_tile.get_node("Words").add_font_override("font", U.font(11))
+		tool_tile.get_node("Words").margin_top = -18
+		tool_tile.toggle_mode = false
+		tool_tile.focus_mode = Control.FOCUS_NONE
+		tool_tile.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tool_tile.add_stylebox_override("normal", UiTheme.box(Color("cfe6f5"), 12, 3))
+		grid.add_child(tool_tile)
 	for need in list:
 		var tile = UiTheme.tile(Foods.need_name(need), "", size, Cb.new(self, "_nothing"))
 		tile.get_node("Picture").texture = ItemIcons.of("food", "need_" + need)
@@ -405,14 +419,15 @@ func _open_book():
 	head.get_child(0).text = "Buku Resep"
 
 
-func _from_book(tool_id: String, inside: Array):
+func _from_book(tool_id: String, inside: Array, wish: String = ""):
+	_wish = wish
 	cook_with = tool_id
 	_choose_freely(inside)
 	_kitchen.ready_to_go()
 
 
 func _on_chosen(tool_id: String, inside: Array):
-	_picked = Foods.cook(tool_id, inside, _world.foods.country)
+	_picked = Foods.cook(tool_id, inside, _world.foods.country, _wish)
 	cook_with = tool_id
 	_start_cooking(inside)
 

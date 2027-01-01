@@ -45,7 +45,7 @@ func _ready():
 	_tools.add_constant_override("separation", 10)
 	add_child(_tools)
 	for id in Kitchen.TOOLS:
-		var tile = UiTheme.tile(Kitchen.TOOLS[id][0], load("res://assets/icons/menu/%s_big.svg" % Kitchen.TOOLS[id][1]), Vector2(150, 78), Cb.new(self, "use", [id]))
+		var tile = UiTheme.tile(Kitchen.TOOLS[id][0], load("res://assets/icons/menu/%s_big.svg" % Kitchen.TOOLS[id][1]), Vector2(132, 78), Cb.new(self, "use", [id]))
 		tile.get_node("Words").add_font_override("font", U.font(15))
 		tile.set_meta("tool", id)
 		_tools.add_child(tile)
@@ -145,39 +145,39 @@ func ready_to_go():
 		_go.grab_focus()
 
 
-func _on_shelf(need: String):
+func _suits(need: String):
 	return need in Foods.book()["cook"]["goes_in"][tool_now]
 
 
-## Another tool: what does not belong in it goes back on the shelf.
+## Everything there is, so that every recipe can be followed; what is usual in
+## this tool comes first.
+func _all_on(which: String):
+	var first = []
+	var rest = []
+	for need in Foods.book()["cook"]["shelves"][which]:
+		(first if _suits(need) else rest).append(need)
+	return first + rest
+
+
+## Another tool: what is in goes along.
 func use(id: String):
 	tool_now = id
 	for tile in _tools.get_children():
 		if tile.has_meta("tool"):
 			tile.set_pressed_no_signal(tile.get_meta("tool") == id)
-	for need in inside.duplicate():
-		if not _on_shelf(need):
-			inside.erase(need)
-			_stage.take_out(need)
 	_stage.use_tool(id)
 	show_shelf(shelf)
 
 
 func show_shelf(which: String):
-	var all = Foods.book()["cook"]["shelves"]
-	var filled = []
-	for button in _shelves.get_children():
-		button.visible = not U.filter(all[button.get_meta("shelf")], Cb.new(self, "_on_shelf")).empty()
-		if button.visible:
-			filled.append(button.get_meta("shelf"))
-	shelf = which if which in filled else filled[0]
+	shelf = which
 	var focus = get_focus_owner()
 	for button in _shelves.get_children():
 		button.set_pressed_no_signal(button.get_meta("shelf") == shelf)
 	for old in _grid.get_children():
 		_grid.remove_child(old)
 		old.queue_free()
-	for need in U.filter(all[shelf], Cb.new(self, "_on_shelf")):
+	for need in _all_on(shelf):
 		var tile = UiTheme.tile(Foods.need_name(need), "", Vector2(122, 92), Cb.new(self, "toggle", [need]))
 		tile.get_node("Picture").texture = ItemIcons.of("food", "need_" + need)
 		tile.get_node("Words").add_font_override("font", U.font(15))

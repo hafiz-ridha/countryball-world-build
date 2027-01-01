@@ -4,6 +4,7 @@ extends Spatial
 ##   {"walk": Vector3, "roll": bool}
 ##   {"act": emote or "", "seconds": float, "face": Vector3, "say": String}
 ##   {"chat": NpcBrain}
+##   {"home": Vector3} at once, from where no way leads
 ## A walk may set "pace" to walk in step with others.
 
 const ARRIVE = 0.55
@@ -16,10 +17,14 @@ var activity = ""
 ## Placed object this resident is using, so nobody else picks it.
 var claimed_uid: int = 0
 var partner
+## At a table, see TableCompany: the body stays where it is put.
+var seated = false
 var _steps: Array = []
 var _step = {}
 var _time_left: float = 0.0
 var _path: Array = []
+## Its turn to look for the way has yet to come.
+var _waits = false
 var _skipped: float = 0.0
 var _stuck_time: float = 0.0
 var _stuck_count: int = 0
@@ -172,6 +177,10 @@ func _next_step():
 	if _step.has("walk"):
 		_stuck_count = 0
 		_begin_walk()
+	elif _step.has("home"):
+		# Back from where no way leads on foot.
+		character.teleport(_step["home"] + Vector3.UP * 0.1)
+		_time_left = 0.1
 	elif _step.has("chat"):
 		manager.begin_chat(self, _step["chat"])
 	else:
@@ -188,6 +197,12 @@ func _next_step():
 
 func _begin_walk():
 	character.speed_scale = _step.get("pace", profile["speed"])
+	# One search in a frame; the next resident has its turn a moment later.
+	_waits = not manager.may_search()
+	if _waits:
+		_path = []
+		_stop()
+		return
 	_path = manager.nav.path(character.global_translation, _step["walk"])
 	_stuck_time = 0.0
 	_last_position = character.global_translation
@@ -197,6 +212,9 @@ func _begin_walk():
 
 
 func _walk(delta: float):
+	if _waits:
+		_begin_walk()
+		return
 	if character.simplified:
 		_walk_simplified(delta)
 		return

@@ -31,6 +31,8 @@ var _clock
 var _weather
 var _bunting
 var _bunting_key = ""
+## Kind of venue -> its object or null, until the town changes.
+var _venues = {}
 var _bursts: Array = []
 var _next_burst: int = 0
 var _burst_in: float = 0.0
@@ -116,6 +118,12 @@ func _process(delta: float):
 
 
 func _find_venue(kind: String):
+	if not _venues.has(kind) or _venues[kind] != null and not is_instance_valid(_venues[kind]):
+		_venues[kind] = _look_for_venue(kind)
+	return _venues[kind]
+
+
+func _look_for_venue(kind: String):
 	for object in _objects.objects.values():
 		if _objects.catalog.items[object.state["item"]].get("venue", "") == kind:
 			return object
@@ -273,6 +281,7 @@ func _string(kit, a: Vector3, b: Vector3):
 
 
 func _fn_public_events0(objects):
+	_venues.clear()
 	_bunting_key = ""
 	if venue != null and not objects.objects.has(venue.uid):
 		venue = null

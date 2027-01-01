@@ -22,6 +22,8 @@ Tidak ada pertarungan, uang, misi wajib, atau hukuman.
 - **Countryball Academy**: 56 pelajaran interaktif dalam 9 bidang untuk usia 6 sampai 9 tahun, dalam bahasa Indonesia dan Inggris.
 - **Sepuluh gedung yang bisa dimasuki**, dari sekolah sampai planetarium.
 - **Lahan kosong** di tiap negara untuk membangun dari nol.
+- **Makan bersama**: taruh makanan dan minuman di meja, ajak warga ikut makan, dan buang sisanya; yang terbuang hilang sendiri.
+- **Pertandingan olahraga** melawan warga: sepak bola, basket, tenis, bulu tangkis, hoki es, dan petanque.
 - **Kisah landmark** di 25 negara: sejarah singkat untuk anak, dengan satu pertanyaan ringan.
 - **Sholat berjamaah** di dalam masjid.
 - **Enam slot dunia** untuk tiap negara, dengan cadangan.
@@ -53,7 +55,7 @@ git clone https://github.com/hafiz-ridha/countryball-world-build.git
 2. Jalankan `KEMAS NSP.bat`.
 3. Pasang NSP yang dihasilkan lewat DBI.
 
-NSP 3.3.0 yang sudah dikemas ada di repo ini, begitu juga bahannya di `bahan NSP`.
+NSP 3.4.0 yang sudah dikemas ada di repo ini, begitu juga bahannya di `bahan NSP`.
 
 Jangan hapus folder `switch/godot` di kartu SD, karena simpanan dunia ada di situ. Petunjuk lengkap ada di [docs/INSTALASI.md](docs/INSTALASI.md), daftar tombol di [BACA DULU.txt](BACA%20DULU.txt).
 
@@ -69,7 +71,7 @@ Jangan hapus folder `switch/godot` di kartu SD, karena simpanan dunia ada di sit
 
 ## Yang belum
 
-- Sambungan dua Switch (sejak 3.1.1) dan fitur 3.2.0 dan 3.3.0 belum dicoba di Switch sungguhan.
+- Sambungan dua Switch (sejak 3.1.1) dan fitur 3.2.0, 3.3.0, dan 3.4.0 belum dicoba di Switch sungguhan.
 - Dua Switch belum bisa tersambung langsung tanpa Wi-Fi (ad hoc).
 - Warga, hewan, dan lalu lintas berjalan sendiri-sendiri di tiap Switch.
 - Isi budaya belum diperiksa oleh orang dari tiap negara.

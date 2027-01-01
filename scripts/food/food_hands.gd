@@ -10,6 +10,8 @@ const BITE_SECONDS = 0.62
 ## So long a dish of one's own is held up for everyone to see.
 const MARVEL_SECONDS = 3.2
 const ABOVE = Vector3(0, 1.5, 0)
+## The button held this long throws away what is in hand.
+const THROW_SECONDS = 0.7
 const PRAISE = ["Enak sekali!", "Mmm, lezat!", "Nyam nyam!", "Wah, sedap!"]
 
 var world
@@ -27,6 +29,8 @@ var _time: float = 0.0
 var _again_in: float = 0.0
 var _size = Vector3.ONE
 var _marvel: float = 0.0
+## How long the button has been held since it began a meal, or -1.
+var _held: float = -1.0
 
 
 func setup(new_world, who, is_second = false):
@@ -77,9 +81,11 @@ func has_dish():
 ## Words for the button when nothing else is near.
 func prompt():
 	if dish != "":
+		if _eating and world.company.can_invite(actor):
+			return U.t("berhenti makan   %s ajak teman") % (GameInput.hint("{Roll}") if GameInput.using_gamepad else GameInput.key_of("roll"))
 		if _eating or _again_in > 0.0:
 			return ""
-		return U.t("Minum %s" if Foods.is_drink(dish) else "Makan %s") % U.t(world.foods.of(dish)["name"])
+		return U.t("Minum %s   (tahan: buang)" if Foods.is_drink(dish) else "Makan %s   (tahan: buang)") % U.t(world.foods.of(dish)["name"])
 	var slot = inventory.held()
 	if slot == null:
 		return ""
@@ -95,6 +101,7 @@ func use():
 		if _again_in <= 0.0:
 			_eating = not _eating
 			_time = 0.0
+			_held = 0.0
 			if not _eating:
 				_stop_face()
 		return true
@@ -167,6 +174,70 @@ func share():
 	_thing.visible = false
 
 
+## A table or a bin within reach that fits what is in hand: {"gap", "kind"} with
+## the uid of the object, or null.
+func place_near():
+	if world.building or actor.simplified or _eating:
+		return null
+	var kind = "put" if has_dish() else "pick" if inventory.index < 0 and dish == "" else ""
+	if kind == "":
+		return null
+	var table = world.tables.table_near(actor, kind == "pick")
+	if table != null:
+		table["kind"] = kind
+		return table
+	if kind == "put":
+		var bin = world.tables.bin_near(actor)
+		if bin != 0:
+			return {"uid": bin, "gap": 0.0, "kind": "bin"}
+	return null
+
+
+func place_words():
+	var place = place_near()
+	if place == null:
+		return ""
+	match place["kind"]:
+		"put":
+			return U.t("Taruh %s di meja") % U.t(world.foods.of(dish)["name"])
+		"bin":
+			return U.t("Buang %s ke tempat sampah") % U.t(world.foods.of(dish)["name"])
+	return U.t("Ambil %s") % U.t(world.foods.of(world.tables.on_table(place["uid"]))["name"])
+
+
+func use_place():
+	var place = place_near()
+	if place == null:
+		return
+	actor.face_towards(world.objects.objects[place["uid"]].translation)
+	match place["kind"]:
+		"put":
+			if world.tables.put(place["uid"], dish):
+				world.life.sounds.play_at("pop", actor.global_translation, 0.5)
+				empty()
+		"bin":
+			throw_away(place["uid"])
+		"pick":
+			var found = world.tables.pick(place["uid"])
+			if found != "":
+				take(found)
+				world.life.sounds.play_at("pop", actor.global_translation, 0.5)
+
+
+## Whatever is left of it flies off; on the ground it is gone after a moment.
+func throw_away(bin: int = 0):
+	if dish == "":
+		return
+	var gone = dish
+	_held = -1.0
+	_stop_face()
+	world.tables.throw_away(gone, actor.visual.to_global(BESIDE), actor.visual.rotation.y, bin)
+	empty()
+	world.hud.toast("Bersih! Terima kasih sudah membuang sampah di tempatnya." if bin != 0 else "Dibuang. Sebentar lagi hilang sendiri.", false)
+	if bin != 0:
+		actor.visual.play_emote("happy")
+
+
 func _on_changed():
 	var slot = inventory.held()
 	_eating = false
@@ -194,6 +265,11 @@ func _show(id: String):
 
 
 func _physics_process(delta: float):
+	if _held >= 0.0:
+		_held = _held + delta if dish != "" and Input.is_action_pressed("interact_2" if second else "interact") else -1.0
+		if _held >= THROW_SECONDS:
+			throw_away()
+			return
 	if _shown == "" or world == null or not is_instance_valid(actor):
 		return
 	if _again_in > 0.0:

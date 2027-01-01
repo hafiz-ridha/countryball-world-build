@@ -57,6 +57,7 @@ func _ready():
 	yield(_free("pan", ["chicken", "flour"], "food:ayam_goreng"), "completed")
 	yield(_free("pot", ["chicken", "carrot", "potato"], "food:sup_ayam"), "completed")
 	yield(_free("blender", ["avocado", "milk", "chocolate"], "food:jus_alpukat"), "completed")
+	yield(_free("oven", ["flour", "cheese", "tomato", "mushroom", "pepper"], "food:pizza_sayur"), "completed")
 	yield(_free("bowl", ["durian", "cheese"], "food:salad_buah"), "completed")
 	yield(_again(), "completed")
 	yield(_recipes(), "completed")
@@ -75,6 +76,25 @@ func _book():
 		check(needs.size() <= Larder.MOST, "%s fits in" % dish)
 		for need in needs:
 			check(need in data["goes_in"][Foods.tool_of(dish)], "%s: %s is on the shelf of %s" % [dish, need, Foods.tool_of(dish)])
+	# A whole recipe becomes its dish in every tool, and from the book always.
+	for dish in world.foods.ids() + Foods.home_ids():
+		var needs = world.foods.of(dish)["needs"]
+		for tool_id in Kitchen.TOOLS:
+			check(Foods.cook(tool_id, needs, world.foods.country, dish) == dish, "%s in %s, as the book says" % [dish, tool_id])
+			var made = Foods.cook(tool_id, needs, world.foods.country)
+			var same = world.foods.of(made)["needs"].duplicate()
+			var wanted = needs.duplicate()
+			same.sort()
+			wanted.sort()
+			if needs.size() > 1:
+				check(same == wanted, "%s in %s: %s becomes %s" % [dish, tool_id, needs, made])
+	for need in data["needs"] if data.has("needs") else Foods.book()["needs"]:
+		var found = false
+		for shelf in data["shelves"]:
+			found = found or need in data["shelves"][shelf]
+		check(found, "%s can be picked" % need)
+		for tool_id in Kitchen.TOOLS:
+			check(world.foods.has(Foods.cook(tool_id, [need], world.foods.country)), "something comes of %s in %s" % [need, tool_id])
 	for entry in [["pan", "noodle oil", "mie_goreng"], ["pan", "noodle", "mie_goreng"], ["pan", "noodle egg oil garlic", "mie_goreng"], ["pan", "noodle chicken oil", "mie_goreng"], ["pan", "noodle cabbage carrot oil", "chow_mein"],
 			["pan", "rice egg", "nasi_goreng"], ["pan", "rice oil", "nasi_goreng"], ["pan", "rice chicken chili", "nasi_goreng"], ["pan", "chicken oil", "ayam_goreng"], ["pan", "fish oil", "ikan_goreng"], ["pan", "egg", "telur_mata_sapi"],
 			["pan", "potato oil", "kentang_goreng"], ["pan", "fish potato", "fish_and_chips"], ["pan", "bread cheese", "croque_monsieur"], ["pan", "bread beef cheese", "hamburger"], ["pan", "flour egg milk", "pancakes"], ["pan", "beef onion soy", "bulgogi"],
@@ -82,7 +102,7 @@ func _book():
 			["pot", "noodle water", "mi_kuah"], ["pot", "noodle chicken water", "mie_ayam"], ["pot", "noodle beef water", "bakso"], ["pot", "chicken water", "sup_ayam"], ["pot", "chicken carrot water", "sup_ayam"], ["pot", "rice water", "ketupat"],
 			["pot", "rice chicken water", "bubur_ayam"], ["pot", "beef coconut chili", "rendang"], ["pot", "carrot cabbage water", "sup_sayur"], ["pot", "egg water", "telur_rebus"], ["pot", "chocolate milk", "hot_chocolate"], ["pot", "fish water", "sup_ikan"],
 			["grill", "chicken", "ayam_bakar"], ["grill", "chicken peanut", "satay"], ["grill", "corn", "jagung_bakar"], ["grill", "noodle oil", "mie_goreng"], ["grill", "bread sausage", "sosis_bakar"], ["grill", "beef", "daging_bakar"], ["grill", "apple mango", "sate_buah"],
-			["bowl", "lettuce tomato", "salad_sayur"], ["bowl", "apple grape", "salad_buah"], ["bowl", "cabbage peanut", "gado_gado"], ["blender", "milk chocolate ice", "milo_dino"], ["blender", "strawberry", "jus_stroberi"], ["blender", "carrot", "jus_wortel"], ["pot", "tea water", "teh_hangat"], ["pot", "tea", "teh_hangat"], ["pot", "tea sugar water", "teh_manis"],
+			["oven", "flour chocolate egg", "kue_cokelat"], ["oven", "flour tomato cheese", "pizza"], ["oven", "chicken potato", "ayam_panggang"], ["oven", "fish lemon", "ikan_panggang"], ["oven", "flour milk butter sugar", "roti_manis"], ["oven", "carrot pumpkin", "sayur_panggang"], ["oven", "pasta cheese", "makaroni_panggang"], ["oven", "flour egg cream strawberry", "kue_ulang_tahun"], ["bowl", "lettuce tomato", "salad_sayur"], ["bowl", "apple grape", "salad_buah"], ["bowl", "cabbage peanut", "gado_gado"], ["blender", "milk chocolate ice", "milo_dino"], ["blender", "strawberry", "jus_stroberi"], ["blender", "carrot", "jus_wortel"], ["pot", "tea water", "teh_hangat"], ["pot", "tea", "teh_hangat"], ["pot", "tea sugar water", "teh_manis"],
 			["pot", "tea sugar ice", "es_teh"], ["blender", "tea sugar ice", "es_teh"], ["pot", "tea ice water", "es_teh"], ["blender", "tea water", "teh_hangat"], ["pot", "tea milk", "teh_tarik"], ["pot", "coffee sugar", "kopi"], ["pot", "coffee water", "kopi"],
 			["blender", "orange sugar ice", "es_jeruk"], ["pot", "pasta tomato", "spaghetti"]]:
 		var made = Foods.cook(entry[0], Array(entry[1].split(" ")), "indonesia")
@@ -98,7 +118,7 @@ func _book():
 
 
 func _places():
-	for item in ["cook_grill", "cook_stove", "produce_stall"]:
+	for item in ["cook_grill", "cook_oven", "cook_stove", "produce_stall"]:
 		var all = world.objects.kinds_of(item)
 		check(all.size() == 1, "%s stands in town" % item)
 		if all.empty():
@@ -122,7 +142,7 @@ func _places():
 			check(screen._group == "fresh" and screen._entries().size() == Foods.fresh_ids().size(), "with fruit and vegetables")
 			yield(_shot("fresh"), "completed")
 		else:
-			check(screen._kitchen is Larder and screen._kitchen.tool_now == ("grill" if item == "cook_grill" else "pot"), "%s with its own tool" % item)
+			check(screen._kitchen is Larder and screen._kitchen.tool_now == {"cook_grill": "grill", "cook_oven": "oven"}.get(item, "pot"), "%s with its own tool" % item)
 			yield(_tap("menu_next"), "completed")
 			check(screen._kitchen.shelf == "greens" and screen._grid.get_child_count() > 0, "another shelf")
 			screen._kitchen.use("blender")
@@ -248,6 +268,9 @@ func _again():
 	screen = world.hud.overlay
 	screen._show_group("home")
 	screen._pick("food:ayam_goreng")
+	yield(_wait(5), "completed")
+	check("Wajan" in screen._side.get_child(3).get_child(0).get_node("Words").text or Lang.now() != "id", "the card tells the tool")
+	yield(_shot("card"), "completed")
 	screen._start_cooking()
 	yield(_wait(3), "completed")
 	check(screen._kitchen is Kitchen and not screen._kitchen.free, "with a recipe")

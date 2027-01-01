@@ -142,7 +142,7 @@ PROPS = [
     ("transformer", "utility", 1.6, 1.2, ["#5f7f6a", "#6d6a66"], "Gardu Listrik", {}),
     ("water_tank", "utility", 1.2, 1.2, ["#2f6fae", "#d98a2f"], "Tangki Air", {}),
     ("hydrant", "utility", 0.6, 0.6, ["#c8402f", "#d9a441"], "Hidran", {}),
-    ("trash_bins", "utility", 1.6, 0.6, ["#5a9e58"], "Tempat Sampah", {}),
+    ("trash_bins", "utility", 1.6, 0.6, ["#5a9e58"], "Tempat Sampah", {"bin": True}),
     ("traffic_cone", "road", 0.6, 0.6, ["#e8742f"], "Kerucut Jalan", {"on_road": True}),
     ("barrier", "road", 2.2, 0.6, ["#c8402f", "#d9a441"], "Pembatas", {"on_road": True}),
     ("bollards", "road", 1.9, 0.3, M, "Tiang Pembatas", {"on_road": True}),

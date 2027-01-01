@@ -3064,6 +3064,7 @@
 			"placement": "free",
 			"layer": "prop",
 			"model": "trash_bins",
+			"bin": true,
 			"footprint": [
 				1.6,
 				0.6

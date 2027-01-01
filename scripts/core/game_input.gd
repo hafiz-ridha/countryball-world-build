@@ -58,6 +58,8 @@ var _device: int = 0
 ## Whose buttons the actions below listen to; -1 is any controller.
 var _only: int = -1
 var _repeat = {}
+## Hints that were worked out already; empty again when a button moves.
+var _hints = {}
 var _order: int = 0
 
 
@@ -107,6 +109,17 @@ func sign_of(button: String):
 
 ## Fills the {A}, {LS}, ... in a text with the buttons of the controller in use.
 func hint(text: String):
+	# Asked for in every frame, while the answer changes only with the buttons.
+	var key = "%s|%d%d%d%s" % [text, int(using_gamepad), int(nintendo), layout, TranslationServer.get_locale()]
+	if _hints.has(key):
+		return _hints[key]
+	if _hints.size() > 200:
+		_hints.clear()
+	_hints[key] = _hint_now(text)
+	return _hints[key]
+
+
+func _hint_now(text: String):
 	text = U.t(text)
 	for token in TOKENS:
 		if ("{%s}" % token) in text:
@@ -399,6 +412,7 @@ func _vector(left: String, right: String, up: String, down: String):
 
 ## Menus of the engine keep their keys and only move the controller button.
 func _map_menu(action: String, button):
+	_hints.clear()
 	for event in InputMap.get_action_list(action):
 		if event is InputEventJoypadButton:
 			InputMap.action_erase_event(action, event)
@@ -443,6 +457,7 @@ func _input(event):
 
 
 func _action(action: String, keys: Array, buttons: Array, axes: Array = []):
+	_hints.clear()
 	var plain = action.trim_suffix("_2")
 	if own_keys.has(plain) and not keys.empty():
 		keys = [own_keys[plain]]

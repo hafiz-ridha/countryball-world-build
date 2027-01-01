@@ -310,6 +310,8 @@ func _words_for(hands, body):
 			return "Sapa temanmu"
 		"share":
 			return hands.hands.share_words()
+		"place":
+			return hands.hands.place_words()
 		"hand":
 			return hands.hands.prompt()
 		"resident":

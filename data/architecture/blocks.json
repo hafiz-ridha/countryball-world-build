@@ -515,6 +515,111 @@
    "fun": "picnic"
   },
   {
+   "id": "food_table",
+   "name": "Meja Hidangan",
+   "category": "decor",
+   "placement": "free",
+   "layer": "prop",
+   "model": "food_table",
+   "footprint": [
+    3,
+    1.4
+   ],
+   "colors": [
+    "#c8402f",
+    "#f4f1ea",
+    "#2f6fae",
+    "#3f8f5b",
+    "#f2b8c6"
+   ],
+   "style": "modern",
+   "size": "kecil",
+   "places": [
+    [
+     -1.05,
+     0.825,
+     0.3
+    ],
+    [
+     -0.35,
+     0.825,
+     0.3
+    ],
+    [
+     0.35,
+     0.825,
+     0.3
+    ],
+    [
+     1.05,
+     0.825,
+     0.3
+    ],
+    [
+     -1.05,
+     0.825,
+     -0.3
+    ],
+    [
+     -0.35,
+     0.825,
+     -0.3
+    ],
+    [
+     0.35,
+     0.825,
+     -0.3
+    ],
+    [
+     1.05,
+     0.825,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "round_table",
+   "name": "Meja Bundar",
+   "category": "decor",
+   "placement": "free",
+   "layer": "prop",
+   "model": "round_table",
+   "footprint": [
+    1.4,
+    1.4
+   ],
+   "colors": [
+    "#c8402f",
+    "#f4f1ea",
+    "#2f6fae",
+    "#3f8f5b"
+   ],
+   "style": "modern",
+   "size": "kecil",
+   "places": [
+    [
+     0,
+     0.775,
+     0.3
+    ],
+    [
+     0.3,
+     0.775,
+     0
+    ],
+    [
+     0,
+     0.775,
+     -0.3
+    ],
+    [
+     -0.3,
+     0.775,
+     0
+    ]
+   ]
+  },
+  {
    "id": "cook_grill",
    "name": "Alat Bakar",
    "category": "decor",
@@ -551,6 +656,27 @@
     "#6fb7e6",
     "#f2b8c6",
     "#a8dc70"
+   ],
+   "style": "modern",
+   "size": "kecil",
+   "fun": "cook"
+  },
+  {
+   "id": "cook_oven",
+   "name": "Oven Roti",
+   "category": "decor",
+   "placement": "free",
+   "layer": "prop",
+   "model": "cook_oven",
+   "footprint": [
+    2,
+    2
+   ],
+   "colors": [
+    "#d89a6a",
+    "#e8674f",
+    "#f4f1ea",
+    "#6fb7e6"
    ],
    "style": "modern",
    "size": "kecil",

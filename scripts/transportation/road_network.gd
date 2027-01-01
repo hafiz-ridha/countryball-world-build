@@ -13,6 +13,9 @@ const AMBER_SECONDS = 0.8
 ## A green nobody uses gives way to waiting traffic after this long.
 const SHORTEST_GREEN = 1.2
 
+## The steps in which the network is worked out, for one frame each.
+const PARTS = ["_read_tiles", "_link_tiles", "_place_signals"]
+
 ## Set by the country before anything is built.
 # In the St singleton: road_network_keeps_right.
 
@@ -52,6 +55,19 @@ static func opposite(direction: int):
 
 
 func rebuild(objects):
+	for part in PARTS:
+		call(part, objects)
+
+
+## Takes over what another one has worked out, all at once.
+func take(other):
+	tiles = other.tiles
+	stops = other.stops
+	signals = other.signals
+	closed = other.closed
+
+
+func _read_tiles(objects):
 	tiles.clear()
 	stops.clear()
 	signals.clear()
@@ -63,20 +79,28 @@ func rebuild(objects):
 			tiles[to_tile(object.translation)] = {"kind": kind, "links": [] , "uid": object.uid}
 		elif kind != "":
 			_add_long(object, item, kind)
-	for tile in tiles:
-		var links: Array = tiles[tile]["links"]
-		for d in 4:
-			var other: Vector2 = tile + DIRS[d]
-			# Parking lots open onto roads, never onto each other.
-			if tiles.has(other) and not (is_parking(tile) and is_parking(other)) and _is_open(tile, d) and _is_open(other, opposite(d)):
-				links.append(d)
-		if tiles[tile].has("open"):
-			continue
-		var mask: int = 0
-		for d in links:
-			mask |= 1 << d
-		(objects.objects[tiles[tile]["uid"]]).set_variant(str(mask), objects.catalog)
 	_join_canals(objects)
+
+
+func _link_tiles(objects):
+	for tile in tiles:
+		var entry: Dictionary = tiles[tile]
+		var links: Array = entry["links"]
+		var parking = entry["kind"] == "parking"
+		var mask: int = 0
+		for d in 4:
+			var beside = tiles.get(tile + DIRS[d])
+			# Parking lots open onto roads, never onto each other.
+			if beside == null or parking and beside["kind"] == "parking":
+				continue
+			if (not entry.has("open") or d in entry["open"]) and (not beside.has("open") or (d + 2) % 4 in beside["open"]):
+				links.append(d)
+				mask |= 1 << d
+		if not entry.has("open"):
+			objects.objects[entry["uid"]].set_variant(str(mask), objects.catalog)
+
+
+func _place_signals(objects):
 	for tile in tiles:
 		if is_parking(tile) or tiles[tile]["kind"] == "ring":
 			continue
@@ -163,10 +187,6 @@ func _add_long(object, item: Dictionary, kind: String):
 			entry["middle"] = object.translation
 			entry["axis"] = along
 		tiles[at] = entry
-
-
-func _is_open(tile: Vector2, d: int):
-	return not tiles[tile].has("open") or d in tiles[tile]["open"]
 
 
 ## Height of the road surface above the ground: only bridges have any.

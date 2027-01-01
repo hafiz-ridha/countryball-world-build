@@ -159,6 +159,11 @@ func is_free(point: Vector3):
 	return _region.has_point(cell) and _solid[_id(cell)] == 0
 
 
+## Whether this place lies within the land that residents know their way in.
+func covers(point: Vector3):
+	return _region.has_point(_cell(point))
+
+
 func is_road(point: Vector3):
 	return _road.has(_cell(point))
 

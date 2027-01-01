@@ -13,6 +13,8 @@ const SMALL = 3.2
 ## Corners in one surface. A wall of blocks close together used to become a
 ## single mesh of more than a million, which a handheld cannot hold.
 const WIDEST = 20000
+## Corners that are worked on in one frame.
+const AT_ONCE = 3000
 
 ## How far small things are drawn; a setting for the quality of the picture.
 var small_range = 48.0 if GameInput.is_console() else 75.0
@@ -20,6 +22,17 @@ var small_range = 48.0 if GameInput.is_console() else 75.0
 var _chunks = {}
 var _since: float = 0.0
 var _turn: int = 0
+
+
+## A surface that is being put together.
+class Surface:
+	var kind = ""
+	var objects = []
+	var at = 0
+	var vertices = PoolVector3Array()
+	var normals = PoolVector3Array()
+	var colors = PoolColorArray()
+	var order = PoolIntArray()
 
 
 class Chunk:
@@ -32,7 +45,7 @@ class Chunk:
 	var apart = {}
 	var stale = true
 	var joined = false
-	## Surfaces still to be made, [kind, objects], and the meshes they go to.
+	## Surfaces still to be made, and the meshes they go to.
 	var work = null
 	var meshes = {}
 	var middle = Vector3.ZERO
@@ -149,16 +162,20 @@ func _close(chunk):
 			object.model.visible = false
 
 
-## Makes the next surface of a square; the last one ends the work.
+## Goes on with the next surface of a square; the last one ends the work.
 func _join_on(chunk):
 	if chunk.work == null:
 		chunk.meshes = {}
 		chunk.work = _parts(chunk)
 	if not chunk.work.empty():
-		var part = chunk.work.pop_back()
-		if not chunk.meshes.has(part[0]):
-			chunk.meshes[part[0]] = ArrayMesh.new()
-		_add_joined(chunk.meshes[part[0]], part[1])
+		var part = chunk.work[-1]
+		if part.at < part.objects.size():
+			_gather(part)
+			return
+		chunk.work.pop_back()
+		if not chunk.meshes.has(part.kind):
+			chunk.meshes[part.kind] = ArrayMesh.new()
+		_add_joined(chunk.meshes[part.kind], part)
 	if chunk.work.empty():
 		chunk.big.mesh = chunk.meshes.get("big")
 		chunk.small.mesh = chunk.meshes.get("small")
@@ -178,11 +195,12 @@ static func _parts(chunk):
 			continue
 		var kind = "flat" if object.is_flat else "small" if object.is_small else "big"
 		var count = _arrays(object.model.mesh)[0].size()
-		if not open.has(kind) or open[kind][2] + count > WIDEST:
-			open[kind] = [kind, [], 0]
-			result.append(open[kind])
-		open[kind][1].append(object)
-		open[kind][2] += count
+		if not open.has(kind) or open[kind][1] + count > WIDEST:
+			open[kind] = [Surface.new(), 0]
+			open[kind][0].kind = kind
+			result.append(open[kind][0])
+		open[kind][0].objects.append(object)
+		open[kind][1] += count
 	return result
 
 
@@ -209,12 +227,20 @@ static func _is_walled_in(object, blocks: Dictionary):
 	return blocks.has(at + Vector3.DOWN) or at.y < 0.5
 
 
-static func _add_joined(mesh, objects: Array):
-	var vertices = PoolVector3Array()
-	var normals = PoolVector3Array()
-	var colors = PoolColorArray()
-	var order = PoolIntArray()
-	for object in objects:
+static func _gather(part):
+	# Out of their places while they grow, else every step copies all of them.
+	var vertices = part.vertices
+	var normals = part.normals
+	var colors = part.colors
+	var order = part.order
+	part.vertices = null
+	part.normals = null
+	part.colors = null
+	part.order = null
+	var begun = vertices.size()
+	while part.at < part.objects.size() and vertices.size() - begun < AT_ONCE:
+		var object = part.objects[part.at]
+		part.at += 1
 		var first = vertices.size()
 		var parts = _arrays(object.model.mesh)
 		var at: Transform = object.transform * object.model.transform
@@ -223,12 +249,19 @@ static func _add_joined(mesh, objects: Array):
 		colors.append_array(parts[2])
 		for i in parts[3]:
 			order.append(first + i)
+	part.vertices = vertices
+	part.normals = normals
+	part.colors = colors
+	part.order = order
+
+
+static func _add_joined(mesh, part):
 	var arrays = []
 	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = vertices
-	arrays[Mesh.ARRAY_NORMAL] = normals
-	arrays[Mesh.ARRAY_COLOR] = colors
-	arrays[Mesh.ARRAY_INDEX] = order
+	arrays[Mesh.ARRAY_VERTEX] = part.vertices
+	arrays[Mesh.ARRAY_NORMAL] = part.normals
+	arrays[Mesh.ARRAY_COLOR] = part.colors
+	arrays[Mesh.ARRAY_INDEX] = part.order
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	mesh.surface_set_material(mesh.get_surface_count() - 1, MeshKit.shared_material())
 

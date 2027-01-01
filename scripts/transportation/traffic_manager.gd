@@ -34,6 +34,16 @@ var _lamps = {}
 var _signals_root
 var _dirty = false
 var _layout = 0
+## The network that is being worked out, or null, and how far it is.
+var _coming = null
+var _coming_part: int = 0
+var _begun_again: int = 0
+## Like _layout, of the rails and stations alone: now, and when it was used.
+var _rails = 0
+var _rails_used = 0
+## "tile direction" -> its pole, and part of town -> [what stands there, mesh].
+var _poles = {}
+var _pole_parts = {}
 var _matters = {}
 ## Whether junctions are too close for a bus: 1, 0, or -1 for not known yet.
 var _dense = -1
@@ -68,8 +78,8 @@ func reset():
 
 
 func _physics_process(delta: float):
-	if _dirty:
-		_refresh()
+	if _dirty or _coming != null:
+		_refresh_on()
 	_since_signals += delta
 	_tick += 1
 	var turn = _tick % 6 == 0
@@ -229,10 +239,39 @@ func _has_room(vehicle, segment: Dictionary):
 
 func _refresh():
 	_dirty = false
+	_coming = null
 	_layout = _layout_now()
-	_dense = -1
 	roads.rebuild(_objects)
-	_refresh_trains()
+	_use_roads(true)
+
+
+## The same with one step in every frame, so that laying a road never stops the
+## picture. Until all is known, traffic goes on along the roads it had.
+func _refresh_on():
+	if _dirty:
+		_dirty = false
+		_layout = _layout_now()
+		_coming = RoadNetwork.new()
+		_coming_part = 0
+		_begun_again += 1
+	while _coming_part < RoadNetwork.PARTS.size():
+		_coming.call(RoadNetwork.PARTS[_coming_part], _objects)
+		_coming_part += 1
+		# Someone who lays roads without a pause must not be left waiting.
+		if _begun_again < 12:
+			return
+	roads.take(_coming)
+	_coming = null
+	_begun_again = 0
+	_use_roads(false)
+
+
+func _use_roads(all: bool):
+	_dense = -1
+	if all or _rails != _rails_used:
+		_rails_used = _rails
+		_refresh_trains()
+		_build_crossings()
 	# Large paved areas are nothing but junctions, so count open road as well.
 	var open = U.filter(roads.tiles.keys(), Cb.new(self, "_fn_traffic_manager2", [])).size()
 	var wanted = U.mini(U.mini(int(float(roads.tiles.size()) / TILES_PER_VEHICLE), int(open / 3.0)), MAX_ACTIVE - trains.size())
@@ -267,7 +306,6 @@ func _refresh():
 		if not _spawn():
 			break
 	_build_signals()
-	_build_crossings()
 
 
 ## Gates wherever a railway crosses a road.
@@ -450,33 +488,57 @@ func _remove(vehicle):
 	vehicle.queue_free()
 
 
+## Keeps every pole that stays where it was.
 func _build_signals():
-	for old in _signals_root.get_children():
-		old.queue_free()
-	_lamps.clear()
 	# The poles of one part of town are one mesh; a lamp is only lit near by.
 	var places = {}
+	var wanted = {}
 	for tile in roads.signals:
 		for travel in roads.signals[tile]["approaches"]:
 			travel = int(travel)
-			var pole = Spatial.new()
-			# At the kerb, on the near side of the junction, facing the approach.
-			pole.translation = RoadNetwork.center(tile) - RoadNetwork.dir3(travel) * 1.86 + RoadNetwork.kerb_side(travel) * 1.86
-			pole.rotation.y = atan2(-RoadNetwork.dir3(travel).x, -RoadNetwork.dir3(travel).z)
-			_signals_root.add_child(pole)
+			var key = "%d %d %d" % [tile.x, tile.y, travel]
+			wanted[key] = true
+			if not _poles.has(key):
+				_poles[key] = _make_pole(tile, travel)
+			var pole = _poles[key]
 			var part = Vector2(floor(pole.translation.x / 40.0), floor(pole.translation.z / 40.0))
 			if not places.has(part):
-				places[part] = []
-			places[part].append(pole.transform)
-			var lamp = MeshInstance.new()
-			lamp.mesh = VehicleLibrary.lamp_mesh()
-			lamp.cast_shadow = GeometryInstance.SHADOW_CASTING_SETTING_OFF
-			pole.add_child(lamp)
-			_lamps[lamp] = [tile, travel, ""]
+				places[part] = {}
+			places[part][key] = pole.transform
+	for key in _poles.keys():
+		if not wanted.has(key):
+			_lamps.erase(_poles[key].get_child(0))
+			_poles[key].queue_free()
+			_poles.erase(key)
+	for part in _pole_parts.keys():
+		if not places.has(part):
+			_pole_parts[part][1].queue_free()
+			_pole_parts.erase(part)
 	for part in places:
-		var poles = MeshInstance.new()
-		poles.mesh = U.merged(ModelLibrary.get_model("signal", Color.white).mesh, places[part])
-		_signals_root.add_child(poles)
+		var keys = places[part].keys()
+		keys.sort()
+		var standing = PoolStringArray(keys).join(",")
+		if not _pole_parts.has(part):
+			var poles = MeshInstance.new()
+			_signals_root.add_child(poles)
+			_pole_parts[part] = ["", poles]
+		if _pole_parts[part][0] != standing:
+			_pole_parts[part][0] = standing
+			_pole_parts[part][1].mesh = U.merged(ModelLibrary.get_model("signal", Color.white).mesh, places[part].values())
+
+
+func _make_pole(tile: Vector2, travel: int):
+	var pole = Spatial.new()
+	# At the kerb, on the near side of the junction, facing the approach.
+	pole.translation = RoadNetwork.center(tile) - RoadNetwork.dir3(travel) * 1.86 + RoadNetwork.kerb_side(travel) * 1.86
+	pole.rotation.y = atan2(-RoadNetwork.dir3(travel).x, -RoadNetwork.dir3(travel).z)
+	_signals_root.add_child(pole)
+	var lamp = MeshInstance.new()
+	lamp.mesh = VehicleLibrary.lamp_mesh()
+	lamp.cast_shadow = GeometryInstance.SHADOW_CASTING_SETTING_OFF
+	pole.add_child(lamp)
+	_lamps[lamp] = [tile, travel, ""]
+	return pole
 
 
 func _update_lamps():
@@ -505,9 +567,12 @@ func _layout_now():
 		for id in items:
 			_matters[id] = items[id].get("on_road", false) or items[id].has("tile") or items[id].has("canal") or items[id].get("stop", false) or items[id].get("rail", false) or items[id].get("station", false)
 	var result = 0
+	_rails = 0
 	for object in _objects.objects.values():
 		if _matters[object.state["item"]] and (not items[object.state["item"]].get("on_road", false) or roads.on_a_road(object.translation)):
 			result = (result * 31 + object.get_instance_id()) % 1000000007
+			if items[object.state["item"]].get("rail", false) or items[object.state["item"]].get("station", false) or items[object.state["item"]].get("tile", "") == "railway":
+				_rails = (_rails * 31 + object.get_instance_id()) % 1000000007
 	return result
 
 

@@ -8,7 +8,7 @@ signal once_more
 
 const STIRS = 3
 ## The tools: name, picture, and what one does with them.
-const TOOLS = {"pot": ["Panci", "pot", "Aduk"], "pan": ["Wajan", "pan", "Balik"], "grill": ["Alat Bakar", "grill", "Balik"], "bowl": ["Mangkuk", "bowl", "Aduk"], "blender": ["Blender", "blender", "Putar"]}
+const TOOLS = {"pot": ["Panci", "pot", "Aduk"], "pan": ["Wajan", "pan", "Balik"], "grill": ["Alat Bakar", "grill", "Balik"], "oven": ["Oven", "oven", "Panggang"], "bowl": ["Mangkuk", "bowl", "Aduk"], "blender": ["Blender", "blender", "Putar"]}
 ## A child who still presses the stirring button must not miss the dish.
 const HOLD_SECONDS = 1.6
 
@@ -147,7 +147,7 @@ func _on_stir():
 		return
 	_stirred += 1
 	_stage.stir()
-	_sound("sizzle" if _tool in ["pan", "grill"] or _stirred == STIRS else "stir")
+	_sound("sizzle" if _tool in ["pan", "grill", "oven"] or _stirred == STIRS else "stir")
 	if _stirred < STIRS:
 		_words.text = ["Aduk lagi!" if TOOLS[_tool][2] == "Aduk" else "Sekali lagi!", "Hampir jadi!" if _tool in ["bowl", "blender"] else "Hampir matang!"][U.mini(_stirred - 1, 1)]
 		return

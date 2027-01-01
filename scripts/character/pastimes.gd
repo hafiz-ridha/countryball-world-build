@@ -65,6 +65,8 @@ func prompt():
 
 ## Short help while something is going on.
 func help():
+	if kind == "":
+		return ""
 	var a = GameInput.hint("{Jump}") if GameInput.using_gamepad else "Spasi"
 	var b = GameInput.hint("{Use}") if GameInput.using_gamepad else GameInput.key_of("interact")
 	match kind:
@@ -81,7 +83,8 @@ func help():
 			return U.t("Gerak: berenang   %s cipratan   %s naik") % [a, b]
 		"sit", "picnic":
 			var full = (world.hands2 if second else world.hands).dish != ""
-			return U.t("%s makan   %s selesai" if full else "%s ambil makanan   %s selesai") % [a, b]
+			var words = U.t("%s makan   %s selesai" if full else "%s ambil makanan   %s selesai") % [a, b]
+			return words + "   " + U.t("%s ajak teman") % (GameInput.hint("{Roll}") if GameInput.using_gamepad else GameInput.key_of("roll")) if world.company.can_invite(actor) else words
 		"ball":
 			return U.t("Dorong bolanya!   %s selesai") % b
 		"slide", "":
@@ -127,7 +130,7 @@ func interact():
 		world.hud.open_food(world.hands2 if second else world.hands, near)
 		return true
 	if world.objects.catalog.items[near.state["item"]].get("fun", "") == "cook":
-		world.hud.open_cooking(world.hands2 if second else world.hands, "grill" if near.state["item"] == "cook_grill" else "pot")
+		world.hud.open_cooking(world.hands2 if second else world.hands, {"cook_grill": "grill", "cook_oven": "oven"}.get(near.state["item"], "pot"))
 		return true
 	if world.objects.catalog.items[near.state["item"]].get("fun", "") == "dress":
 		world.hud.open_overlay(Wardrobe.new(world, second))
@@ -192,7 +195,10 @@ func start(object):
 		_ball.connect("scored", self, "_on_scored")
 		_game = Kickabout.new()
 		_game.setup(world, _ball, object, actor)
-		_say("Ayo main melawan warga! Dorong bolanya ke gawang yang bertanda panah." if object.state["item"] == "football_pitch" else "Bolanya siap, ayo main!")
+		var how = {"goal": "Lawanmu %s! Dorong bolanya ke gawang yang bertanda panah.", "hoop": "Lawanmu %s! Dorong bolanya ke ring yang bertanda panah.",
+				"ring": "Lawanmu %s! Bergantian dorong bolanya ke ring.", "spot": "Lawanmu %s! Dorong bolanya ke bola kecil yang bertanda panah.",
+				"net": "Lawanmu %s! Sentuh bolanya supaya terbang melewati jaring."}.get(_game.way, "")
+		_say(U.t(how) % _game.rivals() if how != "" and _game.rivals() != "" else "Bolanya siap, ayo main!")
 	else:
 		_hold(true)
 		actor.visual.stop_emote()

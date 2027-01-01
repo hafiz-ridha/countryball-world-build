@@ -1,3 +1,47 @@
+# Perubahan 3.3.0 → 3.4.0
+
+Dunia dari versi sebelumnya tetap terbuka.
+
+## Lebih lancar
+
+Gambar dan cara bermain tidak berubah. Angka diukur di PC dengan aturan konsol; di Switch belum diukur.
+
+- **Acara kota dan teks di layar** tidak lagi dihitung ulang tiap frame.
+- **Beban skrip per frame turun sekitar 25%**, dari 2,07 menjadi 1,55 ms.
+- **Simpan otomatis dicicil.** Dulu sekali jalan sampai 34 ms, sekarang paling lama sekitar 2 ms per frame. Simpanan lama tetap utuh sampai yang baru selesai ditulis.
+- **Mengubah jalan atau rel** dicicil dalam empat frame: dari 11 ms menjadi paling lama sekitar 3 ms.
+- **Pencarian jalan warga** paling banyak satu per frame, dan **penggabungan bangunan** dipecah kecil-kecil.
+
+Jaringan jalan, model kota, dan teks simpanan dibandingkan dengan kode lama di 25 negara: sama.
+
+## Meja makanan dan minuman
+
+- **Meja Hidangan** (8 tempat) dan **Meja Bundar** (4 tempat), di rak Hiasan. Kota baru sudah punya satu.
+- Dekati meja dengan makanan atau minuman di tangan lalu tekan Pakai untuk **menaruh**; dengan tangan kosong untuk **mengambil**. Isinya ikut tersimpan dan ikut pindah bersama mejanya.
+- **Membuang:** tahan tombol Pakai, atau dekati tempat sampah lalu tekan Pakai. Yang jatuh di tanah hilang sendiri setelah tujuh detik.
+- **Ajak teman** dengan tombol X saat makan di meja, sampai tiga warga. Mereka duduk, makan, lalu pamit ketika kamu selesai. Berlaku juga di Meja Makan, Meja Piknik, Meja Payung, dan Taman Piknik.
+
+## Oven
+
+- **Alat masak keenam di Masak Bebas dan Buku Resep.** Bahan ditaruh di loyang, lalu tutup oven turun dan bergetar sampai matang.
+- **15 masakan baru**: roti manis, roti keju, pizza sayur, kue cokelat, kue ulang tahun, kue kering, muffin, pai stroberi, bolu pisang, ayam, ikan, makaroni, sayur, dan buah panggang, serta panggangan campur.
+- **56 masakan negara pindah ke oven**, misalnya pizza, lasagna, croissant, baguette, pai apel, dan simit. Dulu kebanyakan dimasak di Alat Bakar.
+- **Oven Roti** dari tanah liat bisa ditaruh di kota, di rak Hiasan. Kota baru sudah punya satu.
+
+## Resep selalu jadi
+
+- **Semua bahan satu resep menghasilkan hidangan itu, dengan alat apa pun.** Dulu nasi goreng yang dimasak di panci menjadi tteokbokki.
+- **Kartu resep di Tas menunjukkan alatnya** di kotak biru pertama. Dulu hanya bahannya.
+- **Semua bahan bisa dipilih di semua alat.** Dulu sebagian tidak muncul di mangkuk dan blender. Bahan juga tidak hilang saat alat diganti.
+- Resep yang diambil dari buku selalu menjadi hidangan itu, juga kalau ada hidangan lain dengan bahan yang sama.
+
+## Mini game selalu ada lawannya
+
+- **Basket, tenis, bulu tangkis, hoki es, ring basket, dan petanque** sekarang pertandingan sampai tiga angka, seperti sepak bola. Dulu warga hanya ikut mengoper bola.
+- **Lawan selalu datang**, juga malam hari, saat hujan, dan di lahan kosong di seberang jembatan. Yang jauh muncul dari dekat, tidak berjalan melintasi kota.
+- Bola basket melayang ke ring kalau didorong ke arahnya dari dekat; bola tenis dan bulu tangkis terbang melewati jaring saat disentuh.
+- Bola tidak lagi tersangkut di sudut lapangan.
+
 # Perubahan 3.2.0 → 3.3.0
 
 Dunia dari versi sebelumnya tetap terbuka.

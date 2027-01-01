@@ -64,7 +64,7 @@ func snapshot():
 			objects.append([uid, world.objects.objects[uid].state])
 	var at = world.player.global_translation
 	return {"country": world.config["id"], "name": world.world_name, "objects": objects, "landmark": world.landmarks.to_save(), "landmark_uid": world.landmarks.uid,
-			"zones": world.zones.list, "gardens": world.gardens, "npcs": world.npcs.to_save(), "life": world.life.to_save(), "host_look": _look(),
+			"zones": world.zones.list, "gardens": world.gardens, "tables": world.tables.tables, "npcs": world.npcs.to_save(), "life": world.life.to_save(), "host_look": _look(),
 			"at": [at.x, at.y, at.z]}
 
 
@@ -153,6 +153,10 @@ func _hear(kind: String, data):
 		"sky":
 			if not is_host and typeof(data) == TYPE_ARRAY and data.size() == 4 and _number(data[0]) and _number(data[1]):
 				_sky(data)
+		"table":
+			world.tables.hear(data)
+		"litter":
+			world.tables.hear_litter(data)
 		"garden":
 			if typeof(data) == TYPE_ARRAY and data.size() == 3 and typeof(data[0]) == TYPE_STRING and _number(data[1]) and _number(data[2]):
 				world.gardens[data[0]] = [U.clampi(int(data[1]), 0, 3), clamp(data[2], 0.0, 60.0)]

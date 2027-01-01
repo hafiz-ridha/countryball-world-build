@@ -21,6 +21,33 @@ var _settings_of = ""
 
 ## `objects` may be given as text, which spares writing all of it anew.
 func save_world(country_id: String, slot: int, data: Dictionary, objects = ""):
+	return storage.write(_path(country_id, slot), _world_text(country_id, slot, data, objects))
+
+
+## The same over several frames; `done` hears whether it worked.
+func save_world_gently(country_id: String, slot: int, data: Dictionary, objects: String, done):
+	storage.begin(_path(country_id, slot), _world_text(country_id, slot, data, objects), done)
+	set_process(true)
+
+
+func _ready():
+	pause_mode = PAUSE_MODE_PROCESS
+	set_process(false)
+
+
+func _process(_delta: float):
+	storage.step()
+	if not storage.is_busy():
+		set_process(false)
+
+
+## Nothing is left half written when the game goes away.
+func _notification(what: int):
+	if what in [NOTIFICATION_WM_QUIT_REQUEST, NOTIFICATION_WM_FOCUS_OUT, NOTIFICATION_EXIT_TREE]:
+		storage.finish()
+
+
+func _world_text(country_id: String, slot: int, data: Dictionary, objects: String):
 	var record = data.duplicate()
 	record["version"] = VERSION
 	record["country_id"] = country_id
@@ -30,10 +57,10 @@ func save_world(country_id: String, slot: int, data: Dictionary, objects = ""):
 	if not record.has("created_at"):
 		record["created_at"] = record["saved_at"]
 	if objects == "":
-		return storage.write(_path(country_id, slot), JSON.print(record))
+		return JSON.print(record)
 	record.erase("objects")
 	var text = JSON.print(record)
-	return storage.write(_path(country_id, slot), text.left(text.length() - 1) + ",\"objects\":" + objects + "}")
+	return text.left(text.length() - 1) + ",\"objects\":" + objects + "}"
 
 
 ## Returns an empty dictionary when the slot has no usable save.

@@ -11,6 +11,8 @@ const CHAT_LINE_SECONDS = 2.4
 ## Activities that may follow themselves and draw a crowd to one place.
 const SHARED = ["sleep", "shelter", "market", "festival", "parade"]
 ## Outdoor pastimes that a shower or a public event may cut short.
+## Who is called from further away comes round the corner, not across the town.
+const LONG_WAY = 26.0
 const CASUAL = ["", "sport", "wander", "rest", "nap", "admire", "photo", "visit", "play", "wait", "shop", "feed", "chat"]
 const PARADE_PACE = 0.62
 const COMPANY_SECONDS = 120.0
@@ -38,6 +40,7 @@ var _data = {}
 var _player
 var _camera_rig
 var _nav_dirty = true
+var _searched_in: int = -1
 var _detail_range = 28.0 if GameInput.is_console() else DETAIL_RANGE
 var _greeting = false
 var _life
@@ -342,7 +345,7 @@ func gather_for_photo(who, eye: Vector3):
 	var near = []
 	for brain in brains:
 		var gap = brain.character.global_translation.distance_to(who.global_translation)
-		if gap < 26.0 and not brain.activity in ["sleep", "match"]:
+		if gap < 26.0 and not brain.activity in ["sleep", "match", "table"]:
 			near.append([gap, brain])
 	near.sort_custom(self, "_fn_npc_manager6")
 	# Places beside and a little behind, the best ones first; where walls or
@@ -402,7 +405,7 @@ func hear_horn(at: Vector3):
 	var said = 0
 	for brain in brains:
 		var here = brain.character.global_translation
-		if here.distance_to(at) > 11.0 or brain.activity in ["sleep", "chat", "parade", "festival", "look", "match", "pose"]:
+		if here.distance_to(at) > 11.0 or brain.activity in ["sleep", "chat", "parade", "festival", "look", "match", "pose", "table"]:
 			continue
 		var steps = [{"act": "greet", "seconds": 1.6, "face": at, "say": U.pick(HORN) if said < 2 else ""}]
 		said += 1
@@ -526,8 +529,46 @@ func _physics_process(delta: float):
 	for brain in brains:
 		var body = brain.character
 		var far = body.global_translation.distance_to(eye) > _detail_range
-		body.simplified = far
+		body.simplified = far or brain.seated
 		brain.show_name(body.global_translation.distance_to(_player.global_translation) < NAME_RANGE)
+
+
+## Brings a resident near a place that somebody asked for: nobody waits for half a
+## minute until the other has crossed the town. Who is far away and out of sight
+## comes round the corner at once. False when no way leads there on foot; then the
+## resident stands near by already. `inside` is for a place with a fence round it.
+func call_over(brain, place: Vector3, number: int = 0, inside = false):
+	var camera = _camera_rig.camera
+	var eye = camera.global_translation
+	var body = brain.character
+	var here = body.global_translation
+	var ahead = -camera.global_transform.basis.z
+	var seen = (here - eye).normalized().dot(ahead) > 0.5 and here.distance_to(eye) < 45.0
+	ahead.y = 0.0
+	var behind = eye - ahead.normalized() * 6.0 + ahead.cross(Vector3.UP).normalized() * (number * 2.0 - 2.0)
+	if nav.covers(place) and U.fin(nav.nearest_free(place, 6)):
+		if (seen or here.distance_to(place) < LONG_WAY) and not nav.path(here, place).empty():
+			return true
+		var spot = nav.nearest_free(behind, 10)
+		if U.fin(spot) and not nav.path(spot, place).empty():
+			body.teleport(spot + Vector3.UP * 0.1)
+			return true
+	if here.distance_to(place) > 12.0:
+		behind.y = objects.ground.run([behind.x, behind.z])
+		if behind.y < -0.1 or behind.distance_to(place) > 24.0 or inside:
+			behind = place
+		body.simplified = false
+		body.teleport(behind + Vector3.UP * 0.3)
+	return false
+
+
+## Finding a way takes a moment on a handheld: one search in a frame.
+func may_search():
+	var now = Engine.get_physics_frames()
+	if now == _searched_in:
+		return false
+	_searched_in = now
+	return true
 
 
 func refresh_nav_if_needed():
@@ -567,7 +608,7 @@ func resident_near(who):
 	var found = null
 	var best = TALK_RANGE
 	for brain in brains:
-		if companions.has(brain):
+		if companions.has(brain) or brain.seated:
 			continue
 		var distance = brain.character.global_translation.distance_to(who.global_translation)
 		if distance < best:
@@ -585,7 +626,7 @@ func _on_player_emote(emote: String):
 		return
 	var at = _player.global_translation
 	for brain in brains:
-		if brain.character.global_translation.distance_to(at) > EMOTE_RANGE or brain.activity in ["match", "pose"]:
+		if brain.character.global_translation.distance_to(at) > EMOTE_RANGE or brain.activity in ["match", "pose", "table"]:
 			continue
 		match emote:
 			"sad":

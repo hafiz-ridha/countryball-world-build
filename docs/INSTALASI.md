@@ -3,7 +3,7 @@
 ## Nintendo Switch (CFW)
 
 1. Taruh `prod.keys` dari konsol Anda sendiri di folder ini (sekali saja).
-2. Klik dua kali `KEMAS NSP.bat`. Hasilnya: `Countryball World [01004342574E0000][3.3.0].nsp`.
+2. Klik dua kali `KEMAS NSP.bat`. Hasilnya: `Countryball World [01004342574E0000][3.4.0].nsp`.
 3. Pasang berkas itu lewat DBI. Kode aplikasinya sama dengan 2.0. Kalau DBI menolak menimpa, hapus dulu versi 2.0 dari konsol.
 4. **Jangan hapus folder `switch/godot` di kartu SD.** Di situ simpanan dunia. Dunia dari 2.0 dan 3.0 dibuka langsung oleh versi ini. Kalau ingin aman, salin dulu folder itu ke komputer.
 
@@ -39,6 +39,9 @@ Tiap adegan di `tests/` dijalankan sendiri, misalnya `godot --no-window --fixed-
 | `cook` | buah, sayur, dan masak bebas |
 | `academy` | semua pelajaran dimainkan sampai selesai dan semua misi: `a`, `b`, `c` untuk sepertiga bagian, `en` untuk bahasa Inggris |
 | `rooms` | sepuluh gedung yang bisa dimasuki: `a`, `b`, `c` |
+| `table`, `company` | menaruh, mengambil, dan membuang makanan; mengajak teman makan |
+| `games` | lawan dan angka di tiap lapangan, `only <benda>` untuk satu saja |
+| `gentle` | simpan otomatis yang dicicil, juga saat disela |
 | `lot` | lahan kosong dan jembatannya |
 | `pad` | semua layar hanya dengan controller |
 | `link` | tiap cara menemukan dan menyambung ke Switch lain, dengan `AS_CONSOLE=1` |

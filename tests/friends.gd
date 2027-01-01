@@ -179,7 +179,7 @@ func _match():
 	world.player.teleport(pitch.global_translation + Vector3(0, 0.3, 0))
 	yield(_wait(5), "completed")
 	p.start(pitch)
-	check(p.kind == "ball" and p._game != null and p._game.team.size() >= 2, "residents join the game (%d)" % (p._game.team.size() if p._game != null else 0))
+	check(p.kind == "ball" and p._game != null and p._game.team.size() >= (1 if p._game.way == "net" else 2), "residents join the game (%d)" % (p._game.team.size() if p._game != null else 0))
 	if p._game == null:
 		return
 	var game = p._game
@@ -203,8 +203,8 @@ func _match():
 			yield(_shot("match"), "completed")
 		if total >= 4 and frame > 1200:
 			break
-	check(way > 15.0, "%s: the ball is played (%.0f m)" % [pitch.state["item"], way])
-	if game.is_match:
+	check(way > (3.0 if game.way == "net" else 15.0), "%s: the ball is played (%.0f m)" % [pitch.state["item"], way])
+	if game.is_match and game.way != "net":
 		check(total >= 1, "goals are made (%d changes, %s)" % [total, str(game.score)])
 	var brains = []
 	for one in game.team:

@@ -4,7 +4,7 @@ extends VBoxContainer
 ## this country, on the right what goes in, in pictures. One press puts it all
 ## into the pot.
 
-signal chosen(tool_id, needs)
+signal chosen(tool_id, needs, dish)
 
 const COLUMNS = 5
 
@@ -31,7 +31,7 @@ func _ready():
 	add_child(_tools)
 	_tools.add_child(UiTheme.pad_sign("LB"))
 	for id in Kitchen.TOOLS:
-		var tile = UiTheme.tile(Kitchen.TOOLS[id][0], load("res://assets/icons/menu/%s_big.svg" % Kitchen.TOOLS[id][1]), Vector2(150, 78), Cb.new(self, "use", [id]))
+		var tile = UiTheme.tile(Kitchen.TOOLS[id][0], load("res://assets/icons/menu/%s_big.svg" % Kitchen.TOOLS[id][1]), Vector2(132, 78), Cb.new(self, "use", [id]))
 		tile.get_node("Words").add_font_override("font", U.font(15))
 		tile.focus_mode = Control.FOCUS_NONE
 		tile.set_meta("tool", id)
@@ -156,7 +156,7 @@ func _part(row, words: String, picture, color: Color):
 
 
 func _on_take():
-	emit_signal("chosen", tool_now, _world.foods.of(dish)["needs"].duplicate())
+	emit_signal("chosen", tool_now, _world.foods.of(dish)["needs"].duplicate(), dish)
 
 
 ## The shoulder buttons turn to the next tool.
